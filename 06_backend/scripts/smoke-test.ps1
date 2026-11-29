@@ -50,6 +50,9 @@ $m3 = Invoke-RestMethod "$BaseUrl/api/modules/rekomendasi-varietas" `
 Assert-Equal $m3.data.summary.resistant 4 "M3 resistant count"
 Assert-Equal $m3.data.summary.total 4 "M3 total varieties"
 
+$m4 = Invoke-RestMethod "$BaseUrl/api/modules/kerentanan-fase?plantId=Padi&phaseId=FaseAnakan"
+Assert-Equal $m4.data.selectedPhase.diseaseCount 1 "M4 Padi FaseAnakan"
+
 $symptoms = Invoke-RestMethod "$BaseUrl/api/symptoms?plantId=Padi"
 Assert-Equal $symptoms.data.count 13 "Padi symptom concept count"
 
