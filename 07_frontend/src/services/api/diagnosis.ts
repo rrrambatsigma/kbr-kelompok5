@@ -15,6 +15,9 @@ export async function submitDiagnosis(
         ? {}
         : { phaseId: request.phaseId }),
       symptomIds: request.symptomIds,
+      ...(request.conditionIds === undefined
+        ? {}
+        : { conditionIds: request.conditionIds }),
       topN: request.topN ?? 5,
     }),
   });
