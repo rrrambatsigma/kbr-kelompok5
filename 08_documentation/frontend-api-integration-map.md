@@ -18,9 +18,12 @@ VITE_API_BASE_URL=http://localhost:3000
 | Detail tanaman | `/api/plants/:id` | GET | Available | Belum dipakai UI |
 | Daftar gejala per tanaman | `/api/symptoms?plantId=` | GET | Available | Diagnosis |
 | Daftar fase per tanaman | `/api/phases?plantId=` | GET | Available | Diagnosis |
+| Kondisi lingkungan | `/api/conditions?plantId=` | GET | Available | Diagnosis |
 | Diagnosis | `/api/diagnosis` | POST | Available | Diagnosis |
 | Daftar penyakit | `/api/diseases` | GET | Available | Home, Knowledge Base |
 | Detail penyakit | `/api/diseases/:id` | GET | Available | Disease Detail, Result |
+| Rekomendasi SWRL | `/api/diseases/:id/recommendations` | GET | Available | Disease Detail |
+| Statistik knowledge | `/api/knowledge/stats` | GET | Available | Home |
 | Health readiness | `/api/health/ready` | GET | Available | Tidak dipakai rutin |
 | Health ontology | `/api/health/ontology` | GET | Available | Tidak dipakai rutin |
 | Reasoning status (Java) | `/api/reasoning/status` | GET | Available | Internal Node |
@@ -37,7 +40,10 @@ Response item:
   "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#Padi",
   "label": "Padi",
   "scientificName": null,
-  "diseaseCount": 5
+  "diseaseCount": 5,
+  "growthConditions": [
+    { "id": "KondisiCurahHujanTinggi", "iri": "http://.../KondisiCurahHujanTinggi", "label": "Curah hujan tinggi" }
+  ]
 }
 ```
 
@@ -50,15 +56,20 @@ Response item:
 
 ```json
 {
-  "id": "PengamatanPenyakitBlasPadiBercakDaun",
-  "iri": "http://.../PengamatanPenyakitBlasPadiBercakDaun",
-  "label": "Bercak daun pada Penyakit Blas",
+  "id": "BercakDaun",
+  "iri": "http://.../BercakDaun",
+  "label": "Bercak daun",
   "partId": "Daun",
-  "partLabel": "Daun"
+  "partLabel": "Daun",
+  "code": "BercakDaun",
+  "isGeneric": false,
+  "observationCount": 21,
+  "diseaseCount": 8
 }
 ```
 
-`partId`/`partLabel` bisa `null`; UI memakai kelompok “Gejala umum”.
+`partId`/`partLabel` bisa `null`; `isGeneric = true` menandai bagian
+`TidakSpesifik` dan UI memakai kelompok “Gejala umum”.
 
 ### `GET /api/phases`
 
@@ -79,10 +90,10 @@ Item:
 }
 ```
 
-Endpoint selalu mengembalikan 7 kelas fase:
-`FasePembibitan`, `FaseVegetatif`, `FaseAnakan`, `FasePembungaan`,
-`FaseGeneratif`, `FasePemasakan`, `FasePanen`. `diseaseCount` bisa `0`;
-fase tetap bisa dipilih dan diagnosis tidak error.
+Endpoint selalu mengembalikan 6 kelas fase:
+`FasePembibitan`, `FaseVegetatif`, `FaseAnakan`, `FaseGeneratif`,
+`FasePemasakan`, `FasePanen`. `diseaseCount` bisa `0`; fase tetap bisa
+dipilih dan diagnosis tidak error.
 
 ### `POST /api/diagnosis`
 
@@ -92,12 +103,14 @@ Request:
 {
   "plantId": "Padi",
   "phaseId": "FaseAnakan",
-  "symptomIds": ["PengamatanPenyakitBlasPadiBercakDaun"],
+  "symptomIds": ["BercakDaun"],
+  "conditionIds": ["Musim hujan"],
   "topN": 5
 }
 ```
 
-`phaseId` opsional dan harus milik tanaman yang dipilih.
+`phaseId` dan `conditionIds` opsional; keduanya harus milik tanaman yang
+dipilih. `conditionIds` diambil dari `GET /api/conditions?plantId=`.
 
 Response `data` (disederhanakan):
 
@@ -111,6 +124,8 @@ Response `data` (disederhanakan):
     "phaseLabel": "Fase Anakan",
     "symptomIds": ["..."],
     "symptoms": [{ "id": "...", "label": "..." }],
+    "conditionIds": ["Musim hujan"],
+    "conditions": [{ "id": "Musim hujan", "label": "Musim hujan" }],
     "topN": 5
   },
   "candidates": [
@@ -124,6 +139,7 @@ Response `data` (disederhanakan):
       "matchedCount": 3,
       "selectedCount": 3,
       "totalSymptoms": 6,
+      "conditionMatchCount": 1,
       "matchedSymptoms": [],
       "unmatchedSelectedSymptoms": [],
       "evidence": [],
@@ -132,6 +148,7 @@ Response `data` (disederhanakan):
         "evidence": 0.9955,
         "completeness": 1,
         "coverage": 0.5,
+        "condition": 1,
         "phase": 1.05
       },
       "controls": [],
@@ -155,8 +172,10 @@ Response `data` (disederhanakan):
 }
 ```
 
-Setiap kandidat membawa `riskFactors[]` dari relasi `dipengaruhiOleh`. Field ini
-hanya untuk informasi dan tidak memengaruhi `score`/ranking.
+Setiap kandidat membawa `riskFactors[]` dari relasi `dipengaruhiOleh`.
+`conditionIds` yang dipilih dicocokkan dengan grup `klasifikasiTurunan` faktor
+risiko; kecocokan menambah bukti `condition` dan `scoreComponents.condition`,
+tetapi tidak mengubah `matchedCount`/`completeness` gejala.
 
 ### `GET /api/diseases`
 
@@ -168,7 +187,8 @@ Item:
   "label": "Penyakit Blas",
   "plantId": "Padi",
   "plantLabel": "Padi",
-  "symptomCount": 6
+  "symptomCount": 3,
+  "severity": "Kehilangan hasil mencapai 57% (Semangun 1991)."
 }
 ```
 
@@ -176,31 +196,58 @@ Item:
 
 Field yang tersedia:
 
-- `symptoms[]` + `partId`/`partLabel`
+- `symptoms[]` + `partId`/`partLabel` + `code`/`isGeneric`
 - `controls[]` + `description`
 - `pathogens[]` + `scientificName`
 - `parts[]`, `phases[]`, `riskFactors[]`
+- `severity` dan `plantGrowthConditions[]`
 
 Field yang **tidak** tersedia di endpoint ini:
 
-- deskripsi bebas penyakit
-- tingkat keparahan terstruktur
 - gambar penyakit
 - kategori patogen di list
 
 UI hanya menampilkan field yang ada.
 
+### `GET /api/conditions?plantId=Padi`
+
+Item:
+
+```json
+{
+  "id": "Musim hujan",
+  "label": "Musim hujan",
+  "kind": "risk",
+  "diseaseCount": 2
+}
+```
+
+`kind = "growth"` berasal dari `memilikiKondisiTumbuh` tanaman;
+`kind = "risk"` berasal dari `klasifikasiTurunan` faktor `dipengaruhiOleh`.
+
+### `GET /api/diseases/:id/recommendations`
+
+Rekomendasi turunan SWRL dari individu demo `Diagnosis<Disease>`:
+`varieties[]`, `relatedDiseases[]`, `controls[]`, serta `available` dan
+`diagnosisLabel`. Sifatnya demo/ontology, bukan rekomendasi personal.
+
+### `GET /api/knowledge/stats`
+
+Statistik global: `plants`, `diseases`, `symptomObservations`,
+`canonicalConcepts`, `controls`, `varieties`, `phases`, `swrlRules`, dan
+`triples`.
+
 ## Gap backend
 
 | Kebutuhan UI | Status | Catatan |
 |---|---|---|
-| Varietas | Missing | Tidak ada endpoint varietas |
+| Varietas | Didukung | `GET /api/varieties?plantId=...` |
 | Fase pertumbuhan sebagai pilihan | Didukung | `GET /api/phases?plantId=...`; `phaseId` opsional di `POST /api/diagnosis` |
 | Daftar bagian tanaman global | Missing | Bagian hanya tersedia per penyakit/gejala |
-| Kondisi lingkungan sebagai input | Missing | `dipengaruhiOleh` ada di ontology, tetapi tidak dipakai diagnosis |
+| Kondisi lingkungan sebagai input | Didukung | `GET /api/conditions?plantId=...`; `conditionIds` opsional di `POST /api/diagnosis` |
 | Filter tipe patogen di katalog | Missing | List penyakit tidak membawa tipe patogen |
 | Foto penyakit | Missing | Tidak ada field gambar |
-| Tingkat risiko/severity | Partial | `tingkatKeparahan` ada di ontology, belum diekspos list/detail |
+| Tingkat risiko/severity | Didukung | `severity` dikirim di list dan detail |
 | Certainty factor statistik | Tidak dipakai | Backend mengirim `score` + `confidence`; UI tidak menghitung CF |
 
 Frontend tidak membuat endpoint atau data pengganti untuk gap di atas.

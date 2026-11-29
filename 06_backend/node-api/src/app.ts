@@ -12,6 +12,8 @@ import symptomsRouter from "./routes/symptoms.routes.js";
 import phasesRouter from "./routes/phases.routes.js";
 import varietiesRouter from "./routes/varieties.routes.js";
 import diagnosisRouter from "./routes/diagnosis.routes.js";
+import conditionsRouter from "./routes/conditions.routes.js";
+import knowledgeRouter from "./routes/knowledge.routes.js";
 
 const app = express();
 
@@ -41,9 +43,13 @@ app.get("/", (_req, res) => {
         "GET /api/plants/:id",
         "GET /api/diseases",
         "GET /api/diseases/:id",
+        "GET /api/diseases/:id/reasoning",
+        "GET /api/diseases/:id/recommendations",
         "GET /api/symptoms",
         "GET /api/phases",
         "GET /api/varieties",
+        "GET /api/conditions?plantId=...",
+        "GET /api/knowledge/stats",
         "POST /api/diagnosis",
       ],
     })
@@ -56,6 +62,8 @@ app.use("/api/diseases", diseasesRouter);
 app.use("/api/symptoms", symptomsRouter);
 app.use("/api/phases", phasesRouter);
 app.use("/api/varieties", varietiesRouter);
+app.use("/api/conditions", conditionsRouter);
+app.use("/api/knowledge", knowledgeRouter);
 app.use("/api/diagnosis", diagnosisRouter);
 
 app.use(notFoundHandler);

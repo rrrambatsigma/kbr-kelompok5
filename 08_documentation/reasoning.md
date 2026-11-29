@@ -6,9 +6,9 @@ diubah menjadi kandidat penyakit, bagaimana keyakinan dihitung, dan bagaimana
 hasilnya divalidasi.
 
 Ontology yang dipakai runtime adalah `04_ontology/ontology_md_inferred.ttl`
-(checksum `e42991ce...`; 26.818 triple, 7 aturan SWRL, 53 diagnosis demo)
+(checksum `39c09034...`; 25.255 triple, 7 aturan SWRL, 53 diagnosis demo)
 untuk Java, Fuseki, dan Node. Artefak `04_ontology/ontology_md.ttl`
-(25.775 triple) tetap tersedia untuk Protégé/verifikasi dan fallback. Backend
+(22.192 triple) tetap tersedia untuk Protégé/verifikasi dan fallback. Backend
 tetap dibuat tahan ganti ontology:
 kosakata dipusatkan di `src/config/ontology.ts`, dan properti opsional boleh
 hilang tanpa mematikan diagnosis.
@@ -65,11 +65,15 @@ Catatan data:
   Nilainya belum dipakai sebagai bobot numerik.
 - `dipengaruhiOleh` terkadang menunjuk observasi lingkungan, bukan individu
   `FaktorRisiko`. Di M5, data ini hanya dipakai sebagai konteks/penjelasan.
-- Fase pertumbuhan hanya tersedia untuk 5 dari 7 tanaman (12 tautan penyakit).
-  Ubi Jalar dan Ubi Kayu belum punya data fase. Karena itu `phaseId` bersifat
-  opsional; fase tidak pernah menjadi filter keras.
+- Fase pertumbuhan tersedia untuk 5 dari 7 tanaman; Ubi Jalar dan Ubi Kayu
+  belum punya tautan `menyerangFase`. Karena itu `phaseId` bersifat opsional;
+  fase tidak pernah menjadi filter keras.
 - Fase yang cocok memberi faktor ranking `1.05`; fase berbeda atau kandidat
   tanpa data fase tidak dihukum.
+- Kondisi lingkungan opsional: `POST /api/diagnosis` menerima `conditionIds`
+  dari `GET /api/conditions`. Grup berasal dari `klasifikasiTurunan` faktor
+  `dipengaruhiOleh`; kecocokan menambah bukti `condition` berbobot 0.15 dan
+  tidak mengubah `completeness` gejala.
 
 ## 3. Arsitektur
 
@@ -274,15 +278,15 @@ Harness ada di `05_reasoning_tests/`.
 | Sanity | 53 | Satu kasus per penyakit; regression |
 | Negative | 5 | Validasi input/error |
 
-Hasil 27 November 2026 (runtime `ontology_md_inferred.ttl`, 26.818 triple,
-checksum `e42991ce...`; harness sudah dijalankan ulang):
+Hasil 29 November 2026 (runtime `ontology_md_inferred.ttl`, 25.255 triple,
+checksum `39c09034...`; harness sudah dijalankan ulang):
 
 | Metrik | Baseline 0,7/0,3 | Model baru |
 |---|---:|---:|
-| Top-1 fokus (gold + ambiguous) | 0,636 | **0,909** |
+| Top-1 fokus (gold + ambiguous) | 0,636 | **0,864** |
 | Top-3 fokus | 0,909 | **1,000** |
-| MRR fokus | 0,742 | **0,955** |
-| Top-1 ambiguous | 0,000 | **0,750** |
+| MRR fokus | 0,750 | **0,932** |
+| Top-1 ambiguous | 0,000 | **0,625** |
 | Top-3 ambiguous | 0,750 | **1,000** |
 | Top-1 gold | 1,000 | 1,000 |
 | Top-1 sanity | 1,000 | 1,000 |
@@ -290,7 +294,7 @@ checksum `e42991ce...`; harness sudah dijalankan ulang):
 
 Kasus ambiguous adalah bukti utama: gejala yang dipilih berasal dari penyakit
 lain, sehingga model lama (exact match) tidak menemukan target di top-1 sama
-sekali, sedangkan model baru menemukannya di top-1 untuk 6 dari 8 kasus.
+sekali, sedangkan model baru menemukannya di top-1 untuk 5 dari 8 kasus.
 
 Dua kasus masih rank 2 (tetap top-3):
 
@@ -393,8 +397,8 @@ M5 selesai untuk ruang lingkup backend:
 
 - Engine reasoning aktif di `POST /api/diagnosis`.
 - Validasi dan dokumentasi tersedia.
-- 40 test Node, 4 test Java, 115 test `03_knowledge_tables` (8 skip), dan
-  68 test `04_ontology` lulus.
+- 45 test Node, 4 test Java, 115 test `03_knowledge_tables` (8 skip), dan
+  101 test `04_ontology` lulus.
 - Ontology final sudah masuk; `generate-sanity.mjs` dan `run.mjs` dijalankan
   ulang pada 22 Nov 2026.
 

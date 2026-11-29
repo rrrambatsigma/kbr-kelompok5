@@ -30,6 +30,7 @@ export interface NamedEntity {
 export interface Plant extends NamedEntity {
   scientificName: string | null;
   diseaseCount: number;
+  growthConditions: NamedEntity[];
 }
 
 export interface Symptom extends NamedEntity {
@@ -37,8 +38,34 @@ export interface Symptom extends NamedEntity {
   partLabel: string | null;
   canonicalId?: string | null;
   canonicalLabel?: string | null;
+  code: string | null;
+  isGeneric: boolean;
   observationCount?: number;
   diseaseCount?: number;
+}
+
+export interface ConditionGroup {
+  id: string;
+  label: string;
+  kind: "risk" | "growth";
+  diseaseCount: number;
+}
+
+export interface ConditionView {
+  id: string;
+  label: string;
+}
+
+export interface KnowledgeStats {
+  plants: number;
+  diseases: number;
+  symptomObservations: number;
+  canonicalConcepts: number;
+  controls: number;
+  varieties: number;
+  phases: number;
+  swrlRules: number;
+  triples: number;
 }
 
 export interface Phase extends NamedEntity {
@@ -57,11 +84,14 @@ export interface DiseaseSummary extends NamedEntity {
   plantLabel: string | null;
   symptomCount: number;
   description: string | null;
+  severity: string | null;
 }
 
 export interface DiseaseSymptom extends NamedEntity {
   partId: string | null;
   partLabel: string | null;
+  code: string | null;
+  isGeneric: boolean;
 }
 
 export interface Control extends NamedEntity {
@@ -79,6 +109,18 @@ export interface DiseaseDetail extends DiseaseSummary {
   parts: NamedEntity[];
   phases: NamedEntity[];
   riskFactors: NamedEntity[];
+  plantGrowthConditions: NamedEntity[];
+}
+
+export interface DiseaseRecommendations {
+  diseaseId: string;
+  source: "SWRL";
+  available: boolean;
+  diagnosisId: string | null;
+  diagnosisLabel: string | null;
+  controls: NamedEntity[];
+  varieties: NamedEntity[];
+  relatedDiseases: NamedEntity[];
 }
 
 export type Confidence = "TINGGI" | "SEDANG" | "RENDAH";
@@ -110,6 +152,7 @@ export interface ScoreComponents {
   evidence: number;
   completeness: number;
   coverage: number;
+  condition: number;
   phase: number;
 }
 
@@ -135,6 +178,7 @@ export interface DiagnosisCandidate {
   varietyMatch: "resistant" | "susceptible" | "unknown";
   controls: NamedEntity[];
   riskFactors: NamedEntity[];
+  conditionMatchCount: number;
   confidence: Confidence;
   phaseMatch: "match" | "mismatch" | "unknown";
   evidence: ReasoningEvidence[];
@@ -171,6 +215,8 @@ export interface DiagnosisResult {
     phaseLabel: string | null;
     symptomIds: string[];
     symptoms: DiagnosisSymptom[];
+    conditionIds: string[];
+    conditions: ConditionView[];
     topN: number;
   };
   candidates: DiagnosisCandidate[];
@@ -184,6 +230,7 @@ export interface DiagnosisRequest {
   varietyId?: string;
   phaseId?: string;
   symptomIds: string[];
+  conditionIds?: string[];
   topN?: number;
 }
 

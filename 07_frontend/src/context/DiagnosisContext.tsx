@@ -9,6 +9,7 @@ import {
 } from "react";
 
 import type {
+  ConditionGroup,
   DiagnosisResult,
   Phase,
   Plant,
@@ -20,6 +21,7 @@ interface DiagnosisDraft {
   plant: Plant | null;
   variety: Variety | null;
   phase: Phase | null;
+  conditions: ConditionGroup[];
   symptoms: Symptom[];
   topN: number;
 }
@@ -30,6 +32,7 @@ interface DiagnosisContextValue {
   setPlant: (plant: Plant | null) => void;
   setVariety: (variety: Variety | null) => void;
   setPhase: (phase: Phase | null) => void;
+  setConditions: (conditions: ConditionGroup[]) => void;
   setSymptoms: (symptoms: Symptom[]) => void;
   setTopN: (topN: number) => void;
   setResult: (result: DiagnosisResult | null) => void;
@@ -42,6 +45,7 @@ const emptyDraft: DiagnosisDraft = {
   plant: null,
   variety: null,
   phase: null,
+  conditions: [],
   symptoms: [],
   topN: 5,
 };
@@ -71,6 +75,9 @@ function readStoredState(): StoredState {
         plant: parsed.draft.plant ?? null,
         variety: parsed.draft.variety ?? null,
         phase: parsed.draft.phase ?? null,
+        conditions: Array.isArray(parsed.draft.conditions)
+          ? parsed.draft.conditions
+          : [],
         symptoms: Array.isArray(parsed.draft.symptoms)
           ? parsed.draft.symptoms
           : [],
@@ -104,6 +111,7 @@ export function DiagnosisProvider({ children }: { children: ReactNode }) {
         plant,
         variety: null,
         phase: null,
+        conditions: [],
         symptoms: [],
       },
       result: null,
@@ -121,6 +129,13 @@ export function DiagnosisProvider({ children }: { children: ReactNode }) {
     setState((current) => ({
       ...current,
       draft: { ...current.draft, phase },
+    }));
+  }, []);
+
+  const setConditions = useCallback((conditions: ConditionGroup[]) => {
+    setState((current) => ({
+      ...current,
+      draft: { ...current.draft, conditions },
     }));
   }, []);
 
@@ -153,6 +168,7 @@ export function DiagnosisProvider({ children }: { children: ReactNode }) {
       setPlant,
       setVariety,
       setPhase,
+      setConditions,
       setSymptoms,
       setTopN,
       setResult,
@@ -164,6 +180,7 @@ export function DiagnosisProvider({ children }: { children: ReactNode }) {
       setPlant,
       setVariety,
       setPhase,
+      setConditions,
       setSymptoms,
       setTopN,
       setResult,

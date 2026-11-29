@@ -43,6 +43,12 @@ export const REASONING_CONFIG = {
    * kecil dan tidak pernah menghukum kandidat yang tidak punya data fase.
    */
   phaseMatchFactor: 1.05,
+
+  /**
+   * Bobot satu kondisi lingkungan yang cocok. Kondisi hanya memperkuat bukti
+   * gejala; kandidat tanpa gejala yang cocok tetap tidak muncul.
+   */
+  conditionMatchWeight: 0.15,
 } as const;
 
 /**

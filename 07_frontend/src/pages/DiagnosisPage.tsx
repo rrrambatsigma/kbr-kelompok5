@@ -20,18 +20,25 @@ import { SearchInput } from "../components/common/SearchInput";
 import { Spinner } from "../components/common/Spinner";
 import { Stepper } from "../components/common/Stepper";
 import { useDiagnosis } from "../context/DiagnosisContext";
+import { listConditions } from "../services/api/conditions";
 import { listPlants } from "../services/api/plants";
 import { listPhases } from "../services/api/phases";
 import { listSymptoms } from "../services/api/symptoms";
 import { listVarieties } from "../services/api/varieties";
 import { submitDiagnosis } from "../services/api/diagnosis";
-import type { Phase, Plant, Symptom, Variety } from "../types/api";
+import type {
+  ConditionGroup,
+  Phase,
+  Plant,
+  Symptom,
+  Variety,
+} from "../types/api";
 import { friendlyApiError } from "../utils/apiError";
 
 const steps = [
   { label: "Cari Tanaman", shortLabel: "Tanaman" },
   { label: "Pilih Varietas", shortLabel: "Varietas" },
-  { label: "Fase Tumbuh", shortLabel: "Fase" },
+  { label: "Fase & Kondisi", shortLabel: "Fase" },
   { label: "Pilih Gejala", shortLabel: "Gejala" },
   { label: "Konfirmasi", shortLabel: "Konfirmasi" },
 ];
@@ -39,14 +46,22 @@ const steps = [
 function groupByPart(symptoms: Symptom[]): Array<[string, Symptom[]]> {
   const groups = new Map<string, Symptom[]>();
   for (const symptom of symptoms) {
-    const key = symptom.partLabel ?? "Gejala umum";
+    const key = symptom.isGeneric
+      ? "Gejala umum"
+      : symptom.partLabel ?? "Gejala umum";
     const list = groups.get(key) ?? [];
     list.push(symptom);
     groups.set(key, list);
   }
-  return [...groups.entries()].sort(([left], [right]) =>
-    left.localeCompare(right, "id")
-  );
+  return [...groups.entries()].sort(([left], [right]) => {
+    if (left === "Gejala umum") {
+      return 1;
+    }
+    if (right === "Gejala umum") {
+      return -1;
+    }
+    return left.localeCompare(right, "id");
+  });
 }
 
 export function DiagnosisPage() {
@@ -56,6 +71,7 @@ export function DiagnosisPage() {
     setPlant,
     setVariety,
     setPhase,
+    setConditions: setDraftConditions,
     setSymptoms: setDraftSymptoms,
     setTopN,
     setResult,
@@ -66,14 +82,17 @@ export function DiagnosisPage() {
   const [plants, setPlants] = useState<Plant[]>([]);
   const [varieties, setVarieties] = useState<Variety[]>([]);
   const [phases, setPhases] = useState<Phase[]>([]);
+  const [conditionOptions, setConditionOptions] = useState<ConditionGroup[]>([]);
   const [symptoms, setSymptoms] = useState<Symptom[]>([]);
   const [loadingPlants, setLoadingPlants] = useState(true);
   const [loadingVarieties, setLoadingVarieties] = useState(false);
   const [loadingPhases, setLoadingPhases] = useState(false);
+  const [loadingConditions, setLoadingConditions] = useState(false);
   const [loadingSymptoms, setLoadingSymptoms] = useState(false);
   const [plantsError, setPlantsError] = useState<string | null>(null);
   const [varietiesError, setVarietiesError] = useState<string | null>(null);
   const [phasesError, setPhasesError] = useState<string | null>(null);
+  const [conditionsError, setConditionsError] = useState<string | null>(null);
   const [symptomsError, setSymptomsError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [varietySearch, setVarietySearch] = useState("");
@@ -138,6 +157,26 @@ export function DiagnosisPage() {
     void loadPhases(plantId);
   }, [plantId, loadPhases]);
 
+  const loadConditions = useCallback(async (selectedPlantId: string) => {
+    setLoadingConditions(true);
+    setConditionsError(null);
+    try {
+      setConditionOptions(await listConditions(selectedPlantId));
+    } catch (error) {
+      setConditionsError(friendlyApiError(error));
+    } finally {
+      setLoadingConditions(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (plantId === null) {
+      setConditionOptions([]);
+      return;
+    }
+    void loadConditions(plantId);
+  }, [plantId, loadConditions]);
+
   const loadSymptoms = useCallback(async (selectedPlantId: string) => {
     setLoadingSymptoms(true);
     setSymptomsError(null);
@@ -190,6 +229,20 @@ export function DiagnosisPage() {
     [draft.symptoms]
   );
 
+  const selectedConditionIds = useMemo(
+    () => new Set(draft.conditions.map((condition) => condition.id)),
+    [draft.conditions]
+  );
+
+  const toggleCondition = (condition: ConditionGroup) => {
+    const exists = draft.conditions.some((item) => item.id === condition.id);
+    setDraftConditions(
+      exists
+        ? draft.conditions.filter((item) => item.id !== condition.id)
+        : [...draft.conditions, condition]
+    );
+  };
+
   const toggleSymptom = (symptom: Symptom) => {
     const exists = draft.symptoms.some((item) => item.id === symptom.id);
     setDraftSymptoms(
@@ -225,6 +278,7 @@ export function DiagnosisPage() {
         ...(draft.variety === null ? {} : { varietyId: draft.variety.id }),
         ...(draft.phase === null ? {} : { phaseId: draft.phase.id }),
         symptomIds: draft.symptoms.map((symptom) => symptom.id),
+        conditionIds: draft.conditions.map((condition) => condition.id),
         topN: draft.topN,
       });
       setResult(result);
@@ -598,6 +652,80 @@ export function DiagnosisPage() {
             </>
           )}
 
+          <div className="space-y-3 border-t border-border pt-5">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="font-heading text-lg font-bold text-foreground">
+                  Kondisi lingkungan {draft.plant?.label ?? "tanaman"}
+                </p>
+                <p className="mt-1 text-sm text-muted">
+                  Opsional. Pilih kondisi yang sedang terjadi agar kandidat
+                  penyakit yang terkait bisa dibedakan.
+                </p>
+              </div>
+              <Badge
+                tone={draft.conditions.length > 0 ? "success" : "neutral"}
+              >
+                {draft.conditions.length} kondisi dipilih
+              </Badge>
+            </div>
+
+            {loadingConditions && (
+              <Spinner label="Memuat kondisi lingkungan" />
+            )}
+            {conditionsError && (
+              <ErrorState
+                message={conditionsError}
+                onRetry={() => {
+                  if (plantId !== null) {
+                    void loadConditions(plantId);
+                  }
+                }}
+              />
+            )}
+
+            {!loadingConditions &&
+              !conditionsError &&
+              conditionOptions.length === 0 && (
+                <p className="text-xs text-muted">
+                  Knowledge base belum mencatat kondisi lingkungan untuk
+                  tanaman ini.
+                </p>
+              )}
+
+            {!loadingConditions &&
+              !conditionsError &&
+              conditionOptions.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {conditionOptions.map((condition) => {
+                    const selected = selectedConditionIds.has(condition.id);
+                    return (
+                      <button
+                        key={condition.id}
+                        type="button"
+                        onClick={() => toggleCondition(condition)}
+                        aria-pressed={selected}
+                        className={`rounded-xl border px-3 py-2 text-left transition-colors ${
+                          selected
+                            ? "border-primary-container bg-surface-low ring-2 ring-primary-soft/60"
+                            : "border-border bg-white hover:border-secondary/50"
+                        }`}
+                      >
+                        <span className="block text-sm font-medium text-foreground">
+                          {condition.label}
+                        </span>
+                        <span className="mt-0.5 block text-[11px] text-muted">
+                          {condition.kind === "growth"
+                            ? "Kondisi tumbuh"
+                            : `${condition.diseaseCount} penyakit terkait`}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+          </div>
+
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
             <Button variant="ghost" onClick={() => setStep(2)}>
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -705,7 +833,9 @@ export function DiagnosisPage() {
                                 {symptom.label}
                               </span>
                               <span className="symptom-part mt-1 block text-[11px] text-muted">
-                                {symptom.partLabel ?? "Bagian belum tercatat"}
+                                {symptom.isGeneric
+                                  ? "Gejala umum"
+                                  : symptom.partLabel ?? "Bagian belum tercatat"}
                               </span>
                             </span>
                           </button>
@@ -831,6 +961,28 @@ export function DiagnosisPage() {
                 ))}
               </ul>
             </div>
+
+            {draft.conditions.length > 0 && (
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+                  Kondisi lingkungan
+                </p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {draft.conditions.map((condition) => (
+                    <li
+                      key={condition.id}
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-2.5 py-1.5 text-xs text-foreground"
+                    >
+                      <CheckCircle2
+                        className="h-3.5 w-3.5 text-secondary"
+                        aria-hidden="true"
+                      />
+                      {condition.label}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {submitError && (
               <ErrorState title="Diagnosis gagal" message={submitError} />

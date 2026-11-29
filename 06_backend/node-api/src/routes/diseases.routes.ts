@@ -2,6 +2,7 @@ import { Router } from "express";
 import { ok } from "../lib/response.js";
 import {
   getDisease,
+  getDiseaseRecommendations,
   getDiseaseReasoning,
   listDiseases,
 } from "../services/knowledge.service.js";
@@ -21,6 +22,13 @@ router.get("/", async (req, res) => {
 router.get("/:id/reasoning", async (req, res) => {
   const facts = await getDiseaseReasoning(req.params["id"] ?? "");
   res.json(ok(res, facts));
+});
+
+router.get("/:id/recommendations", async (req, res) => {
+  const recommendations = await getDiseaseRecommendations(
+    req.params["id"] ?? ""
+  );
+  res.json(ok(res, recommendations));
 });
 
 router.get("/:id", async (req, res) => {

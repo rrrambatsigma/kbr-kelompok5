@@ -2,54 +2,53 @@
 
 Folder ini berisi verifikasi integrasi dan kasus uji reasoning diagnosis.
 Ontology final yang dipakai adalah artefak gabungan `feat/rambat-baru` +
-`feat/ontology-baru`: `04_ontology/ontology_md_inferred.ttl` (26.818 triple,
+`feat/ontology-baru`: `04_ontology/ontology_md_inferred.ttl` (25.255 triple,
 closure Pellet penuh) untuk **Fuseki, Java, dan Node**. Artefak
-`04_ontology/ontology_md.ttl` (25.775 triple) tetap tersedia untuk
+`04_ontology/ontology_md.ttl` (22.192 triple) tetap tersedia untuk
 Protégé/verifikasi dan fallback.
 
-> **Status 27 November 2026:** harness sudah dijalankan ulang pada ontology
-> 26.818 triple (checksum `e42991ce...`) setelah KB baru dimuat ke Fuseki.
+> **Status 29 November 2026:** harness sudah dijalankan ulang pada ontology
+> 25.255 triple (checksum `39c09034...`) setelah KB baru dimuat ke Fuseki.
 > Hasil terbaru ada di `results.json`/`results.md`; tabel di bawah adalah
 > ringkasan run tersebut.
 
-## Status verifikasi integrasi (27 Nov 2026)
+## Status verifikasi integrasi (29 Nov 2026)
 
 | Komponen | Versi / Nilai | Status |
 |---|---|---|
-| Ontology snapshot | `ontology_md.ttl`, 24.833 triple (termasuk inferred) | v3 + Pellet |
-| Ontology final | `ontology_md_inferred.ttl` 26.818 triple (Java + Fuseki + Node); `ontology_md.ttl` 25.775 triple (Protégé/fallback) | v4 + 7 SWRL |
-| SHA-256 ontology snapshot | `2085d0a7f36841e6d2b5ce04a2d79b48028f02e1d8a504037be8b8866bf5cbc4` | snapshot |
-| SHA-256 ontology final | `e42991cedc4f9f714f59004de1b47b604b355152f6beffb14bc4c389d90509cc` | cocok dengan Java |
+| Ontology snapshot | `ontology_md.ttl`, 22.192 triple | v4 + enrichment |
+| Ontology final | `ontology_md_inferred.ttl` 25.255 triple (Java + Fuseki + Node); `ontology_md.ttl` 22.192 triple (Protégé/fallback) | v4 + 7 SWRL |
+| SHA-256 ontology final | `39c0903487290264109261d2afd546a2138a396f515fb30c7a684f24b007fb09` | cocok dengan Java |
 | Fuseki | `plant-kb`, read-only, port 3030 | UP |
 | Java reasoning API | Openllet, port 8082 | UP, konsisten |
 | Node API | port 3000 | UP |
-| Smoke test snapshot | plants=7, diseases=53, Padi symptom concepts=12, Padi varieties=4 | OK |
 | Smoke test final | plants=7, diseases=53, Padi concepts=13, phases=6, varieties=4 | OK |
 
 Pemeriksaan final yang lolos:
 
-- [x] `totalTriples = 26.818`
+- [x] `totalTriples = 25.255`
 - [x] Fingerprint v2: `deskripsiPenyakit = 53`, `memilikiKondisiTumbuh = 9`
 - [x] Java memuat `ontology_md_inferred.ttl` dan checksum-nya sama dengan file
 - [x] Ontology konsisten (Openllet)
 - [x] Kategori final: Jamur 34, Bakteri 7, Virus 10, Oomycete 3,
       Fitoplasma 1 (Fuseki); Java memilih satu kategori per penyakit
 - [x] `/api/health/ready` = UP
-- [x] `npm run typecheck`, `npm test` (40 test) hijau
+- [x] `npm run typecheck`, `npm test` (45 test) hijau
 - [x] `mvnw test` (4 test, termasuk golden Openllet) hijau
-- [x] `smoke-test.ps1` OK
+- [x] `smoke-test.ps1` dan `integration-test.ps1` OK
+- [x] Harness: top-1 86.4%, top-3 100%, MRR 0.932, ambiguous 62.5%
 
 ## Ringkasan data ontology final
 
 | Item | Jumlah |
 |---|---:|
-| Pengamatan gejala yang dipakai penyakit | 227 |
-| Pengamatan dengan `memilikiGejalaKanonik` | 176 |
+| Pengamatan gejala yang dipakai penyakit | 192 |
+| Pengamatan dengan `memilikiGejalaKanonik` | 192 |
 | Konsep kanonik yang terpakai | 27 dari 28 |
 | Penyakit dengan gejala | 53 |
 | Diagnosis demo | 53 |
 | Tautan `dipengaruhiOleh` | 82 |
-| Tautan `dikendalikanDengan` | 226 |
+| Tautan `dikendalikanDengan` | 277 |
 | Tautan `disebabkanOleh` | 78 |
 | `deskripsiPenyakit` | 53 |
 | `tingkatKeparahan` | 14 |
@@ -58,13 +57,13 @@ Sebaran per tanaman:
 
 | Tanaman | Penyakit | Pengamatan gejala |
 |---|---:|---:|
-| Jagung | 5 | 28 |
-| Kacang hijau | 3 | 6 |
-| Kacang tanah | 4 | 22 |
-| Kedelai | 15 | 87 |
-| Padi | 5 | 24 |
-| Ubi jalar | 4 | 30 |
-| Ubi kayu | 17 | 30 |
+| Jagung | 5 | 16 |
+| Kacang hijau | 3 | 8 |
+| Kacang tanah | 4 | 18 |
+| Kedelai | 15 | 68 |
+| Padi | 5 | 22 |
+| Ubi jalar | 4 | 21 |
+| Ubi kayu | 17 | 39 |
 
 ## Layer data ternormalisasi (Langkah 2)
 
@@ -75,6 +74,8 @@ Sebaran per tanaman:
 interface DiagnosisDataset {
   plant: PlantSummary;
   diseases: DiagnosisDisease[];
+  phaseOptions: PhaseSummary[];
+  conditionOptions: ConditionGroup[];
   stats: DiagnosisDatasetStats;
 }
 ```
@@ -83,20 +84,21 @@ Setiap penyakit membawa:
 
 - `symptoms[]` dengan `canonical: { id, iri, label } | null`
 - `riskFactors[]` dari `dipengaruhiOleh`
+- `conditionGroups[]` dari `klasifikasiTurunan` faktor risiko
 - `description` dari `deskripsiPenyakit`
 - `severity` dari `tingkatKeparahan`
 
-Statistik dataset per tanaman (ontology final, 24 Nov 2026):
+Statistik dataset per tanaman (ontology final, 29 Nov 2026):
 
 | Tanaman | Penyakit | Pengamatan | Punya kanonik | Konsep kanonik |
 |---|---:|---:|---:|---:|
-| Padi | 5 | 24 | 21 | 13 |
-| Kedelai | 15 | 87 | 67 | 23 |
-| Jagung | 5 | 28 | 16 | 11 |
-| Ubi jalar | 4 | 30 | 20 | 14 |
-| Ubi kayu | 17 | 30 | 29 | 17 |
-| Kacang tanah | 4 | 22 | 18 | 12 |
-| Kacang hijau | 3 | 6 | 5 | 5 |
+| Padi | 5 | 22 | 22 | 13 |
+| Kedelai | 15 | 68 | 68 | 23 |
+| Jagung | 5 | 16 | 16 | 11 |
+| Ubi jalar | 4 | 21 | 21 | 14 |
+| Ubi kayu | 17 | 39 | 39 | 18 |
+| Kacang tanah | 4 | 18 | 18 | 12 |
+| Kacang hijau | 3 | 8 | 8 | 7 |
 
 Periksa dataset tanpa mengubah kode:
 
@@ -109,8 +111,9 @@ Kontrak engine ada di `src/lib/reasoning/types.ts`:
 
 - `ReasoningCandidate` - kandidat + skor + keyakinan + evidence
 - `ReasoningEvidence` - union `exact` / `canonical` / `condition`
-- `ScoreComponents` - `evidence`, `completeness`, `coverage`
-- `ReasoningOptions` - `topN`, `canonicalWeight`, `evidenceFloor`
+- `ScoreComponents` - `evidence`, `completeness`, `coverage`, `condition`, `phase`
+- `ReasoningOptions` - `topN`, `canonicalWeight`, `evidenceFloor`, `phaseIri`,
+  `conditionGroups`
 - `ReasoningResult` - `candidates`, `totalMatched`, `warnings`, `modelVersion`
 
 Kosakata ontology dipusatkan di `src/config/ontology.ts`:
@@ -119,7 +122,9 @@ Kosakata ontology dipusatkan di `src/config/ontology.ts`:
   `memilikiGejala`.
 - **Opsional**: `GejalaKanonik`, `Pengendalian`, `FaktorRisiko`;
   `memilikiGejalaKanonik`, `dikendalikanDengan`, `disebabkanOleh`,
-  `dipengaruhiOleh`, `deskripsiPenyakit`, `tingkatKeparahan`.
+  `dipengaruhiOleh`, `deskripsiPenyakit`, `tingkatKeparahan`,
+  `memilikiKondisiTumbuh`, `memilikiFasePertumbuhan`, `kodeGejala`,
+  `klasifikasiTurunan`.
 
 Refactor layer data tidak mengubah skor: ketiga kasus baseline menghasilkan
 skor yang sama persis seperti sebelum perubahan.
@@ -182,7 +187,7 @@ Engine ada di `06_backend/node-api/src/lib/reasoning/`:
 - `specificity.ts` - bobot gejala khas vs umum.
 - `rules.ts` - index observasi/kanonik dan `df`.
 - `certainty.ts` - CF, skor, klasifikasi keyakinan.
-- `engine.ts` - `reason(dataset, selectedIds)`.
+- `engine.ts` - `reason(dataset, selectedIds, options)`.
 - `explain.ts` - narasi alasan.
 
 Rumus:
@@ -191,11 +196,15 @@ Rumus:
 spec = 0.5 + 0.5 * log((N+1)/(df+1)) / log(N+1)
 w    = min(0.9, bobot_dasar * spec)
 CF   = 1 - produk(1 - w)
-score = CF * (0.7 + 0.3*completeness) * (0.5 + 0.5*coverage)
+score = CF * (0.7 + 0.3*completeness) * (0.5 + 0.5*coverage) * faktor_fase
 ```
 
 `coverage = matched / max(total gejala penyakit, 4)`. Penyebut minimum 4
 mencegah penyakit dengan 1-2 gejala tercatat mendapat coverage 1.0.
+
+Jika `conditionIds` dikirim, setiap grup kondisi yang cocok menambah bukti
+`condition` berbobot 0.15 ke CF. Kondisi tidak menambah `matchedCount` gejala;
+tanpa `conditionIds` skor tidak berubah.
 
 Specificitas memakai `df` konsep kanonik (bukan ID pengamatan), karena
 pengamatan di ontology ini spesifik per penyakit.
@@ -220,7 +229,7 @@ Temuan:
 
 Baseline sesudah engine: `baseline/after.json`.
 
-Test: **40 test** lulus (termasuk test reasoning dan client Node-Java).
+Test: **45 test** lulus (termasuk test reasoning, kondisi lingkungan, dan client Node-Java).
 
 ## Validasi (Langkah 4)
 
@@ -247,7 +256,7 @@ node run.mjs --perf
 Regenerate sanity setelah ontology berubah:
 
 ```powershell
-node generate-sanity.mjs
+node generate-sanity.mjs --base-url http://127.0.0.1:3000 --ontology final-25255
 ```
 
 Generator memilih observasi yang punya `memilikiGejalaKanonik` lebih dulu,
@@ -262,21 +271,20 @@ node run.mjs --base-url http://127.0.0.1:3000
 node run.mjs --out hasil-lain
 ```
 
-Hasil 27 Nov 2026 (ontology `e42991ce...`):
+Hasil 29 Nov 2026 (ontology `39c09034...`):
 
 | Metrik | Baseline 0,7/0,3 | Model baru |
 |---|---:|---:|
-| Top-1 fokus (gold + ambiguous) | 0,636 | **0,909** |
+| Top-1 fokus (gold + ambiguous) | 0,636 | **0,864** |
 | Top-3 fokus | 0,909 | **1,000** |
-| MRR fokus | 0,742 | **0,955** |
-| Top-1 ambiguous | 0,000 | **0,750** |
+| MRR fokus | 0,750 | **0,932** |
+| Top-1 ambiguous | 0,000 | **0,625** |
 | Top-3 ambiguous | 0,750 | **1,000** |
 | Top-1 gold | 1,000 | 1,000 |
 | Top-1 sanity | 1,000 | 1,000 |
 | Negative tests | - | 5/5 lulus |
 
-Dua kasus ambiguous masih rank 2 (masih top-3):
-`PADI-PURE-HDB-01` dan `KACANGTANAH-PURE-KARAT-01`. Detailnya ada di
+Kasus ambiguous yang belum top-1 tetap masuk top-3; detail per kasus ada di
 `results.md`.
 
 Catatan penting:
@@ -286,12 +294,12 @@ Catatan penting:
   independen.
 - Kasus `sanity` dibuat dari gejala penyakit itu sendiri; hanya regression.
 - Kasus `ambiguous` sengaja mencampur gejala generik milik penyakit lain;
-  inilah yang membedakan model lama (0% top-1) dari model baru (75% top-1).
+  inilah yang membedakan model lama (0% top-1) dari model baru (62,5% top-1).
 - Baseline dihitung ulang pada kasus yang sama, bukan dari `before.json`.
 - UI mengirim ID **konsep kanonik**; kasus `gold`/`ambiguous`/`sanity` tetap
   memakai ID observasi untuk menguji exact-match. Evaluasi dengan pemetaan
-  observasi → kanonik (input seperti UI) menghasilkan top-1 fokus **0,909**,
-  top-3 **1,000**, dan MRR **0,955** pada ontology `e42991ce...`.
+  observasi → kanonik (input seperti UI) menghasilkan top-1 fokus **0,864**,
+  top-3 **1,000**, dan MRR **0,932** pada ontology `39c09034...`.
 
 ## Dokumentasi M5
 
@@ -314,7 +322,7 @@ Catatan penting:
 - [x] Dokumentasi dan demo M5 (Langkah 5).
 - [x] Integrasi Node–Java M6: kontrak, health checksum, request id, integration test.
 
-Catatan: kasus uji masih ditandai `"ontology": "temporary-v2"` dari snapshot
-sebelumnya. Setelah ontology final dimuat, jalankan ulang `generate-sanity.mjs`
-dan `run.mjs` agar ID observasi, penanda ontology, dan `results.json`
-diperbarui.
+Catatan: kasus uji sudah ditandai `"ontology": "final-25255"` dan sanity
+diregenerasi dari ontology 25.255 triple. Jalankan ulang `generate-sanity.mjs`
+dan `run.mjs` setiap kali ontology dimuat ulang agar ID observasi, penanda
+ontology, dan `results.json` tetap sinkron.

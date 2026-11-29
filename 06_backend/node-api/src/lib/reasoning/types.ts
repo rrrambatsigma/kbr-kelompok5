@@ -63,6 +63,8 @@ export interface ScoreComponents {
   completeness: number;
   /** Proporsi gejala penyakit yang terjelaskan. */
   coverage: number;
+  /** Proporsi kondisi lingkungan terpilih yang cocok dengan kandidat. */
+  condition: number;
   /** Faktor ranking fase pertumbuhan; 1.0 jika tidak ada kecocokan. */
   phase: number;
 }
@@ -75,6 +77,7 @@ export interface ReasoningCandidate {
   evidence: ReasoningEvidence[];
   matchedSymptoms: DiagnosisSymptom[];
   unexplainedSymptoms: DiagnosisSymptom[];
+  conditionMatchCount: number;
   scoreComponents: ScoreComponents;
 }
 
@@ -90,6 +93,8 @@ export interface ReasoningOptions {
   evidenceFloor: number;
   /** IRI fase pertumbuhan yang dipilih, atau null bila tidak diisi. */
   phaseIri: string | null;
+  /** Grup kondisi lingkungan yang dipilih (label `klasifikasiTurunan`). */
+  conditionGroups: readonly string[];
 }
 
 export interface ReasoningResult {
@@ -105,4 +110,5 @@ export const DEFAULT_REASONING_OPTIONS: ReasoningOptions = {
   canonicalWeight: REASONING_CONFIG.canonicalWeight,
   evidenceFloor: 0.01,
   phaseIri: null,
+  conditionGroups: [],
 };

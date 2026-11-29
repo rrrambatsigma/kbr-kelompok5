@@ -20,9 +20,14 @@ import { EmptyState } from "../components/common/EmptyState";
 import { ErrorState } from "../components/common/ErrorState";
 import { PageHeader } from "../components/common/PageHeader";
 import { Spinner } from "../components/common/Spinner";
-import { getDisease, getDiseaseReasoning } from "../services/api/diseases";
+import {
+  getDisease,
+  getDiseaseReasoning,
+  getDiseaseRecommendations,
+} from "../services/api/diseases";
 import type {
   DiseaseReasoningFacts,
+  DiseaseRecommendations,
   DiseaseSymptom,
   DiseaseDetail,
 } from "../types/api";
@@ -33,20 +38,31 @@ function groupSymptoms(
 ): Array<[string, DiseaseSymptom[]]> {
   const groups = new Map<string, DiseaseSymptom[]>();
   for (const symptom of symptoms) {
-    const key = symptom.partLabel ?? "Gejala umum";
+    const key =
+      symptom.partLabel === "Tidak spesifik"
+        ? "Gejala umum"
+        : symptom.partLabel ?? "Gejala umum";
     const list = groups.get(key) ?? [];
     list.push(symptom);
     groups.set(key, list);
   }
-  return [...groups.entries()].sort(([left], [right]) =>
-    left.localeCompare(right, "id")
-  );
+  return [...groups.entries()].sort(([left], [right]) => {
+    if (left === "Gejala umum") {
+      return 1;
+    }
+    if (right === "Gejala umum") {
+      return -1;
+    }
+    return left.localeCompare(right, "id");
+  });
 }
 
 export function DiseaseDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [detail, setDetail] = useState<DiseaseDetail | null>(null);
   const [facts, setFacts] = useState<DiseaseReasoningFacts | null>(null);
+  const [recommendations, setRecommendations] =
+    useState<DiseaseRecommendations | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -60,16 +76,19 @@ export function DiseaseDetailPage() {
     setLoading(true);
     setError(null);
     try {
-      const [disease, reasoning] = await Promise.all([
+      const [disease, reasoning, swrl] = await Promise.all([
         getDisease(id),
         getDiseaseReasoning(id).catch(() => null),
+        getDiseaseRecommendations(id).catch(() => null),
       ]);
       setDetail(disease);
       setFacts(reasoning);
+      setRecommendations(swrl);
     } catch (cause) {
       setError(friendlyApiError(cause));
       setDetail(null);
       setFacts(null);
+      setRecommendations(null);
     } finally {
       setLoading(false);
     }
@@ -155,6 +174,23 @@ export function DiseaseDetailPage() {
               </Link>
             }
           />
+
+          {detail.severity !== null && detail.severity !== "" && (
+            <section className="card p-5 sm:p-6">
+              <div className="flex items-center gap-2">
+                <TriangleAlert
+                  className="h-5 w-5 text-warning"
+                  aria-hidden="true"
+                />
+                <h2 className="font-heading text-lg font-bold text-foreground">
+                  Dampak &amp; tingkat keparahan
+                </h2>
+              </div>
+              <p className="mt-3 text-sm leading-7 text-muted">
+                {detail.severity}
+              </p>
+            </section>
+          )}
 
           {facts !== null && (
             <section className="card p-5 sm:p-6">
@@ -273,7 +309,14 @@ export function DiseaseDetailPage() {
                               className="flex items-start gap-2 text-sm leading-6 text-muted"
                             >
                               <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" />
-                              {symptom.label}
+                              <span>
+                                {symptom.label}
+                                {symptom.code && (
+                                  <span className="ml-2 rounded bg-surface-low px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                                    {symptom.code}
+                                  </span>
+                                )}
+                              </span>
                             </li>
                           ))}
                         </ul>
@@ -319,6 +362,79 @@ export function DiseaseDetailPage() {
                   </ul>
                 )}
               </section>
+
+              {recommendations?.available &&
+                (recommendations.varieties.length > 0 ||
+                  recommendations.relatedDiseases.length > 0 ||
+                  recommendations.controls.length > 0) && (
+                  <section className="card space-y-4 p-5 sm:p-6">
+                    <div className="flex items-center gap-2">
+                      <Microscope
+                        className="h-5 w-5 text-secondary"
+                        aria-hidden="true"
+                      />
+                      <h2 className="font-heading text-lg font-bold text-foreground">
+                        Rekomendasi turunan aturan (SWRL)
+                      </h2>
+                    </div>
+                    <p className="text-xs leading-5 text-muted">
+                      Diturunkan dari kasus demo ontology
+                      {recommendations.diagnosisLabel !== null
+                        ? ` (${recommendations.diagnosisLabel})`
+                        : ""}
+                      . Bukan rekomendasi personal.
+                    </p>
+
+                    {recommendations.varieties.length > 0 && (
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+                          Varietas direkomendasikan
+                        </p>
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          {recommendations.varieties.map((variety) => (
+                            <Badge key={variety.id} tone="success">
+                              {variety.label}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {recommendations.relatedDiseases.length > 0 && (
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+                          Penyakit terkait / diferensial
+                        </p>
+                        <div className="mt-2 flex flex-wrap gap-1.5">
+                          {recommendations.relatedDiseases.map((disease) => (
+                            <Badge key={disease.id} tone="neutral">
+                              {disease.label}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {recommendations.controls.length > 0 && (
+                      <details className="rounded-xl border border-border bg-surface-low p-3">
+                        <summary className="cursor-pointer text-sm font-semibold text-foreground">
+                          Pengendalian umum ({recommendations.controls.length})
+                        </summary>
+                        <ul className="mt-2 space-y-1.5">
+                          {recommendations.controls.map((control) => (
+                            <li
+                              key={control.id}
+                              className="flex items-start gap-2 text-xs leading-5 text-muted"
+                            >
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" />
+                              {control.label}
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </section>
+                )}
             </div>
 
             <aside className="space-y-5 lg:col-span-4">
@@ -395,6 +511,23 @@ export function DiseaseDetailPage() {
                     {detail.riskFactors.map((factor) => (
                       <Badge key={factor.id} tone="warning">
                         {factor.label}
+                      </Badge>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h2 className="flex items-center gap-2 font-heading text-sm font-bold text-foreground">
+                    <Leaf className="h-4 w-4 text-secondary" aria-hidden="true" />
+                    Kondisi tumbuh
+                  </h2>
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {detail.plantGrowthConditions.length === 0 && (
+                      <span className="text-xs text-muted">Belum tercatat</span>
+                    )}
+                    {detail.plantGrowthConditions.map((condition) => (
+                      <Badge key={condition.id} tone="success">
+                        {condition.label}
                       </Badge>
                     ))}
                   </div>

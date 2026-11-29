@@ -30,7 +30,13 @@ export interface DiagnosisInput {
   varietyId: string | null;
   phaseId: string | null;
   symptomIds: string[];
+  conditionIds: string[];
   topN: number;
+}
+
+export interface DiagnosisConditionView {
+  id: string;
+  label: string;
 }
 
 export interface DiagnosisSymptomView {
@@ -55,6 +61,7 @@ export interface DiagnosisCandidate {
   varietyMatch: "resistant" | "susceptible" | "unknown";
   controls: NamedEntity[];
   riskFactors: NamedEntity[];
+  conditionMatchCount: number;
   confidence: Confidence;
   phaseMatch: PhaseMatch;
   evidence: ReasoningEvidence[];
@@ -84,6 +91,8 @@ export interface DiagnosisResult {
     phaseLabel: string | null;
     symptomIds: string[];
     symptoms: DiagnosisSymptomView[];
+    conditionIds: string[];
+    conditions: DiagnosisConditionView[];
     topN: number;
   };
   candidates: DiagnosisCandidate[];
@@ -156,6 +165,35 @@ export function parseDiagnosisInput(body: unknown): DiagnosisInput {
     });
   }
 
+  const rawConditionIds = body["conditionIds"];
+  let conditionIds: string[] = [];
+
+  if (rawConditionIds !== undefined && rawConditionIds !== null) {
+    if (!Array.isArray(rawConditionIds)) {
+      details.push({
+        field: "conditionIds",
+        message: "conditionIds harus berupa array string",
+      });
+    } else if (rawConditionIds.length > 50) {
+      details.push({
+        field: "conditionIds",
+        message: "conditionIds maksimal 50 item",
+      });
+    } else {
+      rawConditionIds.forEach((value, index) => {
+        if (typeof value !== "string" || value.trim() === "") {
+          details.push({
+            field: `conditionIds[${index}]`,
+            message: "conditionIds tidak boleh berisi ID kosong",
+          });
+        }
+      });
+      conditionIds = (rawConditionIds as unknown[])
+        .filter((value): value is string => typeof value === "string")
+        .map((value) => value.trim());
+    }
+  }
+
   const rawTopN = body["topN"];
   let topN = 5;
   if (rawTopN !== undefined && rawTopN !== null) {
@@ -182,7 +220,10 @@ export function parseDiagnosisInput(body: unknown): DiagnosisInput {
     plantId: (plantId as string).trim(),
     varietyId,
     phaseId,
-    symptomIds: (symptomIds as string[]).map((value) => value.trim()),
+    symptomIds: (symptomIds as unknown[])
+      .filter((value): value is string => typeof value === "string")
+      .map((value) => value.trim()),
+    conditionIds,
     topN,
   };
 }
@@ -348,6 +389,42 @@ export async function diagnose(
     warnings.push("DUPLICATE_SYMPTOM_IDS_IGNORED");
   }
 
+  const conditionByKey = new Map<string, DiagnosisConditionView>();
+  for (const group of dataset.conditionOptions) {
+    const view: DiagnosisConditionView = { id: group.id, label: group.label };
+    conditionByKey.set(group.id, view);
+    conditionByKey.set(group.label, view);
+  }
+
+  const { unique: uniqueConditionIds, hadDuplicates: duplicateConditions } =
+    dedupePreservingOrder(input.conditionIds);
+
+  if (duplicateConditions) {
+    warnings.push("DUPLICATE_CONDITION_IDS_IGNORED");
+  }
+
+  const selectedConditions: DiagnosisConditionView[] = [];
+  const unknownConditions: string[] = [];
+
+  for (const key of uniqueConditionIds) {
+    const condition = conditionByKey.get(key);
+    if (condition === undefined) {
+      unknownConditions.push(key);
+    } else if (!selectedConditions.some((item) => item.id === condition.id)) {
+      selectedConditions.push(condition);
+    }
+  }
+
+  if (unknownConditions.length > 0) {
+    throw new InvalidRequestError(
+      "Ada kondisi lingkungan yang tidak dikenali untuk tanaman ini",
+      unknownConditions.map((id) => ({
+        field: "conditionIds",
+        message: `Kondisi tidak ditemukan pada tanaman ${input.plantId}: ${id}`,
+      }))
+    );
+  }
+
   if (diseasesWithSymptoms.length === 0) {
     warnings.push("NO_DISEASE_DATA_FOR_PLANT");
     return {
@@ -363,6 +440,8 @@ export async function diagnose(
         phaseLabel,
         symptomIds: selectedIds,
         symptoms: [],
+        conditionIds: selectedConditions.map((item) => item.id),
+        conditions: selectedConditions,
         topN: input.topN,
       },
       candidates: [],
@@ -408,6 +487,7 @@ export async function diagnose(
   const reasoningResult = reason(dataset, selected, {
     topN: input.topN,
     phaseIri,
+    conditionGroups: selectedConditions.map((condition) => condition.id),
   });
   const top = reasoningResult.candidates;
   const topIris = top.map((candidate) => candidate.disease.iri);
@@ -475,7 +555,7 @@ export async function diagnose(
       score: candidate.score,
       matchRatio: candidate.scoreComponents.completeness,
       coverage: candidate.scoreComponents.coverage,
-      matchedCount: candidate.evidence.length,
+      matchedCount: candidate.matchedSymptoms.length,
       selectedCount: selected.length,
       totalSymptoms: candidate.disease.symptoms.length,
       matchedSymptoms: candidate.matchedSymptoms.map(toSymptomView),
@@ -490,6 +570,7 @@ export async function diagnose(
         iri: factor.iri,
         label: factor.label,
       })),
+      conditionMatchCount: candidate.conditionMatchCount,
       confidence: candidate.confidence,
       phaseMatch: candidate.phaseMatch,
       evidence: candidate.evidence,
@@ -525,6 +606,8 @@ export async function diagnose(
       phaseLabel,
       symptomIds: selected,
       symptoms: selectedSymptoms,
+      conditionIds: selectedConditions.map((item) => item.id),
+      conditions: selectedConditions,
       topN: input.topN,
     },
     candidates,

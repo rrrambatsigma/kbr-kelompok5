@@ -27,6 +27,10 @@ export const ONTOLOGY_VOCABULARY = {
     severity: "tingkatKeparahan",
     attacksPart: "menyerangBagian",
     attacksPhase: "menyerangFase",
+    growthCondition: "memilikiKondisiTumbuh",
+    growthPhase: "memilikiFasePertumbuhan",
+    symptomCode: "kodeGejala",
+    conditionGroup: "klasifikasiTurunan",
   },
 } as const;
 
@@ -52,6 +56,10 @@ export const OPTIONAL_ONTOLOGY_VOCABULARY = {
     VOCAB.properties.influencedBy,
     VOCAB.properties.diseaseDescription,
     VOCAB.properties.severity,
+    VOCAB.properties.growthCondition,
+    VOCAB.properties.growthPhase,
+    VOCAB.properties.symptomCode,
+    VOCAB.properties.conditionGroup,
   ],
 } as const;
 

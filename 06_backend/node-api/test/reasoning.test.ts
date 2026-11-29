@@ -38,7 +38,8 @@ function symptom(id: string, canonicalId?: string): DiagnosisSymptom {
 function disease(
   id: string,
   symptoms: DiagnosisSymptom[],
-  phases: DiagnosisDisease["phases"] = []
+  phases: DiagnosisDisease["phases"] = [],
+  conditionGroups: string[] = []
 ): DiagnosisDisease {
   return {
     id,
@@ -46,6 +47,7 @@ function disease(
     label: id,
     symptoms,
     riskFactors: [],
+    conditionGroups,
     phases,
     description: null,
     severity: null,
@@ -86,9 +88,11 @@ function dataset(diseases: DiagnosisDisease[]): DiagnosisDataset {
       label: "Tanaman Uji",
       scientificName: null,
       diseaseCount: diseases.length,
+      growthConditions: [],
     },
     diseases,
     phaseOptions: [],
+    conditionOptions: [],
     stats: {
       diseaseCount: diseases.length,
       diseaseWithSymptomsCount: diseases.filter(
@@ -134,6 +138,42 @@ test("engine: exact mengalahkan kanonik", () => {
   assert.equal(top.evidence[0]!.type, "exact");
   assert.equal(second.evidence[0]!.type, "canonical");
   assert.ok(top.score > second.score);
+});
+
+test("engine: kondisi lingkungan yang cocok menambah bukti", () => {
+  const d1 = disease("D1", [symptom("s1", "c1")], [], ["Musim hujan"]);
+  const d2 = disease("D2", [symptom("s2", "c1")], [], ["Suhu tinggi"]);
+  const ds = dataset([d1, d2]);
+
+  const base = reason(ds, ["s1"]);
+  const withCondition = reason(ds, ["s1"], {
+    conditionGroups: ["Musim hujan"],
+  });
+
+  const before = base.candidates.find((item) => item.disease.id === "D1")!;
+  const after = withCondition.candidates.find(
+    (item) => item.disease.id === "D1"
+  )!;
+  const other = withCondition.candidates.find(
+    (item) => item.disease.id === "D2"
+  )!;
+
+  assert.ok(after.score > before.score);
+  assert.equal(after.conditionMatchCount, 1);
+  assert.equal(after.matchedSymptoms.length, before.matchedSymptoms.length);
+  assert.ok(after.evidence.some((item) => item.type === "condition"));
+  assert.equal(other.conditionMatchCount, 0);
+});
+
+test("engine: kondisi saja tanpa gejala yang cocok tidak memunculkan kandidat", () => {
+  const d1 = disease("D1", [symptom("s1")], [], ["Musim hujan"]);
+  const d2 = disease("D2", [symptom("s2")]);
+  const result = reason(dataset([d1, d2]), ["s2"], {
+    conditionGroups: ["Musim hujan"],
+  });
+
+  assert.equal(result.candidates.length, 1);
+  assert.equal(result.candidates[0]!.disease.id, "D2");
 });
 
 test("engine: gejala umum berbobot lebih rendah dari gejala khas", () => {

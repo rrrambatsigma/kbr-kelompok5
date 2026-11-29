@@ -73,6 +73,37 @@ test("parseDiagnosisInput accepts and trims phaseId", () => {
   assert.equal(parsed.phaseId, "FaseAnakanTanaman");
 });
 
+test("parseDiagnosisInput accepts and trims conditionIds", () => {
+  const parsed = parseDiagnosisInput({
+    plantId: "Padi",
+    symptomIds: ["GejalaA"],
+    conditionIds: [" Musim hujan ", "Suhu tinggi"],
+  });
+
+  assert.deepEqual(parsed.conditionIds, ["Musim hujan", "Suhu tinggi"]);
+});
+
+test("parseDiagnosisInput defaults conditionIds to empty", () => {
+  const parsed = parseDiagnosisInput({
+    plantId: "Padi",
+    symptomIds: ["GejalaA"],
+  });
+
+  assert.deepEqual(parsed.conditionIds, []);
+});
+
+test("parseDiagnosisInput rejects non-string conditionIds", () => {
+  assert.throws(
+    () =>
+      parseDiagnosisInput({
+        plantId: "Padi",
+        symptomIds: ["GejalaA"],
+        conditionIds: [1],
+      }),
+    InvalidRequestError
+  );
+});
+
 test("parseDiagnosisInput rejects empty phaseId", () => {
   assert.throws(
     () =>
