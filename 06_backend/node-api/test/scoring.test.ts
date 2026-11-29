@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { compareCandidates, scoreCandidate } from "../src/lib/scoring.js";
-import { parseDiagnosisInput } from "../src/services/diagnosis.service.js";
+import { parseDiagnosisInput } from "../src/modules/m1-diagnosis/service.js";
 import { InvalidRequestError } from "../src/lib/errors.js";
 import {
   localName,

@@ -19,7 +19,7 @@ VITE_API_BASE_URL=http://localhost:3000
 | Daftar gejala per tanaman | `/api/symptoms?plantId=` | GET | Available | Diagnosis |
 | Daftar fase per tanaman | `/api/phases?plantId=` | GET | Available | Diagnosis |
 | Kondisi lingkungan | `/api/conditions?plantId=` | GET | Available | Diagnosis |
-| Diagnosis | `/api/diagnosis` | POST | Available | Diagnosis |
+| Diagnosis | `/api/modules/diagnosis` | POST | Available | Diagnosis (alias lama `/api/diagnosis`) |
 | Daftar penyakit | `/api/diseases` | GET | Available | Home, Knowledge Base |
 | Detail penyakit | `/api/diseases/:id` | GET | Available | Disease Detail, Result |
 | Rekomendasi SWRL | `/api/diseases/:id/recommendations` | GET | Available | Disease Detail |

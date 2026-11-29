@@ -6,7 +6,7 @@ import {
   DiagnosisProvider,
   useDiagnosis,
 } from "./DiagnosisContext";
-import type { Phase, Plant } from "../types/api";
+import type { Phase, Plant } from "../../types/api";
 
 const plant: Plant = {
   id: "Padi",

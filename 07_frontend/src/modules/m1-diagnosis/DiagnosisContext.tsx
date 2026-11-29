@@ -10,12 +10,12 @@ import {
 
 import type {
   ConditionGroup,
-  DiagnosisResult,
   Phase,
   Plant,
   Symptom,
   Variety,
-} from "../types/api";
+} from "../../types/api";
+import type { DiagnosisResult } from "./types";
 
 interface DiagnosisDraft {
   plant: Plant | null;

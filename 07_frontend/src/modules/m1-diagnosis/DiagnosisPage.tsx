@@ -11,29 +11,29 @@ import {
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { Badge } from "../components/common/Badge";
-import { Breadcrumb } from "../components/common/Breadcrumb";
-import { Button } from "../components/common/Button";
-import { ErrorState } from "../components/common/ErrorState";
-import { PageHeader } from "../components/common/PageHeader";
-import { SearchInput } from "../components/common/SearchInput";
-import { Spinner } from "../components/common/Spinner";
-import { Stepper } from "../components/common/Stepper";
-import { useDiagnosis } from "../context/DiagnosisContext";
-import { listConditions } from "../services/api/conditions";
-import { listPlants } from "../services/api/plants";
-import { listPhases } from "../services/api/phases";
-import { listSymptoms } from "../services/api/symptoms";
-import { listVarieties } from "../services/api/varieties";
-import { submitDiagnosis } from "../services/api/diagnosis";
+import { Badge } from "../../components/common/Badge";
+import { Button } from "../../components/common/Button";
+import { ErrorState } from "../../components/common/ErrorState";
+import { PageHeader } from "../../components/common/PageHeader";
+import { SearchInput } from "../../components/common/SearchInput";
+import { Spinner } from "../../components/common/Spinner";
+import { Stepper } from "../../components/common/Stepper";
+import { listConditions } from "../../services/api/conditions";
+import { listPlants } from "../../services/api/plants";
+import { listPhases } from "../../services/api/phases";
+import { listSymptoms } from "../../services/api/symptoms";
+import { listVarieties } from "../../services/api/varieties";
 import type {
   ConditionGroup,
   Phase,
   Plant,
   Symptom,
   Variety,
-} from "../types/api";
-import { friendlyApiError } from "../utils/apiError";
+} from "../../types/api";
+import { friendlyApiError } from "../../utils/apiError";
+import { ModulePage } from "../shared/ModulePage";
+import { submitDiagnosis } from "./api";
+import { useDiagnosis } from "./DiagnosisContext";
 
 const steps = [
   { label: "Cari Tanaman", shortLabel: "Tanaman" },
@@ -291,14 +291,7 @@ export function DiagnosisPage() {
   };
 
   return (
-    <div className="mx-auto max-w-6xl space-y-7">
-      <Breadcrumb
-        items={[
-          { label: "Beranda", to: "/" },
-          { label: "Diagnosis" },
-        ]}
-      />
-
+    <ModulePage taskNo={1} label="Diagnosis" status="ready">
       <PageHeader
         eyebrow="Sistem Pakar Terpadu"
         title="Kenali Penyakit Tanaman Pangan Sejak Dini"
@@ -1024,6 +1017,6 @@ export function DiagnosisPage() {
           </aside>
         </section>
       )}
-    </div>
+    </ModulePage>
   );
 }

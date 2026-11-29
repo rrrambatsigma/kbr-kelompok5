@@ -14,27 +14,24 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import { Badge } from "../components/common/Badge";
-import { Breadcrumb } from "../components/common/Breadcrumb";
-import { Button } from "../components/common/Button";
-import { ConfidenceMeter } from "../components/common/ConfidenceMeter";
-import { EmptyState } from "../components/common/EmptyState";
-import { PageHeader } from "../components/common/PageHeader";
-import { useDiagnosis } from "../context/DiagnosisContext";
-import { getDisease } from "../services/api/diseases";
-import type {
-  Control,
-  DiagnosisCandidate,
-  DiseaseDetail,
-  ReasoningEvidence,
-} from "../types/api";
+import { Badge } from "../../components/common/Badge";
+import { Button } from "../../components/common/Button";
+import { ConfidenceMeter } from "../../components/common/ConfidenceMeter";
+import { EmptyState } from "../../components/common/EmptyState";
+import { PageHeader } from "../../components/common/PageHeader";
+import { getDisease } from "../../services/api/diseases";
+import type { Control, DiseaseDetail } from "../../types/api";
 import {
   categoryLabel,
   confidenceLabel,
   confidenceTone,
   formatRiskFactorLabel,
   scorePercent,
-} from "../utils/format";
+} from "../../utils/format";
+import { ModuleLink } from "../shared/ModuleLink";
+import { ModulePage } from "../shared/ModulePage";
+import { useDiagnosis } from "./DiagnosisContext";
+import type { DiagnosisCandidate, ReasoningEvidence } from "./types";
 
 function evidenceLabel(evidence: ReasoningEvidence): string {
   if (evidence.type === "condition") {
@@ -221,14 +218,7 @@ export function DiagnosisResultPage() {
 
   if (result === null || topCandidate === null) {
     return (
-      <div className="mx-auto max-w-4xl space-y-6">
-        <Breadcrumb
-          items={[
-            { label: "Beranda", to: "/" },
-            { label: "Diagnosis", to: "/diagnosis" },
-            { label: "Hasil Diagnosa" },
-          ]}
-        />
+      <ModulePage taskNo={1} label="Diagnosis" status="ready">
         <EmptyState
           title="Belum ada hasil diagnosis"
           description="Lakukan diagnosis terlebih dahulu. Halaman ini hanya menampilkan hasil yang benar-benar dikirim oleh backend."
@@ -240,7 +230,7 @@ export function DiagnosisResultPage() {
             </Link>
           }
         />
-      </div>
+      </ModulePage>
     );
   }
 
@@ -249,15 +239,7 @@ export function DiagnosisResultPage() {
   const degraded = result.reasoning.status === "DEGRADED";
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
-      <Breadcrumb
-        items={[
-          { label: "Beranda", to: "/" },
-          { label: "Diagnosis", to: "/diagnosis" },
-          { label: "Hasil Diagnosa" },
-        ]}
-      />
-
+    <ModulePage taskNo={1} label="Diagnosis" status="ready">
       <PageHeader
         eyebrow="Hasil Reasoning"
         title="Hasil Diagnosis & Rekomendasi Penanganan"
@@ -466,6 +448,35 @@ export function DiagnosisResultPage() {
             Kelengkapan = proporsi gejala terpilih yang dijelaskan kandidat.
             Cakupan = proporsi gejala penyakit yang terjelaskan.
           </p>
+
+          <div className="space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+              Modul terkait
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <ModuleLink
+                moduleId="m2-identifikasi-patogen"
+                to={`/identifikasi-patogen?diseaseId=${encodeURIComponent(topCandidate.diseaseId)}`}
+                className="btn-secondary min-h-10 px-3 text-xs"
+              >
+                Identifikasi patogen
+              </ModuleLink>
+              <ModuleLink
+                moduleId="m3-rekomendasi-varietas"
+                to={`/rekomendasi-varietas?plantId=${encodeURIComponent(result.input.plantId)}&diseaseId=${encodeURIComponent(topCandidate.diseaseId)}`}
+                className="btn-secondary min-h-10 px-3 text-xs"
+              >
+                Rekomendasi varietas
+              </ModuleLink>
+              <ModuleLink
+                moduleId="m5-rekomendasi-pengendalian"
+                to={`/rekomendasi-pengendalian?diseaseId=${encodeURIComponent(topCandidate.diseaseId)}`}
+                className="btn-secondary min-h-10 px-3 text-xs"
+              >
+                Rekomendasi pengendalian
+              </ModuleLink>
+            </div>
+          </div>
         </section>
 
         <div className="space-y-5 lg:col-span-7">
@@ -659,6 +670,6 @@ export function DiagnosisResultPage() {
           pemeriksaan ahli agronomi.
         </p>
       </div>
-    </div>
+    </ModulePage>
   );
 }
