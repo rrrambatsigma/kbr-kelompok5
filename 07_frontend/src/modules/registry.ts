@@ -71,8 +71,8 @@ export const APP_MODULES: AppModule[] = [
     description:
       "Lihat penyakit yang berpotensi menyerang pada fase pertumbuhan tertentu.",
     status: "partial",
-    statusNote: "Data fase baru sebagian",
-    available: false,
+    statusNote: "Data fase baru sebagian (11/53 penyakit)",
+    available: true,
   },
   {
     id: "m5-rekomendasi-pengendalian",

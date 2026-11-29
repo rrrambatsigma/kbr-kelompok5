@@ -24,9 +24,9 @@ Lingkungan:
 
 Backend **lolos pengujian teknis** untuk lingkup M5–M6:
 
-- 57 test Node lulus (termasuk kondisi lingkungan, route modul M1/M2/M3, dan endpoint baru).
+- 60 test Node lulus (termasuk kondisi lingkungan, route modul M1–M4, dan endpoint baru).
 - 4 test Java lulus.
-- 17 test frontend lulus; build frontend lulus.
+- 19 test frontend lulus; build frontend lulus.
 - 115 test `03_knowledge_tables` lulus (8 skip), 101 test `04_ontology` lulus.
 - Smoke test dan integration test lulus pada dataset baru (25.255 triple), termasuk fase pertumbuhan.
 - 75 kasus evaluasi reasoning + 5 negative berjalan.
@@ -42,7 +42,7 @@ di-seed dari ontology.
 | Pemeriksaan | Hasil | Bukti |
 |---|---|---|
 | `npm run typecheck` | PASS | tanpa error |
-| `npm test` | PASS | 57 test |
+| `npm test` | PASS | 60 test |
 | `npm run build` | PASS | `tsc` sukses |
 | `mvnw.cmd test` | PASS | 4 test, termasuk golden Openllet |
 | `smoke-test.ps1` | PASS | plants=7, diseases=53, Padi symptom concepts=13, Padi phases=6, Padi varieties=4 |
