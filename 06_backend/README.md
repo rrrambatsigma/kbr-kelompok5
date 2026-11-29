@@ -177,6 +177,7 @@ Error:
 | GET | `/api/modules/identifikasi-patogen` | Patogen penyebab + inang + gejala + referensi; query `?diseaseId=` |
 | POST | `/api/modules/rekomendasi-varietas` | Rekomendasi varietas tahan/rentan/tidak tercatat untuk penyakit terpilih |
 | GET | `/api/modules/kerentanan-fase` | Penyakit per fase pertumbuhan; query `?plantId=&phaseId=` |
+| GET | `/api/modules/rekomendasi-pengendalian` | Pengendalian per penyakit + fallback pengendalian umum; query `?diseaseId=` |
 | GET | `/api/symptoms` | Daftar konsep gejala kanonik + `code`/`isGeneric`; filter `?plantId=Padi` |
 | GET | `/api/phases` | Daftar fase pertumbuhan; filter `?plantId=Padi` |
 | GET | `/api/varieties` | Daftar varietas + catatan tahan/rentan; filter `?plantId=Padi` |
