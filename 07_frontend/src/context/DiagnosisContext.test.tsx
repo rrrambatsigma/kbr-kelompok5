@@ -14,6 +14,7 @@ const plant: Plant = {
   label: "Padi",
   scientificName: "Oryza sativa",
   diseaseCount: 5,
+  growthConditions: [],
 };
 
 const phase: Phase = {

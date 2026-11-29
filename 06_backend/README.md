@@ -46,8 +46,8 @@ Ontology final dipisah menjadi dua artefak:
 
 | Artefak | Isi | Dipakai oleh |
 |---|---|---|
-| `04_ontology/ontology_md_inferred.ttl` | **26.818 triple**, **1.596 individu**, **70 kelas TBox PTP**, **7 aturan SWRL**, dan **53 diagnosis demo**. Closure Pellet penuh: hasil SWRL, kategori penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1), tipe superclass, dan `owl:disjointWith`. | **Runtime**: Fuseki (`load-ontology.ps1`) **dan** Java/Node (`ONTOLOGY_FILE_PATH`) |
-| `04_ontology/ontology_md.ttl` | **25.775 triple**: asserted + hasil SWRL + closure tipe. Artefak materialisasi untuk Protégé/inspeksi dan fallback offline; tidak dipakai runtime. | Protégé, verifikasi manual, fallback |
+| `04_ontology/ontology_md_inferred.ttl` | **25.255 triple**, **1.557 individu**, **70 kelas TBox PTP**, **7 aturan SWRL**, dan **53 diagnosis demo**. Closure Pellet penuh: hasil SWRL, kategori penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1), tipe superclass, dan `owl:disjointWith`. | **Runtime**: Fuseki (`load-ontology.ps1`) **dan** Java/Node (`ONTOLOGY_FILE_PATH`) |
+| `04_ontology/ontology_md.ttl` | **22.192 triple**: asserted + hasil enrichment + SWRL. Artefak untuk Protégé/inspeksi dan fallback offline; tidak dipakai runtime. | Protégé, verifikasi manual, fallback |
 
 Runtime memakai satu sumber, yaitu `ontology_md_inferred.ttl`. Java memuat
 file yang sama dengan Fuseki sehingga checksum Node, Java, dan dataset
@@ -168,14 +168,17 @@ Error:
 
 | Method | Path | Keterangan |
 |---|---|---|
-| GET | `/api/plants` | Daftar tanaman + jumlah penyakit |
-| GET | `/api/plants/:id` | Detail tanaman + daftar penyakit |
-| GET | `/api/diseases` | Daftar penyakit; filter `?plantId=Padi` |
-| GET | `/api/diseases/:id` | Detail penyakit, gejala, pengendalian, patogen |
-| GET | `/api/symptoms` | Daftar konsep gejala kanonik; filter `?plantId=Padi` |
+| GET | `/api/plants` | Daftar tanaman + jumlah penyakit + `growthConditions` |
+| GET | `/api/plants/:id` | Detail tanaman + daftar penyakit + fase tumbuh |
+| GET | `/api/diseases` | Daftar penyakit + `severity`; filter `?plantId=Padi` |
+| GET | `/api/diseases/:id` | Detail penyakit, gejala, pengendalian, patogen, kondisi tumbuh |
+| GET | `/api/diseases/:id/reasoning` | Fakta inferred dari Fuseki: kategori + bagian terdampak |
+| GET | `/api/diseases/:id/recommendations` | Rekomendasi turunan SWRL (varietas, penyakit terkait, pengendalian umum) |
+| GET | `/api/symptoms` | Daftar konsep gejala kanonik + `code`/`isGeneric`; filter `?plantId=Padi` |
 | GET | `/api/phases` | Daftar fase pertumbuhan; filter `?plantId=Padi` |
 | GET | `/api/varieties` | Daftar varietas + catatan tahan/rentan; filter `?plantId=Padi` |
-| GET | `/api/diseases/:id/reasoning` | Fakta inferred dari Fuseki: kategori + bagian terdampak |
+| GET | `/api/conditions?plantId=Padi` | Grup kondisi lingkungan yang bisa dipilih untuk diagnosis |
+| GET | `/api/knowledge/stats` | Statistik global ontology (tanaman, penyakit, gejala, varietas, triple) |
 
 `:id` menerima local name (`Padi`, `PenyakitBlasPadi`) atau IRI penuh.
 
@@ -190,8 +193,10 @@ individu fase.
 (`GejalaKanonik`) yang dipakai penyakit tanaman itu, bukan observasi mentah.
 Setiap item memuat `observationCount` dan `diseaseCount`; ID yang dikirim UI ke
 `POST /api/diagnosis` adalah local name konsep (mis. `BercakDaun`). Untuk Padi
-endpoint ini mengembalikan 13 konsep dari 24 observasi. `POST /api/diagnosis`
+endpoint ini mengembalikan 13 konsep dari 22 observasi. `POST /api/diagnosis`
 juga tetap menerima ID observasi (`Gejala...`) untuk pengujian exact-match.
+Setiap konsep membawa `code` (dari `kodeGejala`) dan `isGeneric` (bagian
+`TidakSpesifik`).
 
 `GET /api/diseases/:id` mengembalikan `controls[].description` dari kutipan
 `BuktiPengendalian` milik penyakit tersebut. Deskripsi global
@@ -211,6 +216,7 @@ pengendalian tidak menampilkan kalimat dari penyakit atau tanaman lain.
     "BercakDaun",
     "KlorosisDaun"
   ],
+  "conditionIds": ["Musim hujan"],
   "topN": 5
 }
 ```
@@ -221,7 +227,7 @@ Aturan validasi:
 - `varietyId` opsional; jika diisi harus varietas milik tanaman yang dipilih.
   Varietas dipakai untuk menandai `varietyMatch` kandidat
   (`resistant`/`susceptible`/`unknown`), belum mengubah skor.
-- `phaseId` opsional; jika diisi harus salah satu dari 7 kelas fase. Fase yang
+- `phaseId` opsional; jika diisi harus salah satu dari 6 kelas fase. Fase yang
   valid tetapi belum punya tautan penyakit tetap diterima dengan
   `phaseMatch = "unknown"`/`"mismatch"`; ID fase yang tidak dikenal ditolak
   `400`.
@@ -229,6 +235,9 @@ Aturan validasi:
 - ID gejala harus dikenali untuk tanaman tersebut; menerima ID konsep kanonik
   (`BercakDaun`) maupun ID observasi lama (`Pengamatan...`).
 - Duplikat dihapus dan menghasilkan warning `DUPLICATE_SYMPTOM_IDS_IGNORED`.
+- `conditionIds` opsional (0-50), berisi label grup dari
+  `GET /api/conditions`; ID yang tidak dikenali untuk tanaman tersebut ditolak
+  `400`. Duplikat menghasilkan warning `DUPLICATE_CONDITION_IDS_IGNORED`.
 - `topN` integer 1â€“10, default 5.
 
 Algoritma reasoning (`forward-chaining-cf-v1`):
@@ -252,6 +261,9 @@ score        = CF * (0.7 + 0.3*completeness) * (0.5 + 0.5*coverage) * faktor_fas
 - Penyebut coverage minimal 4: penyakit dengan 1-2 gejala tercatat tidak
   otomatis mendapat coverage 1.0 (penalti kelengkapan data).
 - Satu observasi penyakit tidak dihitung dua kali.
+- Kondisi lingkungan yang cocok menambah bukti `condition` dengan bobot 0.15
+  (digabung dengan CF). Kondisi hanya memperkuat kandidat yang sudah punya
+  bukti gejala; tanpa `conditionIds` skor tidak berubah.
 - `confidence`: `TINGGI` jika `score >= 0.7` dan bukti >= 2; `SEDANG` jika
   `score >= 0.4` dan bukti >= 2; selain itu `RENDAH`. Satu bukti selalu
   `RENDAH`.
@@ -259,9 +271,11 @@ score        = CF * (0.7 + 0.3*completeness) * (0.5 + 0.5*coverage) * faktor_fas
 Kandidat diurutkan berdasarkan `score` desc, jumlah bukti desc, lalu label.
 Response berisi `matchedSymptoms`, `unmatchedSelectedSymptoms`, `category`,
 `controls`, `riskFactors`, `confidence`, `phaseMatch`, `evidence`,
-`explanation`, dan `scoreComponents` (termasuk `phase`). `riskFactors` berasal
-dari relasi `dipengaruhiOleh` dan hanya untuk informasi, bukan komponen skor.
-`input` memuat `phaseId`, `phaseIri`, dan `phaseLabel` bila fase dikirim.
+`explanation`, `conditionMatchCount`, dan `scoreComponents` (termasuk
+`condition` dan `phase`). `riskFactors` berasal dari relasi `dipengaruhiOleh`
+dan menjadi sumber pilihan kondisi lingkungan. `input` memuat `phaseId`,
+`phaseIri`, `phaseLabel`, serta `conditionIds`/`conditions` bila kondisi
+dikirim.
 `matchedSymptoms` berisi gejala yang dipilih user; `evidence.matchedObservationId`
 menunjukkan observasi milik penyakit yang menjadi dasar kecocokan (penting untuk
 match kanonik). `reasoning.modelVersion` menandai versi model. Node meneruskan

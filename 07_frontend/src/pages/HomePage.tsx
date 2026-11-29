@@ -15,8 +15,9 @@ import { Link } from "react-router-dom";
 import { SectionHeading } from "../components/common/SectionHeading";
 import { Spinner } from "../components/common/Spinner";
 import { listDiseases } from "../services/api/diseases";
+import { getKnowledgeStats } from "../services/api/knowledge";
 import { listPlants } from "../services/api/plants";
-import type { DiseaseSummary, Plant } from "../types/api";
+import type { DiseaseSummary, KnowledgeStats, Plant } from "../types/api";
 
 const workflow = [
   {
@@ -75,19 +76,25 @@ function previewDiseases(
 export function HomePage() {
   const [plants, setPlants] = useState<Plant[]>([]);
   const [diseases, setDiseases] = useState<DiseaseSummary[]>([]);
+  const [stats, setStats] = useState<KnowledgeStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
 
-    Promise.all([listPlants(), listDiseases()])
-      .then(([plantItems, diseaseItems]) => {
+    Promise.all([
+      listPlants(),
+      listDiseases(),
+      getKnowledgeStats().catch(() => null),
+    ])
+      .then(([plantItems, diseaseItems, knowledgeStats]) => {
         if (cancelled) {
           return;
         }
         setPlants(plantItems);
         setDiseases(diseaseItems);
+        setStats(knowledgeStats);
       })
       .catch(() => {
         if (!cancelled) {
@@ -128,8 +135,10 @@ export function HomePage() {
               Kenali Penyakit Tanaman, Temukan Langkah Pengendalian yang Tepat.
             </h1>
             <p className="max-w-2xl text-base leading-8 text-muted sm:text-lg">
-              Sistem pakar untuk 7 komoditas pangan tropis, 53 penyakit, dan 192
-              observasi gejala. Pilih tanaman, varietas, dan gejala yang terlihat
+              Sistem pakar untuk {stats?.plants ?? 7} komoditas pangan tropis,{" "}
+              {stats?.diseases ?? 53} penyakit, dan{" "}
+              {stats?.symptomObservations ?? 192} pengamatan gejala. Pilih
+              tanaman, varietas, kondisi lingkungan, dan gejala yang terlihat
               untuk melihat kandidat penyakit beserta bukti dan pengendaliannya.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -178,7 +187,7 @@ export function HomePage() {
                   <p className="max-w-xs font-heading text-2xl font-bold leading-tight">
                     Pengetahuan yang bisa ditelusuri, bukan kotak hitam.
                   </p>
-                  <div className="grid grid-cols-2 gap-2 text-xs">
+                  <div className="grid grid-cols-3 gap-2 text-xs">
                     <div className="rounded-xl bg-white/10 p-3 backdrop-blur">
                       <p className="text-white/70">Tanaman</p>
                       <p className="mt-1 font-mono text-xl font-bold">
@@ -189,6 +198,16 @@ export function HomePage() {
                       <p className="text-white/70">Penyakit</p>
                       <p className="mt-1 font-mono text-xl font-bold">
                         {error ? "—" : loading ? "…" : diseases.length}
+                      </p>
+                    </div>
+                    <div className="rounded-xl bg-white/10 p-3 backdrop-blur">
+                      <p className="text-white/70">Gejala</p>
+                      <p className="mt-1 font-mono text-xl font-bold">
+                        {error
+                          ? "—"
+                          : loading
+                            ? "…"
+                            : stats?.symptomObservations ?? "—"}
                       </p>
                     </div>
                   </div>

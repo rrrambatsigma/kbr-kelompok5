@@ -302,6 +302,11 @@ export function DiagnosisResultPage() {
             </Badge>
           )}
           <Badge tone="neutral">{result.input.symptoms.length} gejala</Badge>
+          {result.input.conditions.length > 0 && (
+            <Badge tone="warning">
+              {result.input.conditions.length} kondisi lingkungan
+            </Badge>
+          )}
           <Badge tone="neutral">{result.input.topN} kandidat diminta</Badge>
         </div>
         <div className="mt-3 flex flex-wrap gap-1.5">
@@ -314,6 +319,18 @@ export function DiagnosisResultPage() {
             </span>
           ))}
         </div>
+        {result.input.conditions.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {result.input.conditions.map((condition) => (
+              <span
+                key={condition.id}
+                className="rounded-lg bg-warning/10 px-2.5 py-1 text-[11px] text-warning"
+              >
+                {condition.label}
+              </span>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="card p-4 sm:p-5">
@@ -410,7 +427,11 @@ export function DiagnosisResultPage() {
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 text-center">
+          <div
+            className={`grid gap-2 text-center ${
+              result.input.conditions.length > 0 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"
+            }`}
+          >
             <div className="rounded-xl bg-surface-low p-3">
               <p className="font-mono text-lg font-bold text-primary">
                 {topCandidate.matchedCount}
@@ -431,6 +452,15 @@ export function DiagnosisResultPage() {
               </p>
               <p className="text-[10px] text-muted">cakupan</p>
             </div>
+            {result.input.conditions.length > 0 && (
+              <div className="rounded-xl bg-surface-low p-3">
+                <p className="font-mono text-lg font-bold text-primary">
+                  {topCandidate.conditionMatchCount}/
+                  {result.input.conditions.length}
+                </p>
+                <p className="text-[10px] text-muted">kondisi cocok</p>
+              </div>
+            )}
           </div>
           <p className="text-[10px] leading-4 text-muted">
             Kelengkapan = proporsi gejala terpilih yang dijelaskan kandidat.

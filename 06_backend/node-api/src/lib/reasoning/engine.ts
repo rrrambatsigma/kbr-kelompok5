@@ -25,6 +25,13 @@ import {
   type ReasoningResult,
 } from "./types.js";
 
+function conditionRuleId(diseaseId: string, group: string): string {
+  const slug = group
+    .replace(/[^A-Za-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "");
+  return `R-COND-${diseaseId}-${slug}`;
+}
+
 function dfForSymptom(
   symptom: DiagnosisSymptom,
   prepared: PreparedDataset
@@ -82,6 +89,7 @@ export function reason(
     evidenceFloor:
       options.evidenceFloor ?? DEFAULT_REASONING_OPTIONS.evidenceFloor,
     phaseIri: options.phaseIri ?? null,
+    conditionGroups: options.conditionGroups ?? [],
   };
   const warnings = new Set<string>();
   const prepared = prepareDataset(dataset);
@@ -198,6 +206,25 @@ export function reason(
       continue;
     }
 
+    let conditionMatchCount = 0;
+
+    for (const group of opts.conditionGroups) {
+      if (!disease.conditionGroups.includes(group)) {
+        continue;
+      }
+
+      conditionMatchCount++;
+      cf = cf + REASONING_CONFIG.conditionMatchWeight * (1 - cf);
+      evidence.push({
+        type: "condition",
+        ruleId: conditionRuleId(disease.id, group),
+        conditionId: group,
+        conditionLabel: group,
+        weight: round4(REASONING_CONFIG.conditionMatchWeight),
+        cfAfter: round4(cf),
+      });
+    }
+
     const completeness = matchedSymptoms.length / selected.length;
     const coverage =
       disease.symptoms.length === 0
@@ -221,10 +248,16 @@ export function reason(
       evidence,
       matchedSymptoms,
       unexplainedSymptoms,
+      conditionMatchCount,
       scoreComponents: {
         evidence: round4(cf),
         completeness: round4(completeness),
         coverage: round4(coverage),
+        condition: round4(
+          opts.conditionGroups.length === 0
+            ? 0
+            : conditionMatchCount / opts.conditionGroups.length
+        ),
         phase: round4(phaseFactor),
       },
     });

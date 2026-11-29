@@ -1,6 +1,7 @@
 import type {
   DiseaseDetail,
   DiseaseReasoningFacts,
+  DiseaseRecommendations,
   DiseaseSummary,
 } from "../../types/api";
 import { apiRequest } from "./client";
@@ -32,5 +33,13 @@ export async function getDiseaseReasoning(
 ): Promise<DiseaseReasoningFacts> {
   return apiRequest<DiseaseReasoningFacts>(
     `/api/diseases/${encodeURIComponent(id)}/reasoning`
+  );
+}
+
+export async function getDiseaseRecommendations(
+  id: string
+): Promise<DiseaseRecommendations> {
+  return apiRequest<DiseaseRecommendations>(
+    `/api/diseases/${encodeURIComponent(id)}/recommendations`
   );
 }

@@ -1,6 +1,7 @@
 # Frontend Integration Test — TaniCare
 
-Tanggal: 19 November 2026
+Tanggal: 19 November 2026 (diperbarui 29 November 2026: ontology 25.255
+triple, kondisi lingkungan opsional, dan severity di detail penyakit)
 
 Lingkungan:
 
@@ -25,9 +26,10 @@ Lingkungan:
 |---|---|---|
 | Daftar tanaman | `GET /api/plants` | 7 tanaman tampil |
 | Preview penyakit | `GET /api/diseases` | 53 penyakit; Padi/Jagung tampil |
-| Gejala Padi | `GET /api/symptoms?plantId=Padi` | 26 gejala tampil, dikelompokkan per bagian |
-| Fase Padi | `GET /api/phases?plantId=Padi` | 7 opsi fase tampil (2 punya tautan penyakit) |
-| Fase Ubi Kayu | `GET /api/phases?plantId=UbiKayu` | 7 opsi fase tampil, semua tanpa tautan; diagnosis tetap bisa lanjut |
+| Gejala Padi | `GET /api/symptoms?plantId=Padi` | 13 konsep gejala kanonik tampil, dikelompokkan per bagian (termasuk Gejala umum) |
+| Fase Padi | `GET /api/phases?plantId=Padi` | 6 opsi fase tampil |
+| Fase Ubi Kayu | `GET /api/phases?plantId=UbiKayu` | 6 opsi fase tampil, semua tanpa tautan; diagnosis tetap bisa lanjut |
+| Kondisi lingkungan | `GET /api/conditions?plantId=Padi` | 8 grup kondisi tampil (1 kondisi tumbuh + 7 faktor risiko) |
 | Diagnosis | `POST /api/diagnosis` | 200; Blas top-1 |
 | Detail penyakit | `GET /api/diseases/PenyakitBulaiJagung` | Detail patogen/gejala/pengendalian tampil |
 | Empty result | direct `/diagnosis/result` | Empty state tampil |
@@ -40,7 +42,8 @@ Langkah yang dilakukan:
 1. Buka `/`.
 2. Klik “Mulai Diagnosis”.
 3. Pilih Padi.
-4. Pada langkah "Fase Tumbuh", pilih "Fase Anakan" (opsional).
+4. Pada langkah "Fase & Kondisi", pilih "Fase Anakan" (opsional). Kondisi
+   lingkungan juga bisa dipilih di langkah yang sama.
 5. Pilih 3 gejala:
    - Bercak daun pada Penyakit Blas
    - Pengamatan gejala Penyakit Blas (gejala umum)
@@ -70,15 +73,14 @@ backend. Tidak ada hasil statis.
 
 ## Pengujian fase pertumbuhan
 
-Halaman fase menampilkan **7 kelas fase**:
+Halaman fase menampilkan **6 kelas fase**:
 
 1. Fase Pembibitan
 2. Fase Vegetatif
 3. Fase Anakan
-4. Fase Pembungaan
-5. Fase Generatif
-6. Fase Pemasakan
-7. Fase Panen
+4. Fase Generatif
+5. Fase Pemasakan
+6. Fase Panen
 
 Untuk Padi, Fase Anakan dan Fase Pemasakan menampilkan `1 penyakit`; lima
 lainnya menampilkan “Belum ada penyakit tertaut”. Semua tetap bisa dipilih.

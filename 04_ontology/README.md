@@ -15,9 +15,9 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 | `ontology.ttl` | Turtle kanonik, **18.048 triple**, **1.214 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk ProtAcgAc dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **22.183 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **22.192 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **25.246 triple** |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **25.255 triple** |
 | `swrl_rules.ttl` | 7 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
@@ -200,24 +200,27 @@ ditambah TBox/ABox enrichment. Kanonik tidak pernah ditulis ulang.
 
 | Item | Nilai |
 |---|---|
-| Triple total | **19.021** = base **16.732** + tambahan **2.289** |
-| Fakta enrichment | **942** (internal 81 + external 861) |
-| Entitas yang dirujuk fakta | **313** (internal 93: 7 tanaman, 53 penyakit, 28 kondisi lingkungan, 5 faktor risiko; external 220) |
+| Triple total | **22.192** = base **18.048** + tambahan **4.144** |
+| Fakta enrichment | **1.334** (internal 81 + external 861 + fase 108 + varietas 28 + kontrol 256) |
+| Entitas yang dirujuk fakta | **386** (internal 93; external 220; varietas 14; kontrol 32; fase 27) |
 | Deskripsi `rdfs:comment` | **561** (internal 425 + external 136; `auto_ok` 311, `needs_review` 114, `verified` 136) |
-| Individu `owl:NamedIndividual` | **1.366** |
-| Kelas dengan deskripsi | **87 dari 87** |
+| Individu `owl:NamedIndividual` | **1.557** |
+| Kelas dengan deskripsi | **70 dari 70** kelas PTP |
 | Individu tanpa deskripsi | **0** |
-| TBox tambahan | `memilikiKondisiTumbuh` (domain `TanamanPangan`, range `FaktorLingkungan`) |
+| TBox tambahan | `memilikiKondisiTumbuh` (domain `TanamanPangan`, range `FaktorRisiko`) |
 
 Predikat fakta internal: `deskripsiPenyakit` 53, `deskripsiTanaman` 7,
-`dipengaruhiOleh` 8, `memilikiKondisiTumbuh` 4, `tingkatKeparahan` 9.
-External menambahkan 861 fakta: 856 fakta dari 68 observasi lingkungan +
-5 fakta kondisi tumbuh. Termasuk `dipengaruhiOleh` 68,
-`memengaruhiPenyakit` 68, `didukungOleh` 68, dan `memilikiKondisiTumbuh` 5.
+`dipengaruhiOleh` 82, `memilikiKondisiTumbuh` 9, `tingkatKeparahan` 14.
+External menambahkan 861 fakta dari 117 observasi lingkungan, termasuk
+`menggambarkanKondisi` 92, `klasifikasiTurunan` 115, `didukungOleh` 1.503,
+`memengaruhiPenyakit` 82, dan `memilikiKondisiTumbuh` 9.
 
-`swrl_rules.ttl` menambahkan 4 aturan SWRL: kandidat dari gejala, kandidat
-dari faktor lingkungan, rekomendasi pengendalian spesifik, dan fallback
-pengendalian umum tanaman. Builder menandai setiap node body/head sebagai
+`swrl_rules.ttl` menambahkan 7 aturan SWRL: kandidat dari gejala kanonik,
+kandidat dari faktor lingkungan, kandidat kuat, rekomendasi pengendalian
+spesifik, rekomendasi varietas tahan, risiko lingkungan, dan fallback
+pengendalian umum tanaman. Hasilnya tertulis di `ontology_md_inferred.ttl`
+(789 rekomendasi pengendalian, 396 rekomendasi varietas, 70 penanda risiko,
+114 kandidat kuat). Builder menandai setiap node body/head sebagai
 `swrl:AtomList` agar SWRL terbaca Protégé/OWLAPI. Pellet dipakai sebagai
 reasoner utama.
 

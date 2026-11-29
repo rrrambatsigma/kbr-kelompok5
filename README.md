@@ -101,7 +101,7 @@ python -m unittest discover -s tests -p "test_*.py"
 Status terakhir:
 
 - `03_knowledge_tables`: **115 test OK**, 8 skipped.
-- `04_ontology`: **68 test OK**, termasuk test Pellet/SWRL.
+- `04_ontology`: **101 test OK**, termasuk test Pellet/SWRL.
 
 Test SWRL membutuhkan Java dan `owlready2`. Jika Java tidak tersedia, test
 reasoning di-skip.
@@ -140,15 +140,15 @@ Detail konfigurasi, kontrak, dan troubleshooting ada di `06_backend/README.md`.
 ## Status backend (M5–M7)
 
 - **M5 - Reasoning diagnosis:** engine exact/kanonik + certainty factor,
-  `confidence`/`evidence`/`explanation`, input varietas + fase pertumbuhan
-  opsional, harness validasi. Lihat `08_documentation/reasoning.md` dan
-  `08_documentation/cf-derivation.md`.
+  `confidence`/`evidence`/`explanation`, input varietas + fase pertumbuhan +
+  kondisi lingkungan opsional, harness validasi. Lihat
+  `08_documentation/reasoning.md` dan `08_documentation/cf-derivation.md`.
 - **M6 — Integrasi Node ↔ Java:** kontrak, client HTTP + retry/timeout, health
   checksum/fingerprint, request id, dan integration test.
   Lihat `08_documentation/node-java-contract.md` dan
   `08_documentation/node-java-runbook.md`.
-- **M7 - Pengujian dan evaluasi:** 40 test Node, 11 test frontend, 4 test Java,
-  115 test `03_knowledge_tables` (8 skip), 68 test `04_ontology`,
+- **M7 - Pengujian dan evaluasi:** 45 test Node, 11 test frontend, 4 test Java,
+  115 test `03_knowledge_tables` (8 skip), 101 test `04_ontology`,
   smoke/integration test (termasuk fase pertumbuhan), 75 kasus evaluasi, dan
   uji ketahanan.
   Lihat `08_documentation/backend-test-report.md`.
@@ -157,6 +157,10 @@ Detail konfigurasi, kontrak, dan troubleshooting ada di `06_backend/README.md`.
 
 - Backend tidak mengeksekusi SWRL; aturan dijalankan offline dengan Pellet.
   Java hanya memakai Openllet untuk konsistensi dan inferensi kategori.
+  Rekomendasi SWRL di endpoint `recommendations` berasal dari kasus demo
+  ontology, bukan personalisasi.
+- Kondisi lingkungan diagnosis memakai grup `klasifikasiTurunan` faktor
+  `dipengaruhiOleh`; tidak ada input numerik bebas.
 - Ranking dan scoring diagnosis dijalankan di Node
   (`forward-chaining-cf-v1`); Java tidak menghitung skor.
 - Metadata severity/fase/varietas/nama Inggris hanya diisi bila sumber
