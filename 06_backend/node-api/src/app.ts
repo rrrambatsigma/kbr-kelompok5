@@ -12,6 +12,7 @@ import symptomsRouter from "./routes/symptoms.routes.js";
 import phasesRouter from "./routes/phases.routes.js";
 import varietiesRouter from "./routes/varieties.routes.js";
 import diagnosisRouter from "./modules/m1-diagnosis/routes.js";
+import identifikasiPatogenRouter from "./modules/m2-identifikasi-patogen/routes.js";
 import conditionsRouter from "./routes/conditions.routes.js";
 import knowledgeRouter from "./routes/knowledge.routes.js";
 
@@ -51,6 +52,7 @@ app.get("/", (_req, res) => {
         "GET /api/conditions?plantId=...",
         "GET /api/knowledge/stats",
         "POST /api/modules/diagnosis",
+        "GET /api/modules/identifikasi-patogen",
         "POST /api/diagnosis",
       ],
     })
@@ -66,6 +68,10 @@ app.use("/api/varieties", varietiesRouter);
 app.use("/api/conditions", conditionsRouter);
 app.use("/api/knowledge", knowledgeRouter);
 app.use("/api/modules/diagnosis", diagnosisRouter);
+app.use(
+  "/api/modules/identifikasi-patogen",
+  identifikasiPatogenRouter
+);
 app.use("/api/diagnosis", diagnosisRouter);
 
 app.use(notFoundHandler);

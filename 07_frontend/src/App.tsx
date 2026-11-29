@@ -12,6 +12,7 @@ import { PublicLayout } from "./layouts/PublicLayout";
 import { DiagnosisProvider } from "./modules/m1-diagnosis/DiagnosisContext";
 import { DiagnosisPage } from "./modules/m1-diagnosis/DiagnosisPage";
 import { DiagnosisResultPage } from "./modules/m1-diagnosis/DiagnosisResultPage";
+import { IdentifikasiPatogenPage } from "./modules/m2-identifikasi-patogen/IdentifikasiPatogenPage";
 import { DiseaseDetailPage } from "./pages/DiseaseDetailPage";
 import { HomePage } from "./pages/HomePage";
 import { KnowledgeBasePage } from "./pages/KnowledgeBasePage";
@@ -58,6 +59,10 @@ export default function App() {
         </Route>
         <Route element={<AppShell />}>
           <Route path="modul" element={<ModulHubPage />} />
+          <Route
+            path="identifikasi-patogen"
+            element={<IdentifikasiPatogenPage />}
+          />
           <Route element={<M1Layout />}>
             <Route path="diagnosis" element={<DiagnosisPage />} />
             <Route path="diagnosis/result" element={<DiagnosisResultPage />} />

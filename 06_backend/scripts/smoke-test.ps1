@@ -10,6 +10,12 @@ function Assert-Equal($Actual, $Expected, $Label) {
     }
 }
 
+function Assert-True($Condition, $Label) {
+    if (-not $Condition) {
+        throw $Label
+    }
+}
+
 Write-Host "Smoke test $BaseUrl"
 
 $live = Invoke-RestMethod "$BaseUrl/api/health/live"
@@ -28,6 +34,12 @@ Assert-Equal $plants.data.count 7 "plant count"
 
 $diseases = Invoke-RestMethod "$BaseUrl/api/diseases"
 Assert-Equal $diseases.data.count 53 "disease count"
+
+$m2 = Invoke-RestMethod "$BaseUrl/api/modules/identifikasi-patogen?diseaseId=PenyakitBlasPadi"
+Assert-Equal $m2.data.meta.pathogenCount 3 "M2 pathogen count"
+Assert-Equal $m2.data.pathogens[0].taxon "Jamur" "M2 pathogen taxon"
+Assert-True ($m2.data.symptoms.Count -ge 1) "M2 symptoms"
+Assert-True ($m2.data.references.Count -ge 1) "M2 references"
 
 $symptoms = Invoke-RestMethod "$BaseUrl/api/symptoms?plantId=Padi"
 Assert-Equal $symptoms.data.count 13 "Padi symptom concept count"

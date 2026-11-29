@@ -174,6 +174,7 @@ Error:
 | GET | `/api/diseases/:id` | Detail penyakit, gejala, pengendalian, patogen, kondisi tumbuh |
 | GET | `/api/diseases/:id/reasoning` | Fakta inferred dari Fuseki: kategori + bagian terdampak |
 | GET | `/api/diseases/:id/recommendations` | Rekomendasi turunan SWRL (varietas, penyakit terkait, pengendalian umum) |
+| GET | `/api/modules/identifikasi-patogen` | Patogen penyebab + inang + gejala + referensi; query `?diseaseId=` |
 | GET | `/api/symptoms` | Daftar konsep gejala kanonik + `code`/`isGeneric`; filter `?plantId=Padi` |
 | GET | `/api/phases` | Daftar fase pertumbuhan; filter `?plantId=Padi` |
 | GET | `/api/varieties` | Daftar varietas + catatan tahan/rentan; filter `?plantId=Padi` |
