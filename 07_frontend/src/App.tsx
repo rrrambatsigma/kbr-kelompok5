@@ -1,14 +1,21 @@
 import { useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import {
+  BrowserRouter,
+  Outlet,
+  Route,
+  Routes,
+  useLocation,
+} from "react-router-dom";
 
-import { DiagnosisProvider } from "./context/DiagnosisContext";
 import { AppShell } from "./layouts/AppShell";
 import { PublicLayout } from "./layouts/PublicLayout";
-import { DiagnosisPage } from "./pages/DiagnosisPage";
-import { DiagnosisResultPage } from "./pages/DiagnosisResultPage";
+import { DiagnosisProvider } from "./modules/m1-diagnosis/DiagnosisContext";
+import { DiagnosisPage } from "./modules/m1-diagnosis/DiagnosisPage";
+import { DiagnosisResultPage } from "./modules/m1-diagnosis/DiagnosisResultPage";
 import { DiseaseDetailPage } from "./pages/DiseaseDetailPage";
 import { HomePage } from "./pages/HomePage";
 import { KnowledgeBasePage } from "./pages/KnowledgeBasePage";
+import { ModulHubPage } from "./pages/ModulHubPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 
 function ScrollToTop() {
@@ -28,26 +35,35 @@ function ScrollToTop() {
   return null;
 }
 
+function M1Layout() {
+  return (
+    <DiagnosisProvider>
+      <Outlet />
+    </DiagnosisProvider>
+  );
+}
+
 export default function App() {
   return (
     <BrowserRouter
       future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
     >
       <ScrollToTop />
-      <DiagnosisProvider>
-        <Routes>
-          <Route element={<PublicLayout />}>
-            <Route index element={<HomePage />} />
-            <Route path="knowledge-base" element={<KnowledgeBasePage />} />
-            <Route path="knowledge-base/:id" element={<DiseaseDetailPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Route>
-          <Route element={<AppShell />}>
+      <Routes>
+        <Route element={<PublicLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="knowledge-base" element={<KnowledgeBasePage />} />
+          <Route path="knowledge-base/:id" element={<DiseaseDetailPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+        <Route element={<AppShell />}>
+          <Route path="modul" element={<ModulHubPage />} />
+          <Route element={<M1Layout />}>
             <Route path="diagnosis" element={<DiagnosisPage />} />
             <Route path="diagnosis/result" element={<DiagnosisResultPage />} />
           </Route>
-        </Routes>
-      </DiagnosisProvider>
+        </Route>
+      </Routes>
     </BrowserRouter>
   );
 }

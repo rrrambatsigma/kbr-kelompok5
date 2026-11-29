@@ -1,9 +1,6 @@
 import { Router } from "express";
-import { ok } from "../lib/response.js";
-import {
-  diagnose,
-  parseDiagnosisInput,
-} from "../services/diagnosis.service.js";
+import { ok } from "../../lib/response.js";
+import { diagnose, parseDiagnosisInput } from "./service.js";
 
 const router = Router();
 

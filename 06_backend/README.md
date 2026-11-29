@@ -205,7 +205,8 @@ pengendalian tidak menampilkan kalimat dari penyakit atau tanaman lain.
 
 ### Diagnosis
 
-`POST /api/diagnosis`
+`POST /api/modules/diagnosis` (modul M1) — alias lama `POST /api/diagnosis`
+tetap tersedia.
 
 ```json
 {

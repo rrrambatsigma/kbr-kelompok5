@@ -1,10 +1,10 @@
-import type { DiagnosisRequest, DiagnosisResult } from "../../types/api";
-import { apiRequest } from "./client";
+import { apiRequest } from "../../services/api/client";
+import type { DiagnosisRequest, DiagnosisResult } from "./types";
 
 export async function submitDiagnosis(
   request: DiagnosisRequest
 ): Promise<DiagnosisResult> {
-  return apiRequest<DiagnosisResult>("/api/diagnosis", {
+  return apiRequest<DiagnosisResult>("/api/modules/diagnosis", {
     method: "POST",
     body: JSON.stringify({
       plantId: request.plantId,

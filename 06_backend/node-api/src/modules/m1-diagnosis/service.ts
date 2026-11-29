@@ -1,13 +1,13 @@
-import { InvalidRequestError } from "../lib/errors.js";
-import { reason } from "../lib/reasoning/engine.js";
-import { explainCandidate } from "../lib/reasoning/explain.js";
+import { InvalidRequestError } from "../../lib/errors.js";
+import { reason } from "../../lib/reasoning/engine.js";
+import { explainCandidate } from "../../lib/reasoning/explain.js";
 import {
   REASONING_MODEL_VERSION,
   type Confidence,
   type PhaseMatch,
   type ReasoningEvidence,
   type ScoreComponents,
-} from "../lib/reasoning/types.js";
+} from "../../lib/reasoning/types.js";
 import {
   getControlsForDiseases,
   getDiagnosisDataset,
@@ -18,12 +18,12 @@ import {
   type DiagnosisSymptom,
   type NamedEntity,
   type VarietySummary,
-} from "./knowledge.service.js";
+} from "../../services/knowledge.service.js";
 import {
   getDiseaseCategories,
   getReasoningStatus,
   type ReasoningStatus,
-} from "./reasoning.service.js";
+} from "../../services/reasoning.service.js";
 
 export interface DiagnosisInput {
   plantId: string;
