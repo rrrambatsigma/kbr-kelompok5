@@ -41,6 +41,15 @@ Assert-Equal $m2.data.pathogens[0].taxon "Jamur" "M2 pathogen taxon"
 Assert-True ($m2.data.symptoms.Count -ge 1) "M2 symptoms"
 Assert-True ($m2.data.references.Count -ge 1) "M2 references"
 
+$m3Body = @{
+    plantId = "Padi"
+    diseaseId = "PenyakitTungroPadi"
+} | ConvertTo-Json -Depth 5
+$m3 = Invoke-RestMethod "$BaseUrl/api/modules/rekomendasi-varietas" `
+    -Method Post -ContentType "application/json" -Body $m3Body
+Assert-Equal $m3.data.summary.resistant 4 "M3 resistant count"
+Assert-Equal $m3.data.summary.total 4 "M3 total varieties"
+
 $symptoms = Invoke-RestMethod "$BaseUrl/api/symptoms?plantId=Padi"
 Assert-Equal $symptoms.data.count 13 "Padi symptom concept count"
 

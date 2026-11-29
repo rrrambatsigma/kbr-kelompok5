@@ -407,6 +407,13 @@ export function IdentifikasiPatogenPage() {
 
             <div className="flex flex-wrap gap-2">
               <ModuleLink
+                moduleId="m3-rekomendasi-varietas"
+                to={`/rekomendasi-varietas?plantId=${encodeURIComponent(result.disease.plant?.id ?? "")}&diseaseId=${encodeURIComponent(result.disease.id)}`}
+                className="btn-secondary min-h-10 px-3 text-xs"
+              >
+                Rekomendasi varietas
+              </ModuleLink>
+              <ModuleLink
                 moduleId="m5-rekomendasi-pengendalian"
                 to={`/rekomendasi-pengendalian?diseaseId=${encodeURIComponent(result.disease.id)}`}
                 className="btn-secondary min-h-10 px-3 text-xs"

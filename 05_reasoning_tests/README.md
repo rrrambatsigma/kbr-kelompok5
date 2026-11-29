@@ -33,7 +33,7 @@ Pemeriksaan final yang lolos:
 - [x] Kategori final: Jamur 34, Bakteri 7, Virus 10, Oomycete 3,
       Fitoplasma 1 (Fuseki); Java memilih satu kategori per penyakit
 - [x] `/api/health/ready` = UP
-- [x] `npm run typecheck`, `npm test` (52 test) hijau
+- [x] `npm run typecheck`, `npm test` (57 test) hijau
 - [x] `mvnw test` (4 test, termasuk golden Openllet) hijau
 - [x] `smoke-test.ps1` dan `integration-test.ps1` OK
 - [x] Harness: top-1 86.4%, top-3 100%, MRR 0.932, ambiguous 62.5%
@@ -229,7 +229,7 @@ Temuan:
 
 Baseline sesudah engine: `baseline/after.json`.
 
-Test: **52 test** lulus (termasuk test reasoning, kondisi lingkungan, route modul, dan client Node-Java).
+Test: **57 test** lulus (termasuk test reasoning, kondisi lingkungan, route modul, dan client Node-Java).
 
 ## Validasi (Langkah 4)
 

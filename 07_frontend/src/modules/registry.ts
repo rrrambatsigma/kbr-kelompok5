@@ -58,8 +58,8 @@ export const APP_MODULES: AppModule[] = [
     description:
       "Cari varietas yang tahan atau rentan terhadap penyakit pada tanaman terpilih.",
     status: "partial",
-    statusNote: "Karakteristik varietas belum lengkap",
-    available: false,
+    statusNote: "Hanya ketahanan penyakit; karakteristik belum tersedia",
+    available: true,
   },
   {
     id: "m4-kerentanan-fase",
