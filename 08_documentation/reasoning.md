@@ -29,27 +29,27 @@ Yang tidak termasuk M5:
 - Frontend.
 - Input kondisi lingkungan.
 - SWRL untuk ranking.
-- Perbaikan 51 gejala yang belum dipetakan (masih terbuka).
+- Seluruh pengamatan gejala sudah dipetakan ke konsep kanonik (0 tersisa).
 
 ## 2. Sumber pengetahuan
 
 | Item | Nilai |
 |---|---:|
-| Triple `ontology_md_inferred.ttl` (runtime) | 26.818 |
-| Triple `ontology_md.ttl` (Protégé/fallback) | 25.775 |
+| Triple `ontology_md_inferred.ttl` (runtime) | 25.255 |
+| Triple `ontology_md.ttl` (Protégé/fallback) | 22.192 |
 | Kelas TBox PTP | 70 |
-| Individu | 1.596 |
+| Individu | 1.557 |
 | Tanaman | 7 |
 | Penyakit | 53 |
 | Diagnosis demo | 53 |
-| Pengamatan gejala | 227 |
-| Pengamatan dengan konsep kanonik | 176 |
+| Pengamatan gejala | 192 |
+| Pengamatan dengan konsep kanonik | 192 |
 | Konsep kanonik terpakai | 27 dari 28 |
 | Tautan penyakit-patogen | 78 |
-| Tautan pengendalian | 226 |
+| Tautan pengendalian | 277 |
 | Tautan faktor risiko (`dipengaruhiOleh`) | 82 |
 | Individu fase pertumbuhan | 6 |
-| Tautan penyakit–fase (`menyerangFase`) | 13 |
+| Tautan penyakit–fase (`menyerangFase`) | 15 |
 | `deskripsiPenyakit` | 53 |
 | `tingkatKeparahan` | 14 |
 | Penyakit tanpa kategori | 0 |
@@ -319,8 +319,8 @@ kasus yang sama.
 1. **Ontology sementara.** ID dan cakupan bisa berubah saat TTL final masuk.
 2. **Gold dan sanity di-seed dari ontology.** Angka 100% pada gold/sanity bukan
    akurasi independen. Halaman DOC002 belum diverifikasi.
-3. **58 dari 229 pengamatan belum punya konsep kanonik.** Untuk gejala ini,
-   hanya exact match yang bekerja.
+3. **Seluruh 192 pengamatan sudah punya konsep kanonik.** Pencocokan gejala
+   tetap memakai exact match pada konsep kanonik.
 4. **0 penyakit tanpa kategori, 0 tanpa patogen.** Semua penyakit sudah punya
    patogen dan kategori; response tetap null-safe untuk data baru.
 5. **Faktor risiko dan severity sparse.** `tingkatKeparahan` masih teks bebas.

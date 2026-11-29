@@ -20,6 +20,7 @@ GAPS = TABLE_DIR / "reports" / "DOC002_description_gaps.md"
 SOURCE_DIR = PROJECT_ROOT / "00_sumber_data"
 
 EXPECTED_MISSING_INDIVIDUALS = [
+    "TidakSpesifik",
     "VarietasBima10",
     "VarietasBima11",
     "VarietasBima16",
