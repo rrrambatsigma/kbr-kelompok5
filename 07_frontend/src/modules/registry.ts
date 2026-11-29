@@ -45,8 +45,8 @@ export const APP_MODULES: AppModule[] = [
     icon: Bug,
     description: "Pilih penyakit untuk melihat patogen penyebabnya.",
     status: "ready",
-    statusNote: "Modul segera hadir",
-    available: false,
+    statusNote: "53/53 penyakit memiliki patogen",
+    available: true,
   },
   {
     id: "m3-rekomendasi-varietas",
