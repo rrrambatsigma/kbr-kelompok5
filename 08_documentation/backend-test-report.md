@@ -26,7 +26,7 @@ Backend **lolos pengujian teknis** untuk lingkup M5–M6:
 
 - 64 test Node lulus (termasuk kondisi lingkungan, route modul M1–M5, dan endpoint baru).
 - 4 test Java lulus.
-- 21 test frontend lulus; build frontend lulus.
+- 24 test frontend lulus; build frontend lulus.
 - 115 test `03_knowledge_tables` lulus (8 skip), 101 test `04_ontology` lulus.
 - Smoke test dan integration test lulus pada dataset baru (25.255 triple), termasuk fase pertumbuhan.
 - 75 kasus evaluasi reasoning + 5 negative berjalan.

@@ -102,7 +102,7 @@ export function Navbar() {
           </details>
 
           <NavLink to="/knowledge-base" className={linkClass}>
-            Knowledge Base
+            Eksplorasi Penyakit
           </NavLink>
         </nav>
 
@@ -180,7 +180,7 @@ export function Navbar() {
               className={linkClass}
               onClick={() => setOpen(false)}
             >
-              Knowledge Base
+              Eksplorasi Penyakit
             </NavLink>
             <Link
               to="/diagnosis"

@@ -24,6 +24,7 @@ VITE_API_BASE_URL=http://localhost:3000
 | Rekomendasi Varietas | `/api/modules/rekomendasi-varietas` | POST | Available | Modul M3 |
 | Kerentanan Fase | `/api/modules/kerentanan-fase` | GET | Available | Modul M4 |
 | Rekomendasi Pengendalian | `/api/modules/rekomendasi-pengendalian` | GET | Available | Modul M5 |
+| Eksplorasi Penyakit | `/api/diseases/:id` + `/api/modules/identifikasi-patogen` | GET | Available | Katalog & detail penyakit + patogen |
 | Daftar penyakit | `/api/diseases` | GET | Available | Home, Knowledge Base |
 | Detail penyakit | `/api/diseases/:id` | GET | Available | Disease Detail, Result |
 | Rekomendasi SWRL | `/api/diseases/:id/recommendations` | GET | Available | Disease Detail |

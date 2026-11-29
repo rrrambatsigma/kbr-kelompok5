@@ -1,7 +1,6 @@
 import {
   Bug,
   CalendarRange,
-  Microscope,
   ShieldCheck,
   Sprout,
   Stethoscope,
@@ -85,19 +84,6 @@ export const APP_MODULES: AppModule[] = [
     status: "ready",
     statusNote: "52/53 penyakit punya pengendalian; 13 aksi tanpa deskripsi",
     available: true,
-  },
-  {
-    id: "m6-eksplorasi-patogen",
-    taskNo: 6,
-    label: "Eksplorasi Patogen",
-    shortLabel: "Eksplorasi",
-    path: "/eksplorasi-patogen",
-    icon: Microscope,
-    description:
-      "Telusuri profil patogen, penyakit terkait, tanaman inang, dan gejalanya.",
-    status: "ready",
-    statusNote: "Modul segera hadir",
-    available: false,
   },
 ];
 

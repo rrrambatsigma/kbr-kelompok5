@@ -25,12 +25,16 @@ import {
   getDiseaseReasoning,
   getDiseaseRecommendations,
 } from "../services/api/diseases";
+import { getDiseasePathogenInfo } from "../services/api/pathogens";
 import type {
   DiseaseReasoningFacts,
   DiseaseRecommendations,
   DiseaseSymptom,
   DiseaseDetail,
 } from "../types/api";
+import type { PathogenIdentification } from "../modules/m2-identifikasi-patogen/types";
+import { PathogenCard } from "../modules/shared/PathogenCard";
+import { ReferenceList } from "../modules/shared/ReferenceList";
 import { friendlyApiError } from "../utils/apiError";
 
 function groupSymptoms(
@@ -63,6 +67,8 @@ export function DiseaseDetailPage() {
   const [facts, setFacts] = useState<DiseaseReasoningFacts | null>(null);
   const [recommendations, setRecommendations] =
     useState<DiseaseRecommendations | null>(null);
+  const [pathogenInfo, setPathogenInfo] =
+    useState<PathogenIdentification | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -76,19 +82,22 @@ export function DiseaseDetailPage() {
     setLoading(true);
     setError(null);
     try {
-      const [disease, reasoning, swrl] = await Promise.all([
+      const [disease, reasoning, swrl, pathogens] = await Promise.all([
         getDisease(id),
         getDiseaseReasoning(id).catch(() => null),
         getDiseaseRecommendations(id).catch(() => null),
+        getDiseasePathogenInfo(id).catch(() => null),
       ]);
       setDetail(disease);
       setFacts(reasoning);
       setRecommendations(swrl);
+      setPathogenInfo(pathogens);
     } catch (cause) {
       setError(friendlyApiError(cause));
       setDetail(null);
       setFacts(null);
       setRecommendations(null);
+      setPathogenInfo(null);
     } finally {
       setLoading(false);
     }
@@ -132,7 +141,7 @@ export function DiseaseDetailPage() {
       <Breadcrumb
         items={[
           { label: "Beranda", to: "/" },
-          { label: "Knowledge Base", to: "/knowledge-base" },
+          { label: "Eksplorasi Penyakit", to: "/knowledge-base" },
           { label: detail?.label ?? "Detail penyakit" },
         ]}
       />
@@ -152,7 +161,7 @@ export function DiseaseDetailPage() {
       {!loading && !error && detail === null && (
         <EmptyState
           title="Detail penyakit tidak ditemukan"
-          description="Entri yang Anda cari tidak tersedia di knowledge base."
+          description="Entri yang Anda cari tidak tersedia di eksplorasi penyakit."
           action={
             <Link to="/knowledge-base" className="btn-primary">
               Kembali ke katalog
@@ -166,7 +175,7 @@ export function DiseaseDetailPage() {
           <PageHeader
             eyebrow={detail.plantLabel ?? detail.plantId ?? "Tanaman"}
             title={detail.label}
-            description="Detail patologi dari knowledge base TaniCare. Seluruh isi berasal dari data backend."
+            description="Detail penyakit dari eksplorasi pengetahuan TaniCare, termasuk patogen, gejala, pengendalian, dan referensi."
             actions={
               <Link to="/diagnosis" className="btn-primary">
                 <Stethoscope className="h-4 w-4" aria-hidden="true" />
@@ -248,19 +257,36 @@ export function DiseaseDetailPage() {
 
           <div className="grid gap-5 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-8">
-              <section className="card p-5 sm:p-6">
-                <div className="flex items-center gap-2">
-                  <Microscope className="h-5 w-5 text-secondary" aria-hidden="true" />
-                  <h2 className="font-heading text-lg font-bold text-foreground">
-                    Patogen penyebab
-                  </h2>
+              <section className="card space-y-4 p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Microscope
+                      className="h-5 w-5 text-secondary"
+                      aria-hidden="true"
+                    />
+                    <h2 className="font-heading text-lg font-bold text-foreground">
+                      Patogen penyebab
+                    </h2>
+                  </div>
+                  <Badge tone="neutral">
+                    {pathogenInfo?.meta.pathogenCount ??
+                      uniquePathogens.length}{" "}
+                    patogen
+                  </Badge>
                 </div>
-                {uniquePathogens.length === 0 ? (
-                  <p className="mt-3 text-sm text-muted">
+
+                {pathogenInfo !== null && pathogenInfo.pathogens.length > 0 ? (
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {pathogenInfo.pathogens.map((pathogen) => (
+                      <PathogenCard key={pathogen.iri} pathogen={pathogen} />
+                    ))}
+                  </div>
+                ) : uniquePathogens.length === 0 ? (
+                  <p className="text-sm text-muted">
                     Relasi patogen belum tercatat untuk penyakit ini.
                   </p>
                 ) : (
-                  <ul className="mt-3 space-y-2">
+                  <ul className="space-y-2">
                     {uniquePathogens.map((pathogen) => (
                       <li
                         key={pathogen.id}
@@ -279,6 +305,25 @@ export function DiseaseDetailPage() {
                     ))}
                   </ul>
                 )}
+
+                {pathogenInfo !== null &&
+                  pathogenInfo.hostPlants.length > 0 && (
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+                        Tanaman inang
+                      </p>
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        {pathogenInfo.hostPlants.map((host) => (
+                          <Badge key={host.id} tone="success">
+                            {host.label}
+                            {host.scientificName !== null
+                              ? ` · ${host.scientificName}`
+                              : ""}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
               </section>
 
               <section className="card p-5 sm:p-6">
@@ -362,6 +407,22 @@ export function DiseaseDetailPage() {
                   </ul>
                 )}
               </section>
+
+              {pathogenInfo !== null &&
+                pathogenInfo.references.length > 0 && (
+                  <section className="card space-y-3 p-5 sm:p-6">
+                    <div className="flex items-center gap-2">
+                      <BookOpen
+                        className="h-5 w-5 text-secondary"
+                        aria-hidden="true"
+                      />
+                      <h2 className="font-heading text-lg font-bold text-foreground">
+                        Referensi
+                      </h2>
+                    </div>
+                    <ReferenceList references={pathogenInfo.references} />
+                  </section>
+                )}
 
               {recommendations?.available &&
                 (recommendations.varieties.length > 0 ||
@@ -458,7 +519,8 @@ export function DiseaseDetailPage() {
                   <div className="flex items-start justify-between gap-3">
                     <dt className="text-muted">Patogen</dt>
                     <dd className="text-right font-semibold text-foreground">
-                      {uniquePathogens.length}
+                      {pathogenInfo?.meta.pathogenCount ??
+                        uniquePathogens.length}
                     </dd>
                   </div>
                 </dl>
@@ -556,7 +618,7 @@ export function DiseaseDetailPage() {
 
           <Link to="/knowledge-base" className="btn-ghost w-fit">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Kembali ke knowledge base
+            Kembali ke eksplorasi penyakit
           </Link>
         </>
       )}

@@ -148,7 +148,7 @@ export function HomePage() {
               </Link>
               <Link to="/knowledge-base" className="btn-secondary">
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
-                Jelajahi Knowledge Base
+                Jelajahi Eksplorasi Penyakit
               </Link>
             </div>
           </div>
@@ -307,7 +307,7 @@ export function HomePage() {
                 patogen, bagian terdampak, dan pengendalian yang tercatat.
               </p>
               <Link to="/knowledge-base" className="btn-primary w-fit">
-                Jelajahi Knowledge Base
+                Jelajahi Eksplorasi Penyakit
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>

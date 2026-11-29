@@ -23,7 +23,7 @@ interface SidebarItem {
 }
 
 const referenceItems: SidebarItem[] = [
-  { to: "/knowledge-base", label: "Knowledge Base", icon: BookOpen },
+  { to: "/knowledge-base", label: "Eksplorasi Penyakit", icon: BookOpen },
   { to: "/#tentang", label: "Tentang Kami", icon: Info },
 ];
 
@@ -179,7 +179,7 @@ export function AppShell() {
               className="flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-border bg-white px-3 text-xs font-semibold text-muted"
             >
               <BookOpen className="h-4 w-4" aria-hidden="true" />
-              Knowledge Base
+              Eksplorasi Penyakit
             </NavLink>
           </nav>
         </aside>

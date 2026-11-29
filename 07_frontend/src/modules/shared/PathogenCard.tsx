@@ -1,8 +1,15 @@
-import { Badge } from "../../../components/common/Badge";
-import { ModuleLink } from "../../shared/ModuleLink";
-import type { M2Pathogen } from "../types";
+import { Badge } from "../../components/common/Badge";
+import type { NamedEntity } from "../../types/api";
 
-export function PathogenCard({ pathogen }: { pathogen: M2Pathogen }) {
+export interface PathogenCardData {
+  id: string;
+  label: string;
+  scientificName: string | null;
+  taxon: string | null;
+  relatedDiseases: NamedEntity[];
+}
+
+export function PathogenCard({ pathogen }: { pathogen: PathogenCardData }) {
   const title = pathogen.scientificName ?? pathogen.label;
 
   return (
@@ -33,14 +40,6 @@ export function PathogenCard({ pathogen }: { pathogen: M2Pathogen }) {
           </div>
         </div>
       )}
-
-      <ModuleLink
-        moduleId="m6-eksplorasi-patogen"
-        to={`/eksplorasi-patogen?pathogenId=${encodeURIComponent(pathogen.id)}`}
-        className="inline-flex items-center gap-1 text-xs font-semibold text-secondary hover:text-primary"
-      >
-        Buka profil patogen
-      </ModuleLink>
     </article>
   );
 }

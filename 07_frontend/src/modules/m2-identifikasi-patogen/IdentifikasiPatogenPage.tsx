@@ -16,8 +16,8 @@ import { ModulePage } from "../shared/ModulePage";
 import { OptionPicker } from "../shared/OptionPicker";
 import { getPathogenIdentification } from "./api";
 import { HostPlantList } from "./components/HostPlantList";
-import { PathogenCard } from "./components/PathogenCard";
-import { ReferenceList } from "./components/ReferenceList";
+import { PathogenCard } from "../shared/PathogenCard";
+import { ReferenceList } from "../shared/ReferenceList";
 import { SymptomList } from "./components/SymptomList";
 import type { PathogenIdentification } from "./types";
 

@@ -25,7 +25,7 @@ export function Footer() {
               Diagnosis
             </Link>
             <Link className="hover:text-primary" to="/knowledge-base">
-              Knowledge Base
+              Eksplorasi Penyakit
             </Link>
           </nav>
         </div>

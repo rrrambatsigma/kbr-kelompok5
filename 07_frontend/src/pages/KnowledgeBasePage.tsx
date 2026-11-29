@@ -105,13 +105,13 @@ export function KnowledgeBasePage() {
   return (
     <div className="mx-auto max-w-7xl space-y-7">
       <Breadcrumb
-        items={[{ label: "Beranda", to: "/" }, { label: "Knowledge Base" }]}
+        items={[{ label: "Beranda", to: "/" }, { label: "Eksplorasi Penyakit" }]}
       />
 
       <PageHeader
-        eyebrow="Basis Pengetahuan"
+        eyebrow="Eksplorasi Penyakit"
         title="Ensiklopedia Penyakit & Gangguan Tanaman Pangan"
-        description="Katalog penyakit dari knowledge base TaniCare. Cari entri, filter berdasarkan komoditas, lalu buka detail patologi."
+        description="Katalog penyakit dari eksplorasi pengetahuan TaniCare. Cari entri, filter berdasarkan komoditas, lalu buka detail penyakit dan patogennya."
       />
 
       <section className="grid gap-3 sm:grid-cols-3">
