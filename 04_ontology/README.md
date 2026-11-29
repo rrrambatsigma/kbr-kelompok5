@@ -33,8 +33,8 @@ Ringkasan kanonik:
 - **3 observasi lingkungan numerik** dan **7 kondisi kualitatif**.
 - **21 observasi gejala generik** memakai bagian `TidakSpesifik`.
 
-Hasil inferensi Pellet: **PenyakitJamur 26**, **PenyakitBakteri 5**,
-**PenyakitVirus 5**, **PenyakitOomycete 1**, **PenyakitFitoplasma 1**,
+Hasil inferensi Pellet: **PenyakitJamur 34**, **PenyakitBakteri 7**,
+**PenyakitVirus 10**, **PenyakitOomycete 3**, **PenyakitFitoplasma 1**,
 **PenyakitNematoda 0**. Kelas kategori penyakit tidak pernah di-assert
 eksplisit; seluruhnya muncul dari `owl:equivalentClass`.
 
@@ -231,13 +231,13 @@ Subjek tanpa sumber tidak diisi teks karangan; daftar gap ada di
 
 1. Buka Protégé 5.6+, **File → Open…**, pilih `ontology.owl` atau
    `ontology_md.owl`.
-2. Tab **Entities** menampilkan 87 kelas; tab **Object Properties** menampilkan
+2. Tab **Entities** menampilkan 78 kelas; tab **Object Properties** menampilkan
    properti PTP + `prov:wasDerivedFrom`.
 3. Tab **Data Properties** menampilkan 33 properti, termasuk nilai lingkungan
    `xsd:decimal`.
 4. Tab **Reasoner** → **Pellet** (plugin) atau **HermiT** → **Synchronize Reasoner**.
-5. Cek kelas inferensi: `PenyakitJamur` 26, `PenyakitBakteri` 5,
-   `PenyakitVirus` 5, `PenyakitOomycete` 1, `PenyakitFitoplasma` 1.
+5. Cek kelas inferensi: `PenyakitJamur` 34, `PenyakitBakteri` 7,
+   `PenyakitVirus` 10, `PenyakitOomycete` 3, `PenyakitFitoplasma` 1.
 6. Cek nominal: `Serealia` = Padi/Jagung, `Legum` = Kedelai/KacangTanah/
    KacangHijau, `UmbiUmbian` = UbiKayu/UbiJalar.
 7. DL Query contoh:
