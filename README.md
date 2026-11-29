@@ -147,7 +147,7 @@ Detail konfigurasi, kontrak, dan troubleshooting ada di `06_backend/README.md`.
   checksum/fingerprint, request id, dan integration test.
   Lihat `08_documentation/node-java-contract.md` dan
   `08_documentation/node-java-runbook.md`.
-- **M7 - Pengujian dan evaluasi:** 60 test Node, 19 test frontend, 4 test Java,
+- **M7 - Pengujian dan evaluasi:** 64 test Node, 21 test frontend, 4 test Java,
   115 test `03_knowledge_tables` (8 skip), 101 test `04_ontology`,
   smoke/integration test (termasuk fase pertumbuhan), 75 kasus evaluasi, dan
   uji ketahanan.

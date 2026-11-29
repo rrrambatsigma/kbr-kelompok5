@@ -15,6 +15,7 @@ import { DiagnosisResultPage } from "./modules/m1-diagnosis/DiagnosisResultPage"
 import { IdentifikasiPatogenPage } from "./modules/m2-identifikasi-patogen/IdentifikasiPatogenPage";
 import { RekomendasiVarietasPage } from "./modules/m3-rekomendasi-varietas/RekomendasiVarietasPage";
 import { KerentananFasePage } from "./modules/m4-kerentanan-fase/KerentananFasePage";
+import { RekomendasiPengendalianPage } from "./modules/m5-rekomendasi-pengendalian/RekomendasiPengendalianPage";
 import { DiseaseDetailPage } from "./pages/DiseaseDetailPage";
 import { HomePage } from "./pages/HomePage";
 import { KnowledgeBasePage } from "./pages/KnowledgeBasePage";
@@ -72,6 +73,10 @@ export default function App() {
           <Route
             path="kerentanan-fase"
             element={<KerentananFasePage />}
+          />
+          <Route
+            path="rekomendasi-pengendalian"
+            element={<RekomendasiPengendalianPage />}
           />
           <Route element={<M1Layout />}>
             <Route path="diagnosis" element={<DiagnosisPage />} />

@@ -53,6 +53,13 @@ Assert-Equal $m3.data.summary.total 4 "M3 total varieties"
 $m4 = Invoke-RestMethod "$BaseUrl/api/modules/kerentanan-fase?plantId=Padi&phaseId=FaseAnakan"
 Assert-Equal $m4.data.selectedPhase.diseaseCount 1 "M4 Padi FaseAnakan"
 
+$m5 = Invoke-RestMethod "$BaseUrl/api/modules/rekomendasi-pengendalian?diseaseId=PenyakitBlasPadi"
+Assert-Equal $m5.data.summary.total 14 "M5 Blas control count"
+
+$m5f = Invoke-RestMethod "$BaseUrl/api/modules/rekomendasi-pengendalian?diseaseId=SuperelongasiUbiKayu"
+Assert-Equal $m5f.data.summary.fallbackUsed $true "M5 fallback"
+Assert-Equal $m5f.data.summary.generalCount 11 "M5 general controls"
+
 $symptoms = Invoke-RestMethod "$BaseUrl/api/symptoms?plantId=Padi"
 Assert-Equal $symptoms.data.count 13 "Padi symptom concept count"
 

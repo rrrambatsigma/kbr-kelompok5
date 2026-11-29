@@ -83,8 +83,8 @@ export const APP_MODULES: AppModule[] = [
     icon: ShieldCheck,
     description: "Pilih penyakit untuk melihat metode pengendalian yang tercatat.",
     status: "ready",
-    statusNote: "Modul segera hadir",
-    available: false,
+    statusNote: "52/53 penyakit punya pengendalian; 13 aksi tanpa deskripsi",
+    available: true,
   },
   {
     id: "m6-eksplorasi-patogen",
