@@ -11,10 +11,99 @@ services:
     volumes:
       - tanicare-auth-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tanicare -d tanicare"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
 
+  auth-migrate:
+    image: postgres:16-alpine
+    depends_on:
+      auth-db:
+        condition: service_healthy
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in 06_backend/.env}
+    volumes:
+      - ./node-api/db/migrations:/migrations:ro
+    entrypoint:
+      - sh
+      - -c
+      - >
+        psql -h auth-db -U ${POSTGRES_USER:-tanicare} -d ${POSTGRES_DB:-tanicare}
+        -v ON_ERROR_STOP=1 -f /migrations/001_auth.sql
+    restart: "no"
+
+  fuseki:
+    build:
+      context: ..
+      dockerfile: deploy/fuseki/Dockerfile
+    container_name: tanicare-fuseki
+    ports:
+      - "3030:3030"
+    volumes:
+      - tanicare-fuseki-data:/data
+    restart: unless-stopped
+
+  reasoning-api:
+    build:
+      context: ..
+      dockerfile: deploy/reasoning-api/Dockerfile
+    container_name: tanicare-reasoning
+    ports:
+      - "8082:8082"
+    environment:
+      SERVER_ADDRESS: 0.0.0.0
+      SERVER_PORT: 8082
+      ONTOLOGY_FILE_PATH: /app/data/ontology_md_inferred.ttl
+      ONTOLOGY_FAIL_FAST: "true"
+      ONTOLOGY_REASONING_TIMEOUT_MS: 600000
+    restart: unless-stopped
+
+  node-api:
+    build:
+      context: ..
+      dockerfile: deploy/node-api/Dockerfile
+    container_name: tanicare-node
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      HOST: 0.0.0.0
+      NODE_ENV: production
+      TRUST_PROXY: "false"
+      DATABASE_URL: postgresql://${POSTGRES_USER:-tanicare}:${POSTGRES_PASSWORD:?}@auth-db:5432/${POSTGRES_DB:-tanicare}
+      DATABASE_SSL: "false"
+      SESSION_COOKIE_SECURE: "false"
+      SESSION_COOKIE_SAME_SITE: lax
+      FUSEKI_BASE_URL: http://fuseki:3030
+      FUSEKI_DATASET: plant-kb
+      FUSEKI_TIMEOUT_MS: 5000
+      REASONING_API_URL: http://reasoning-api:8082
+      REASONING_TIMEOUT_MS: 15000
+      ONTOLOGY_FILE_PATH: /app/data/ontology_md_inferred.ttl
+      FRONTEND_URL: http://localhost:8088
+    depends_on:
+      auth-migrate:
+        condition: service_completed_successfully
+      fuseki:
+        condition: service_started
+      reasoning-api:
+        condition: service_started
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:8088
+    container_name: tanicare-frontend
+    ports:
+      - "8088:80"
+    depends_on:
+      - node-api
+    restart: unless-stopped
+
 volumes:
   tanicare-auth-data:
+  tanicare-fuseki-data:
