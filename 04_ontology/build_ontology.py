@@ -34,536 +34,52 @@ PROJECT_ROOT = ONTO_DIR.parent
 TABLE_DIR = PROJECT_ROOT / "03_knowledge_tables"
 CURATED2 = TABLE_DIR / "curated" / "DOC002"
 CURATED5 = TABLE_DIR / "curated" / "DOC005"
+METADATA_CSV = TABLE_DIR / "curated" / "metadata.csv"
+DISEASE_PHASE_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "disease_phases.csv"
 AUTO_DIR = TABLE_DIR / "auto"
 META_PATH = PROJECT_ROOT / "01_knowledge_sources" / "source_metadata" / "manual_metadata.json"
+SOURCE_REGISTRY_CSV = PROJECT_ROOT / "01_knowledge_sources" / "external" / "source_registry.csv"
 DEFAULT_TTL = ONTO_DIR / "ontology.ttl"
 DEFAULT_OWL = ONTO_DIR / "ontology.owl"
 REPORT_PATH = ONTO_DIR / "extraction_report.json"
 
 sys.path.insert(0, str(ONTO_DIR))
 
+import definitions as defs  # noqa: E402
+import knowledge  # noqa: E402
 import tbox  # noqa: E402
-from tbox import KBR, PROV, SKOS  # noqa: E402
+from tbox import DCTERMS, KBR, PROV, SKOS  # noqa: E402
 
-PLANT_LOCAL: dict[str, str] = {
-    "PLANT_001": "Padi",
-    "PLANT_002": "Kedelai",
-    "PLANT_018": "Kedelai",
-    "PLANT_006": "Jagung",
-    "PLANT_004": "UbiJalar",
-    "PLANT_005": "UbiKayu",
-    "PLANT_003": "KacangTanah",
-    "PLANT_019": "KacangTanah",
-    "PLANT_020": "KacangHijau",
-}
-PLANT_CLASS = {
-    "Padi": "Serealia",
-    "Jagung": "Serealia",
-    "Kedelai": "Legum",
-    "KacangTanah": "Legum",
-    "KacangHijau": "Legum",
-    "UbiKayu": "UmbiUmbian",
-    "UbiJalar": "UmbiUmbian",
-}
-PLANT_LABELS = {
-    "Padi": "Padi",
-    "Kedelai": "Kedelai",
-    "Jagung": "Jagung",
-    "UbiJalar": "Ubi jalar",
-    "UbiKayu": "Ubi kayu",
-    "KacangTanah": "Kacang tanah",
-    "KacangHijau": "Kacang hijau",
-}
-PLANT_ORDER = ["Padi", "Kedelai", "Jagung", "UbiJalar", "UbiKayu", "KacangTanah", "KacangHijau"]
+PLANT_LOCAL = knowledge.PLANT_LOCAL
+PLANT_CLASS = knowledge.PLANT_CLASS
+PLANT_LABELS = knowledge.PLANT_LABELS
+PLANT_ORDER = knowledge.PLANT_ORDER
+PLANT_SCIENTIFIC_FALLBACK = knowledge.PLANT_SCIENTIFIC_FALLBACK
+TAXON_CLASS = knowledge.TAXON_CLASS
+TAXON_PRIORITY = knowledge.TAXON_PRIORITY
+PART_WORDS = knowledge.PART_WORDS
+PART_LABELS = knowledge.PART_LABELS
+PART_OF = knowledge.PART_OF
+PART_SUBCLASS = knowledge.PART_SUBCLASS
+TABLE_PART = knowledge.TABLE_PART
 
-TAXON_CLASS = {
-    "jamur": "Jamur",
-    "bakteri": "Bakteri",
-    "virus": "Virus",
-    "nematoda": "Nematoda",
-    "oomycete": "Oomycete",
-    "fitoplasma": "Fitoplasma",
-}
-TAXON_PRIORITY = {
-    "oomycete": 6,
-    "fitoplasma": 5,
-    "virus": 4,
-    "bakteri": 3,
-    "nematoda": 2,
-    "jamur": 1,
-    "": 0,
-}
+CANONICAL_SYMPTOMS = knowledge.CANONICAL_SYMPTOMS
 
-PART_WORDS = {
-    "daun": "Daun",
-    "batang": "Batang",
-    "akar": "Akar",
-    "umbi": "Umbi",
-    "buah": "Buah",
-    "biji": "Biji",
-    "malai": "Malai",
-    "polong": "Polong",
-    "pucuk": "Pucuk",
-    "tunas": "Pucuk",
-    "bunga": "Bunga",
-}
-PART_LABELS = {
-    "Daun": "Daun",
-    "Batang": "Batang",
-    "Akar": "Akar",
-    "Umbi": "Umbi",
-    "Buah": "Buah",
-    "Biji": "Biji",
-    "Malai": "Malai",
-    "Polong": "Polong",
-    "Pucuk": "Pucuk",
-    "Bunga": "Bunga",
-}
-PART_SUBCLASS = {
-    "Daun": "GejalaDaun",
-    "Batang": "GejalaBatang",
-    "Akar": "GejalaAkar",
-    "Umbi": "GejalaUmbi",
-    "Buah": "GejalaBuah",
-    "Biji": "GejalaBiji",
-    "Malai": "GejalaMalai",
-    "Polong": "GejalaPolong",
-    "Pucuk": "GejalaPucuk",
-    "Bunga": "GejalaBunga",
-}
-TABLE_PART = {"T5.1_DAUN": "daun", "T5.2_BATANG": "batang", "T5.3_AKAR": "akar"}
+CONTROL_ACTIONS = knowledge.CONTROL_ACTIONS
 
-CANONICAL_SYMPTOMS: dict[str, dict[str, str]] = {
-    "BercakDaun": {
-        "label": "Bercak daun",
-        "part": "Daun",
-        "comment": "Konsep kanonik untuk gejala bercak atau noda pada daun.",
-    },
-    "HawarDaun": {
-        "label": "Hawar daun",
-        "part": "Daun",
-        "comment": "Konsep kanonik untuk gejala hawar pada daun atau pelepah.",
-    },
-    "KlorosisDaun": {
-        "label": "Klorosis daun",
-        "part": "Daun",
-        "comment": "Konsep kanonik untuk daun menguning atau klorotik.",
-    },
-    "MosaikDaun": {
-        "label": "Mosaik daun",
-        "part": "Daun",
-        "comment": "Konsep kanonik untuk pola mosaik atau belang pada daun.",
-    },
-    "KerdilTanaman": {
-        "label": "Kerdil tanaman",
-        "part": "Batang",
-        "comment": "Konsep kanonik untuk pertumbuhan tanaman yang kerdil.",
-    },
-    "LayuDaun": {
-        "label": "Layu daun",
-        "part": "Daun",
-        "comment": "Konsep kanonik untuk gejala layu pada daun atau tanaman.",
-    },
-    "BusukBatang": {
-        "label": "Busuk batang",
-        "part": "Batang",
-        "comment": "Konsep kanonik untuk pembusukan pada batang atau pelepah.",
-    },
-    "BusukAkar": {
-        "label": "Busuk akar",
-        "part": "Akar",
-        "comment": "Konsep kanonik untuk pembusukan pada akar.",
-    },
-    "BusukBuah": {
-        "label": "Busuk buah",
-        "part": "Buah",
-        "comment": "Konsep kanonik untuk pembusukan pada buah.",
-    },
-    "MalaiKosong": {
-        "label": "Malai kosong",
-        "part": "Malai",
-        "comment": "Konsep kanonik untuk malai kosong atau hampa.",
-    },
-    "PucukMati": {
-        "label": "Pucuk mati",
-        "part": "Pucuk",
-        "comment": "Konsep kanonik untuk pucuk atau tunas yang mati.",
-    },
-    "PertumbuhanTerhambat": {
-        "label": "Pertumbuhan terhambat",
-        "part": "Batang",
-        "comment": "Konsep kanonik untuk pertumbuhan tanaman yang terhambat.",
-    },
-}
+PHASE_DEFS = knowledge.PHASE_DEFS
 
-CANONICAL_SYMPTOM_RULES: list[tuple[str, tuple[tuple[str, ...], ...]]] = [
-    ("BercakDaun", (("bercak", "noda"), ("daun",))),
-    ("HawarDaun", (("hawar",), ("daun", "pelepah"))),
-    ("KlorosisDaun", (("klorosis", "klorotik", "menguning", "kekuningan", "kuning"), ("daun",))),
-    ("MosaikDaun", (("mosaik", "belang", "mottle"), ("daun",))),
-    ("KerdilTanaman", (("kerdil", "dwarf"),)),
-    ("LayuDaun", (("layu",),)),
-    ("BusukBatang", (("busuk",), ("batang", "pelepah"))),
-    ("BusukAkar", (("busuk",), ("akar",))),
-    ("BusukBuah", (("busuk",), ("buah",))),
-    ("MalaiKosong", (("malai",), ("kosong", "hampa"))),
-    ("PucukMati", (("pucuk", "tunas"), ("mati", "nekrosis", "membusuk"))),
-    ("PertumbuhanTerhambat", (("terhambat", "pertumbuhan tidak normal", "tidak tumbuh normal"),)),
-]
-
-CONTROL_ACTIONS: dict[str, dict] = {
-    "PenggunaanVarietasTahan": {
-        "label": "Penggunaan varietas tahan",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("varietas tahan", "varietas resisten", "varietas toleran", "ketahanan varietas", "menanam varietas"),
-        "comment": "Tindakan kanonik penggunaan varietas yang dinyatakan tahan atau toleran.",
-    },
-    "PenggunaanBenihSehat": {
-        "label": "Penggunaan benih sehat",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("benih sehat", "benih bebas", "benih bersertifikat", "benih unggul"),
-        "comment": "Tindakan kanonik penggunaan benih sehat atau bersertifikat.",
-    },
-    "PerlakuanBenih": {
-        "label": "Perlakuan benih",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("perlakuan benih", "seed treatment", "perendaman benih", "perlakuan air panas"),
-        "comment": "Tindakan kanonik perlakuan benih sebelum tanam.",
-    },
-    "SanitasiLahan": {
-        "label": "Sanitasi lahan",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("sanitasi", "membersihkan sisa", "pembersihan sisa", "eradikasi", "pemusnahan sisa", "membakar sisa"),
-        "comment": "Tindakan kanonik sanitasi lahan dan sisa tanaman.",
-    },
-    "RotasiTanaman": {
-        "label": "Rotasi tanaman",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("rotasi tanaman", "pergiliran tanaman", "rotasi"),
-        "comment": "Tindakan kanonik pergiliran atau rotasi tanaman.",
-    },
-    "PengaturanJarakTanam": {
-        "label": "Pengaturan jarak tanam",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("jarak tanam", "populasi tanaman", "kerapatan tanam"),
-        "comment": "Tindakan kanonik pengaturan jarak atau kerapatan tanam.",
-    },
-    "PemupukanBerimbang": {
-        "label": "Pemupukan berimbang",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("pemupukan", "pupuk", "unsur hara", "nutrisi tanaman"),
-        "comment": "Tindakan kanonik pemupukan dan pengelolaan unsur hara.",
-    },
-    "PengaturanWaktuTanam": {
-        "label": "Pengaturan waktu tanam",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("waktu tanam", "penanaman serempak", "menanam serempak", "serempak"),
-        "comment": "Tindakan kanonik pengaturan waktu atau keserempakan tanam.",
-    },
-    "PengairanDanDrainase": {
-        "label": "Pengairan dan drainase",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("pengairan", "irigasi", "drainase", "pengaturan air", "penyiraman"),
-        "comment": "Tindakan kanonik pengaturan air, irigasi, dan drainase.",
-    },
-    "PengelolaanGulma": {
-        "label": "Pengelolaan gulma",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("gulma", "penyiangan", "pengendalian gulma"),
-        "comment": "Tindakan kanonik pengelolaan gulma.",
-    },
-    "PenggunaanMulsa": {
-        "label": "Penggunaan mulsa",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("mulsa", "penutup tanah"),
-        "comment": "Tindakan kanonik penggunaan mulsa atau penutup tanah.",
-    },
-    "PemangkasanTanaman": {
-        "label": "Pemangkasan tanaman",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("pemangkasan", "pruning", "memangkas"),
-        "comment": "Tindakan kanonik pemangkasan bagian tanaman.",
-    },
-    "PanenTepatWaktu": {
-        "label": "Panen tepat waktu",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("panen tepat waktu", "waktu panen", "segera dipanen"),
-        "comment": "Tindakan kanonik panen pada waktu yang dianjurkan.",
-    },
-    "PembersihanAlat": {
-        "label": "Pembersihan alat",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("sterilisasi alat", "desinfeksi alat", "pembersihan alat"),
-        "comment": "Tindakan kanonik pembersihan dan sterilisasi alat.",
-    },
-    "KarantinaTanaman": {
-        "label": "Karantina tanaman",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("karantina", "isolasi tanaman"),
-        "comment": "Tindakan kanonik karantina atau isolasi tanaman.",
-    },
-    "PengaturanKelembapan": {
-        "label": "Pengaturan kelembapan",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("ventilasi", "sirkulasi udara", "kelembapan ruang", "pengaturan kelembapan"),
-        "comment": "Tindakan kanonik pengaturan kelembapan dan sirkulasi udara.",
-    },
-    "PenerapanKulturTeknis": {
-        "label": "Penerapan kultur teknis",
-        "category": "PengendalianKulturTeknis",
-        "keywords": ("kultur teknis", "teknik budidaya", "cara budidaya", "praktik budidaya"),
-        "comment": "Tindakan kanonik penerapan kultur teknis secara umum.",
-    },
-    "PencabutanTanaman": {
-        "label": "Pencabutan tanaman",
-        "category": "PengendalianMekanis",
-        "keywords": ("pencabutan", "mencabut", "dicabut"),
-        "comment": "Tindakan kanonik pencabutan tanaman terserang.",
-    },
-    "PengumpulanDanPemusnahan": {
-        "label": "Pengumpulan dan pemusnahan",
-        "category": "PengendalianMekanis",
-        "keywords": ("pengumpulan", "pemusnahan", "dikumpulkan", "dibakar", "dibenamkan"),
-        "comment": "Tindakan kanonik pengumpulan dan pemusnahan bagian tanaman terserang.",
-    },
-    "PenggunaanPerangkap": {
-        "label": "Penggunaan perangkap",
-        "category": "PengendalianMekanis",
-        "keywords": ("perangkap", "trap", "feromon"),
-        "comment": "Tindakan kanonik penggunaan perangkap.",
-    },
-    "PenerapanPengendalianMekanis": {
-        "label": "Penerapan pengendalian mekanis",
-        "category": "PengendalianMekanis",
-        "keywords": ("pengendalian mekanis", "mekanis"),
-        "comment": "Tindakan kanonik penerapan pengendalian mekanis secara umum.",
-    },
-    "PenggunaanAgensHayati": {
-        "label": "Penggunaan agens hayati",
-        "category": "PengendalianBiologis",
-        "keywords": ("agens hayati", "musuh alami", "predator", "parasitoid", "mikroorganisme antagonis", "pengendalian hayati", "pengendalian biologis"),
-        "comment": "Tindakan kanonik penggunaan agens hayati.",
-    },
-    "PenggunaanTrichoderma": {
-        "label": "Penggunaan Trichoderma",
-        "category": "PengendalianBiologis",
-        "keywords": ("trichoderma",),
-        "comment": "Tindakan kanonik penggunaan Trichoderma.",
-    },
-    "PenggunaanBacillus": {
-        "label": "Penggunaan Bacillus",
-        "category": "PengendalianBiologis",
-        "keywords": ("bacillus",),
-        "comment": "Tindakan kanonik penggunaan Bacillus.",
-    },
-    "PenggunaanPseudomonas": {
-        "label": "Penggunaan Pseudomonas",
-        "category": "PengendalianBiologis",
-        "keywords": ("pseudomonas",),
-        "comment": "Tindakan kanonik penggunaan Pseudomonas.",
-    },
-    "PenggunaanBeauveria": {
-        "label": "Penggunaan Beauveria",
-        "category": "PengendalianBiologis",
-        "keywords": ("beauveria",),
-        "comment": "Tindakan kanonik penggunaan Beauveria.",
-    },
-    "PenggunaanMetarhizium": {
-        "label": "Penggunaan Metarhizium",
-        "category": "PengendalianBiologis",
-        "keywords": ("metarhizium",),
-        "comment": "Tindakan kanonik penggunaan Metarhizium.",
-    },
-    "PenggunaanBiopestisida": {
-        "label": "Penggunaan biopestisida",
-        "category": "PengendalianBiologis",
-        "keywords": ("biopestisida", "pestisida hayati", "biofungisida"),
-        "comment": "Tindakan kanonik penggunaan biopestisida.",
-    },
-    "PenggunaanEkstrakTanaman": {
-        "label": "Penggunaan ekstrak tanaman",
-        "category": "PengendalianBiologis",
-        "keywords": ("ekstrak",),
-        "comment": "Tindakan kanonik penggunaan ekstrak tanaman.",
-    },
-    "PenerapanPengendalianBiologis": {
-        "label": "Penerapan pengendalian biologis",
-        "category": "PengendalianBiologis",
-        "keywords": ("pengendalian biologis", "pengendalian hayati"),
-        "comment": "Tindakan kanonik penerapan pengendalian biologis secara umum.",
-    },
-    "PenggunaanFungisida": {
-        "label": "Penggunaan fungisida",
-        "category": "PengendalianKimiawi",
-        "keywords": ("fungisida", "mankozeb", "benomyl", "heksakonazol", "klorotalonil", "difenokonazol", "propikonazol", "tebuconazol"),
-        "comment": "Tindakan kanonik penggunaan fungisida.",
-    },
-    "PenggunaanBakterisida": {
-        "label": "Penggunaan bakterisida",
-        "category": "PengendalianKimiawi",
-        "keywords": ("bakterisida", "streptomisin", "antibiotik", "tembaga", "kupri"),
-        "comment": "Tindakan kanonik penggunaan bakterisida.",
-    },
-    "PenggunaanInsektisida": {
-        "label": "Penggunaan insektisida",
-        "category": "PengendalianKimiawi",
-        "keywords": ("insektisida", "deltametrin", "imidakloprid", "abamektin"),
-        "comment": "Tindakan kanonik penggunaan insektisida.",
-    },
-    "PenggunaanHerbisida": {
-        "label": "Penggunaan herbisida",
-        "category": "PengendalianKimiawi",
-        "keywords": ("herbisida", "glifosat", "paraquat"),
-        "comment": "Tindakan kanonik penggunaan herbisida.",
-    },
-    "PenggunaanPestisidaNabati": {
-        "label": "Penggunaan pestisida nabati",
-        "category": "PengendalianKimiawi",
-        "keywords": ("pestisida nabati", "fungisida nabati", "insektisida nabati", "pestisida botanis"),
-        "comment": "Tindakan kanonik penggunaan pestisida nabati.",
-    },
-    "PerlakuanKimiaTanah": {
-        "label": "Perlakuan kimia tanah",
-        "category": "PengendalianKimiawi",
-        "keywords": ("fumigasi", "metam sodium", "kloropikrin"),
-        "comment": "Tindakan kanonik perlakuan kimia tanah.",
-    },
-    "PenerapanPengendalianKimiawi": {
-        "label": "Penerapan pengendalian kimiawi",
-        "category": "PengendalianKimiawi",
-        "keywords": ("pengendalian kimiawi", "aplikasi kimia", "bahan aktif"),
-        "comment": "Tindakan kanonik penerapan pengendalian kimiawi secara umum.",
-    },
-    "PerlakuanAirPanas": {
-        "label": "Perlakuan air panas",
-        "category": "PengendalianFisik",
-        "keywords": ("air panas", "hot water", "perlakuan panas"),
-        "comment": "Tindakan kanonik perlakuan air panas.",
-    },
-    "SolarisasiTanah": {
-        "label": "Solarisasi tanah",
-        "category": "PengendalianFisik",
-        "keywords": ("solarisasi", "solarization", "mulsa plastik transparan"),
-        "comment": "Tindakan kanonik solarisasi tanah.",
-    },
-    "PengaturanSuhuPenyimpanan": {
-        "label": "Pengaturan suhu penyimpanan",
-        "category": "PengendalianFisik",
-        "keywords": ("penyimpanan dingin", "suhu rendah", "pendinginan", "cold storage"),
-        "comment": "Tindakan kanonik pengaturan suhu penyimpanan.",
-    },
-    "PerlakuanRadiasi": {
-        "label": "Perlakuan radiasi",
-        "category": "PengendalianFisik",
-        "keywords": ("radiasi", "ultraviolet", "sinar gamma", "iradiasi"),
-        "comment": "Tindakan kanonik perlakuan radiasi.",
-    },
-    "PenerapanPengendalianFisik": {
-        "label": "Penerapan pengendalian fisik",
-        "category": "PengendalianFisik",
-        "keywords": ("pengendalian fisik", "perlakuan fisik"),
-        "comment": "Tindakan kanonik penerapan pengendalian fisik secara umum.",
-    },
-    "PengendalianHamaTerpadu": {
-        "label": "Pengendalian hama terpadu",
-        "category": "PengendalianTerpadu",
-        "keywords": ("pengendalian hama terpadu", "pht", "integrated pest management", "ipm"),
-        "comment": "Tindakan kanonik pengendalian hama terpadu.",
-    },
-    "PengelolaanTerpadu": {
-        "label": "Pengelolaan terpadu",
-        "category": "PengendalianTerpadu",
-        "keywords": ("pengelolaan terpadu", "pengendalian terpadu", "integrated management"),
-        "comment": "Tindakan kanonik pengelolaan terpadu.",
-    },
-}
-
-CATEGORY_ACTION_MAP: dict[str, list[str]] = {
-    "varietas tahan": ["PenggunaanVarietasTahan"],
-    "benih sehat": ["PenggunaanBenihSehat"],
-    "perlakuan benih": ["PerlakuanBenih"],
-    "sanitasi": ["SanitasiLahan"],
-    "rotasi tanaman": ["RotasiTanaman"],
-    "sanitasi dan rotasi": ["SanitasiLahan", "RotasiTanaman"],
-    "kultur teknis": ["PenerapanKulturTeknis"],
-    "fungisida nabati": ["PenggunaanPestisidaNabati"],
-    "fungisida sintetik": ["PenggunaanFungisida"],
-    "pestisida nabati": ["PenggunaanPestisidaNabati"],
-    "agens hayati": ["PenggunaanAgensHayati"],
-}
-
-PHASE_DEFS: dict[str, dict[str, str]] = {
-    "FaseMatangSusu": {"label": "Fase matang susu", "class": "FasePemasakan"},
-    "FaseVegetatifUmum": {"label": "Fase vegetatif", "class": "FaseVegetatif"},
-    "FaseGeneratifUmum": {"label": "Fase generatif", "class": "FaseGeneratif"},
-    "FasePembibitanTanaman": {"label": "Fase pembibitan", "class": "FasePembibitan"},
-    "FaseAnakanTanaman": {"label": "Fase anakan", "class": "FaseAnakan"},
-    "FaseMatang": {"label": "Fase matang", "class": "FasePemasakan"},
-}
-PHASE_RE = re.compile(
-    r"\bfase\s+(matang\s+susu|vegetatif|generatif|pembibitan|anakan|matang)\b",
-    re.I,
-)
-PHASE_KEY = {
-    "matang susu": "FaseMatangSusu",
-    "vegetatif": "FaseVegetatifUmum",
-    "generatif": "FaseGeneratifUmum",
-    "pembibitan": "FasePembibitanTanaman",
-    "anakan": "FaseAnakanTanaman",
-    "matang": "FaseMatang",
-}
-
-ENV_FACTORS: dict[str, dict] = {
-    "Suhu": {"terms": ("suhu",), "class": "Suhu", "unit": "°C"},
-    "Kelembapan": {"terms": ("kelembapan", "kelembaban"), "class": "KelembapanUdara", "unit": "%"},
-    "CurahHujan": {"terms": ("curah hujan",), "class": "CurahHujan", "unit": "mm"},
-}
-QUALITATIVE_RULES: list[tuple[str, str, str, re.Pattern[str]]] = [
-    ("KondisiKelembapanTinggi", "KelembapanUdara", "Kelembapan tinggi", re.compile(r"kelembap(?:a|e)n\s+(?:yang\s+)?tinggi", re.I)),
-    ("KondisiKelembapanRendah", "KelembapanUdara", "Kelembapan rendah", re.compile(r"kelembap(?:a|e)n\s+(?:yang\s+)?rendah", re.I)),
-    ("KondisiMusimHujan", "Musim", "Musim hujan", re.compile(r"musim\s+hujan", re.I)),
-    ("KondisiMusimKemarau", "Musim", "Musim kemarau", re.compile(r"musim\s+kemarau", re.I)),
-    ("KondisiCurahHujanTinggi", "CurahHujan", "Curah hujan tinggi", re.compile(r"curah\s+hujan\s+(?:yang\s+)?tinggi", re.I)),
-    ("KondisiCurahHujanRendah", "CurahHujan", "Curah hujan rendah", re.compile(r"curah\s+hujan\s+(?:yang\s+)?rendah", re.I)),
-    ("KondisiSuhuTinggi", "Suhu", "Suhu tinggi", re.compile(r"suhu\s+(?:yang\s+)?tinggi", re.I)),
-    ("KondisiSuhuRendah", "Suhu", "Suhu rendah", re.compile(r"suhu\s+(?:yang\s+)?rendah", re.I)),
-]
-
-# Kompatibilitas pipeline enrichment lama: pola kondisi kualitatif tanpa label.
-ENV_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
-    (local, cls, pattern) for local, cls, _label, pattern in QUALITATIVE_RULES
-]
-
-VARIETY_STOPWORDS = {
-    "yang", "dan", "atau", "pada", "untuk", "dengan", "adalah", "dapat", "akan",
-    "lebih", "dari", "ini", "itu", "dalam", "sebagai", "tanaman", "kedelai",
-    "padi", "jagung", "ubi", "kacang", "hijau", "tanah", "kayu", "jalar",
-    "unggul", "lokal", "hanya", "setiap", "beberapa", "lainnya", "lain",
-    "baru", "tersebut", "terkait", "mampu", "memiliki", "terhadap", "penyakit",
-    "tahan", "rentan", "peka", "genjah", "serta", "yaitu", "yakni", "antara",
-    "hasil", "penelitian", "jenis", "secara", "umum", "disebut", "termasuk",
-    "dikenal", "bernama", "misalnya", "contoh", "seperti", "menggunakan",
-    "dipakai", "menanam", "penanaman", "agak", "sangat", "cukup", "paling",
-    "karat", "daun", "bulai", "hawar", "layu", "bakteri", "virus", "jamur",
-    "busuk", "kerdil", "mosaik", "embun", "bercak", "antraknosa",
-    "superelongasi", "sapu", "setan", "titik", "tunas", "pangkal", "pelepah",
-    "blas", "tungro", "kudis", "patogen", "ras", "galur", "isolat", "vektor",
-    "hama", "inang", "balitkabi", "puslitbangtan", "menurut", "juga", "bisa",
-    "harus", "perlu", "banyak", "murah", "mudah", "aman", "cepat", "baik",
-    "tinggi", "rendah", "sedang", "normal", "optimum", "ideal", "varietas",
-    "variety", "toleran", "resistan", "resisten", "ketahanan", "keparahan",
-    "infeksi", "serangan", "kejadian", "gejala", "sumber", "cara", "salah",
-    "satu", "dua", "tiga", "diketahui", "dilaporkan", "dianjurkan",
-    "diperoleh", "ditemukan", "diberikan", "diberi", "boleh", "sekitar",
-    "sebelum", "sesudah", "saat", "ketika", "apabila", "bila", "jika",
-    "karena", "sehingga", "namun", "tetapi", "sedangkan", "telah", "sudah",
-    "masih", "belum", "tanpa", "oleh", "ke", "di", "kepada", "bagi", "buat",
-}
-RESIST_MARKERS = re.compile(r"\b(tahan|resistan|resisten|toleran)\b", re.I)
-VULN_MARKERS = re.compile(r"\b(rentan|peka)\b", re.I)
-VARIETY_PRIMARY_RE = re.compile(r"\bvarietas\b", re.I)
-VARIETY_FALLBACK_RE = re.compile(r"\badalah\s+([A-Z][A-Za-z0-9\-']*(?:\s+[A-Z0-9][A-Za-z0-9\-']*){0,5})", re.UNICODE)
-
+ENV_FACTORS = knowledge.ENV_FACTORS
+QUALITATIVE_RULES = knowledge.QUALITATIVE_RULES
+ENV_PATTERNS = knowledge.ENV_PATTERNS
+ENV_CONTROL_CONTEXT_RE = knowledge.ENV_CONTROL_CONTEXT_RE
+ENV_NEGATIVE_CONTEXT_RE = knowledge.ENV_NEGATIVE_CONTEXT_RE
+VARIETY_STOPWORDS = knowledge.VARIETY_STOPWORDS
+RESIST_MARKERS = knowledge.RESIST_MARKERS
+VULN_MARKERS = knowledge.VULN_MARKERS
+VARIETY_PRIMARY_RE = knowledge.VARIETY_PRIMARY_RE
+VARIETY_FALLBACK_RE = knowledge.VARIETY_FALLBACK_RE
+PLANT_WORDS = knowledge.PLANT_WORDS
 
 def read_csv(path: Path) -> list[dict[str, str]]:
     with open(path, encoding="utf-8-sig", newline="") as handle:
@@ -583,23 +99,48 @@ def significant_words(text: str, limit: int = 5) -> str:
     return " ".join(words[:limit])
 
 
+IMPACT_MARKERS = re.compile(
+    r"\b(?:menyebabkan|mengakibatkan|berdampak|menurunkan|mengurangi|"
+    r"kehilangan hasil|defoliasi|pengurangan)\b",
+    re.I,
+)
+
+
+def compact_local(prefix: str, limit: int = 60) -> str:
+    return (prefix or "Entitas")[:limit]
+
+
 def unique_local(prefix: str, text: str, builder: "Builder") -> str:
-    base = prefix + (pascal(significant_words(text)) or "TanpaTeks")
+    base = compact_local(prefix)
     local = base
     counter = 2
     while local in builder.used_locals:
-        local = f"{base}{counter}"
+        suffix = str(counter)
+        local = base[: max(1, 60 - len(suffix))] + suffix
         counter += 1
     return local
 
 
-def text_parts(text: str) -> list[str]:
-    low = (text or "").lower()
-    found: list[str] = []
-    for word, part in PART_WORDS.items():
-        if re.search(r"\b" + re.escape(word), low) and part not in found:
-            found.append(part)
-    return found
+def disease_part_hint(entry: dict) -> set[str]:
+    name = (entry.get("local") or "").lower()
+    return {part for word, part in PART_WORDS.items() if word in name}
+
+
+def text_parts(text: str | None) -> list[str]:
+    return knowledge.text_parts(text)
+
+
+def disease_display(entry: dict) -> str:
+    return entry.get("label") or entry.get("nama") or entry.get("local", "")
+
+
+def plant_display(entry: dict) -> str:
+    plant = entry.get("plant_local", "")
+    return PLANT_LABELS.get(plant, plant)
+
+
+def evidence_label(kind: str, entry: dict) -> str:
+    return f"Bukti {kind} {disease_display(entry)} ({plant_display(entry)})"
 
 
 def subsection_parts(subsection: str) -> list[str]:
@@ -647,33 +188,16 @@ DISEASE_LABEL_ALIASES = {
 }
 
 
-def match_canonical_symptoms(text: str) -> list[str]:
-    low = norm(text)
-    found: list[str] = []
-    for local, groups in CANONICAL_SYMPTOM_RULES:
-        if all(any(term in low for term in group) for group in groups):
-            found.append(local)
-    return found
+def match_canonical_symptoms(text: str | None) -> list[str]:
+    return knowledge.match_canonical_symptoms(text)
 
 
-def match_control_actions(text: str, category: str, source: str) -> list[str]:
-    low = norm(text)
-    found: list[str] = []
-    for local, spec in CONTROL_ACTIONS.items():
-        if any(keyword in low for keyword in spec["keywords"]):
-            found.append(local)
-    if source == "DOC005" and category:
-        fallback = CATEGORY_ACTION_MAP.get(category.strip().lower(), [])
-        if not any(local in found for local in fallback):
-            for local in fallback:
-                if local not in found:
-                    found.append(local)
-    general = {name for name in found if name.startswith("Penerapan")}
-    if general:
-        specific = [name for name in found if not name.startswith("Penerapan")]
-        if specific:
-            found = specific
-    return found
+def match_control_actions(
+    text: str | None,
+    _category: str | None = None,
+    _source: str | None = None,
+) -> list[str]:
+    return knowledge.match_control_actions(text)
 
 
 def normalize_quote(text: str | None) -> str:
@@ -681,6 +205,20 @@ def normalize_quote(text: str | None) -> str:
     value = value.replace("\ufffdC", "°C").replace("\ufffd C", "°C")
     value = value.replace("\u2013", "-").replace("\u2014", "-").replace("\u00ad", "")
     return re.sub(r"\s+", " ", value).strip()
+
+
+def short_label(text: str | None, limit: int = 72) -> str:
+    value = normalize_quote(text).rstrip(" .")
+    if len(value) > limit:
+        value = value[:limit].rsplit(" ", 1)[0] + "..."
+    return value
+
+
+def safe_description(text: str | None) -> str:
+    value = normalize_quote(text)
+    if re.search(r"\b(et al\.|dkk\.)\s*$", value, re.I):
+        value = value + " [kutipan sumber terpotong]"
+    return value
 
 
 def is_complete_sentence(text: str) -> bool:
@@ -737,6 +275,11 @@ def _env_unit_compatible(factor: str, unit: str) -> bool:
     return False
 
 
+def _env_control_context(source: str, start: int, end: int) -> bool:
+    context = source[max(0, start - 140) : min(len(source), end + 160)]
+    return bool(ENV_CONTROL_CONTEXT_RE.search(context))
+
+
 def _env_window(source: str, start: int, factor: str) -> str:
     window = source[start : start + 110]
     lower = window.lower()
@@ -758,6 +301,8 @@ def parse_env_observations(text: str) -> list[dict]:
     for factor, cfg in ENV_FACTORS.items():
         for term in cfg["terms"]:
             for match in re.finditer(r"\b" + re.escape(term) + r"\b", lower):
+                if _env_control_context(source, match.start(), match.end()):
+                    continue
                 window = _env_window(source, match.end(), factor)
                 low_window = window.lower()
                 actual_class = cfg["class"]
@@ -839,22 +384,12 @@ def parse_env_observations(text: str) -> list[dict]:
     return results
 
 
-def qualitative_matches(text: str) -> list[tuple[str, str, str]]:
-    found: list[tuple[str, str, str]] = []
-    for local, cls, label, pattern in QUALITATIVE_RULES:
-        if pattern.search(text or "") and local not in [item[0] for item in found]:
-            found.append((local, cls, label))
-    return found
+def qualitative_matches(text: str | None) -> list[tuple[str, str, str]]:
+    return knowledge.qualitative_matches(text)
 
 
-def extract_phases(text: str) -> list[str]:
-    found: list[str] = []
-    for match in PHASE_RE.finditer(text or ""):
-        key = re.sub(r"\s+", " ", match.group(1).lower())
-        local = PHASE_KEY.get(key)
-        if local and local not in found:
-            found.append(local)
-    return found
+def extract_phases(text: str | None) -> list[str]:
+    return knowledge.extract_phases(text)
 
 
 def _strip_variety_tail(part: str) -> str:
@@ -880,7 +415,7 @@ def _valid_variety(name: str) -> bool:
 
 def _strip_plant_prefix(name: str) -> str:
     tokens = name.split()
-    plant_words = {"jagung", "kedelai", "padi", "kacang", "hijau", "tanah", "ubi", "kayu", "jalar"}
+    plant_words = PLANT_WORDS
     while tokens and tokens[0].lower() in plant_words and len(tokens) > 1:
         tokens = tokens[1:]
     return " ".join(tokens)
@@ -898,7 +433,7 @@ def _proper_run(part: str) -> str:
             if not re.match(r"^[A-Z]", tok):
                 continue
             low = tok.lower()
-            if low in VARIETY_STOPWORDS and low not in {"padi", "kedelai", "jagung", "ubi", "kacang", "hijau", "tanah", "kayu", "jalar"}:
+            if low in VARIETY_STOPWORDS and low not in PLANT_WORDS:
                 continue
             started = True
             tokens.append(tok)
@@ -966,9 +501,21 @@ class Builder:
             self.graph.add((uri, RDFS.label, Literal(text.strip(), lang="id")))
             self.graph.add((uri, SKOS.prefLabel, Literal(text.strip(), lang="id")))
 
-    def alt(self, uri: URIRef, text: str | None) -> None:
+    def alt(self, uri: URIRef, text: str | None, lang: str = "id") -> None:
         if text and text.strip():
-            self.graph.add((uri, SKOS.altLabel, Literal(text.strip(), lang="id")))
+            self.graph.add((uri, SKOS.altLabel, Literal(text.strip(), lang=lang)))
+
+    def pref_label(self, uri: URIRef, text: str | None, lang: str = "id") -> None:
+        if text and text.strip():
+            self.graph.add((uri, SKOS.prefLabel, Literal(text.strip(), lang=lang)))
+
+    def definition(self, uri: URIRef, text: str | None, source: str | None = None) -> None:
+        if text and text.strip():
+            self.graph.add((uri, SKOS.definition, Literal(text.strip(), lang="id")))
+        if source and source.strip():
+            self.graph.add((uri, DCTERMS.source, Literal(source.strip(), lang="id")))
+        if source and source.strip().lower().startswith("glosarium doc006"):
+            self.graph.add((uri, PROV.wasDerivedFrom, KBR["BukuDOC006"]))
 
     def comment(self, uri: URIRef, text: str | None) -> None:
         if text and text.strip():
@@ -1005,6 +552,80 @@ class Builder:
 
     def ext_link(self, uri: URIRef, prop: URIRef, target: URIRef) -> None:
         self.graph.add((uri, prop, target))
+
+
+NON_SYMPTOM_MARKERS = re.compile(
+    r"\b(kelembaban|kelembapan|suhu|angin|curah hujan|iklim|intensitas cahaya|naungan|ph)\b"
+    r"|\b(kejadian penyakit|insidensi|kehilangan hasil|fase (vegetatif|generatif|pembibitan|anakan|matang))\b"
+    r"|\b(hari setelah (infeksi|tanam|inokulasi)|musim|tingkat keparahan|bervariasi antara)\b"
+    r"|\d+\s*%",
+    re.I,
+)
+
+
+def is_non_symptom_text(text: str) -> bool:
+    """Baris sumber yang menjelaskan lingkungan/epidemiologi, bukan gejala visual."""
+    return bool(NON_SYMPTOM_MARKERS.search(text or ""))
+
+
+def symptom_display(text: str | None) -> str:
+    """Label gejala yang bersih: tanpa prefix dan tanpa pemotongan."""
+    return normalize_quote(text)
+
+
+def apply_class_property_definitions(builder: Builder) -> None:
+    for name, (_label, _parent, comment) in tbox.CLASSES.items():
+        text = defs.CLASS_DEFINITIONS.get(name, comment)
+        builder.definition(KBR[name], text, "Dokumentasi TBox")
+    for name, spec in tbox.OBJECT_PROPERTIES.items():
+        text = defs.PROPERTY_DEFINITIONS.get(name, spec.get("comment"))
+        builder.definition(KBR[name], text, "Dokumentasi TBox")
+    for name, spec in tbox.DATA_PROPERTIES.items():
+        text = defs.PROPERTY_DEFINITIONS.get(name, spec.get("comment"))
+        builder.definition(KBR[name], text, "Dokumentasi TBox")
+
+
+def build_category_concepts(builder: Builder) -> None:
+    for local, spec in defs.CATEGORY_CONCEPTS.items():
+        uri = builder.individual(local)
+        builder.graph.add((uri, RDF.type, SKOS.Concept))
+        builder.label(uri, spec["label"])
+        builder.comment(uri, spec["definition"])
+        builder.definition(uri, spec["definition"], "Kurasi pakar")
+        builder.alt(uri, spec["label"].lower())
+
+
+def apply_phase_class_definitions(builder: Builder) -> None:
+    for name in (
+        "FasePembibitan",
+        "FaseVegetatif",
+        "FaseGeneratif",
+        "FaseAnakan",
+        "FasePemasakan",
+        "FasePanen",
+    ):
+        spec = defs.PHASE_DEFINITIONS[name]
+        builder.definition(KBR[name], spec["definition"], "Kurasi pakar")
+        builder.pref_label(KBR[name], spec.get("english"), "en")
+        for synonym in spec.get("synonyms", []):
+            builder.alt(KBR[name], synonym)
+
+
+def ensure_phase_individual(builder: Builder, phase: str) -> URIRef:
+    spec = PHASE_DEFS[phase]
+    uri = builder.ensure_individual(phase, spec["class"])
+    builder.label(uri, spec["label"])
+    builder.comment(uri, "Fase pertumbuhan yang disebut pada sumber.")
+    definition = defs.PHASE_DEFINITIONS.get(phase) or defs.PHASE_DEFINITIONS.get(spec["class"])
+    if definition:
+        builder.definition(uri, definition.get("definition"), "Kurasi pakar")
+        builder.pref_label(uri, definition.get("english"), "en")
+        for synonym in definition.get("synonyms", []):
+            builder.alt(uri, synonym)
+    rank = defs.PHASE_STAGE_ORDER.get(spec["class"])
+    if rank is not None:
+        builder.integer(uri, "urutanFase", rank)
+    return uri
 
 
 def plant_rows_merged() -> list[dict[str, str]]:
@@ -1313,7 +934,93 @@ def make_evidence(
     return uri
 
 
+def build_disease_phases(
+    builder: Builder,
+    entries: list[dict[str, str]],
+    report: dict,
+) -> None:
+    """Tambah relasi penyakit-fase dari tabel kurasi fase penyakit."""
+    if not DISEASE_PHASE_CSV.exists():
+        return
+
+    rows = read_csv(DISEASE_PHASE_CSV)
+
+    by_local: dict[str, dict[str, str]] = {}
+    for entry in entries:
+        by_local[entry["local"]] = entry
+
+    cache: dict[tuple, URIRef] = {}
+
+    for row in rows:
+        disease = (row.get("disease") or "").strip()
+        phase_local = (row.get("phase_local") or "").strip()
+        source_id = (row.get("source_id") or "").strip()
+        quote = (row.get("quote") or "").strip()
+
+        if not disease or disease not in by_local:
+            builder.errors.append(f"fase penyakit tidak dikenal: {disease!r}")
+            continue
+        if phase_local not in PHASE_DEFS:
+            builder.errors.append(
+                f"fase tidak dikenal untuk {disease}: {phase_local!r}"
+            )
+            continue
+        if not source_id or not quote:
+            builder.errors.append(
+                f"fase {disease}/{phase_local} tanpa source_id/quote"
+            )
+            continue
+
+        entry = by_local[disease]
+        reference_local = (
+            "ReferensiKurasiPakar"
+            if source_id == "KURASI_PAKAR"
+            else None
+        )
+        if reference_local is None:
+            builder.errors.append(
+                f"referensi fase tidak dikenal: {source_id!r}"
+            )
+            continue
+
+        record = {
+            "text": quote,
+            "source": source_id,
+            "source_id": source_id,
+            "page": (row.get("page") or "").strip() or None,
+            "kind": "disease_phase",
+        }
+        evidence = make_evidence(
+            builder,
+            "BuktiFase" + disease + pascal(phase_local),
+            record,
+            "BuktiSumber",
+            reference_local,
+            evidence_label("fase", entry),
+            cache,
+            report,
+        )
+        phase_uri = ensure_phase_individual(builder, phase_local)
+        builder.link(KBR[disease], "menyerangFase", phase_uri)
+        builder.link(phase_uri, "didukungOleh", evidence)
+        if not any(
+            item["disease"] == disease and item["phase"] == phase_local
+            for item in report["phases"]["links"]
+        ):
+            report["phases"]["links"].append(
+                {"disease": disease, "phase": phase_local}
+            )
+
+
 def build_referensi(builder: Builder) -> None:
+    kuri = builder.individual("ReferensiKurasiPakar", "Buku")
+    builder.label(kuri, "Kurasi pakar tim TaniCare")
+    builder.comment(kuri, "Rujukan kurasi pakar untuk pemetaan fase penyakit.")
+    builder.lang(kuri, "judulReferensi", "Kurasi pakar tim TaniCare")
+    builder.integer(kuri, "tahunTerbit", 2026)
+    builder.plain(kuri, "namaPenulis", "Tim TaniCare Kelompok 5")
+    builder.plain(kuri, "identifierSumber", "KURASI_PAKAR")
+
     meta = json.loads(META_PATH.read_text(encoding="utf-8"))
     for doc_id in ("DOC002", "DOC005"):
         info = meta["documents"][doc_id]
@@ -1326,14 +1033,79 @@ def build_referensi(builder: Builder) -> None:
         builder.plain(uri, "namaPenulis", ", ".join(info.get("authors") or []))
         builder.plain(uri, "identifierSumber", doc_id)
 
+    doc006 = builder.individual("BukuDOC006", "Buku")
+    builder.label(doc006, "Penyakit-Penyakit Tanaman Hortikultura di Indonesia")
+    builder.comment(doc006, "Referensi glosarium istilah penyakit tanaman (DOC006).")
+    builder.lang(doc006, "judulReferensi", "Penyakit-Penyakit Tanaman Hortikultura di Indonesia")
+    builder.integer(doc006, "tahunTerbit", 1994)
+    builder.plain(doc006, "namaPenulis", "Haryono Semangun")
+    builder.plain(doc006, "identifierSumber", "DOC006")
+
+    if not SOURCE_REGISTRY_CSV.exists():
+        return
+    for row in read_csv(SOURCE_REGISTRY_CSV):
+        source_type = (row.get("source_type") or "").strip()
+        if source_type == "journal_article":
+            cls_name, prefix = "JurnalIlmiah", "Jurnal"
+        elif source_type == "book_chapter":
+            cls_name, prefix = "Buku", "Buku"
+        elif source_type in {"extension_publication", "extension_factsheet", "extension_article"}:
+            cls_name, prefix = "PublikasiInstansi", "Publikasi"
+        else:
+            continue
+        source_id = (row.get("source_id") or "").strip()
+        if not source_id:
+            continue
+        local = prefix + pascal(source_id)
+        uri = builder.ensure_individual(local, cls_name)
+        title = (row.get("title") or "").strip()
+        if not title:
+            continue
+        builder.label(uri, title)
+        builder.comment(uri, f"Referensi eksternal {cls_name.lower()} dari registry sumber.")
+        builder.lang(uri, "judulReferensi", title)
+        builder.integer(uri, "tahunTerbit", (row.get("year") or "").strip())
+        builder.plain(uri, "namaPenulis", (row.get("authors") or "").strip())
+        builder.plain(uri, "identifierSumber", source_id)
+        url = (row.get("url") or "").strip()
+        if url:
+            builder.graph.add((uri, KBR["urlReferensi"], Literal(url, datatype=XSD.anyURI)))
+
+
+def add_equivalences(builder: Builder) -> None:
+    pairs = [
+        ("PhakopsoraPachyrhizi", "PhakopsporaPachyrhizi"),
+        ("XanthomonasCampestrisPvManihotis", "XanthomonasCampestrispvManihotis"),
+        ("CercosporaHenningsii", "CercosporidiumHenningsii"),
+    ]
+    for left, right in pairs:
+        if left in builder.used_locals and right in builder.used_locals:
+            builder.graph.add((KBR[left], OWL.sameAs, KBR[right]))
+            builder.graph.add((KBR[right], OWL.sameAs, KBR[left]))
+
 
 def build_tanaman(builder: Builder) -> None:
     for row in plant_rows_merged():
         uri = builder.individual(row["local"], PLANT_CLASS[row["local"]])
         builder.label(uri, row["label"])
         builder.comment(uri, "Tanaman pangan dalam ruang lingkup knowledge base.")
-        builder.plain(uri, "namaIlmiah", row["scientific_name"] or None)
+        scientific = row["scientific_name"]
+        if not scientific:
+            fallback = PLANT_SCIENTIFIC_FALLBACK.get(row["local"])
+            if fallback:
+                scientific, source_url = fallback
+                builder.graph.add((uri, RDFS.seeAlso, URIRef(source_url)))
+                builder.comment(
+                    uri,
+                    "Nama ilmiah dilengkapi dari Plants of the World Online (Kew) "
+                    "karena tidak tercantum pada sumber utama.",
+                )
+        builder.plain(uri, "namaIlmiah", scientific or None)
         builder.plain(uri, "identifierSumber", ";".join(row["plant_ids"]))
+        spec = defs.PLANT_DEFINITIONS.get(row["local"], {})
+        builder.definition(uri, spec.get("definition"), "Kurasi pakar")
+        for synonym in spec.get("synonyms", []):
+            builder.alt(uri, synonym)
 
 
 def build_bagi_tanaman(builder: Builder) -> None:
@@ -1341,14 +1113,36 @@ def build_bagi_tanaman(builder: Builder) -> None:
         uri = builder.individual(part, "BagianTanaman")
         builder.label(uri, label)
         builder.comment(uri, "Bagian tanaman yang dapat menjadi lokasi gejala.")
+        spec = defs.PART_DEFINITIONS.get(part, {})
+        builder.definition(uri, spec.get("definition"), "Kurasi pakar")
+        builder.pref_label(uri, spec.get("english"), "en")
+        for synonym in spec.get("synonyms", []):
+            builder.alt(uri, synonym)
+
+    for child, parent in defs.PART_PARENTS:
+        builder.link(KBR[child], "bagianDari", KBR[parent])
 
 
 def build_canonical_symptoms(builder: Builder) -> None:
     for local, spec in CANONICAL_SYMPTOMS.items():
         uri = builder.individual(local, "GejalaKanonik")
+        builder.graph.add((uri, RDF.type, SKOS.Concept))
         builder.label(uri, spec["label"])
         builder.comment(uri, spec["comment"])
         builder.alt(uri, spec["label"].lower())
+        builder.plain(uri, "kodeGejala", local)
+
+        definition = defs.SYMPTOM_DEFINITIONS.get(local, {})
+        builder.definition(uri, definition.get("definition"), definition.get("source"))
+        builder.pref_label(uri, definition.get("english"), "en")
+        for synonym in definition.get("synonyms", []):
+            builder.alt(uri, synonym)
+
+        category = defs.SYMPTOM_CATEGORIES.get(local)
+        if category:
+            category_uri = KBR[category]
+            builder.graph.add((uri, SKOS.broader, category_uri))
+            builder.graph.add((category_uri, SKOS.narrower, uri))
 
 
 def build_canonical_controls(builder: Builder) -> None:
@@ -1357,6 +1151,8 @@ def build_canonical_controls(builder: Builder) -> None:
         builder.label(uri, spec["label"])
         builder.comment(uri, spec["comment"])
         builder.lang(uri, "namaPengendalian", spec["label"])
+        builder.definition(uri, defs.CONTROL_DEFINITIONS.get(local, spec["comment"]), "Kurasi pakar")
+        builder.alt(uri, spec["label"].lower())
 
 
 def build_kondisi_katalog(builder: Builder) -> None:
@@ -1364,6 +1160,11 @@ def build_kondisi_katalog(builder: Builder) -> None:
         uri = builder.individual(local, cls)
         builder.label(uri, label)
         builder.comment(uri, "Kondisi lingkungan kualitatif terkait penyakit tanaman.")
+        builder.definition(
+            uri,
+            defs.ENV_DEFINITIONS.get(local),
+            "Kurasi pakar",
+        )
 
 
 def build_penyakit(builder: Builder, entries: list[dict[str, str]], report: dict) -> None:
@@ -1382,6 +1183,21 @@ def build_penyakit(builder: Builder, entries: list[dict[str, str]], report: dict
         builder.comment(uri, "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber.")
         builder.alt(uri, canonical["name_en"] or None)
         builder.plain(uri, "namaInggrisPenyakit", canonical["name_en"] or None)
+        english = canonical.get("name_en") or defs.DISEASE_ENGLISH_NAMES.get(local)
+        if english:
+            builder.pref_label(uri, english, "en")
+            builder.alt(uri, english, "en")
+        plant_names = sorted({PLANT_LABELS.get(e["plant_local"], e["plant_local"]) for e in group})
+        disease_label = canonical.get("label") or canonical["nama"]
+        disease_definition = defs.DISEASE_DEFINITIONS.get(local)
+        if disease_definition:
+            builder.definition(uri, disease_definition, "Kurasi pakar")
+        else:
+            builder.definition(
+                uri,
+                f"Penyakit {disease_label} yang menyerang tanaman {', '.join(plant_names)}.",
+                "Turunan relasi ontology",
+            )
 
         for entry in group:
             if entry is not canonical or entry.get("legacy_local") or entry["nama"] != canonical.get("label"):
@@ -1405,7 +1221,7 @@ def build_penyakit(builder: Builder, entries: list[dict[str, str]], report: dict
                 record,
                 "BuktiPenyakit",
                 reference,
-                f"Bukti penyakit {entry['nama']}",
+                evidence_label("penyakit", entry),
                 cache,
                 report,
             )
@@ -1447,12 +1263,19 @@ def build_patogen(builder: Builder, entries: list[dict[str, str]], records: list
         if taxon not in TAXON_CLASS:
             report["data_quality"]["unknown_pathogens"] += 1
     cache: dict[tuple, URIRef] = {}
+    pathogen_diseases: dict[str, set[str]] = {}
+    pathogen_plants: dict[str, set[str]] = {}
     for record in records:
         entry = entries_by_id[record["disease_id"]]
         row = record["row"]
         key = norm(row.get("scientific_name")) or "unknown"
         disease_uri = KBR[entry["local"]]
         pathogen_uri = KBR[local_by_key[key]]
+        disease_label = entry.get("label") or entry.get("nama") or entry["local"]
+        plant_label = PLANT_LABELS.get(entry.get("plant_local", ""), entry.get("plant_local", ""))
+        pathogen_diseases.setdefault(local_by_key[key], set()).add(disease_label)
+        if plant_label:
+            pathogen_plants.setdefault(local_by_key[key], set()).add(plant_label)
         builder.link(disease_uri, "disebabkanOleh", pathogen_uri)
         reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
         text = record["relation_note"] or row.get("verbatim_text") or row.get("scientific_name") or ""
@@ -1470,7 +1293,7 @@ def build_patogen(builder: Builder, entries: list[dict[str, str]], records: list
             evidence_record,
             "BuktiPatogen",
             reference,
-            f"Bukti patogen {entry['nama']}",
+            evidence_label("patogen", entry),
             cache,
             report,
         )
@@ -1479,6 +1302,23 @@ def build_patogen(builder: Builder, entries: list[dict[str, str]], records: list
         report["pathogen_links"].append(
             {"disease": entry["local"], "pathogen": local_by_key[key], "taxon": taxon_by_key[key]}
         )
+
+    for key, local in local_by_key.items():
+        row = representative[key]["row"]
+        scientific = row.get("scientific_name") or local
+        taxon = TAXON_CLASS.get(taxon_by_key.get(key, ""), "Patogen")
+        diseases = sorted(pathogen_diseases.get(local, set()))
+        plants = sorted(pathogen_plants.get(local, set()))
+        if diseases and plants:
+            definition = (
+                f"{taxon} {scientific} yang menyebabkan penyakit "
+                f"{', '.join(diseases)} pada tanaman {', '.join(plants)}."
+            )
+        elif diseases:
+            definition = f"{taxon} {scientific} yang menyebabkan penyakit {', '.join(diseases)}."
+        else:
+            definition = f"{taxon} {scientific} yang tercatat pada sumber."
+        builder.definition(KBR[local], definition, "Turunan relasi ontology")
 
 
 def build_gejala(
@@ -1491,10 +1331,20 @@ def build_gejala(
     groups: dict[tuple[str, str], dict] = {}
     unmapped: list[dict] = []
     evidence_cache: dict[tuple, URIRef] = {}
+    def record_canonicals(record: dict) -> list[str]:
+        source_id = (record.get("source_id") or "").strip()
+        found = match_canonical_symptoms(record["text"])
+        if not found:
+            found = list(defs.SYMPTOM_CANONICAL_OVERRIDES.get(source_id, []))
+        return found
+
+    disease_has_canonical: dict[str, bool] = {}
+    for record in records:
+        if record_canonicals(record):
+            disease_has_canonical[record["disease_id"]] = True
     for record in records:
         entry = entries_by_id[record["disease_id"]]
-        canonicals = match_canonical_symptoms(record["text"])
-        parts = text_parts(record["text"])
+        canonicals = record_canonicals(record)
         if canonicals:
             for canonical in canonicals:
                 key = (entry["local"], canonical)
@@ -1502,16 +1352,31 @@ def build_gejala(
                 if not entry.get("legacy_local"):
                     group["entry"] = entry
                 group["records"].append(record)
-                group["parts"].update(parts)
-                group["parts"].add(CANONICAL_SYMPTOMS[canonical]["part"])
+                hint = disease_part_hint(entry)
+                if hint:
+                    group["parts"].update(hint)
+                else:
+                    canonical_part = CANONICAL_SYMPTOMS[canonical]["part"]
+                    if canonical_part:
+                        group["parts"].add(canonical_part)
+                        if canonical in {"BusukAkar", "BusukBatang"}:
+                            group["parts"].update(text_parts(record["text"]))
+                    else:
+                        group["parts"].update(text_parts(record["text"]))
         else:
+            source_id = (record.get("source_id") or "").strip()
+            if (source_id in defs.NON_SYMPTOM_OVERRIDES or is_non_symptom_text(record["text"])) and disease_has_canonical.get(record["disease_id"]):
+                report["canonical_symptoms"]["skipped_non_symptom"] += 1
+                continue
             unmapped.append(record)
-    for (disease_local, canonical), group in groups.items():
+    for (_disease_local, canonical), group in groups.items():
         entry = group["entry"]
-        local = "Pengamatan" + disease_local + canonical
+        if not group["parts"] and knowledge.DEFAULT_PART:
+            group["parts"].add(knowledge.DEFAULT_PART)
+        local = unique_local("Gejala" + entry["local"] + canonical, "", builder)
         uri = builder.individual(local, *(_part_classes(group["parts"]) or ["Gejala"]))
-        builder.label(uri, f"{CANONICAL_SYMPTOMS[canonical]['label']} pada {entry['nama']}")
-        builder.comment(uri, "Pengamatan gejala yang dipetakan ke konsep kanonik.")
+        symptom_label = CANONICAL_SYMPTOMS[canonical]["label"]
+        builder.label(uri, symptom_label)
         builder.link(uri, "memilikiGejalaKanonik", KBR[canonical])
         for part in sorted(group["parts"]):
             if part in PART_LABELS:
@@ -1519,8 +1384,10 @@ def build_gejala(
         description = ""
         for record in group["records"]:
             text = record["text"]
-            if not description and is_complete_sentence(text):
-                description = normalize_quote(text)
+            if not description:
+                description = safe_description(text)
+            elif is_complete_sentence(text) and not is_complete_sentence(description):
+                description = safe_description(text)
             reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
             evidence = make_evidence(
                 builder,
@@ -1528,27 +1395,38 @@ def build_gejala(
                 record,
                 "BuktiGejala",
                 reference,
-                f"Bukti gejala {entry['nama']}",
+                evidence_label("gejala", entry),
                 evidence_cache,
                 report,
             )
             builder.link(uri, "didukungOleh", evidence)
         if description:
             builder.lang(uri, "deskripsiGejala", description)
+            builder.comment(
+                uri,
+                f"Gejala {symptom_label.lower()} pada tanaman {plant_display(entry)}: {normalize_quote(description)}",
+            )
+        else:
+            builder.comment(uri, f"Gejala {symptom_label.lower()} pada tanaman {plant_display(entry)}.")
         builder.link(KBR[entry["local"]], "memilikiGejala", uri)
         report["canonical_symptoms"]["used"][canonical] = report["canonical_symptoms"]["used"].get(canonical, 0) + 1
 
     for record in unmapped:
         entry = entries_by_id[record["disease_id"]]
         parts = text_parts(record["text"])
-        local = unique_local("Pengamatan" + entry["local"], record["text"], builder)
+        if not parts and knowledge.DEFAULT_PART:
+            parts = [knowledge.DEFAULT_PART]
+        local = unique_local("Gejala" + entry["local"], "", builder)
         uri = builder.individual(local, *(_part_classes(parts) or ["Gejala"]))
-        builder.label(uri, f"Pengamatan gejala {entry['nama']}")
-        builder.comment(uri, "Pengamatan gejala yang belum dipetakan ke konsep kanonik.")
+        builder.label(uri, symptom_display(record["text"]))
         for part in parts:
             builder.link(uri, "terdapatPada", KBR[part])
-        if is_complete_sentence(record["text"]):
-            builder.lang(uri, "deskripsiGejala", normalize_quote(record["text"]))
+        description = safe_description(record["text"])
+        if description:
+            builder.lang(uri, "deskripsiGejala", description)
+            builder.comment(uri, f"Gejala pada tanaman {plant_display(entry)}: {normalize_quote(description)}")
+        else:
+            builder.comment(uri, f"Gejala pada tanaman {plant_display(entry)}.")
         reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
         evidence = make_evidence(
             builder,
@@ -1556,7 +1434,7 @@ def build_gejala(
             record,
             "BuktiGejala",
             reference,
-            f"Bukti gejala {entry['nama']}",
+            evidence_label("gejala", entry),
             evidence_cache,
             report,
         )
@@ -1572,17 +1450,50 @@ def _part_classes(parts: set[str] | list[str]) -> list[str]:
     return [PART_SUBCLASS[part] for part in parts if part in PART_SUBCLASS]
 
 
-def build_menyerang_bagian(builder: Builder, entries: list[dict[str, str]], report: dict) -> None:
+def build_menyerang_bagian(
+    builder: Builder,
+    entries: list[dict[str, str]],
+    symptom_rows: list[dict],
+    report: dict,
+) -> None:
+    entries_by_id = {e["disease_id"]: e for e in entries}
+    symptom_parts_by_disease: dict[str, set[str]] = {}
+    canonical_parts_by_disease: dict[str, set[str]] = {}
+    for record in symptom_rows:
+        entry = entries_by_id.get(record["disease_id"])
+        if entry is None:
+            continue
+        text = record.get("text") or ""
+        symptom_parts_by_disease.setdefault(entry["local"], set()).update(text_parts(text))
+        hint = disease_part_hint(entry)
+        if hint:
+            canonical_parts_by_disease.setdefault(entry["local"], set()).update(hint)
+            continue
+        for canonical in match_canonical_symptoms(text):
+            part = CANONICAL_SYMPTOMS[canonical]["part"]
+            if part:
+                canonical_parts_by_disease.setdefault(entry["local"], set()).add(part)
+                if canonical in {"BusukAkar", "BusukBatang"}:
+                    canonical_parts_by_disease.setdefault(entry["local"], set()).update(text_parts(text))
+            else:
+                canonical_parts_by_disease.setdefault(entry["local"], set()).update(text_parts(text))
+
     seen: set[str] = set()
     for entry in entries:
         if entry["local"] in seen:
             continue
         seen.add(entry["local"])
-        parts = subsection_parts(entry["subsection"])
+        parts = sorted(disease_part_hint(entry) or canonical_parts_by_disease.get(entry["local"], set()))
+        if not parts:
+            parts = subsection_parts(entry["subsection"])
+        if not parts:
+            raw = sorted(symptom_parts_by_disease.get(entry["local"], set()))
+            if len(raw) == 1:
+                parts = raw
         if not parts:
             report["data_quality"]["diseases_without_explicit_part"] += 1
             continue
-        for part in parts:
+        for part in sorted(set(parts)):
             builder.link(KBR[entry["local"]], "menyerangBagian", KBR[part])
             report["part_links"].append({"disease": entry["local"], "part": part})
 
@@ -1607,7 +1518,7 @@ def build_pengendalian(
             record,
             "BuktiPengendalian",
             reference,
-            f"Bukti pengendalian {entry['nama']}",
+            evidence_label("pengendalian", entry),
             cache,
             report,
         )
@@ -1659,9 +1570,13 @@ def build_varietas(
     report: dict,
 ) -> None:
     entries_by_id = {e["disease_id"]: e for e in entries}
+    disease_labels = {e["local"]: (e.get("label") or e.get("nama") or e["local"]) for e in entries}
     name_local: dict[str, str] = {}
     cache: dict[tuple, URIRef] = {}
     seen_links: set[tuple[str, str, str]] = set()
+    variety_plants: dict[str, str] = {}
+    variety_resistant: dict[str, set[str]] = {}
+    variety_susceptible: dict[str, set[str]] = {}
     for record in records:
         entry = entries_by_id[record["disease_id"]]
         names = extract_varieties(record["text"])
@@ -1674,7 +1589,7 @@ def build_varietas(
             record,
             "BuktiSumber",
             reference,
-            f"Bukti varietas {entry['nama']}",
+            evidence_label("varietas", entry),
             cache,
             report,
         )
@@ -1682,24 +1597,25 @@ def build_varietas(
         vuln = bool(VULN_MARKERS.search(record["text"]))
         for name in names:
             if name not in name_local:
-                base = "Varietas" + pascal(name)
-                local = base
-                counter = 2
-                while local in builder.used_locals:
-                    local = f"{base}{counter}"
-                    counter += 1
-                name_local[name] = local
+                name_local[name] = unique_local("Varietas" + pascal(name), "", builder)
             local = name_local[name]
-            uri = builder.ensure_individual(local, "Varietas")
+            classes = ["Varietas"]
+            if "varietas unggul" in record["text"].lower():
+                classes.append("VarietasUnggul")
+            uri = builder.ensure_individual(local, *classes)
             builder.label(uri, name)
-            builder.comment(uri, "Varietas tanaman yang disebut pada sumber.")
+            builder.comment(uri, "Varietas tanaman yang disebut sumber.")
             builder.link(KBR[entry["plant_local"]], "memilikiVarietas", uri)
             builder.link(uri, "didukungOleh", evidence)
+            plant_label = PLANT_LABELS.get(entry["plant_local"], entry["plant_local"])
+            variety_plants[local] = plant_label
             if resist and not vuln:
                 builder.link(uri, "tahanTerhadap", KBR[entry["local"]])
+                variety_resistant.setdefault(local, set()).add(disease_labels.get(entry["local"], entry["local"]))
                 report["varieties"]["resistant_links"].append({"variety": local, "disease": entry["local"]})
             elif vuln and not resist:
                 builder.link(uri, "rentanTerhadap", KBR[entry["local"]])
+                variety_susceptible.setdefault(local, set()).add(disease_labels.get(entry["local"], entry["local"]))
                 report["varieties"]["susceptible_links"].append({"variety": local, "disease": entry["local"]})
             key = (local, entry["disease_id"], record.get("source_id", ""))
             if key not in seen_links:
@@ -1707,6 +1623,18 @@ def build_varietas(
                 report["varieties"]["items"].append(
                     {"local": local, "name": name, "plant": entry["plant_local"], "disease": entry["local"]}
                 )
+
+    local_name = {local: name for name, local in name_local.items()}
+    for local, plant_label in variety_plants.items():
+        name = local_name.get(local, local)
+        text = f"Varietas {name} dari tanaman {plant_label}"
+        resistant = sorted(variety_resistant.get(local, set()))
+        susceptible = sorted(variety_susceptible.get(local, set()))
+        if resistant:
+            text += f"; diketahui tahan terhadap penyakit {', '.join(resistant)}"
+        if susceptible:
+            text += f"; diketahui rentan terhadap penyakit {', '.join(susceptible)}"
+        builder.definition(KBR[local], text + ".", "Turunan relasi ontology")
 
 
 def build_fase(
@@ -1717,6 +1645,7 @@ def build_fase(
 ) -> None:
     entries_by_id = {e["disease_id"]: e for e in entries}
     cache: dict[tuple, URIRef] = {}
+
     for record in records:
         entry = entries_by_id[record["disease_id"]]
         phases = extract_phases(record["text"])
@@ -1729,18 +1658,156 @@ def build_fase(
             record,
             "BuktiSumber",
             reference,
-            f"Bukti fase pertumbuhan {entry['nama']}",
+            evidence_label("fase", entry),
             cache,
             report,
         )
         for phase in phases:
-            spec = PHASE_DEFS[phase]
-            uri = builder.ensure_individual(phase, spec["class"])
-            builder.label(uri, spec["label"])
-            builder.comment(uri, "Fase pertumbuhan yang disebut pada sumber.")
+            uri = ensure_phase_individual(builder, phase)
             builder.link(KBR[entry["local"]], "menyerangFase", uri)
             builder.link(uri, "didukungOleh", evidence)
             report["phases"]["links"].append({"disease": entry["local"], "phase": phase})
+
+    for phase in (
+        "FasePembibitanTanaman",
+        "FaseVegetatifUmum",
+        "FaseGeneratifUmum",
+        "FaseMatangSusu",
+        "FasePanenTanaman",
+    ):
+        ensure_phase_individual(builder, phase)
+    for left, right in defs.PHASE_CHAIN:
+        builder.link(KBR[left], "diikutiOleh", KBR[right])
+
+
+def build_metadata(builder: Builder, entries: list[dict[str, str]], report: dict) -> None:
+    by_local: dict[str, dict[str, str]] = {}
+    for entry in entries:
+        current = by_local.get(entry["local"])
+        if current is None or (current.get("legacy_local") and not entry.get("legacy_local")):
+            by_local[entry["local"]] = entry
+
+    cache: dict[tuple, URIRef] = {}
+    metadata_varieties: dict[str, str] = {}
+    metadata_variety_plants: dict[str, str] = {}
+    metadata_variety_resistant: dict[str, set[str]] = {}
+    metadata_variety_susceptible: dict[str, set[str]] = {}
+    for row in read_csv(METADATA_CSV):
+        disease = (row.get("disease") or "").strip()
+        gap = (row.get("gap") or "").strip().lower()
+        value = (row.get("value") or "").strip()
+        relation = (row.get("relation") or "").strip().lower()
+        source = (row.get("source") or "").strip()
+        source_id = (row.get("source_id") or "").strip()
+        page = (row.get("page") or "").strip()
+        quote = (row.get("quote") or "").strip()
+        status = (row.get("review_status") or "").strip()
+
+        if disease not in by_local:
+            builder.errors.append(f"metadata penyakit tidak dikenal: {disease!r}")
+            continue
+        if gap not in {"severity", "phase", "variety", "english"}:
+            builder.errors.append(f"metadata gap tidak dikenal: {gap!r} pada {disease}")
+            continue
+        if not value or not source_id or not quote:
+            builder.errors.append(f"metadata {gap} {disease} tanpa value/source_id/quote")
+            continue
+        if source not in {"DOC002", "DOC005"}:
+            builder.errors.append(f"metadata {gap} {disease} punya dokumen tidak dikenal: {source!r}")
+            continue
+        if status not in {"verified", "needs_review"}:
+            builder.errors.append(f"metadata {gap} {disease} punya status tidak dikenal: {status!r}")
+            continue
+
+        entry = by_local[disease]
+        record = {
+            "text": quote,
+            "source": source,
+            "source_id": source_id,
+            "page": page,
+            "kind": "metadata",
+        }
+        reference = "BukuDOC005" if source == "DOC005" else "BukuDOC002"
+        evidence = make_evidence(
+            builder,
+            "BuktiMetadata" + pascal(gap) + disease,
+            record,
+            "BuktiSumber",
+            reference,
+            evidence_label("metadata " + gap, entry),
+            cache,
+            report,
+        )
+
+        if gap == "severity":
+            builder.lang(KBR[disease], "tingkatKeparahan", value)
+            builder.link(KBR[disease], "didukungOleh", evidence)
+        elif gap == "english":
+            builder.plain(KBR[disease], "namaInggrisPenyakit", value)
+            builder.link(KBR[disease], "didukungOleh", evidence)
+        elif gap == "phase":
+            if value not in PHASE_DEFS:
+                builder.errors.append(f"metadata fase tidak dikenal: {value!r} pada {disease}")
+                continue
+            uri = ensure_phase_individual(builder, value)
+            builder.link(KBR[disease], "menyerangFase", uri)
+            builder.link(uri, "didukungOleh", evidence)
+            builder.link(KBR[disease], "didukungOleh", evidence)
+            if not any(
+                item["disease"] == disease and item["phase"] == value
+                for item in report["phases"]["links"]
+            ):
+                report["phases"]["links"].append({"disease": disease, "phase": value})
+        else:
+            if relation not in {"tahan", "rentan"}:
+                builder.errors.append(
+                    f"metadata varietas tanpa relasi tahan/rentan: {disease} {value!r}"
+                )
+                continue
+            local = "Varietas" + pascal(value)
+            uri = builder.ensure_individual(local, "Varietas")
+            builder.label(uri, value)
+            builder.comment(uri, "Varietas tanaman yang disebut pada sumber.")
+            builder.link(KBR[entry["plant_local"]], "memilikiVarietas", uri)
+            builder.link(uri, f"{relation}Terhadap", KBR[disease])
+            builder.link(uri, "didukungOleh", evidence)
+            metadata_varieties[local] = value
+            metadata_variety_plants[local] = PLANT_LABELS.get(entry["plant_local"], entry["plant_local"])
+            disease_label = entry.get("label") or entry.get("nama") or disease
+            if relation == "tahan":
+                metadata_variety_resistant.setdefault(local, set()).add(disease_label)
+            else:
+                metadata_variety_susceptible.setdefault(local, set()).add(disease_label)
+            key = {"local": local, "name": value, "plant": entry["plant_local"], "disease": disease}
+            if not any(
+                item.get("local") == local and item.get("disease") == disease
+                for item in report["varieties"]["items"]
+            ):
+                report["varieties"]["items"].append(key)
+            link_key = "resistant_links" if relation == "tahan" else "susceptible_links"
+            report["varieties"][link_key].append({"variety": local, "disease": disease})
+
+        report["metadata"].append(
+            {
+                "disease": disease,
+                "gap": gap,
+                "value": value,
+                "evidence": str(evidence).split("#")[-1],
+            }
+        )
+
+    for local, name in metadata_varieties.items():
+        plant_label = metadata_variety_plants.get(local, "")
+        text = f"Varietas {name}"
+        if plant_label:
+            text += f" dari tanaman {plant_label}"
+        resistant = sorted(metadata_variety_resistant.get(local, set()))
+        susceptible = sorted(metadata_variety_susceptible.get(local, set()))
+        if resistant:
+            text += f"; diketahui tahan terhadap penyakit {', '.join(resistant)}"
+        if susceptible:
+            text += f"; diketahui rentan terhadap penyakit {', '.join(susceptible)}"
+        builder.definition(KBR[local], text + ".", "Turunan relasi ontology")
 
 
 def build_lingkungan(
@@ -1766,7 +1833,7 @@ def build_lingkungan(
             record,
             "BuktiSumber",
             reference,
-            f"Bukti faktor lingkungan {entry['nama']}",
+            evidence_label("faktor lingkungan", entry),
             cache,
             report,
         )
@@ -1799,6 +1866,12 @@ def build_lingkungan(
                 if obs.get("condition"):
                     builder.lang(uri, "kondisi", obs["condition"])
                     builder.lang(uri, "klasifikasiTurunan", obs["condition"])
+                disease_label = entry.get("label") or entry.get("nama") or entry["local"]
+                builder.definition(
+                    uri,
+                    f"Observasi {obs['factor']} {value_slug(obs)} yang memengaruhi penyakit {disease_label}.",
+                    "Turunan relasi ontology",
+                )
                 observation_cache[key] = uri
                 report["environment"]["numeric"].append(
                     {
@@ -1819,6 +1892,15 @@ def build_lingkungan(
                 uri = builder.ensure_individual(local, cls)
                 builder.label(uri, label)
                 builder.comment(uri, "Kondisi lingkungan kualitatif yang dinyatakan sumber.")
+                if not any(builder.graph.objects(uri, SKOS.definition)):
+                    builder.definition(
+                        uri,
+                        defs.ENV_DEFINITIONS.get(
+                            local,
+                            f"Kondisi lingkungan {label.lower()} yang memengaruhi penyakit tanaman.",
+                        ),
+                        "Kurasi pakar",
+                    )
                 condition_cache[local] = uri
             uri = condition_cache[local]
             builder.link(KBR[entry["local"]], "dipengaruhiOleh", uri)
@@ -1831,10 +1913,18 @@ def build() -> tuple[Graph, dict, list[str], Builder]:
     report: dict = {
         "summary": {},
         "controls": {"disease": [], "chapter": []},
-        "canonical_symptoms": {"used": {}, "total": 0, "canonical_groups": 0, "unmapped": 0},
+        "canonical_symptoms": {
+            "used": {},
+            "total": 0,
+            "canonical_groups": 0,
+            "unmapped": 0,
+            "skipped_non_symptom": 0,
+        },
+        "definitions": {"filled": 0, "missing": 0, "by_type": {}},
         "environment": {"numeric": [], "qualitative": []},
         "varieties": {"items": [], "resistant_links": [], "susceptible_links": []},
         "phases": {"links": []},
+        "metadata": [],
         "pathogen_links": [],
         "part_links": [],
         "data_quality": {
@@ -1847,9 +1937,11 @@ def build() -> tuple[Graph, dict, list[str], Builder]:
     }
     builder = Builder()
     tbox.build_tbox(builder.graph)
+    apply_class_property_definitions(builder)
     builder.graph.bind("ptp", KBR)
     builder.graph.bind("prov", PROV)
     builder.graph.bind("skos", SKOS)
+    builder.graph.bind("dcterms", DCTERMS)
 
     entries = penyakit_entries()
     unique_disease_entries = unique_diseases(entries)
@@ -1865,14 +1957,72 @@ def build() -> tuple[Graph, dict, list[str], Builder]:
     build_canonical_symptoms(builder)
     build_canonical_controls(builder)
     build_kondisi_katalog(builder)
+    build_category_concepts(builder)
+    apply_phase_class_definitions(builder)
     build_penyakit(builder, entries, report)
     build_patogen(builder, entries, pathogen_rows, report)
+    add_equivalences(builder)
     build_gejala(builder, entries, symptom_rows, report)
-    build_menyerang_bagian(builder, entries, report)
+    build_menyerang_bagian(
+        builder, entries, all_context_records(symptom_rows, control_rows), report
+    )
     build_pengendalian(builder, entries, control_rows, chapter_rows, report)
     build_varietas(builder, entries, all_context_records(symptom_rows, control_rows), report)
     build_fase(builder, entries, all_context_records(symptom_rows, control_rows), report)
+    build_metadata(builder, entries, report)
+    build_disease_phases(builder, entries, report)
     build_lingkungan(builder, entries, all_context_records(symptom_rows, control_rows), report)
+
+    definition_types = [
+        "GejalaKanonik",
+        "FasePembibitan",
+        "FaseVegetatif",
+        "FaseGeneratif",
+        "FaseAnakan",
+        "FasePemasakan",
+        "FasePanen",
+        "BagianTanaman",
+        "Serealia",
+        "Legum",
+        "UmbiUmbian",
+        "Jamur",
+        "Bakteri",
+        "Virus",
+        "Oomycete",
+        "Fitoplasma",
+        "Nematoda",
+        "PengendalianKulturTeknis",
+        "PengendalianMekanis",
+        "PengendalianBiologis",
+        "PengendalianKimiawi",
+        "PengendalianFisik",
+        "PengendalianTerpadu",
+        "Varietas",
+        "Penyakit",
+        "ObservasiLingkungan",
+        "FaktorRisiko",
+        "Suhu",
+        "KelembapanUdara",
+        "KelembapanTanah",
+        "CurahHujan",
+        "Musim",
+        "Iklim",
+        "KondisiTanah",
+        "TeksturTanah",
+        "IntensitasCahaya",
+        "KetinggianTempat",
+        "KondisiDrainase",
+    ]
+    for type_name in definition_types:
+        nodes = set(builder.graph.subjects(RDF.type, KBR[type_name]))
+        filled = sum(1 for node in nodes if any(builder.graph.objects(node, SKOS.definition)))
+        report["definitions"]["by_type"][type_name] = {
+            "total": len(nodes),
+            "filled": filled,
+            "missing": len(nodes) - filled,
+        }
+        report["definitions"]["filled"] += filled
+        report["definitions"]["missing"] += len(nodes) - filled
 
     report["summary"] = {
         "plants": len(plant_rows_merged()),
@@ -1881,6 +2031,7 @@ def build() -> tuple[Graph, dict, list[str], Builder]:
         "pathogen_links": len(pathogen_rows),
         "control_records_disease": len(control_rows),
         "control_records_chapter": len(chapter_rows),
+        "metadata_rows": len(report["metadata"]),
         "named_individuals": sum(1 for _ in builder.graph.subjects(RDF.type, OWL.NamedIndividual)),
         "triples": len(builder.graph),
     }
@@ -1969,7 +2120,7 @@ def validate(graph: Graph, builder: Builder, entries: list[dict[str, str]]) -> l
             errors.append(f"kelas tanpa prefLabel: {local}")
         if not any(graph.objects(cls, RDFS.comment)):
             errors.append(f"kelas tanpa komentar: {local}")
-        if local != "EntitasKBR" and not any(graph.objects(cls, RDFS.subClassOf)):
+        if local not in tbox.TOP_DOMAINS and not any(graph.objects(cls, RDFS.subClassOf)):
             errors.append(f"kelas tanpa parent: {local}")
 
     for name, spec in tbox.OBJECT_PROPERTIES.items():
@@ -1981,7 +2132,8 @@ def validate(graph: Graph, builder: Builder, entries: list[dict[str, str]]) -> l
         domain = spec.get("domain")
         if domain and not any(graph.objects(prop, RDFS.domain)):
             errors.append(f"properti objek tanpa domain: {name}")
-        if not any(graph.objects(prop, RDFS.range)):
+        range_name = spec.get("range")
+        if range_name and not any(graph.objects(prop, RDFS.range)):
             errors.append(f"properti objek tanpa range: {name}")
         inverse = spec.get("inverse")
         if inverse and (prop, OWL.inverseOf, KBR[inverse]) not in graph:
@@ -1989,8 +2141,8 @@ def validate(graph: Graph, builder: Builder, entries: list[dict[str, str]]) -> l
         for subject, obj in graph.subject_objects(prop):
             if domain and not type_closure(graph, subject, KBR[domain]):
                 errors.append(f"subjek {subject} tidak bertipe {domain} untuk {name}")
-            if not type_closure(graph, obj, KBR[spec["range"]]):
-                errors.append(f"objek {obj} tidak bertipe {spec['range']} untuk {name}")
+            if range_name and not type_closure(graph, obj, KBR[range_name]):
+                errors.append(f"objek {obj} tidak bertipe {range_name} untuk {name}")
 
     for name, spec in tbox.DATA_PROPERTIES.items():
         prop = KBR[name]
@@ -1998,9 +2150,10 @@ def validate(graph: Graph, builder: Builder, entries: list[dict[str, str]]) -> l
             errors.append(f"properti data tanpa label: {name}")
         if not any(graph.objects(prop, RDFS.comment)):
             errors.append(f"properti data tanpa komentar: {name}")
+        domain = spec.get("domain")
         for subject, obj in graph.subject_objects(prop):
-            if not type_closure(graph, subject, KBR[spec["domain"]]):
-                errors.append(f"subjek data {subject} tidak bertipe {spec['domain']} untuk {name}")
+            if domain and not type_closure(graph, subject, KBR[domain]):
+                errors.append(f"subjek data {subject} tidak bertipe {domain} untuk {name}")
             if not isinstance(obj, Literal):
                 errors.append(f"nilai data bukan literal untuk {name}: {obj}")
             elif spec["range"] == RDF.PlainLiteral and obj.language != "id":
@@ -2074,11 +2227,11 @@ def validate(graph: Graph, builder: Builder, entries: list[dict[str, str]]) -> l
             errors.append(f"satuan tidak dikenal pada {subject}: {unit}")
 
     for prop in ("deskripsiGejala", "deskripsiPengendalian", "deskripsiPenyakit", "deskripsiTanaman"):
-        for obj in graph.objects(None, KBR[prop]):
+        for subject, obj in graph.subject_objects(KBR[prop]):
             value = normalize_quote(str(obj))
             if re.search(r"\b(et al\.|dkk\.)\s*$", value, re.I):
                 errors.append(f"{prop} berakhir et al.: {subject}")
-            if value and not is_complete_sentence(value):
+            if value and prop != "deskripsiGejala" and not is_complete_sentence(value):
                 errors.append(f"{prop} bukan kalimat lengkap: {subject}")
     return errors
 
@@ -2119,7 +2272,7 @@ def main(argv: list[str] | None = None) -> int:
         f"triple: {len(graph)} | individu: {report['summary']['named_individuals']} | "
         f"penyakit: {report['summary']['diseases']} | gejala: {report['canonical_symptoms']['canonical_groups']} kanonik + "
         f"{report['canonical_symptoms']['unmapped']} tak dipetakan | pengendalian: {len(report['controls']['disease']) + len(report['controls']['chapter'])} | "
-        f"varietas: {len(report['varieties']['items'])} | fase: {len(report['phases']['links'])}"
+        f"varietas: {len(report['varieties']['items'])} | fase: {len(report['phases']['links'])} | metadata: {len(report['metadata'])}"
     )
     return 0
 

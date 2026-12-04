@@ -47,6 +47,7 @@ env/
 
 # Database runtime TDB2 - JANGAN MASUK GIT
 /06_backend/fuseki-data/
+/06_backend/fuseki-data-kasus/
 
 # Log runtime Fuseki
 /06_backend/fuseki-config/logs/
@@ -57,6 +58,7 @@ env/
 
 # Backup runtime Fuseki
 /06_backend/backups/
+/06_backend/fuseki-data-backup-*/
 
 # File sementara Fuseki
 *.lock
@@ -100,3 +102,16 @@ target/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Screenshot/browser artifacts dari sesi pengembangan
+.openchamber/
+
+# Export mentah Protégé (sumber materialisasi; artefak final = ontology_md.*)
+/04_ontology/kbr-kelompok5.ttl
+
+# ==========================================
+# BUILD / GENERATED ONTOLOGY ARTIFACTS
+# ==========================================
+06_backend/target/
+04_ontology/inferred_ontology
+04_ontology/ontology_md_inferred

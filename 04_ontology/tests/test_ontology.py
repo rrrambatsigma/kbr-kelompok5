@@ -2,7 +2,7 @@
 
 Sebagian test bersifat read-only terhadap artefak ``ontology.ttl``; satu test
 gerbang membangun ulang ontologi lewat ``build_ontology.build()``; satu test
-menjalankan reasoner HermiT lewat owlready2 bila Java tersedia.
+menjalankan reasoner Pellet lewat owlready2 bila Java tersedia.
 Jalankan dari ``04_ontology``::
 
     python -m unittest discover -s tests -p "test_*.py"
@@ -26,8 +26,9 @@ ONTO_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ONTO_DIR))
 
 import build_ontology as bo  # noqa: E402
+import definitions as defs  # noqa: E402
 import tbox  # noqa: E402
-from tbox import KBR, PROV  # noqa: E402
+from tbox import DCTERMS, KBR, PROV, SKOS  # noqa: E402
 
 ARTIFACT = ONTO_DIR / "ontology.ttl"
 OWL_ARTIFACT = ONTO_DIR / "ontology.owl"
@@ -41,7 +42,6 @@ TAXON_CATEGORY = {
     "jamur": "PenyakitJamur",
     "bakteri": "PenyakitBakteri",
     "virus": "PenyakitVirus",
-    "nematoda": "PenyakitNematoda",
     "oomycete": "PenyakitOomycete",
     "fitoplasma": "PenyakitFitoplasma",
 }
@@ -194,9 +194,25 @@ class OntologyArtifactTest(unittest.TestCase):
                 self.assertNotEqual(str(obj), "", f"literal kosong pada {obj}")
 
     def test_literals_are_indonesian_or_typed(self) -> None:
-        for obj in self.graph.objects():
+        for _subj, predicate, obj in self.graph:
             if isinstance(obj, Literal) and obj.language:
-                self.assertEqual(obj.language, "id", f"literal @{obj.language}: {obj}")
+                if predicate in (SKOS.prefLabel, SKOS.altLabel, SKOS.definition):
+                    self.assertIn(obj.language, {"id", "en"}, f"literal @{obj.language}: {obj}")
+                else:
+                    self.assertEqual(obj.language, "id", f"literal @{obj.language}: {obj}")
+
+    def test_labels_do_not_expose_internal_pengamatan_wording(self) -> None:
+        for predicate in (RDFS.label, KBR["prefLabel"]):
+            for node, value in self.graph.subject_objects(predicate):
+                with self.subTest(node=local(node), predicate=local(predicate)):
+                    self.assertNotIn("pengamatan", str(value).lower())
+
+    def test_all_scope_plants_have_scientific_names(self) -> None:
+        for plant in self.plants:
+            with self.subTest(plant=local(plant)):
+                values = list(self.graph.objects(plant, KBR["namaIlmiah"]))
+                self.assertEqual(len(values), 1)
+                self.assertTrue(str(values[0]).strip())
 
     def test_tahun_terbit_is_integer(self) -> None:
         values = list(self.graph.objects(None, KBR["tahunTerbit"]))
@@ -220,7 +236,7 @@ class OntologyArtifactTest(unittest.TestCase):
         self.assertEqual(without, set(self.report["data_quality"]["diseases_without_pathogen"]))
 
     def test_disease_categories_are_inferred_not_asserted(self) -> None:
-        for cls_name in {cls for cls, _ in tbox.EQUIVALENT_CLASSES} | {"PenyakitPenyebabTidakDiketahui"}:
+        for cls_name in {cls for cls, _ in tbox.EQUIVALENT_CLASSES}:
             with self.subTest(cls=cls_name):
                 self.assertEqual(set(self.graph.subjects(RDF.type, KBR[cls_name])), set())
 
@@ -264,13 +280,50 @@ class OntologyArtifactTest(unittest.TestCase):
                 types = {local(cls) for cls in self.graph.objects(observation, RDF.type) if isinstance(cls, URIRef)}
                 self.assertTrue(any(is_descendant(cls, "Gejala") for cls in types))
                 self.assertEqual(len(list(self.graph.objects(observation, KBR["memilikiGejalaKanonik"]))), 1)
-                self.assertTrue(list(self.graph.objects(observation, KBR["terdapatPada"])))
+                canonical = local(self.graph.value(observation, KBR["memilikiGejalaKanonik"]))
+                if bo.CANONICAL_SYMPTOMS[canonical]["part"]:
+                    self.assertTrue(list(self.graph.objects(observation, KBR["terdapatPada"])))
+
+    def test_mapping_expansions(self) -> None:
+        self.assertEqual(
+            bo.match_canonical_symptoms("Bintil berbentuk bulat atau oval dan dapat saling bergabung."),
+            ["BercakTanaman"],
+        )
+        self.assertEqual(
+            bo.match_canonical_symptoms(
+                "Kadang-kadang gejala oleh PStV berupa garis putus-putus berwarna hijau gelap."
+            ),
+            ["BelangTanaman"],
+        )
+        self.assertIn(
+            "PertumbuhanAbnormal",
+            bo.match_canonical_symptoms(
+                "Tepi bergelombang atau penggulungan yang terlihat jelas pada helaian daun."
+            ),
+        )
+        self.assertIn(
+            "KematianTanaman",
+            bo.match_canonical_symptoms("Benih tidak akan berkecambah atau mati."),
+        )
+        self.assertIn(
+            "PengendalianVektor",
+            bo.match_control_actions(
+                "Selain mengendalikan patogennya, vektornya pun harus dikendalikan.",
+                "",
+                "DOC002",
+            ),
+        )
 
     def test_unmapped_symptoms_match_report(self) -> None:
         symptom_observations = set(self.graph.objects(None, KBR["memilikiGejala"]))
         mapped = set(self.graph.subjects(KBR["memilikiGejalaKanonik"], None))
         self.assertEqual(len(symptom_observations - mapped), self.report["data_quality"]["unmapped_symptoms"])
         self.assertEqual(len(symptom_observations), self.report["canonical_symptoms"]["total"])
+
+    def test_no_unmapped_symptoms(self) -> None:
+        symptom_observations = set(self.graph.objects(None, KBR["memilikiGejala"]))
+        mapped = set(self.graph.subjects(KBR["memilikiGejalaKanonik"], None))
+        self.assertEqual(symptom_observations - mapped, set())
 
     def test_control_actions_and_categories(self) -> None:
         for action, spec in bo.CONTROL_ACTIONS.items():
@@ -305,6 +358,26 @@ class OntologyArtifactTest(unittest.TestCase):
                 self.assertIn((KBR[row["condition"]], RDF.type, OWL.NamedIndividual), self.graph)
                 self.assertTrue(list(self.graph.objects(KBR[row["condition"]], KBR["memengaruhiPenyakit"])))
 
+    def test_environment_control_context_excluded(self) -> None:
+        for node in (
+            "ObservasiPenyakitHawarDaunBakteriPadiSuhuSamaDengan55Celsius",
+            "ObservasiLayuFusariumUbiJalarSuhu13Sampai16Celsius",
+            "ObservasiLayuFusariumUbiJalarKelembapanSamaDengan85Persen",
+            "ObservasiLayuFusariumUbiJalarSuhu29Sampai32Celsius",
+        ):
+            with self.subTest(node=node):
+                self.assertNotIn(
+                    (KBR[node], RDF.type, KBR["ObservasiLingkungan"]), self.graph
+                )
+        self.assertNotIn(
+            (
+                KBR["PenyakitLayuFusariumKedelai"],
+                KBR["dipengaruhiOleh"],
+                KBR["KondisiCurahHujanTinggi"],
+            ),
+            self.graph,
+        )
+
     def test_varieties_and_phases(self) -> None:
         for row in self.report["varieties"]["items"]:
             with self.subTest(variety=row["local"]):
@@ -314,6 +387,360 @@ class OntologyArtifactTest(unittest.TestCase):
             with self.subTest(phase=row["phase"]):
                 self.assertIn((KBR[row["phase"]], RDF.type, OWL.NamedIndividual), self.graph)
                 self.assertIn((KBR[row["disease"]], KBR["menyerangFase"], KBR[row["phase"]]), self.graph)
+
+    def test_curated_metadata_applied(self) -> None:
+        for row in self.report["metadata"]:
+            disease = KBR[row["disease"]]
+            gap = row["gap"]
+            value = row["value"]
+            with self.subTest(gap=gap, disease=row["disease"], value=value):
+                if gap == "severity":
+                    self.assertIn(value, {str(item) for item in self.graph.objects(disease, KBR["tingkatKeparahan"])})
+                    self.assertTrue(list(self.graph.objects(disease, KBR["didukungOleh"])))
+                elif gap == "english":
+                    self.assertIn(value, {str(item) for item in self.graph.objects(disease, KBR["namaInggrisPenyakit"])})
+                    self.assertTrue(list(self.graph.objects(disease, KBR["didukungOleh"])))
+                elif gap == "phase":
+                    self.assertIn((disease, KBR["menyerangFase"], KBR[value]), self.graph)
+                    self.assertTrue(list(self.graph.objects(KBR[value], KBR["didukungOleh"])))
+                elif gap == "variety":
+                    local = "Varietas" + bo.pascal(value)
+                    self.assertTrue(
+                        (KBR[local], KBR["tahanTerhadap"], disease) in self.graph
+                        or (KBR[local], KBR["rentanTerhadap"], disease) in self.graph
+                    )
+                    self.assertTrue(list(self.graph.objects(KBR[local], KBR["didukungOleh"])))
+
+
+    def test_all_target_concepts_have_definitions(self) -> None:
+        target_types = [
+            "GejalaKanonik",
+            "FasePembibitan",
+            "FaseVegetatif",
+            "FaseGeneratif",
+            "FaseAnakan",
+            "FasePemasakan",
+            "FasePanen",
+            "BagianTanaman",
+            "Serealia",
+            "Legum",
+            "UmbiUmbian",
+            "Jamur",
+            "Bakteri",
+            "Virus",
+            "Oomycete",
+            "Fitoplasma",
+            "Nematoda",
+            "PengendalianKulturTeknis",
+            "PengendalianMekanis",
+            "PengendalianBiologis",
+            "PengendalianKimiawi",
+            "PengendalianFisik",
+            "PengendalianTerpadu",
+            "Varietas",
+            "Penyakit",
+            "ObservasiLingkungan",
+            "FaktorRisiko",
+            "Suhu",
+            "KelembapanUdara",
+            "KelembapanTanah",
+            "CurahHujan",
+            "Musim",
+            "Iklim",
+            "KondisiTanah",
+            "TeksturTanah",
+            "IntensitasCahaya",
+            "KetinggianTempat",
+            "KondisiDrainase",
+        ]
+        for type_name in target_types:
+            for node in self.graph.subjects(RDF.type, KBR[type_name]):
+                if not isinstance(node, URIRef) or not str(node).startswith(tbox.PTP):
+                    continue
+                with self.subTest(type=type_name, node=local(node)):
+                    self.assertTrue(
+                        list(self.graph.objects(node, SKOS.definition)),
+                        f"{type_name} {local(node)} tanpa skos:definition",
+                    )
+
+    def test_gejala_are_skos_concepts(self) -> None:
+        for node in self.graph.subjects(RDF.type, KBR["GejalaKanonik"]):
+            with self.subTest(node=local(node)):
+                self.assertIn((node, RDF.type, SKOS.Concept), self.graph)
+
+    def test_symptom_categories_use_skos_broader(self) -> None:
+        for node in self.graph.subjects(RDF.type, KBR["GejalaKanonik"]):
+            with self.subTest(node=local(node)):
+                categories = list(self.graph.objects(node, SKOS.broader))
+                self.assertTrue(categories)
+                for category in categories:
+                    self.assertIn(local(category), defs.CATEGORY_CONCEPTS)
+                    self.assertIn((category, RDF.type, SKOS.Concept), self.graph)
+
+    def test_phase_chain_is_complete(self) -> None:
+        for left, right in defs.PHASE_CHAIN:
+            with self.subTest(left=left, right=right):
+                self.assertIn((KBR[left], KBR["diikutiOleh"], KBR[right]), self.graph)
+                self.assertIn((KBR[right], KBR["didahuluiOleh"], KBR[left]), self.graph)
+
+    def test_phase_order_values(self) -> None:
+        phase_types = (
+            "FasePembibitan",
+            "FaseVegetatif",
+            "FaseGeneratif",
+            "FaseAnakan",
+            "FasePemasakan",
+            "FasePanen",
+        )
+        for type_name in phase_types:
+            for node in self.graph.subjects(RDF.type, KBR[type_name]):
+                with self.subTest(type=type_name, node=local(node)):
+                    values = list(self.graph.objects(node, KBR["urutanFase"]))
+                    self.assertEqual(len(values), 1)
+                    self.assertEqual(values[0].datatype, XSD.integer)
+                    self.assertGreaterEqual(int(values[0]), 1)
+                    self.assertLessEqual(int(values[0]), 6)
+
+    def test_partonomy_is_transitive(self) -> None:
+        self.assertIn((KBR["bagianDari"], RDF.type, OWL.TransitiveProperty), self.graph)
+        self.assertNotIn(
+            (KBR["Daun"], KBR["bagianDari"], KBR["Batang"]),
+            self.graph,
+            "Daun bagianDari Batang redundan karena bagianDari transitive",
+        )
+        for child, parent in defs.PART_PARENTS:
+            with self.subTest(child=child, parent=parent):
+                self.assertIn((KBR[child], KBR["bagianDari"], KBR[parent]), self.graph)
+
+    def test_no_truncated_or_template_labels(self) -> None:
+        symptom_nodes = set(self.graph.objects(None, KBR["memilikiGejala"]))
+        symptom_nodes |= set(self.graph.subjects(RDF.type, KBR["GejalaKanonik"]))
+        for predicate in (RDFS.label, SKOS.prefLabel):
+            for node in symptom_nodes:
+                for value in self.graph.objects(node, predicate):
+                    text = str(value)
+                    with self.subTest(node=local(node), predicate=local(predicate)):
+                        self.assertFalse(text.endswith("..."), text)
+                        self.assertNotIn(" pada Penyakit ", text)
+
+    def test_non_symptom_rows_not_gejala(self) -> None:
+        texts = {str(value) for value in self.graph.objects(None, KBR["deskripsiGejala"])}
+        for needle in (
+            "Kecepatan angin",
+            "Kejadian penyakit yang disebabkan penyakit bulai",
+        ):
+            with self.subTest(needle=needle):
+                self.assertFalse(any(needle in text for text in texts))
+
+    def test_doc006_reference(self) -> None:
+        book = KBR["BukuDOC006"]
+        self.assertIn((book, RDF.type, KBR["Buku"]), self.graph)
+        self.assertTrue(list(self.graph.objects(book, KBR["judulReferensi"])))
+        self.assertEqual(
+            int(self.graph.value(book, KBR["tahunTerbit"])),
+            1994,
+        )
+
+    def test_controls_have_definitions(self) -> None:
+        for type_name in (name for name in tbox.CLASSES if name.startswith("Pengendalian")):
+            for node in self.graph.subjects(RDF.type, KBR[type_name]):
+                if not isinstance(node, URIRef) or not str(node).startswith(tbox.PTP):
+                    continue
+                with self.subTest(type=type_name, node=local(node)):
+                    self.assertTrue(list(self.graph.objects(node, SKOS.definition)))
+
+    def test_varieties_have_definitions(self) -> None:
+        for node in self.graph.subjects(RDF.type, KBR["Varietas"]):
+            with self.subTest(node=local(node)):
+                self.assertTrue(list(self.graph.objects(node, SKOS.definition)))
+
+    def test_pathogens_have_definitions(self) -> None:
+        for type_name in ("Jamur", "Bakteri", "Virus", "Oomycete", "Fitoplasma", "Nematoda"):
+            for node in self.graph.subjects(RDF.type, KBR[type_name]):
+                with self.subTest(type=type_name, node=local(node)):
+                    self.assertTrue(list(self.graph.objects(node, SKOS.definition)))
+
+    def test_environment_conditions_have_definitions(self) -> None:
+        for type_name in (
+            "ObservasiLingkungan",
+            "FaktorRisiko",
+            "Suhu",
+            "KelembapanUdara",
+            "KelembapanTanah",
+            "CurahHujan",
+            "Musim",
+            "Iklim",
+            "KondisiTanah",
+            "TeksturTanah",
+            "IntensitasCahaya",
+            "KetinggianTempat",
+            "KondisiDrainase",
+        ):
+            for node in self.graph.subjects(RDF.type, KBR[type_name]):
+                if not isinstance(node, URIRef) or not str(node).startswith(tbox.PTP):
+                    continue
+                with self.subTest(type=type_name, node=local(node)):
+                    self.assertTrue(list(self.graph.objects(node, SKOS.definition)))
+
+    def test_class_and_property_definitions(self) -> None:
+        for name in tbox.CLASSES:
+            with self.subTest(class_name=name):
+                self.assertTrue(list(self.graph.objects(KBR[name], SKOS.definition)))
+        for name in tbox.OBJECT_PROPERTIES:
+            with self.subTest(object_property=name):
+                self.assertTrue(list(self.graph.objects(KBR[name], SKOS.definition)))
+        for name in tbox.DATA_PROPERTIES:
+            with self.subTest(data_property=name):
+                self.assertTrue(list(self.graph.objects(KBR[name], SKOS.definition)))
+
+    def test_definition_sources_present(self) -> None:
+        for node in set(self.graph.subjects(SKOS.definition, None)):
+            with self.subTest(node=local(node)):
+                self.assertTrue(list(self.graph.objects(node, DCTERMS.source)))
+
+    def test_disease_english_labels(self) -> None:
+        for node in self.graph.subjects(RDF.type, KBR["Penyakit"]):
+            local_name = local(node)
+            english = [
+                value
+                for value in self.graph.objects(node, SKOS.prefLabel)
+                if isinstance(value, Literal) and value.language == "en"
+            ]
+            with self.subTest(disease=local_name):
+                self.assertTrue(english, f"{local_name} tanpa skos:prefLabel@en")
+
+    def test_disease_definitions_are_informative(self) -> None:
+        for disease in self.diseases:
+            definitions = [str(value) for value in self.graph.objects(disease, SKOS.definition)]
+            with self.subTest(disease=local(disease)):
+                self.assertTrue(definitions)
+                text = definitions[0]
+                self.assertGreater(len(text), 40)
+                self.assertTrue(text.startswith("Penyakit "))
+                self.assertNotIn("Penyakit Penyakit", text)
+                self.assertTrue(
+                    "disebabkan oleh" in text or "gejala" in text,
+                    text,
+                )
+
+
+class OntologyMdDefinitionsTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        artifact = ONTO_DIR / "ontology_md.ttl"
+        if not artifact.exists():
+            raise unittest.SkipTest("ontology_md.ttl belum dibuat")
+        cls.graph = Graph()
+        cls.graph.parse(artifact, format="turtle")
+
+    def test_md_phase_durations(self) -> None:
+        starts = list(self.graph.subject_objects(KBR["mulaiFase"]))
+        ends = list(self.graph.subject_objects(KBR["selesaiFase"]))
+        units = list(self.graph.subject_objects(KBR["satuanFase"]))
+        self.assertTrue(starts)
+        self.assertEqual(len(starts), len(ends))
+        self.assertEqual(len(starts), len(units))
+        for _subject, value in starts + ends:
+            self.assertIsInstance(value, Literal)
+            self.assertEqual(value.datatype, XSD.decimal)
+        for _subject, value in units:
+            self.assertIsInstance(value, Literal)
+            self.assertIsNone(value.language)
+
+    def test_md_phase_orders(self) -> None:
+        phase_types = (
+            "FasePembibitan",
+            "FaseVegetatif",
+            "FaseGeneratif",
+            "FaseAnakan",
+            "FasePemasakan",
+            "FasePanen",
+        )
+        for type_name in phase_types:
+            for node in self.graph.subjects(RDF.type, KBR[type_name]):
+                with self.subTest(type=type_name, node=local(node)):
+                    values = list(self.graph.objects(node, KBR["urutanFase"]))
+                    self.assertEqual(len(values), 1)
+                    self.assertGreaterEqual(int(values[0]), 1)
+                    self.assertLessEqual(int(values[0]), 6)
+
+    def test_ubikayu_diseases_have_controls_or_general(self) -> None:
+        diseases = set(self.graph.subjects(KBR["menyerangTanaman"], KBR["UbiKayu"]))
+        general = set(self.graph.objects(KBR["UbiKayu"], KBR["pengendalianUmum"]))
+        self.assertEqual(len(diseases), 17)
+        for disease in diseases:
+            with self.subTest(disease=local(disease)):
+                controls = list(self.graph.objects(disease, KBR["dikendalikanDengan"]))
+                self.assertTrue(controls or general, f"{local(disease)} tanpa kontrol")
+
+    def test_external_controls_have_source_url(self) -> None:
+        external = [
+            node
+            for node in self.graph.subjects(RDF.type, KBR["BuktiPengendalian"])
+            if any(
+                str(value).startswith("SRC_EXT_")
+                for value in self.graph.objects(node, KBR["dokumenSumber"])
+            )
+        ]
+        self.assertTrue(external)
+        for node in external:
+            with self.subTest(node=local(node)):
+                self.assertTrue(list(self.graph.objects(node, KBR["kutipanSumber"])))
+                self.assertTrue(list(self.graph.objects(node, KBR["identifierSumber"])))
+                references = list(self.graph.objects(node, PROV.wasDerivedFrom))
+                self.assertTrue(references, f"{local(node)} tanpa prov:wasDerivedFrom")
+                self.assertTrue(
+                    any(
+                        list(self.graph.objects(reference, KBR["urlReferensi"]))
+                        for reference in references
+                    ),
+                    f"{local(node)} tanpa URL referensi",
+                )
+
+    def test_md_target_concepts_have_definitions(self) -> None:
+        target_types = [
+            "GejalaKanonik",
+            "FasePembibitan",
+            "FaseVegetatif",
+            "FaseGeneratif",
+            "FaseAnakan",
+            "FasePemasakan",
+            "FasePanen",
+            "BagianTanaman",
+            "Serealia",
+            "Legum",
+            "UmbiUmbian",
+            "Jamur",
+            "Bakteri",
+            "Virus",
+            "Oomycete",
+            "Fitoplasma",
+            "Nematoda",
+            "Varietas",
+            "Penyakit",
+            "ObservasiLingkungan",
+            "FaktorRisiko",
+            "Suhu",
+            "KelembapanUdara",
+            "KelembapanTanah",
+            "CurahHujan",
+            "Musim",
+            "Iklim",
+            "KondisiTanah",
+            "TeksturTanah",
+            "IntensitasCahaya",
+            "KetinggianTempat",
+            "KondisiDrainase",
+        ]
+        for type_name in target_types:
+            for node in self.graph.subjects(RDF.type, KBR[type_name]):
+                if not isinstance(node, URIRef) or not str(node).startswith(tbox.PTP):
+                    continue
+                with self.subTest(type=type_name, node=local(node)):
+                    self.assertTrue(
+                        list(self.graph.objects(node, SKOS.definition)),
+                        f"{type_name} {local(node)} tanpa skos:definition di ontology_md.ttl",
+                    )
 
 
 class OntologyAxiomTest(unittest.TestCase):
@@ -420,10 +847,19 @@ class OntologyAxiomTest(unittest.TestCase):
                     self.assertIn((KBR[name], RDFS.domain, KBR[spec["domain"]]), self.graph)
                 else:
                     self.assertEqual(list(self.graph.objects(KBR[name], RDFS.domain)), [])
-                self.assertIn((KBR[name], RDFS.range, KBR[spec["range"]]), self.graph)
+                if spec.get("range"):
+                    self.assertIn((KBR[name], RDFS.range, KBR[spec["range"]]), self.graph)
+                else:
+                    self.assertEqual(list(self.graph.objects(KBR[name], RDFS.range)), [])
         for uri, spec in tbox.EXTERNAL_OBJECT_PROPERTIES.items():
-            self.assertIn((URIRef(uri), RDFS.domain, KBR[spec["domain"]]), self.graph)
-            self.assertIn((URIRef(uri), RDFS.range, KBR[spec["range"]]), self.graph)
+            if spec.get("domain"):
+                self.assertIn((URIRef(uri), RDFS.domain, KBR[spec["domain"]]), self.graph)
+            else:
+                self.assertEqual(list(self.graph.objects(URIRef(uri), RDFS.domain)), [])
+            if spec.get("range"):
+                self.assertIn((URIRef(uri), RDFS.range, KBR[spec["range"]]), self.graph)
+            else:
+                self.assertEqual(list(self.graph.objects(URIRef(uri), RDFS.range)), [])
 
     def test_sroiq_d_features_present(self) -> None:
         self.assertTrue(list(self.graph.objects(None, OWL.propertyChainAxiom)), "R: property chain")
@@ -454,6 +890,12 @@ class OntologyAxiomTest(unittest.TestCase):
             "Q/D: exactly 1 xsd:integer tahunTerbit",
         )
 
+    def test_transitive_bagian_dari(self) -> None:
+        prop = KBR["bagianDari"]
+        self.assertIn((prop, RDF.type, OWL.TransitiveProperty), self.graph)
+        self.assertIn((KBR["Daun"], prop, KBR["Pucuk"]), self.graph)
+        self.assertIn((KBR["Pucuk"], prop, KBR["Batang"]), self.graph)
+
     def test_property_chain_members(self) -> None:
         chains = list(self.graph.objects(None, OWL.propertyChainAxiom))
         self.assertEqual(len(chains), len(tbox.PROPERTY_CHAINS))
@@ -480,8 +922,8 @@ class BuildGateTest(unittest.TestCase):
         )
 
 
-@unittest.skipUnless(shutil.which("java"), "Java tidak tersedia untuk HermiT")
-class HermiTReasoningTest(unittest.TestCase):
+@unittest.skipUnless(shutil.which("java"), "Java tidak tersedia untuk Pellet")
+class PelletReasoningTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
         try:
@@ -492,13 +934,15 @@ class HermiTReasoningTest(unittest.TestCase):
             raise AssertionError(
                 f"artefak hilang: {OWL_ARTIFACT} — jalankan python build_ontology.py dulu"
             )
-        from owlready2 import World, sync_reasoner
+        from owlready2 import World
+
+        from reasoner_utils import sync_reasoner_for_tests
 
         cls.world = World()
         cls.onto = cls.world.get_ontology(tbox.ONTOLOGY_IRI)
         with OWL_ARTIFACT.open("rb") as handle:
             cls.onto.load(fileobj=handle, format="rdfxml")
-        sync_reasoner(cls.onto, debug=0)
+        sync_reasoner_for_tests(cls.onto)
         cls.report = read_json(REPORT)
 
     def test_ontology_is_consistent(self) -> None:

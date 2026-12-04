@@ -11,7 +11,9 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $backendDir = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 
 if ($OntologyFile -eq "") {
-    $OntologyFile = Join-Path $repoRoot "04_ontology\ontology_md.ttl"
+    # Runtime memakai closure Pellet lengkap (kategori penyakit, disjointness,
+    # hasil SWRL) untuk Fuseki, Java, dan Node.
+    $OntologyFile = Join-Path $repoRoot "04_ontology\ontology_md_inferred.ttl"
 }
 
 if ($DataDir -eq "") {

@@ -24,6 +24,7 @@ PTP = "http://kbr.kelompok5.org/penyakit-tanaman-pangan#"
 KBR = Namespace(PTP)
 PROV = Namespace("http://www.w3.org/ns/prov#")
 SKOS = Namespace("http://www.w3.org/2004/02/skos/core#")
+DCTERMS = Namespace("http://purl.org/dc/terms/")
 
 ONTOLOGY_IRI = URIRef("http://kbr.kelompok5.org/penyakit-tanaman-pangan")
 
@@ -34,14 +35,9 @@ def _cls(name: str) -> URIRef:
 
 # name -> (label, parent, comment)
 CLASSES: dict[str, tuple[str, str | None, str]] = {
-    "EntitasKBR": (
-        "Entitas KBR",
-        None,
-        "Kelas akar seluruh entitas knowledge base penyakit tanaman pangan.",
-    ),
     "TanamanPangan": (
         "Tanaman Pangan",
-        "EntitasKBR",
+        None,
         "Tanaman pangan dalam ruang lingkup knowledge base.",
     ),
     "Serealia": (
@@ -61,7 +57,7 @@ CLASSES: dict[str, tuple[str, str | None, str]] = {
     ),
     "Penyakit": (
         "Penyakit",
-        "EntitasKBR",
+        None,
         "Penyakit tanaman pangan yang dicatat dalam sumber.",
     ),
     "PenyakitJamur": (
@@ -79,11 +75,6 @@ CLASSES: dict[str, tuple[str, str | None, str]] = {
         "Penyakit",
         "Penyakit yang disebabkan oleh patogen kelompok virus.",
     ),
-    "PenyakitNematoda": (
-        "Penyakit Nematoda",
-        "Penyakit",
-        "Penyakit yang disebabkan oleh patogen kelompok nematoda.",
-    ),
     "PenyakitOomycete": (
         "Penyakit Oomycete",
         "Penyakit",
@@ -94,14 +85,9 @@ CLASSES: dict[str, tuple[str, str | None, str]] = {
         "Penyakit",
         "Penyakit yang disebabkan oleh patogen kelompok fitoplasma.",
     ),
-    "PenyakitPenyebabTidakDiketahui": (
-        "Penyakit dengan Penyebab Tidak Diketahui",
-        "Penyakit",
-        "Penyakit yang sumbernya menyatakan penyebab belum diketahui.",
-    ),
     "Gejala": (
         "Gejala",
-        "EntitasKBR",
+        None,
         "Pengamatan gejala pada tanaman atau bagian tanaman.",
     ),
     "GejalaDaun": ("Gejala Daun", "Gejala", "Gejala yang diamati pada daun."),
@@ -113,36 +99,29 @@ CLASSES: dict[str, tuple[str, str | None, str]] = {
     "GejalaMalai": ("Gejala Malai", "Gejala", "Gejala yang diamati pada malai."),
     "GejalaPolong": ("Gejala Polong", "Gejala", "Gejala yang diamati pada polong."),
     "GejalaPucuk": ("Gejala Pucuk", "Gejala", "Gejala yang diamati pada pucuk atau tunas."),
-    "GejalaBunga": ("Gejala Bunga", "Gejala", "Gejala yang diamati pada bunga."),
     "GejalaKanonik": (
         "Gejala Kanonik",
-        "EntitasKBR",
+        None,
         "Konsep gejala kanonik yang dipakai untuk normalisasi pengamatan.",
     ),
     "Patogen": (
         "Patogen",
-        "EntitasKBR",
+        None,
         "Organisme penyebab penyakit tanaman.",
     ),
     "Jamur": ("Jamur", "Patogen", "Patogen kelompok jamur."),
     "Bakteri": ("Bakteri", "Patogen", "Patogen kelompok bakteri."),
     "Virus": ("Virus", "Patogen", "Patogen kelompok virus."),
-    "Nematoda": ("Nematoda", "Patogen", "Patogen kelompok nematoda."),
     "Oomycete": ("Oomycete", "Patogen", "Patogen kelompok oomycete."),
     "Fitoplasma": ("Fitoplasma", "Patogen", "Patogen kelompok fitoplasma."),
-    "OrganismeLain": (
-        "Organisme Lain",
-        "Patogen",
-        "Patogen yang kelompok taksonominya tidak termasuk kelompok utama.",
-    ),
     "BagianTanaman": (
         "Bagian Tanaman",
-        "EntitasKBR",
+        None,
         "Bagian tanaman yang dapat menjadi lokasi gejala atau serangan.",
     ),
     "Pengendalian": (
         "Pengendalian",
-        "EntitasKBR",
+        None,
         "Tindakan pengendalian penyakit tanaman.",
     ),
     "PengendalianKulturTeknis": (
@@ -177,7 +156,7 @@ CLASSES: dict[str, tuple[str, str | None, str]] = {
     ),
     "FaktorRisiko": (
         "Faktor Risiko",
-        "EntitasKBR",
+        None,
         "Faktor lingkungan, budidaya, atau lahan yang memengaruhi penyakit.",
     ),
     "FaktorLingkungan": (
@@ -218,30 +197,6 @@ CLASSES: dict[str, tuple[str, str | None, str]] = {
         "FaktorLingkungan",
         "Individu observasi kuantitatif atau kualitatif faktor lingkungan.",
     ),
-    "FaktorBudidaya": (
-        "Faktor Budidaya",
-        "FaktorRisiko",
-        "Faktor praktik budidaya.",
-    ),
-    "FaktorSanitasiLahan": (
-        "Faktor Sanitasi Lahan",
-        "FaktorBudidaya",
-        "Faktor kebersihan lahan dan sisa tanaman.",
-    ),
-    "Drainase": ("Drainase", "FaktorBudidaya", "Faktor pengaturan drainase."),
-    "PenggunaanBenih": (
-        "Penggunaan Benih",
-        "FaktorBudidaya",
-        "Faktor mutu dan asal benih.",
-    ),
-    "Pemupukan": ("Pemupukan", "FaktorBudidaya", "Faktor pemupukan."),
-    "JarakTanam": ("Jarak Tanam", "FaktorBudidaya", "Faktor jarak tanam."),
-    "FaktorRotasiTanaman": (
-        "Faktor Rotasi Tanaman",
-        "FaktorBudidaya",
-        "Faktor pergiliran tanaman.",
-    ),
-    "Pengairan": ("Pengairan", "FaktorBudidaya", "Faktor pengairan."),
     "FaktorLahan": ("Faktor Lahan", "FaktorRisiko", "Faktor kondisi lahan."),
     "KondisiTanah": ("Kondisi Tanah", "FaktorLahan", "Faktor kondisi tanah."),
     "KondisiDrainase": (
@@ -252,7 +207,7 @@ CLASSES: dict[str, tuple[str, str | None, str]] = {
     "TeksturTanah": ("Tekstur Tanah", "FaktorLahan", "Faktor tekstur tanah."),
     "Referensi": (
         "Referensi",
-        "EntitasKBR",
+        None,
         "Sumber bibliografis yang mendukung data.",
     ),
     "Buku": ("Buku", "Referensi", "Referensi berbentuk buku."),
@@ -261,11 +216,6 @@ CLASSES: dict[str, tuple[str, str | None, str]] = {
         "Referensi",
         "Referensi berbentuk artikel jurnal.",
     ),
-    "ArtikelIlmiah": (
-        "Artikel Ilmiah",
-        "Referensi",
-        "Referensi berbentuk artikel ilmiah.",
-    ),
     "PublikasiInstansi": (
         "Publikasi Instansi",
         "Referensi",
@@ -273,7 +223,7 @@ CLASSES: dict[str, tuple[str, str | None, str]] = {
     ),
     "Varietas": (
         "Varietas",
-        "EntitasKBR",
+        None,
         "Varietas tanaman pangan yang disebut sumber.",
     ),
     "VarietasUnggul": (
@@ -281,14 +231,9 @@ CLASSES: dict[str, tuple[str, str | None, str]] = {
         "Varietas",
         "Kategori varietas unggul.",
     ),
-    "VarietasLokal": (
-        "Varietas Lokal",
-        "Varietas",
-        "Kategori varietas lokal.",
-    ),
     "FasePertumbuhan": (
         "Fase Pertumbuhan",
-        "EntitasKBR",
+        None,
         "Fase pertumbuhan tanaman.",
     ),
     "FaseVegetatif": (
@@ -311,11 +256,6 @@ CLASSES: dict[str, tuple[str, str | None, str]] = {
         "FasePertumbuhan",
         "Fase anakan.",
     ),
-    "FasePembungaan": (
-        "Fase Pembungaan",
-        "FasePertumbuhan",
-        "Fase pembungaan.",
-    ),
     "FasePemasakan": (
         "Fase Pemasakan",
         "FasePertumbuhan",
@@ -328,27 +268,17 @@ CLASSES: dict[str, tuple[str, str | None, str]] = {
     ),
     "Observasi": (
         "Observasi",
-        "EntitasKBR",
+        None,
         "Observasi yang menjadi masukan proses diagnosis.",
     ),
     "Diagnosis": (
         "Diagnosis",
-        "EntitasKBR",
+        None,
         "Catatan proses diagnosis tanaman.",
-    ),
-    "KandidatDiagnosis": (
-        "Kandidat Diagnosis",
-        "Diagnosis",
-        "Kandidat penyakit pada suatu proses diagnosis.",
-    ),
-    "RekomendasiPengendalian": (
-        "Rekomendasi Pengendalian",
-        "EntitasKBR",
-        "Rekomendasi pengendalian yang dihasilkan proses diagnosis.",
     ),
     "BuktiSumber": (
         "Bukti Sumber",
-        "EntitasKBR",
+        None,
         "Node bukti yang menyimpan kutipan dan lokasi sumber.",
     ),
     "BuktiPenyakit": (
@@ -387,7 +317,6 @@ TOP_DOMAINS = [
     "FasePertumbuhan",
     "Observasi",
     "Diagnosis",
-    "RekomendasiPengendalian",
     "BuktiSumber",
 ]
 
@@ -401,7 +330,7 @@ NOMINAL_CLASSES: dict[str, list[str]] = {
 # satu penyakit dapat memiliki lebih dari satu kelompok patogen di sumber.
 ALL_DISJOINT_GROUPS: list[list[str]] = [
     ["Serealia", "Legum", "UmbiUmbian"],
-    ["Jamur", "Bakteri", "Virus", "Nematoda", "Oomycete", "Fitoplasma", "OrganismeLain"],
+    ["Jamur", "Bakteri", "Virus", "Oomycete", "Fitoplasma"],
     [
         "PengendalianKulturTeknis",
         "PengendalianMekanis",
@@ -410,10 +339,9 @@ ALL_DISJOINT_GROUPS: list[list[str]] = [
         "PengendalianFisik",
         "PengendalianTerpadu",
     ],
-    ["FaktorLingkungan", "FaktorBudidaya", "FaktorLahan"],
-    ["FaseVegetatif", "FaseGeneratif", "FasePembibitan", "FaseAnakan", "FasePembungaan", "FasePemasakan", "FasePanen"],
-    ["VarietasUnggul", "VarietasLokal"],
-    ["Buku", "JurnalIlmiah", "ArtikelIlmiah", "PublikasiInstansi"],
+    ["FaktorLingkungan", "FaktorLahan"],
+    ["FaseVegetatif", "FaseGeneratif", "FasePembibitan", "FaseAnakan", "FasePemasakan", "FasePanen"],
+    ["Buku", "JurnalIlmiah", "PublikasiInstansi"],
 ]
 
 OBJECT_PROPERTIES: dict[str, dict] = {
@@ -465,6 +393,13 @@ OBJECT_PROPERTIES: dict[str, dict] = {
         "domain": "Gejala",
         "range": "BagianTanaman",
     },
+    "bagianDari": {
+        "label": "bagian dari",
+        "comment": "Bagian tanaman merupakan bagian dari bagian tanaman lain.",
+        "domain": "BagianTanaman",
+        "range": "BagianTanaman",
+        "transitive": True,
+    },
     "disebabkanOleh": {
         "label": "disebabkan oleh",
         "comment": "Penyakit disebabkan oleh patogen.",
@@ -511,10 +446,23 @@ OBJECT_PROPERTIES: dict[str, dict] = {
         "domain": "TanamanPangan",
         "range": "Pengendalian",
     },
+    "diikutiOleh": {
+        "label": "diikuti oleh",
+        "comment": "Fase pertumbuhan diikuti oleh fase pertumbuhan berikutnya.",
+        "domain": "FasePertumbuhan",
+        "range": "FasePertumbuhan",
+        "inverse": "didahuluiOleh",
+    },
+    "didahuluiOleh": {
+        "label": "didahului oleh",
+        "comment": "Kebalikan dari diikutiOleh.",
+        "domain": "FasePertumbuhan",
+        "range": "FasePertumbuhan",
+        "inverse": "diikutiOleh",
+    },
     "berkaitanPengendalian": {
         "label": "berkaitan pengendalian",
         "comment": "Superproperti yang menghubungkan entitas dengan tindakan pengendalian.",
-        "domain": "EntitasKBR",
         "range": "Pengendalian",
     },
     "dipengaruhiOleh": {
@@ -574,7 +522,6 @@ OBJECT_PROPERTIES: dict[str, dict] = {
     "didukungOleh": {
         "label": "didukung oleh",
         "comment": "Entitas didukung oleh node bukti sumber.",
-        "domain": "EntitasKBR",
         "range": "BuktiSumber",
     },
     "memilikiTanaman": {
@@ -585,9 +532,8 @@ OBJECT_PROPERTIES: dict[str, dict] = {
     },
     "memilikiObservasi": {
         "label": "memiliki observasi",
-        "comment": "Diagnosis memiliki observasi gejala.",
+        "comment": "Diagnosis memiliki observasi gejala atau faktor lingkungan.",
         "domain": "Diagnosis",
-        "range": "Observasi",
     },
     "menghasilkanPenyakit": {
         "label": "menghasilkan penyakit",
@@ -600,6 +546,24 @@ OBJECT_PROPERTIES: dict[str, dict] = {
         "comment": "Diagnosis merekomendasikan tindakan pengendalian.",
         "domain": "Diagnosis",
         "range": "Pengendalian",
+    },
+    "kandidatKuat": {
+        "label": "kandidat kuat",
+        "comment": "Diagnosis memiliki kandidat penyakit yang didukung minimal dua gejala kanonik berbeda.",
+        "domain": "Diagnosis",
+        "range": "Penyakit",
+    },
+    "merekomendasikanVarietas": {
+        "label": "merekomendasikan varietas",
+        "comment": "Diagnosis merekomendasikan varietas yang tahan terhadap penyakit kandidat.",
+        "domain": "Diagnosis",
+        "range": "Varietas",
+    },
+    "menandaiRisikoLingkungan": {
+        "label": "menandai risiko lingkungan",
+        "comment": "Diagnosis menandai penyakit yang risikonya meningkat oleh kondisi lingkungan.",
+        "domain": "Diagnosis",
+        "range": "Penyakit",
     },
 }
 
@@ -617,8 +581,6 @@ EXTERNAL_OBJECT_PROPERTIES: dict[str, dict] = {
     str(PROV.wasDerivedFrom): {
         "label": "was derived from",
         "comment": "Entitas diturunkan dari sumber atau entitas lain.",
-        "domain": "EntitasKBR",
-        "range": "EntitasKBR",
     },
 }
 
@@ -626,7 +588,6 @@ EQUIVALENT_CLASSES: list[tuple[str, str]] = [
     ("PenyakitJamur", "Jamur"),
     ("PenyakitBakteri", "Bakteri"),
     ("PenyakitVirus", "Virus"),
-    ("PenyakitNematoda", "Nematoda"),
     ("PenyakitOomycete", "Oomycete"),
     ("PenyakitFitoplasma", "Fitoplasma"),
 ]
@@ -679,6 +640,36 @@ DATA_PROPERTIES: dict[str, dict] = {
         "comment": "Deskripsi pengamatan gejala menurut sumber.",
         "domain": "Gejala",
         "range": RDF.PlainLiteral,
+    },
+    "kodeGejala": {
+        "label": "kode gejala",
+        "comment": "Kode stabil konsep gejala kanonik untuk pembeda pada SWRL.",
+        "domain": "GejalaKanonik",
+        "range": XSD.string,
+    },
+    "urutanFase": {
+        "label": "urutan fase",
+        "comment": "Urutan fase pertumbuhan dalam siklus tanaman.",
+        "domain": "FasePertumbuhan",
+        "range": XSD.integer,
+    },
+    "mulaiFase": {
+        "label": "mulai fase",
+        "comment": "Nilai awal fase pertumbuhan pada satuan sumber.",
+        "domain": "FasePertumbuhan",
+        "range": XSD.decimal,
+    },
+    "selesaiFase": {
+        "label": "selesai fase",
+        "comment": "Nilai akhir fase pertumbuhan pada satuan sumber.",
+        "domain": "FasePertumbuhan",
+        "range": XSD.decimal,
+    },
+    "satuanFase": {
+        "label": "satuan fase",
+        "comment": "Satuan nilai awal dan akhir fase pertumbuhan.",
+        "domain": "FasePertumbuhan",
+        "range": XSD.string,
     },
     "deskripsiPengendalian": {
         "label": "deskripsi pengendalian",
@@ -752,12 +743,6 @@ DATA_PROPERTIES: dict[str, dict] = {
         "domain": "ObservasiLingkungan",
         "range": XSD.string,
     },
-    "tingkat": {
-        "label": "tingkat",
-        "comment": "Tingkat kualitatif yang dinyatakan sumber.",
-        "domain": "ObservasiLingkungan",
-        "range": RDF.PlainLiteral,
-    },
     "kondisi": {
         "label": "kondisi",
         "comment": "Kondisi lingkungan kualitatif yang dinyatakan sumber.",
@@ -791,7 +776,6 @@ DATA_PROPERTIES: dict[str, dict] = {
     "identifierSumber": {
         "label": "identifier sumber",
         "comment": "Identifier baris atau entitas pada sumber.",
-        "domain": "EntitasKBR",
         "range": XSD.string,
     },
     "idChunkSumber": {
@@ -818,30 +802,6 @@ DATA_PROPERTIES: dict[str, dict] = {
         "domain": "BuktiSumber",
         "range": RDF.PlainLiteral,
     },
-    "skorKecocokan": {
-        "label": "skor kecocokan",
-        "comment": "Skor kecocokan kandidat diagnosis.",
-        "domain": "KandidatDiagnosis",
-        "range": XSD.decimal,
-    },
-    "peringkat": {
-        "label": "peringkat",
-        "comment": "Peringkat kandidat diagnosis.",
-        "domain": "KandidatDiagnosis",
-        "range": XSD.integer,
-    },
-    "tingkatKeyakinan": {
-        "label": "tingkat keyakinan",
-        "comment": "Tingkat keyakinan kandidat diagnosis.",
-        "domain": "KandidatDiagnosis",
-        "range": RDF.PlainLiteral,
-    },
-    "alasanKecocokan": {
-        "label": "alasan kecocokan",
-        "comment": "Alasan kecocokan kandidat diagnosis.",
-        "domain": "KandidatDiagnosis",
-        "range": RDF.PlainLiteral,
-    },
 }
 
 
@@ -850,7 +810,19 @@ MD_OBJECT_PROPERTIES: dict[str, dict] = {
         "label": "memiliki kondisi tumbuh",
         "comment": "Tanaman pangan memiliki kondisi lingkungan tumbuh yang terkontrol.",
         "domain": "TanamanPangan",
-        "range": "FaktorLingkungan",
+        "range": "FaktorRisiko",
+    },
+    "menggambarkanKondisi": {
+        "label": "menggambarkan kondisi",
+        "comment": "Observasi lingkungan menggambarkan kondisi lingkungan yang terkontrol.",
+        "domain": "ObservasiLingkungan",
+        "range": "FaktorRisiko",
+    },
+    "memilikiFasePertumbuhan": {
+        "label": "memiliki fase pertumbuhan",
+        "comment": "Tanaman pangan memiliki tahapan fase pertumbuhan.",
+        "domain": "TanamanPangan",
+        "range": "FasePertumbuhan",
     },
 }
 

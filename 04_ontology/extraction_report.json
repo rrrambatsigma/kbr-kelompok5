@@ -3,13 +3,14 @@
     "plants": 7,
     "diseases": 53,
     "symptom_records": 240,
-    "pathogen_links": 73,
+    "pathogen_links": 78,
     "control_records_disease": 257,
     "control_records_chapter": 45,
-    "named_individuals": 1159,
-    "triples": 15801,
-    "classes": 89,
-    "object_properties": 28,
+    "metadata_rows": 50,
+    "named_individuals": 1344,
+    "triples": 19472,
+    "classes": 70,
+    "object_properties": 34,
     "data_properties": 33
   },
   "controls": {
@@ -17,10 +18,10 @@
       {
         "disease": "PenyakitHawarDaunBakteriPadi",
         "actions": [
-          "PenggunaanBenihSehat",
           "PemupukanBerimbang",
+          "PencabutanTanaman",
           "PengelolaanGulma",
-          "PencabutanTanaman"
+          "PenggunaanBenihSehat"
         ],
         "category": "",
         "source": "DOC002"
@@ -60,8 +61,8 @@
       {
         "disease": "PenyakitHawarDaunBakteriPadi",
         "actions": [
-          "PerlakuanBenih",
-          "PerlakuanAirPanas"
+          "PerlakuanAirPanas",
+          "PerlakuanBenih"
         ],
         "category": "",
         "source": "DOC002"
@@ -69,8 +70,8 @@
       {
         "disease": "PenyakitHawarDaunBakteriPadi",
         "actions": [
-          "PerlakuanBenih",
-          "PenggunaanBakterisida"
+          "PenggunaanBakterisida",
+          "PerlakuanBenih"
         ],
         "category": "",
         "source": "DOC002"
@@ -88,6 +89,14 @@
       {
         "disease": "PenyakitBlasPadi",
         "actions": [
+          "SanitasiLahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBlasPadi",
+        "actions": [
           "PengumpulanDanPemusnahan"
         ],
         "category": "",
@@ -96,10 +105,18 @@
       {
         "disease": "PenyakitBlasPadi",
         "actions": [
-          "PenggunaanBenihSehat",
-          "PerlakuanBenih",
           "PengairanDanDrainase",
-          "PenggunaanFungisida"
+          "PenggunaanBenihSehat",
+          "PenggunaanFungisida",
+          "PerlakuanBenih"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBlasPadi",
+        "actions": [
+          "PengaturanWaktuTanam"
         ],
         "category": "",
         "source": "DOC002"
@@ -115,8 +132,8 @@
       {
         "disease": "PenyakitBlasPadi",
         "actions": [
-          "PenggunaanFungisida",
-          "PenggunaanBakterisida"
+          "PenggunaanBakterisida",
+          "PenggunaanFungisida"
         ],
         "category": "",
         "source": "DOC002"
@@ -125,9 +142,9 @@
         "disease": "PenyakitBlasPadi",
         "actions": [
           "PenggunaanAgensHayati",
-          "PenggunaanTrichoderma",
           "PenggunaanBacillus",
-          "PenggunaanPseudomonas"
+          "PenggunaanPseudomonas",
+          "PenggunaanTrichoderma"
         ],
         "category": "",
         "source": "DOC002"
@@ -136,7 +153,8 @@
         "disease": "PenyakitHawarPelepahDaunPadi",
         "actions": [
           "PengaturanJarakTanam",
-          "PengumpulanDanPemusnahan"
+          "PengumpulanDanPemusnahan",
+          "SanitasiLahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -161,6 +179,7 @@
       {
         "disease": "PenyakitHawarPelepahDaunPadi",
         "actions": [
+          "PenggunaanAgensHayati",
           "PenggunaanPseudomonas"
         ],
         "category": "",
@@ -169,8 +188,8 @@
       {
         "disease": "PenyakitTungroPadi",
         "actions": [
-          "PenggunaanVarietasTahan",
           "PengaturanWaktuTanam",
+          "PenggunaanVarietasTahan",
           "PengumpulanDanPemusnahan"
         ],
         "category": "",
@@ -179,8 +198,8 @@
       {
         "disease": "PenyakitTungroPadi",
         "actions": [
-          "SanitasiLahan",
-          "PengelolaanGulma"
+          "PengelolaanGulma",
+          "SanitasiLahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -189,6 +208,22 @@
         "disease": "PenyakitTungroPadi",
         "actions": [
           "PenggunaanMetarhizium"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitTungroPadi",
+        "actions": [
+          "PengendalianVektor"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
+        "actions": [
+          "PengendalianVektor"
         ],
         "category": "",
         "source": "DOC002"
@@ -205,8 +240,16 @@
       {
         "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
         "actions": [
-          "SanitasiLahan",
-          "PengelolaanGulma"
+          "PengendalianVektor"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
+        "actions": [
+          "PengelolaanGulma",
+          "SanitasiLahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -246,7 +289,16 @@
       {
         "disease": "PenyakitRebahSemaiKedelai",
         "actions": [
+          "PenggunaanAgensHayati",
           "PenggunaanBacillus"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitRebahSemaiKedelai",
+        "actions": [
+          "PenggunaanAgensHayati"
         ],
         "category": "",
         "source": "DOC002"
@@ -262,7 +314,17 @@
       {
         "disease": "PenyakitRebahSemaiKedelai",
         "actions": [
-          "PenggunaanBeauveria"
+          "PenggunaanAgensHayati"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitRebahSemaiKedelai",
+        "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanBeauveria",
+          "PenggunaanTrichoderma"
         ],
         "category": "",
         "source": "DOC002"
@@ -278,10 +340,10 @@
       {
         "disease": "PenyakitRebahKecambahKedelai",
         "actions": [
-          "SanitasiLahan",
-          "RotasiTanaman",
           "PengairanDanDrainase",
-          "PenggunaanTrichoderma"
+          "PenggunaanTrichoderma",
+          "RotasiTanaman",
+          "SanitasiLahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -289,8 +351,8 @@
       {
         "disease": "PenyakitRebahKecambahKedelai",
         "actions": [
-          "PerlakuanBenih",
-          "PenggunaanFungisida"
+          "PenggunaanFungisida",
+          "PerlakuanBenih"
         ],
         "category": "",
         "source": "DOC002"
@@ -305,12 +367,20 @@
         "source": "DOC002"
       },
       {
+        "disease": "PenyakitRebahKecambahKedelai",
+        "actions": [
+          "PenggunaanAgensHayati"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
         "disease": "PenyakitLayuFusariumKedelai",
         "actions": [
-          "PerlakuanBenih",
+          "PenggunaanFungisida",
           "PenggunaanMulsa",
           "PenggunaanTrichoderma",
-          "PenggunaanFungisida",
+          "PerlakuanBenih",
           "SolarisasiTanah"
         ],
         "category": "",
@@ -327,7 +397,25 @@
       {
         "disease": "PenyakitLayuFusariumKedelai",
         "actions": [
-          "PemupukanBerimbang"
+          "PemupukanBerimbang",
+          "PenggunaanAgensHayati",
+          "PenggunaanTrichoderma"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitKaratDaunKedelai",
+        "actions": [
+          "PenggunaanVarietasTahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitKaratDaunKedelai",
+        "actions": [
+          "PenggunaanVarietasTahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -360,6 +448,30 @@
       {
         "disease": "PenyakitKaratDaunKedelai",
         "actions": [
+          "PenggunaanAgensHayati"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitKaratDaunKedelai",
+        "actions": [
+          "PenggunaanTanamanBukanInang"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitKaratDaunKedelai",
+        "actions": [
+          "PenggunaanVarietasTahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitKaratDaunKedelai",
+        "actions": [
           "PenggunaanVarietasTahan"
         ],
         "category": "",
@@ -376,6 +488,7 @@
       {
         "disease": "PenyakitEmbunTepungPowderyMildewKedelai",
         "actions": [
+          "PenggunaanTanamanBukanInang",
           "RotasiTanaman"
         ],
         "category": "",
@@ -409,7 +522,16 @@
       {
         "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
         "actions": [
+          "PenggunaanTanamanBukanInang",
           "SanitasiLahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
+        "actions": [
+          "PenggunaanFungisida"
         ],
         "category": "",
         "source": "DOC002"
@@ -433,8 +555,8 @@
       {
         "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
         "actions": [
-          "PerlakuanBenih",
-          "PenggunaanFungisida"
+          "PenggunaanFungisida",
+          "PerlakuanBenih"
         ],
         "category": "",
         "source": "DOC002"
@@ -450,9 +572,9 @@
       {
         "disease": "PenyakitAntraknosaKedelai",
         "actions": [
+          "PenggunaanFungisida",
           "PerlakuanBenih",
-          "SanitasiLahan",
-          "PenggunaanFungisida"
+          "SanitasiLahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -469,6 +591,15 @@
         "disease": "PenyakitAntraknosaKedelai",
         "actions": [
           "PenggunaanFungisida"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitAntraknosaKedelai",
+        "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanTrichoderma"
         ],
         "category": "",
         "source": "DOC002"
@@ -484,8 +615,17 @@
       {
         "disease": "PenyakitBercakTargetKedelai",
         "actions": [
-          "SanitasiLahan",
-          "RotasiTanaman"
+          "PenggunaanBenihSehat"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakTargetKedelai",
+        "actions": [
+          "PenggunaanTanamanBukanInang",
+          "RotasiTanaman",
+          "SanitasiLahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -501,8 +641,8 @@
       {
         "disease": "PenyakitBercakBijiUnguKedelai",
         "actions": [
-          "PerlakuanBenih",
-          "PenggunaanFungisida"
+          "PenggunaanFungisida",
+          "PerlakuanBenih"
         ],
         "category": "",
         "source": "DOC002"
@@ -518,6 +658,7 @@
       {
         "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
         "actions": [
+          "PenggunaanAgensHayati",
           "PenggunaanBacillus",
           "PenggunaanPseudomonas"
         ],
@@ -535,8 +676,8 @@
       {
         "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
         "actions": [
-          "PerlakuanBenih",
-          "PenggunaanBakterisida"
+          "PenggunaanBakterisida",
+          "PerlakuanBenih"
         ],
         "category": "",
         "source": "DOC002"
@@ -544,6 +685,7 @@
       {
         "disease": "PenyakitBakteriPustulKedelai",
         "actions": [
+          "PenggunaanBenihSehat",
           "SanitasiLahan"
         ],
         "category": "",
@@ -569,8 +711,8 @@
       {
         "disease": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
         "actions": [
-          "SanitasiLahan",
-          "PenggunaanInsektisida"
+          "PenggunaanInsektisida",
+          "SanitasiLahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -586,6 +728,7 @@
       {
         "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
         "actions": [
+          "PenggunaanTanamanBukanInang",
           "RotasiTanaman"
         ],
         "category": "",
@@ -611,8 +754,8 @@
       {
         "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
         "actions": [
-          "PenggunaanMulsa",
-          "PenggunaanInsektisida"
+          "PenggunaanInsektisida",
+          "PenggunaanMulsa"
         ],
         "category": "",
         "source": "DOC002"
@@ -620,9 +763,11 @@
       {
         "disease": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
         "actions": [
+          "PengendalianVektor",
+          "PenggunaanBenihSehat",
+          "PenggunaanInsektisida",
           "PerlakuanBenih",
-          "RotasiTanaman",
-          "PenggunaanInsektisida"
+          "RotasiTanaman"
         ],
         "category": "",
         "source": "DOC002"
@@ -671,6 +816,22 @@
       {
         "disease": "PenyakitBercakDaunKacangTanah",
         "actions": [
+          "PenerapanPengendalianKimiawi"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
+          "PenerapanPengendalianKimiawi"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
           "PenggunaanAgensHayati"
         ],
         "category": "",
@@ -679,6 +840,7 @@
       {
         "disease": "PenyakitBercakDaunKacangTanah",
         "actions": [
+          "PenggunaanAgensHayati",
           "PenggunaanBakterisida"
         ],
         "category": "",
@@ -687,6 +849,7 @@
       {
         "disease": "PenyakitBercakDaunKacangTanah",
         "actions": [
+          "PenggunaanAgensHayati",
           "PenggunaanTrichoderma"
         ],
         "category": "",
@@ -695,6 +858,7 @@
       {
         "disease": "PenyakitBercakDaunKacangTanah",
         "actions": [
+          "PenggunaanAgensHayati",
           "PenggunaanTrichoderma"
         ],
         "category": "",
@@ -703,7 +867,42 @@
       {
         "disease": "PenyakitBercakDaunKacangTanah",
         "actions": [
-          "PenerapanPengendalianMekanis"
+          "PenggunaanAgensHayati",
+          "PenggunaanTrichoderma"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanTrichoderma"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanTrichoderma"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
+          "PenggunaanPestisidaNabati"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
+          "PenerapanPengendalianKimiawi"
         ],
         "category": "",
         "source": "DOC002"
@@ -760,9 +959,57 @@
       {
         "disease": "PenyakitBercakDaunKacangTanah",
         "actions": [
+          "PenggunaanPestisidaNabati"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
+          "PenggunaanPestisidaNabati"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
+          "PenerapanPengendalianKimiawi"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
           "PenggunaanFungisida",
-          "PenggunaanInsektisida",
-          "PenggunaanHerbisida"
+          "PenggunaanHerbisida",
+          "PenggunaanInsektisida"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
+          "PenerapanPengendalianKimiawi"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
+          "PenerapanPengendalianKimiawi"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
+          "PenerapanPengendalianKimiawi"
         ],
         "category": "",
         "source": "DOC002"
@@ -786,10 +1033,92 @@
       {
         "disease": "PenyakitBercakDaunKacangTanah",
         "actions": [
+          "PenerapanPengendalianKimiawi"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanPestisidaNabati",
           "PenggunaanVarietasTahan",
-          "SanitasiLahan",
           "RotasiTanaman",
-          "PenggunaanAgensHayati"
+          "SanitasiLahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "actions": [
+          "PengelolaanTerpadu"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "actions": [
+          "PenggunaanVarietasTahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "actions": [
+          "PenggunaanVarietasTahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "actions": [
+          "PenggunaanVarietasTahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "actions": [
+          "PenggunaanVarietasTahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "actions": [
+          "PenggunaanVarietasTahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "actions": [
+          "KulturMeristem",
+          "PenggunaanBenihSehat"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "actions": [
+          "PenggunaanVarietasTahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "actions": [
+          "PenggunaanBenihSehat"
         ],
         "category": "",
         "source": "DOC002"
@@ -821,6 +1150,14 @@
       {
         "disease": "PenyakitBelangMottleKacangTanah",
         "actions": [
+          "PengendalianVektor"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "actions": [
           "RotasiTanaman"
         ],
         "category": "",
@@ -837,6 +1174,16 @@
       {
         "disease": "PenyakitBelangMottleKacangTanah",
         "actions": [
+          "PengendalianVektor",
+          "PenggunaanMulsa"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "actions": [
+          "PengendalianVektor",
           "PenggunaanInsektisida"
         ],
         "category": "",
@@ -877,12 +1224,21 @@
       {
         "disease": "PenyakitLayuBakteriKacangTanah",
         "actions": [
-          "PenggunaanVarietasTahan",
-          "PenggunaanBenihSehat",
-          "RotasiTanaman",
+          "PengelolaanTerpadu"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "actions": [
           "PenggunaanAgensHayati",
           "PenggunaanBakterisida",
-          "PenggunaanPestisidaNabati"
+          "PenggunaanBenihSehat",
+          "PenggunaanPestisidaNabati",
+          "PenggunaanTanamanBukanInang",
+          "PenggunaanVarietasTahan",
+          "RotasiTanaman"
         ],
         "category": "",
         "source": "DOC002"
@@ -907,6 +1263,15 @@
       {
         "disease": "PenyakitLayuBakteriKacangTanah",
         "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanPseudomonas"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "actions": [
           "PenggunaanBacillus"
         ],
         "category": "",
@@ -915,7 +1280,16 @@
       {
         "disease": "PenyakitLayuBakteriKacangTanah",
         "actions": [
-          "PenggunaanAgensHayati"
+          "PenggunaanBacillus"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanBacillus"
         ],
         "category": "",
         "source": "DOC002"
@@ -963,8 +1337,32 @@
       {
         "disease": "LayuFusariumUbiJalar",
         "actions": [
-          "SanitasiLahan",
-          "PenggunaanFungisida"
+          "PenggunaanFungisida",
+          "SanitasiLahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "LayuFusariumUbiJalar",
+        "actions": [
+          "PenggunaanVarietasTahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "LayuFusariumUbiJalar",
+        "actions": [
+          "PengaturanSuhuPenyimpanan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "LayuFusariumUbiJalar",
+        "actions": [
+          "PengaturanSuhuPenyimpanan"
         ],
         "category": "",
         "source": "DOC002"
@@ -972,6 +1370,9 @@
       {
         "disease": "PenyakitKudisUbiJalar",
         "actions": [
+          "PengelolaanTerpadu",
+          "PenggunaanTanamanBukanInang",
+          "PenggunaanVarietasTahan",
           "RotasiTanaman"
         ],
         "category": "",
@@ -980,10 +1381,11 @@
       {
         "disease": "PenyakitKudisUbiJalar",
         "actions": [
-          "SanitasiLahan",
-          "PenggunaanFungisida",
           "PenggunaanBakterisida",
-          "PenggunaanPestisidaNabati"
+          "PenggunaanFungisida",
+          "PenggunaanPestisidaNabati",
+          "PenggunaanVarietasTahan",
+          "SanitasiLahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -1009,9 +1411,21 @@
       {
         "disease": "PenyakitBercakKuningUbiJalar",
         "actions": [
+          "KulturMeristem",
+          "PengendalianVektor",
           "PenggunaanVarietasTahan",
+          "RotasiTanaman",
           "SanitasiLahan",
-          "RotasiTanaman"
+          "SeleksiBahanTanam"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBercakKuningUbiJalar",
+        "actions": [
+          "KulturMeristem",
+          "SeleksiBahanTanam"
         ],
         "category": "",
         "source": "DOC002"
@@ -1027,6 +1441,7 @@
       {
         "disease": "PenyakitBusukHitamBlackRotUbiJalar",
         "actions": [
+          "PenggunaanVarietasTahan",
           "RotasiTanaman"
         ],
         "category": "",
@@ -1043,8 +1458,8 @@
       {
         "disease": "PenyakitHawarDaunJagung",
         "actions": [
-          "SanitasiLahan",
-          "PengelolaanGulma"
+          "PengelolaanGulma",
+          "SanitasiLahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -1052,8 +1467,8 @@
       {
         "disease": "PenyakitHawarDaunJagung",
         "actions": [
-          "SanitasiLahan",
-          "PengelolaanGulma"
+          "PengelolaanGulma",
+          "SanitasiLahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -1077,7 +1492,24 @@
       {
         "disease": "PenyakitHawarDaunJagung",
         "actions": [
+          "PenggunaanAgensHayati",
           "PenggunaanTrichoderma"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitHawarDaunJagung",
+        "actions": [
+          "PenggunaanAgensHayati"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitHawarDaunJagung",
+        "actions": [
+          "PenggunaanAgensHayati"
         ],
         "category": "",
         "source": "DOC002"
@@ -1085,8 +1517,8 @@
       {
         "disease": "PenyakitKaratDaunJagung",
         "actions": [
-          "SanitasiLahan",
-          "PengelolaanGulma"
+          "PengelolaanGulma",
+          "SanitasiLahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -1095,8 +1527,8 @@
         "disease": "PenyakitKaratDaunJagung",
         "actions": [
           "PengaturanJarakTanam",
-          "PengelolaanGulma",
-          "PengaturanKelembapan"
+          "PengaturanKelembapan",
+          "PengelolaanGulma"
         ],
         "category": "",
         "source": "DOC002"
@@ -1137,6 +1569,14 @@
         "disease": "PenyakitBulaiJagung",
         "actions": [
           "PenggunaanFungisida"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBulaiJagung",
+        "actions": [
+          "PenggunaanVarietasTahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -1160,7 +1600,33 @@
       {
         "disease": "PenyakitBulaiJagung",
         "actions": [
+          "PenggunaanVarietasTahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBulaiJagung",
+        "actions": [
           "PenggunaanAgensHayati"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBulaiJagung",
+        "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanPseudomonas"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBulaiJagung",
+        "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanPseudomonas"
         ],
         "category": "",
         "source": "DOC002"
@@ -1177,7 +1643,15 @@
       {
         "disease": "PenyakitLayuStewartJagung",
         "actions": [
-          "PerlakuanBenih",
+          "PenggunaanAgensHayati",
+          "PerlakuanBenih"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitLayuStewartJagung",
+        "actions": [
           "PenggunaanAgensHayati"
         ],
         "category": "",
@@ -1186,6 +1660,25 @@
       {
         "disease": "PenyakitLayuStewartJagung",
         "actions": [
+          "PenggunaanAgensHayati"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitLayuStewartJagung",
+        "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanPseudomonas",
+          "PenggunaanVarietasTahan"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitLayuStewartJagung",
+        "actions": [
+          "PenggunaanAgensHayati",
           "PenggunaanBacillus"
         ],
         "category": "",
@@ -1202,8 +1695,8 @@
       {
         "disease": "PenyakitLayuStewartJagung",
         "actions": [
-          "SanitasiLahan",
-          "PengelolaanGulma"
+          "PengelolaanGulma",
+          "SanitasiLahan"
         ],
         "category": "",
         "source": "DOC002"
@@ -1211,7 +1704,8 @@
       {
         "disease": "PenyakitLayuStewartJagung",
         "actions": [
-          "PenggunaanAgensHayati"
+          "PenggunaanAgensHayati",
+          "PenggunaanBenihSehat"
         ],
         "category": "",
         "source": "DOC002"
@@ -1220,6 +1714,14 @@
         "disease": "PenyakitLayuStewartJagung",
         "actions": [
           "PenggunaanInsektisida"
+        ],
+        "category": "",
+        "source": "DOC002"
+      },
+      {
+        "disease": "PenyakitBusukPelepahJagung",
+        "actions": [
+          "PenggunaanBacillus"
         ],
         "category": "",
         "source": "DOC002"
@@ -1292,10 +1794,10 @@
       {
         "disease": "PenyakitAntraknosaKedelai",
         "actions": [
-          "PerlakuanBenih",
-          "PenggunaanTrichoderma",
+          "PenggunaanAgensHayati",
           "PenggunaanPseudomonas",
-          "PenggunaanAgensHayati"
+          "PenggunaanTrichoderma",
+          "PerlakuanBenih"
         ],
         "category": "agens hayati",
         "source": "DOC005"
@@ -1319,8 +1821,8 @@
       {
         "disease": "PenyakitKaratDaunKacangTanah",
         "actions": [
-          "SanitasiLahan",
-          "PengelolaanGulma"
+          "PengelolaanGulma",
+          "SanitasiLahan"
         ],
         "category": "sanitasi",
         "source": "DOC005"
@@ -1344,8 +1846,8 @@
       {
         "disease": "PenyakitBercakDaunKacangTanah",
         "actions": [
-          "SanitasiLahan",
-          "RotasiTanaman"
+          "RotasiTanaman",
+          "SanitasiLahan"
         ],
         "category": "sanitasi dan rotasi",
         "source": "DOC005"
@@ -1397,8 +1899,8 @@
         "disease": "PenyakitBercakDaunKacangHijau",
         "actions": [
           "PengaturanJarakTanam",
-          "PengelolaanGulma",
-          "PengaturanKelembapan"
+          "PengaturanKelembapan",
+          "PengelolaanGulma"
         ],
         "category": "kultur teknis",
         "source": "DOC005"
@@ -1448,6 +1950,7 @@
       {
         "plant": "KacangTanah",
         "actions": [
+          "PenggunaanAgensHayati",
           "PenggunaanBakterisida"
         ],
         "source": "DOC002"
@@ -1455,6 +1958,7 @@
       {
         "plant": "KacangTanah",
         "actions": [
+          "PenggunaanAgensHayati",
           "PenggunaanTrichoderma"
         ],
         "source": "DOC002"
@@ -1462,6 +1966,7 @@
       {
         "plant": "KacangTanah",
         "actions": [
+          "PenggunaanAgensHayati",
           "PenggunaanTrichoderma"
         ],
         "source": "DOC002"
@@ -1469,7 +1974,38 @@
       {
         "plant": "KacangTanah",
         "actions": [
-          "PenerapanPengendalianMekanis"
+          "PenggunaanAgensHayati",
+          "PenggunaanTrichoderma"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanTrichoderma"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanTrichoderma"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenggunaanPestisidaNabati"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenerapanPengendalianKimiawi"
         ],
         "source": "DOC002"
       },
@@ -1519,9 +2055,51 @@
       {
         "plant": "KacangTanah",
         "actions": [
+          "PenggunaanPestisidaNabati"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenggunaanPestisidaNabati"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenerapanPengendalianKimiawi"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
           "PenggunaanFungisida",
-          "PenggunaanInsektisida",
-          "PenggunaanHerbisida"
+          "PenggunaanHerbisida",
+          "PenggunaanInsektisida"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenerapanPengendalianKimiawi"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenerapanPengendalianKimiawi"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenerapanPengendalianKimiawi"
         ],
         "source": "DOC002"
       },
@@ -1536,6 +2114,13 @@
         "plant": "KacangTanah",
         "actions": [
           "PenggunaanFungisida"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenerapanPengendalianKimiawi"
         ],
         "source": "DOC002"
       },
@@ -1557,6 +2142,29 @@
       {
         "plant": "KacangTanah",
         "actions": [
+          "PenggunaanAgensHayati",
+          "PenggunaanPseudomonas"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenggunaanBacillus"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenggunaanBacillus"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "KacangTanah",
+        "actions": [
+          "PenggunaanAgensHayati",
           "PenggunaanBacillus"
         ],
         "source": "DOC002"
@@ -1571,13 +2179,6 @@
       {
         "plant": "KacangTanah",
         "actions": [
-          "PenggunaanAgensHayati"
-        ],
-        "source": "DOC002"
-      },
-      {
-        "plant": "KacangTanah",
-        "actions": [
           "PenggunaanBakterisida"
         ],
         "source": "DOC002"
@@ -1600,6 +2201,14 @@
         "plant": "KacangTanah",
         "actions": [
           "PenggunaanBakterisida"
+        ],
+        "source": "DOC002"
+      },
+      {
+        "plant": "UbiKayu",
+        "actions": [
+          "PenggunaanVarietasTahan",
+          "SeleksiBahanTanam"
         ],
         "source": "DOC002"
       },
@@ -1613,19 +2222,20 @@
       {
         "plant": "UbiKayu",
         "actions": [
+          "PengairanDanDrainase",
+          "PengaturanJarakTanam",
           "PenggunaanVarietasTahan",
           "RotasiTanaman",
-          "PengaturanJarakTanam",
-          "PengairanDanDrainase"
+          "SeleksiBahanTanam"
         ],
         "source": "DOC002"
       },
       {
         "plant": "UbiKayu",
         "actions": [
-          "SanitasiLahan",
           "KarantinaTanaman",
-          "PengumpulanDanPemusnahan"
+          "PengumpulanDanPemusnahan",
+          "SanitasiLahan"
         ],
         "source": "DOC002"
       },
@@ -1640,21 +2250,234 @@
   },
   "canonical_symptoms": {
     "used": {
-      "BercakDaun": 23,
+      "BercakDaun": 24,
       "KlorosisDaun": 18,
       "LayuDaun": 12,
+      "PertumbuhanAbnormal": 8,
       "HawarDaun": 4,
+      "Kresek": 1,
+      "KlorosisTanaman": 13,
+      "NekrosisTanaman": 8,
+      "BercakTanaman": 24,
+      "MalaiPatah": 1,
       "BusukBatang": 6,
-      "KerdilTanaman": 9,
-      "PertumbuhanTerhambat": 5,
+      "KerdilTanaman": 10,
+      "PertumbuhanTerhambat": 8,
+      "KematianTanaman": 5,
+      "BusukTanaman": 5,
       "BusukAkar": 5,
+      "LekukanPangkalAkar": 1,
+      "DaunRontok": 8,
+      "TepungDaun": 4,
+      "NekrosisDaun": 7,
+      "DaunBerlubang": 2,
+      "BelangTanaman": 3,
       "MosaikDaun": 5,
+      "DaunKering": 2,
+      "MiseliumPadaTanaman": 4,
       "PucukMati": 3,
       "BusukBuah": 1
     },
-    "total": 222,
-    "canonical_groups": 91,
-    "unmapped": 131
+    "total": 192,
+    "canonical_groups": 192,
+    "unmapped": 0,
+    "skipped_non_symptom": 45
+  },
+  "definitions": {
+    "filled": 296,
+    "missing": 0,
+    "by_type": {
+      "GejalaKanonik": {
+        "total": 28,
+        "filled": 28,
+        "missing": 0
+      },
+      "FasePembibitan": {
+        "total": 1,
+        "filled": 1,
+        "missing": 0
+      },
+      "FaseVegetatif": {
+        "total": 1,
+        "filled": 1,
+        "missing": 0
+      },
+      "FaseGeneratif": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "FaseAnakan": {
+        "total": 1,
+        "filled": 1,
+        "missing": 0
+      },
+      "FasePemasakan": {
+        "total": 1,
+        "filled": 1,
+        "missing": 0
+      },
+      "FasePanen": {
+        "total": 1,
+        "filled": 1,
+        "missing": 0
+      },
+      "BagianTanaman": {
+        "total": 10,
+        "filled": 10,
+        "missing": 0
+      },
+      "Serealia": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "Legum": {
+        "total": 3,
+        "filled": 3,
+        "missing": 0
+      },
+      "UmbiUmbian": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "Jamur": {
+        "total": 40,
+        "filled": 40,
+        "missing": 0
+      },
+      "Bakteri": {
+        "total": 7,
+        "filled": 7,
+        "missing": 0
+      },
+      "Virus": {
+        "total": 14,
+        "filled": 14,
+        "missing": 0
+      },
+      "Oomycete": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "Fitoplasma": {
+        "total": 1,
+        "filled": 1,
+        "missing": 0
+      },
+      "Nematoda": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PengendalianKulturTeknis": {
+        "total": 20,
+        "filled": 20,
+        "missing": 0
+      },
+      "PengendalianMekanis": {
+        "total": 4,
+        "filled": 4,
+        "missing": 0
+      },
+      "PengendalianBiologis": {
+        "total": 9,
+        "filled": 9,
+        "missing": 0
+      },
+      "PengendalianKimiawi": {
+        "total": 8,
+        "filled": 8,
+        "missing": 0
+      },
+      "PengendalianFisik": {
+        "total": 5,
+        "filled": 5,
+        "missing": 0
+      },
+      "PengendalianTerpadu": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "Varietas": {
+        "total": 65,
+        "filled": 65,
+        "missing": 0
+      },
+      "Penyakit": {
+        "total": 53,
+        "filled": 53,
+        "missing": 0
+      },
+      "ObservasiLingkungan": {
+        "total": 3,
+        "filled": 3,
+        "missing": 0
+      },
+      "FaktorRisiko": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "Suhu": {
+        "total": 4,
+        "filled": 4,
+        "missing": 0
+      },
+      "KelembapanUdara": {
+        "total": 3,
+        "filled": 3,
+        "missing": 0
+      },
+      "KelembapanTanah": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "CurahHujan": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "Musim": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "Iklim": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "KondisiTanah": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "TeksturTanah": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "IntensitasCahaya": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "KetinggianTempat": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "KondisiDrainase": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      }
+    }
   },
   "environment": {
     "numeric": [
@@ -1669,15 +2492,6 @@
       },
       {
         "disease": "PenyakitBulaiJagung",
-        "factor": "Suhu",
-        "min": "",
-        "max": "",
-        "value": "24",
-        "operator": "<",
-        "unit": "°C"
-      },
-      {
-        "disease": "PenyakitBulaiJagung",
         "factor": "Kelembapan",
         "min": "",
         "max": "",
@@ -1686,39 +2500,12 @@
         "unit": "%"
       },
       {
-        "disease": "PenyakitHawarDaunBakteriPadi",
+        "disease": "PenyakitBulaiJagung",
         "factor": "Suhu",
         "min": "",
         "max": "",
-        "value": "55",
-        "operator": "sama dengan",
-        "unit": "°C"
-      },
-      {
-        "disease": "LayuFusariumUbiJalar",
-        "factor": "Suhu",
-        "min": "13",
-        "max": "16",
-        "value": "",
-        "operator": "range",
-        "unit": "°C"
-      },
-      {
-        "disease": "LayuFusariumUbiJalar",
-        "factor": "Kelembapan",
-        "min": "",
-        "max": "",
-        "value": "85",
-        "operator": "sama dengan",
-        "unit": "%"
-      },
-      {
-        "disease": "LayuFusariumUbiJalar",
-        "factor": "Suhu",
-        "min": "29",
-        "max": "32",
-        "value": "",
-        "operator": "range",
+        "value": "24",
+        "operator": "<",
         "unit": "°C"
       }
     ],
@@ -1742,10 +2529,6 @@
       {
         "disease": "PenyakitRebahKecambahKedelai",
         "condition": "KondisiMusimHujan"
-      },
-      {
-        "disease": "PenyakitLayuFusariumKedelai",
-        "condition": "KondisiCurahHujanTinggi"
       },
       {
         "disease": "PenyakitBelangMottleKacangTanah",
@@ -1986,6 +2769,198 @@
         "name": "Vima 5",
         "plant": "KacangHijau",
         "disease": "PenyakitLayuKacangHijau"
+      },
+      {
+        "local": "VarietasAnjasmoro",
+        "name": "Anjasmoro",
+        "plant": "Kedelai",
+        "disease": "PenyakitEmbunTepungPowderyMildewKedelai"
+      },
+      {
+        "local": "VarietasMahameru",
+        "name": "Mahameru",
+        "plant": "Kedelai",
+        "disease": "PenyakitEmbunTepungPowderyMildewKedelai"
+      },
+      {
+        "local": "VarietasBisma",
+        "name": "Bisma",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasLamuru",
+        "name": "Lamuru",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasPalakka",
+        "name": "Palakka",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasSukmaraga",
+        "name": "Sukmaraga",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasSrikandiPutih1",
+        "name": "Srikandi Putih-1",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasSrikandiKuning1",
+        "name": "Srikandi Kuning-1",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasSemar5",
+        "name": "Semar-5",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasSemar6",
+        "name": "Semar-6",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasSemar7",
+        "name": "Semar-7",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasSemar8",
+        "name": "Semar-8",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasSemar9",
+        "name": "Semar-9",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasSemar10",
+        "name": "Semar-10",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima1",
+        "name": "Bima-1",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima4",
+        "name": "Bima-4",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima5",
+        "name": "Bima-5",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima7",
+        "name": "Bima-7",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima8",
+        "name": "Bima-8",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima9",
+        "name": "Bima-9",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima10",
+        "name": "Bima-10",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima11",
+        "name": "Bima-11",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima16",
+        "name": "Bima-16",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima17",
+        "name": "Bima-17",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima18",
+        "name": "Bima-18",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima19URI",
+        "name": "Bima 19-URI",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasBima20URI",
+        "name": "Bima 20 URI",
+        "plant": "Jagung",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "local": "VarietasCamar",
+        "name": "Camar",
+        "plant": "KacangHijau",
+        "disease": "PenyakitEmbunTepungKacangHijau"
+      },
+      {
+        "local": "VarietasMerpati",
+        "name": "Merpati",
+        "plant": "KacangHijau",
+        "disease": "PenyakitEmbunTepungKacangHijau"
+      },
+      {
+        "local": "VarietasKutilang",
+        "name": "Kutilang",
+        "plant": "KacangHijau",
+        "disease": "PenyakitEmbunTepungKacangHijau"
+      },
+      {
+        "local": "VarietasVima1",
+        "name": "Vima 1",
+        "plant": "KacangHijau",
+        "disease": "PenyakitEmbunTepungKacangHijau"
+      },
+      {
+        "local": "VarietasVima2",
+        "name": "Vima 2",
+        "plant": "KacangHijau",
+        "disease": "PenyakitEmbunTepungKacangHijau"
       }
     ],
     "resistant_links": [
@@ -2128,9 +3103,142 @@
       {
         "variety": "VarietasVima5",
         "disease": "PenyakitLayuKacangHijau"
+      },
+      {
+        "variety": "VarietasBisma",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasLamuru",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasPalakka",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasSukmaraga",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasSrikandiPutih1",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasSrikandiKuning1",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasSemar5",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasSemar6",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasSemar7",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasSemar8",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasSemar9",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasSemar10",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima1",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima4",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima5",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima7",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima8",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima9",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima10",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima11",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima16",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima17",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima18",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima19URI",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasBima20URI",
+        "disease": "PenyakitKaratDaunJagung"
+      },
+      {
+        "variety": "VarietasPioneer27",
+        "disease": "PenyakitBulaiJagung"
+      },
+      {
+        "variety": "VarietasCamar",
+        "disease": "PenyakitEmbunTepungKacangHijau"
+      },
+      {
+        "variety": "VarietasMerpati",
+        "disease": "PenyakitEmbunTepungKacangHijau"
+      },
+      {
+        "variety": "VarietasKutilang",
+        "disease": "PenyakitEmbunTepungKacangHijau"
+      },
+      {
+        "variety": "VarietasVima1",
+        "disease": "PenyakitEmbunTepungKacangHijau"
+      },
+      {
+        "variety": "VarietasVima2",
+        "disease": "PenyakitEmbunTepungKacangHijau"
       }
     ],
-    "susceptible_links": []
+    "susceptible_links": [
+      {
+        "variety": "VarietasAnjasmoro",
+        "disease": "PenyakitEmbunTepungPowderyMildewKedelai"
+      },
+      {
+        "variety": "VarietasMahameru",
+        "disease": "PenyakitEmbunTepungPowderyMildewKedelai"
+      }
+    ]
   },
   "phases": {
     "links": [
@@ -2143,11 +3251,773 @@
         "phase": "FaseMatangSusu"
       },
       {
+        "disease": "PenyakitKaratDaunJagung",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
         "disease": "PenyakitBulaiJagung",
         "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitHawarDaunJagung",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitLayuStewartJagung",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangHijau",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitLayuKacangHijau",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitAntraknosaKedelai",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "PenyakitRebahSemaiKedelai",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "phase": "FasePengisianPolong"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangHijau",
+        "phase": "FasePengisianPolong"
+      },
+      {
+        "disease": "PenyakitBlasPadi",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitBlasPadi",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "phase": "FaseAnakanTanaman"
+      },
+      {
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitTungroPadi",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitTungroPadi",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBulaiJagung",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "PenyakitBusukPelepahJagung",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBusukPelepahJagung",
+        "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "PenyakitLayuStewartJagung",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitEmbunTepungKacangHijau",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitEmbunTepungKacangHijau",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitKaratDaunKacangTanah",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitAntraknosaKedelai",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBakteriPustulKedelai",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitBakteriPustulKedelai",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBercakBijiUnguKedelai",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBercakBijiUnguKedelai",
+        "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBercakTargetKedelai",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitBercakTargetKedelai",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitEmbunTepungPowderyMildewKedelai",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitEmbunTepungPowderyMildewKedelai",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+        "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "PenyakitKaratDaunKedelai",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitLayuFusariumKedelai",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "PenyakitLayuFusariumKedelai",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitRebahKecambahKedelai",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBercakKuningUbiJalar",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitBercakKuningUbiJalar",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+        "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "PenyakitKudisUbiJalar",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitKudisUbiJalar",
+        "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "LayuFusariumUbiJalar",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "LayuFusariumUbiJalar",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "AntraknosaUbiKayuBatang",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "AntraknosaUbiKayuBatang",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "AntraknosaUbiKayuDaun",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "AntraknosaUbiKayuDaun",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "BercakDaunCoklatUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "BercakDaunCoklatUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "BercakDaunBaurUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "BercakDaunBaurUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "BercakDaunPutihUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "BercakDaunPutihUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "BusukUmbiUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "BusukUmbiUbiKayu",
+        "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "BusukAkarUbiKayu",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "BusukAkarUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "BusukAkarUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "BusukAkarDanUmbiUbiKayu",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "BusukAkarDanUmbiUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "BusukAkarDanUmbiUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "BusukPangkalBatangUbiKayu",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "BusukPangkalBatangUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+        "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "HawarBakteriUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "HawarBakteriUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "HawarDaunBakteriUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "HawarDaunBakteriUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "SapuSetanWitchesBroomUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "SapuSetanWitchesBroomUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "SuperelongasiUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "SuperelongasiUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "TanamanKerdilStuntUbiKayu",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "TanamanKerdilStuntUbiKayu",
+        "phase": "FaseVegetatifUmum"
+      },
+      {
+        "disease": "TanamanKerdilStuntUbiKayu",
+        "phase": "FaseGeneratifUmum"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangHijau",
+        "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "PenyakitLayuKacangHijau",
+        "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "PenyakitLayuKacangHijau",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "phase": "FasePembibitanTanaman"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "PenyakitKaratDaunKacangTanah",
+        "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "phase": "FaseMatangSusu"
       }
     ]
   },
+  "metadata": [
+    {
+      "disease": "PenyakitBulaiJagung",
+      "gap": "severity",
+      "value": "Kejadian penyakit yang disebabkan penyakit bulai bervariasi antara 19.33% sampai 28.37% dan bergantung pada kondisi lingkungan tiap wilayah (Kurniawan et al., 2017).",
+      "evidence": "BuktiMetadataSeverityPenyakitBulaiJagung"
+    },
+    {
+      "disease": "PenyakitHawarDaunJagung",
+      "gap": "severity",
+      "value": "Keparahan penyakit hawar jagung terus meningkat pada setiap pengamatan dari 40.83% hingga 83.78%.",
+      "evidence": "BuktiMetadataSeverityPenyakitHawarDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "severity",
+      "value": "Keparahan penyakit yang disebabkan karat daun dapat berkisar antara 26.67% hingga 90.91%.",
+      "evidence": "BuktiMetadataSeverityPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitLayuStewartJagung",
+      "gap": "severity",
+      "value": "Pertama kali dilaporkan ada di Bogor, Indonesia oleh (Rahma et al., 2014) dengan kejadian penyakit antara 23.67% hingga 31.45%.",
+      "evidence": "BuktiMetadataSeverityPenyakitLayuStewartJagung"
+    },
+    {
+      "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+      "gap": "severity",
+      "value": "Patogen dapat menginfeksi dari fase pembibitan hingga panen dan menyebabkan kehilangan hasil mencapai 50-70% (Majid, 2016).",
+      "evidence": "BuktiMetadataSeverityPenyakitHawarBakteriBacterialBlightKede"
+    },
+    {
+      "disease": "PenyakitHawarDaunJagung",
+      "gap": "phase",
+      "value": "FaseGeneratifUmum",
+      "evidence": "BuktiMetadataPhasePenyakitHawarDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "phase",
+      "value": "FaseGeneratifUmum",
+      "evidence": "BuktiMetadataPhasePenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitLayuStewartJagung",
+      "gap": "phase",
+      "value": "FaseGeneratifUmum",
+      "evidence": "BuktiMetadataPhasePenyakitLayuStewartJagung"
+    },
+    {
+      "disease": "PenyakitBercakDaunKacangHijau",
+      "gap": "phase",
+      "value": "FaseGeneratifUmum",
+      "evidence": "BuktiMetadataPhasePenyakitBercakDaunKacangHijau"
+    },
+    {
+      "disease": "PenyakitLayuKacangHijau",
+      "gap": "phase",
+      "value": "FaseGeneratifUmum",
+      "evidence": "BuktiMetadataPhasePenyakitLayuKacangHijau"
+    },
+    {
+      "disease": "PenyakitBercakDaunKacangTanah",
+      "gap": "phase",
+      "value": "FaseGeneratifUmum",
+      "evidence": "BuktiMetadataPhasePenyakitBercakDaunKacangTanah"
+    },
+    {
+      "disease": "PenyakitAntraknosaKedelai",
+      "gap": "phase",
+      "value": "FaseVegetatifUmum",
+      "evidence": "BuktiMetadataPhasePenyakitAntraknosaKedelai"
+    },
+    {
+      "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+      "gap": "phase",
+      "value": "FasePembibitanTanaman",
+      "evidence": "BuktiMetadataPhasePenyakitHawarBakteriBacterialBlightKedelai"
+    },
+    {
+      "disease": "PenyakitRebahSemaiKedelai",
+      "gap": "phase",
+      "value": "FasePembibitanTanaman",
+      "evidence": "BuktiMetadataPhasePenyakitRebahSemaiKedelai"
+    },
+    {
+      "disease": "SapuSetanWitchesBroomUbiKayu",
+      "gap": "english",
+      "value": "Witches broom",
+      "evidence": "BuktiMetadataEnglishSapuSetanWitchesBroomUbiKayu"
+    },
+    {
+      "disease": "PenyakitEmbunTepungPowderyMildewKedelai",
+      "gap": "variety",
+      "value": "Anjasmoro",
+      "evidence": "BuktiMetadataVarietyPenyakitEmbunTepungPowderyMildewKedelai"
+    },
+    {
+      "disease": "PenyakitEmbunTepungPowderyMildewKedelai",
+      "gap": "variety",
+      "value": "Mahameru",
+      "evidence": "BuktiMetadataVarietyPenyakitEmbunTepungPowderyMildewKedelai"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bisma",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Lamuru",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Palakka",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Sukmaraga",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Srikandi Putih-1",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Srikandi Kuning-1",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Semar-5",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Semar-6",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Semar-7",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Semar-8",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Semar-9",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Semar-10",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima-1",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima-4",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima-5",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima-7",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima-8",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima-9",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima-10",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima-11",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima-16",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima-17",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima-18",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima 19-URI",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitKaratDaunJagung",
+      "gap": "variety",
+      "value": "Bima 20 URI",
+      "evidence": "BuktiMetadataVarietyPenyakitKaratDaunJagung"
+    },
+    {
+      "disease": "PenyakitBulaiJagung",
+      "gap": "variety",
+      "value": "Pioneer 27",
+      "evidence": "BuktiMetadataVarietyPenyakitBulaiJagung"
+    },
+    {
+      "disease": "PenyakitEmbunTepungKacangHijau",
+      "gap": "variety",
+      "value": "Camar",
+      "evidence": "BuktiMetadataVarietyPenyakitEmbunTepungKacangHijau"
+    },
+    {
+      "disease": "PenyakitEmbunTepungKacangHijau",
+      "gap": "variety",
+      "value": "Merpati",
+      "evidence": "BuktiMetadataVarietyPenyakitEmbunTepungKacangHijau"
+    },
+    {
+      "disease": "PenyakitEmbunTepungKacangHijau",
+      "gap": "variety",
+      "value": "Kutilang",
+      "evidence": "BuktiMetadataVarietyPenyakitEmbunTepungKacangHijau"
+    },
+    {
+      "disease": "PenyakitEmbunTepungKacangHijau",
+      "gap": "variety",
+      "value": "Vima 1",
+      "evidence": "BuktiMetadataVarietyPenyakitEmbunTepungKacangHijau2"
+    },
+    {
+      "disease": "PenyakitEmbunTepungKacangHijau",
+      "gap": "variety",
+      "value": "Vima 2",
+      "evidence": "BuktiMetadataVarietyPenyakitEmbunTepungKacangHijau3"
+    },
+    {
+      "disease": "PenyakitBercakDaunKacangTanah",
+      "gap": "phase",
+      "value": "FasePengisianPolong",
+      "evidence": "BuktiMetadataPhasePenyakitBercakDaunKacangTanah"
+    },
+    {
+      "disease": "PenyakitBercakDaunKacangHijau",
+      "gap": "phase",
+      "value": "FasePengisianPolong",
+      "evidence": "BuktiMetadataPhasePenyakitBercakDaunKacangHijau2"
+    }
+  ],
   "pathogen_links": [
     {
       "disease": "PenyakitHawarDaunBakteriPadi",
@@ -2342,32 +4212,32 @@
     {
       "disease": "BercakDaunCoklatUbiKayu",
       "pathogen": "CercosporaHenningsii",
-      "taxon": "unknown"
+      "taxon": "jamur"
     },
     {
       "disease": "BercakDaunCoklatUbiKayu",
       "pathogen": "CercosporidiumHenningsii",
-      "taxon": "unknown"
+      "taxon": "jamur"
     },
     {
       "disease": "BercakDaunBaurUbiKayu",
       "pathogen": "CercosporaViscosae",
-      "taxon": "unknown"
+      "taxon": "jamur"
     },
     {
       "disease": "BercakDaunPutihUbiKayu",
       "pathogen": "PhaeoramulariaManihotis",
-      "taxon": "unknown"
+      "taxon": "jamur"
     },
     {
       "disease": "AntraknosaUbiKayuDaun",
       "pathogen": "ColletotricumSpp",
-      "taxon": "unknown"
+      "taxon": "jamur"
     },
     {
       "disease": "HawarDaunBakteriUbiKayu",
       "pathogen": "XanthomonasCampestrispvManihotis",
-      "taxon": "unknown"
+      "taxon": "bakteri"
     },
     {
       "disease": "SapuSetanWitchesBroomUbiKayu",
@@ -2377,27 +4247,27 @@
     {
       "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
       "pathogen": "Begomovirus",
-      "taxon": "unknown"
+      "taxon": "virus"
     },
     {
       "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
       "pathogen": "Ipomovirus",
-      "taxon": "unknown"
+      "taxon": "virus"
     },
     {
       "disease": "HawarBakteriUbiKayu",
       "pathogen": "XanthomonasCampestrisPvManihotis",
-      "taxon": "unknown"
+      "taxon": "bakteri"
     },
     {
       "disease": "SuperelongasiUbiKayu",
       "pathogen": "ElsinoeBrasiliensis",
-      "taxon": "unknown"
+      "taxon": "jamur"
     },
     {
       "disease": "TanamanKerdilStuntUbiKayu",
       "pathogen": "Begomovirus",
-      "taxon": "unknown"
+      "taxon": "virus"
     },
     {
       "disease": "BusukPangkalBatangUbiKayu",
@@ -2407,12 +4277,12 @@
     {
       "disease": "BusukPangkalBatangUbiKayu",
       "pathogen": "DiplodiaSpp",
-      "taxon": "unknown"
+      "taxon": "jamur"
     },
     {
       "disease": "BusukPangkalBatangUbiKayu",
       "pathogen": "BotryodiplodiaSpp",
-      "taxon": "unknown"
+      "taxon": "jamur"
     },
     {
       "disease": "BusukPangkalBatangUbiKayu",
@@ -2422,17 +4292,17 @@
     {
       "disease": "BusukPangkalBatangUbiKayu",
       "pathogen": "PhytophthoraSpp",
-      "taxon": "unknown"
+      "taxon": "oomycete"
     },
     {
       "disease": "BusukAkarDanUmbiUbiKayu",
       "pathogen": "DiplodiaSpp",
-      "taxon": "unknown"
+      "taxon": "jamur"
     },
     {
       "disease": "BusukAkarDanUmbiUbiKayu",
       "pathogen": "BotryodiplodiaSpp",
-      "taxon": "unknown"
+      "taxon": "jamur"
     },
     {
       "disease": "BusukAkarDanUmbiUbiKayu",
@@ -2442,7 +4312,7 @@
     {
       "disease": "BusukAkarDanUmbiUbiKayu",
       "pathogen": "PhytophthoraSpp",
-      "taxon": "unknown"
+      "taxon": "oomycete"
     },
     {
       "disease": "BusukUmbiUbiKayu",
@@ -2452,12 +4322,37 @@
     {
       "disease": "BusukAkarUbiKayu",
       "pathogen": "PolyporusSulphureus",
-      "taxon": "unknown"
+      "taxon": "jamur"
     },
     {
       "disease": "AntraknosaUbiKayuBatang",
       "pathogen": "CollectothricumGloeosporioides",
-      "taxon": "unknown"
+      "taxon": "jamur"
+    },
+    {
+      "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+      "pathogen": "FungiJamur",
+      "taxon": "jamur"
+    },
+    {
+      "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
+      "pathogen": "RiceRaggedStuntVirus",
+      "taxon": "virus"
+    },
+    {
+      "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
+      "pathogen": "RiceGrassyStuntVirus",
+      "taxon": "virus"
+    },
+    {
+      "disease": "PenyakitBelangMottleKacangTanah",
+      "pathogen": "PeanutMottleVirus",
+      "taxon": "virus"
+    },
+    {
+      "disease": "PenyakitBelangMottleKacangTanah",
+      "pathogen": "PeanutStripeVirus",
+      "taxon": "virus"
     },
     {
       "disease": "PenyakitKaratDaunKedelai",
@@ -2517,7 +4412,83 @@
   ],
   "part_links": [
     {
+      "disease": "PenyakitHawarDaunBakteriPadi",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitBlasPadi",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitBlasPadi",
+      "part": "Malai"
+    },
+    {
+      "disease": "PenyakitHawarPelepahDaunPadi",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitTungroPadi",
+      "part": "Batang"
+    },
+    {
+      "disease": "PenyakitTungroPadi",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitTungroPadi",
+      "part": "Malai"
+    },
+    {
+      "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
+      "part": "Batang"
+    },
+    {
+      "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitRebahSemaiKedelai",
+      "part": "Batang"
+    },
+    {
+      "disease": "PenyakitRebahSemaiKedelai",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitRebahKecambahKedelai",
+      "part": "Akar"
+    },
+    {
+      "disease": "PenyakitRebahKecambahKedelai",
+      "part": "Batang"
+    },
+    {
+      "disease": "PenyakitRebahKecambahKedelai",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitLayuFusariumKedelai",
+      "part": "Akar"
+    },
+    {
+      "disease": "PenyakitLayuFusariumKedelai",
+      "part": "Daun"
+    },
+    {
       "disease": "PenyakitKaratDaunKedelai",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitEmbunTepungPowderyMildewKedelai",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
+      "part": "Buah"
+    },
+    {
+      "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
       "part": "Daun"
     },
     {
@@ -2525,8 +4496,104 @@
       "part": "Daun"
     },
     {
+      "disease": "PenyakitAntraknosaKedelai",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitAntraknosaKedelai",
+      "part": "Polong"
+    },
+    {
+      "disease": "PenyakitBercakTargetKedelai",
+      "part": "Daun"
+    },
+    {
       "disease": "PenyakitBercakBijiUnguKedelai",
       "part": "Biji"
+    },
+    {
+      "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+      "part": "Batang"
+    },
+    {
+      "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+      "part": "Polong"
+    },
+    {
+      "disease": "PenyakitBakteriPustulKedelai",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+      "part": "Batang"
+    },
+    {
+      "disease": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+      "part": "Batang"
+    },
+    {
+      "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+      "part": "Batang"
+    },
+    {
+      "disease": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitBercakDaunKacangTanah",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitBelangMottleKacangTanah",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitLayuBakteriKacangTanah",
+      "part": "Daun"
+    },
+    {
+      "disease": "LayuFusariumUbiJalar",
+      "part": "Batang"
+    },
+    {
+      "disease": "LayuFusariumUbiJalar",
+      "part": "Daun"
+    },
+    {
+      "disease": "LayuFusariumUbiJalar",
+      "part": "Umbi"
+    },
+    {
+      "disease": "PenyakitKudisUbiJalar",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitBercakKuningUbiJalar",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitBercakKuningUbiJalar",
+      "part": "Pucuk"
+    },
+    {
+      "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+      "part": "Akar"
+    },
+    {
+      "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+      "part": "Umbi"
     },
     {
       "disease": "BercakDaunCoklatUbiKayu",
@@ -2550,7 +4617,7 @@
     },
     {
       "disease": "SapuSetanWitchesBroomUbiKayu",
-      "part": "Daun"
+      "part": "Batang"
     },
     {
       "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
@@ -2565,8 +4632,16 @@
       "part": "Batang"
     },
     {
+      "disease": "HawarBakteriUbiKayu",
+      "part": "Pucuk"
+    },
+    {
       "disease": "SuperelongasiUbiKayu",
       "part": "Batang"
+    },
+    {
+      "disease": "SuperelongasiUbiKayu",
+      "part": "Daun"
     },
     {
       "disease": "TanamanKerdilStuntUbiKayu",
@@ -2574,7 +4649,7 @@
     },
     {
       "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
-      "part": "Batang"
+      "part": "Pucuk"
     },
     {
       "disease": "BusukPangkalBatangUbiKayu",
@@ -2590,19 +4665,11 @@
     },
     {
       "disease": "BusukUmbiUbiKayu",
-      "part": "Akar"
-    },
-    {
-      "disease": "BusukUmbiUbiKayu",
       "part": "Umbi"
     },
     {
       "disease": "BusukAkarUbiKayu",
       "part": "Akar"
-    },
-    {
-      "disease": "BusukAkarUbiKayu",
-      "part": "Umbi"
     },
     {
       "disease": "PenyakitHawarDaunJagung",
@@ -2613,21 +4680,65 @@
       "part": "Daun"
     },
     {
+      "disease": "PenyakitBulaiJagung",
+      "part": "Batang"
+    },
+    {
+      "disease": "PenyakitBulaiJagung",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitLayuStewartJagung",
+      "part": "Batang"
+    },
+    {
+      "disease": "PenyakitLayuStewartJagung",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitBusukPelepahJagung",
+      "part": "Batang"
+    },
+    {
+      "disease": "PenyakitBusukPelepahJagung",
+      "part": "Buah"
+    },
+    {
+      "disease": "PenyakitBusukPelepahJagung",
+      "part": "Daun"
+    },
+    {
       "disease": "AntraknosaUbiKayuBatang",
       "part": "Batang"
+    },
+    {
+      "disease": "PenyakitKaratDaunKacangTanah",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitEmbunTepungKacangHijau",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitBercakDaunKacangHijau",
+      "part": "Daun"
+    },
+    {
+      "disease": "PenyakitLayuKacangHijau",
+      "part": "Akar"
+    },
+    {
+      "disease": "PenyakitLayuKacangHijau",
+      "part": "Daun"
     }
   ],
   "data_quality": {
-    "fragment_quotes": 209,
-    "unmapped_symptoms": 131,
-    "unmapped_controls": 108,
-    "unknown_pathogens": 15,
-    "diseases_without_explicit_part": 31,
-    "diseases_without_pathogen": [
-      "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
-      "PenyakitBelangMottleKacangTanah",
-      "PenyakitKerdilRumputDanKerdilHampaPadi"
-    ],
+    "fragment_quotes": 212,
+    "unmapped_symptoms": 0,
+    "unmapped_controls": 37,
+    "unknown_pathogens": 0,
+    "diseases_without_explicit_part": 0,
+    "diseases_without_pathogen": [],
     "diseases_without_control": [
       "AntraknosaUbiKayuBatang",
       "AntraknosaUbiKayuDaun",
@@ -2643,7 +4754,6 @@
       "HawarBakteriUbiKayu",
       "HawarDaunBakteriUbiKayu",
       "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
-      "PenyakitBusukPelepahJagung",
       "SapuSetanWitchesBroomUbiKayu",
       "SuperelongasiUbiKayu",
       "TanamanKerdilStuntUbiKayu"
@@ -2662,6 +4772,7 @@
       "CassavaMosaicBegomovirusCMBsUbiKayu",
       "HawarBakteriUbiKayu",
       "HawarDaunBakteriUbiKayu",
+      "LayuFusariumUbiJalar",
       "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
       "PenyakitAntraknosaKedelai",
       "PenyakitBakteriPustulKedelai",
@@ -2677,12 +4788,14 @@
       "PenyakitEmbunTepungKacangHijau",
       "PenyakitEmbunTepungPowderyMildewKedelai",
       "PenyakitHawarBakteriBacterialBlightKedelai",
+      "PenyakitHawarDaunBakteriPadi",
       "PenyakitHawarDaunJagung",
       "PenyakitHawarPelepahDaunPadi",
       "PenyakitKaratDaunKacangTanah",
       "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
       "PenyakitKerdilRumputDanKerdilHampaPadi",
       "PenyakitLayuBakteriKacangTanah",
+      "PenyakitLayuFusariumKedelai",
       "PenyakitLayuKacangHijau",
       "PenyakitLayuStewartJagung",
       "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",

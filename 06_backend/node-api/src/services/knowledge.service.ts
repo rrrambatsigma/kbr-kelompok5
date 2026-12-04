@@ -1,4 +1,5 @@
 import { ptpNamespace } from "../config/fuseki.js";
+import { PHASE_ORDER, DISEASE_CATEGORY_PRIORITY } from "../config/ontology.js";
 import { InvalidRequestError, NotFoundError } from "../lib/errors.js";
 import {
   ask,
@@ -8,10 +9,13 @@ import {
   termValue,
   type SparqlBinding,
 } from "./fuseki.service.js";
+import { imageFor, type EntityImage } from "./media.service.js";
 
 const PREFIXES = `
 PREFIX ptp: <${ptpNamespace}>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 `;
 
 const SAFE_IRI = /^https?:\/\/[^\s<>"{}|\\^`]+$/;
@@ -42,17 +46,41 @@ export interface NamedEntity {
 export interface PlantSummary extends NamedEntity {
   scientificName: string | null;
   diseaseCount: number;
+  growthConditions: NamedEntity[];
+  image: EntityImage | null;
 }
 
 export interface DiseaseSummary extends NamedEntity {
   plantId: string | null;
   plantLabel: string | null;
   symptomCount: number;
+  description: string | null;
+  severity: string | null;
+  image: EntityImage | null;
 }
 
 export interface SymptomSummary extends NamedEntity {
   partId: string | null;
   partLabel: string | null;
+  canonicalId: string | null;
+  canonicalLabel: string | null;
+  code: string | null;
+  definition: string | null;
+  image: EntityImage | null;
+  isGeneric: boolean;
+  observationCount?: number;
+  diseaseCount?: number;
+}
+
+export interface PhaseSummary extends NamedEntity {
+  diseaseCount: number;
+}
+
+export interface VarietySummary extends NamedEntity {
+  plantId: string;
+  plantLabel: string | null;
+  resistantTo: NamedEntity[];
+  susceptibleTo: NamedEntity[];
 }
 
 export interface ControlSummary extends NamedEntity {
@@ -70,17 +98,135 @@ export interface DiseaseDetail extends DiseaseSummary {
   parts: NamedEntity[];
   phases: NamedEntity[];
   riskFactors: NamedEntity[];
+  plantGrowthConditions: NamedEntity[];
+}
+
+export interface CanonicalSymptom {
+  id: string;
+  iri: string;
+  label: string;
+  definition: string | null;
+  image: EntityImage | null;
+}
+
+export interface DiagnosisSymptom {
+  id: string;
+  iri: string;
+  label: string;
+  definition: string | null;
+  image: EntityImage | null;
+  part?: string | null;
+  canonical: CanonicalSymptom | null;
 }
 
 export interface DiagnosisDisease {
   id: string;
   iri: string;
   label: string;
-  symptoms: Array<{ id: string; iri: string; label: string }>;
+  symptoms: DiagnosisSymptom[];
+  riskFactors: NamedEntity[];
+  conditionGroups: string[];
+  phases: NamedEntity[];
+  description: string | null;
+  severity: string | null;
+}
+
+export interface ConditionGroup {
+  id: string;
+  label: string;
+  kind: "risk" | "growth";
+  diseaseCount: number;
+}
+
+export interface KnowledgeStats {
+  plants: number;
+  diseases: number;
+  symptomObservations: number;
+  canonicalConcepts: number;
+  controls: number;
+  varieties: number;
+  phases: number;
+  swrlRules: number;
+  triples: number;
+}
+
+export interface DiagnosisDatasetStats {
+  diseaseCount: number;
+  diseaseWithSymptomsCount: number;
+  symptomObservationCount: number;
+  canonicalObservationCount: number;
+  canonicalConceptCount: number;
+}
+
+/**
+ * Bentuk data ternormalisasi yang menjadi input mesin reasoning.
+ *
+ * Layer ini sengaja tidak mengetahui SPARQL/ontology mentah; engine hanya
+ * menerima struktur ini. Dengan begitu ontology sementara bisa diganti tanpa
+ * mengubah engine.
+ */
+export interface DiagnosisDataset {
+  plant: PlantSummary;
+  diseases: DiagnosisDisease[];
+  /** Semua kelas fase yang bisa dipilih, termasuk yang belum punya tautan. */
+  phaseOptions: PhaseSummary[];
+  /** Kondisi lingkungan yang bisa dipilih untuk tanaman ini. */
+  conditionOptions: ConditionGroup[];
+  stats: DiagnosisDatasetStats;
+}
+
+function buildConditionOptions(
+  plant: PlantSummary,
+  diseases: DiagnosisDisease[]
+): ConditionGroup[] {
+  const riskGroups = new Map<string, Set<string>>();
+
+  for (const disease of diseases) {
+    for (const group of disease.conditionGroups) {
+      const linked = riskGroups.get(group) ?? new Set<string>();
+      linked.add(disease.iri);
+      riskGroups.set(group, linked);
+    }
+  }
+
+  const options: ConditionGroup[] = [...riskGroups.entries()].map(
+    ([label, linked]) => ({
+      id: label,
+      label,
+      kind: "risk",
+      diseaseCount: linked.size,
+    })
+  );
+
+  for (const condition of plant.growthConditions) {
+    if (options.some((item) => item.id === condition.label)) {
+      continue;
+    }
+    options.push({
+      id: condition.label,
+      label: condition.label,
+      kind: "growth",
+      diseaseCount: 0,
+    });
+  }
+
+  return options.sort(
+    (left, right) =>
+      (left.kind === right.kind ? 0 : left.kind === "growth" ? -1 : 1) ||
+      left.label.localeCompare(right.label, "id")
+  );
+}
+
+function humanizeLocalName(iri: string): string {
+  return localName(iri)
+    .replace(/_/g, " ")
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function labelOrFallback(binding: SparqlBinding, iri: string): string {
-  return termValue(binding, "label") ?? localName(iri);
+  return termValue(binding, "label") ?? humanizeLocalName(iri);
 }
 
 export async function plantExists(id: string): Promise<boolean> {
@@ -92,19 +238,52 @@ export async function plantExists(id: string): Promise<boolean> {
 }
 
 export async function listPlants(): Promise<PlantSummary[]> {
-  const result = await select(`
-    ${PREFIXES}
-    SELECT ?plant ?label ?scientificName
-           (COUNT(DISTINCT ?disease) AS ?diseaseCount)
-    WHERE {
-      ?plant a ptp:TanamanPangan .
-      OPTIONAL { ?plant rdfs:label ?label }
-      OPTIONAL { ?plant ptp:namaIlmiah ?scientificName }
-      OPTIONAL { ?disease ptp:menyerangTanaman ?plant }
+  const [result, conditionRows] = await Promise.all([
+    select(`
+      ${PREFIXES}
+      SELECT ?plant ?label ?scientificName
+             (COUNT(DISTINCT ?disease) AS ?diseaseCount)
+      WHERE {
+        ?plant a ptp:TanamanPangan .
+        OPTIONAL { ?plant rdfs:label ?label }
+        OPTIONAL { ?plant ptp:namaIlmiah ?scientificName }
+        OPTIONAL { ?disease ptp:menyerangTanaman ?plant }
+      }
+      GROUP BY ?plant ?label ?scientificName
+      ORDER BY ?label
+    `),
+    rows(`
+      ${PREFIXES}
+      SELECT ?plant ?condition ?label
+      WHERE {
+        ?plant a ptp:TanamanPangan ;
+               ptp:memilikiKondisiTumbuh ?condition .
+        OPTIONAL { ?condition rdfs:label ?label }
+      }
+      ORDER BY ?label
+    `),
+  ]);
+
+  const growthByPlant = new Map<string, NamedEntity[]>();
+
+  for (const row of conditionRows) {
+    const plantIri = termValue(row, "plant");
+    const conditionIri = termValue(row, "condition");
+
+    if (plantIri === undefined || conditionIri === undefined) {
+      continue;
     }
-    GROUP BY ?plant ?label ?scientificName
-    ORDER BY ?label
-  `);
+
+    const list = growthByPlant.get(plantIri) ?? [];
+    if (!list.some((item) => item.iri === conditionIri)) {
+      list.push({
+        id: localName(conditionIri),
+        iri: conditionIri,
+        label: labelOrFallback(row, conditionIri),
+      });
+    }
+    growthByPlant.set(plantIri, list);
+  }
 
   return result.results.bindings.map((binding) => {
     const iri = termValue(binding, "plant");
@@ -117,12 +296,177 @@ export async function listPlants(): Promise<PlantSummary[]> {
       label: labelOrFallback(binding, iri),
       scientificName: termValue(binding, "scientificName") ?? null,
       diseaseCount: requireIntegerTerm(binding, "diseaseCount"),
+      growthConditions: growthByPlant.get(iri) ?? [],
+      image: imageFor("plant", localName(iri)),
     };
   });
 }
 
+export async function listPhases(plantId?: string): Promise<PhaseSummary[]> {
+  const plantIri = plantId === undefined ? null : toIri(plantId);
+
+  if (plantId !== undefined && !(await plantExists(plantId))) {
+    throw new NotFoundError(`Tanaman tidak ditemukan: ${plantId}`);
+  }
+
+  const plantFilter =
+    plantIri === null ? "" : `FILTER(?plant = <${plantIri}>)`;
+
+  const phaseScope =
+    plantIri === null
+      ? `?phase a owl:Class ;
+              rdfs:subClassOf+ ptp:FasePertumbuhan .`
+      : `{
+          ?phase a owl:Class ;
+                 rdfs:subClassOf+ ptp:FasePertumbuhan .
+          FILTER EXISTS {
+            ?disease ptp:menyerangTanaman <${plantIri}> ;
+                     ptp:menyerangFase ?scopePhase .
+            ?scopePhase a ?scopeType .
+            ?scopeType rdfs:subClassOf* ?phase .
+          }
+        }
+        UNION
+        {
+          <${plantIri}> ptp:memilikiFasePertumbuhan ?scopePhase .
+          ?scopePhase a ?phase .
+          ?phase rdfs:subClassOf* ptp:FasePertumbuhan .
+          FILTER(?phase != ptp:FasePertumbuhan)
+        }`;
+
+  const result = await select(`
+    ${PREFIXES}
+    SELECT ?phase ?label (COUNT(DISTINCT ?disease) AS ?diseaseCount)
+    WHERE {
+      ${phaseScope}
+      OPTIONAL { ?phase rdfs:label ?label }
+      OPTIONAL {
+        ?disease ptp:menyerangTanaman ?plant ;
+                 ptp:menyerangFase ?phaseIndividual .
+        ?phaseIndividual a ?phaseType .
+        ?phaseType rdfs:subClassOf* ?phase .
+        ${plantFilter}
+      }
+    }
+    GROUP BY ?phase ?label
+  `);
+
+  const phases = result.results.bindings.map((binding) => {
+    const iri = termValue(binding, "phase");
+    if (iri === undefined) {
+      throw new InvalidRequestError("Fuseki mengembalikan fase tanpa IRI");
+    }
+    return {
+      id: localName(iri),
+      iri,
+      label: labelOrFallback(binding, iri),
+      diseaseCount: requireIntegerTerm(binding, "diseaseCount"),
+    };
+  });
+
+  return phases.sort((left, right) => {
+    const leftOrder = PHASE_ORDER.indexOf(
+      left.id as (typeof PHASE_ORDER)[number]
+    );
+    const rightOrder = PHASE_ORDER.indexOf(
+      right.id as (typeof PHASE_ORDER)[number]
+    );
+    return (
+      (leftOrder === -1 ? PHASE_ORDER.length : leftOrder) -
+        (rightOrder === -1 ? PHASE_ORDER.length : rightOrder) ||
+      left.label.localeCompare(right.label, "id")
+    );
+  });
+}
+
+export async function listVarieties(
+  plantId?: string
+): Promise<VarietySummary[]> {
+  const plantIri = plantId === undefined ? null : toIri(plantId);
+
+  if (plantId !== undefined && !(await plantExists(plantId))) {
+    throw new NotFoundError(`Tanaman tidak ditemukan: ${plantId}`);
+  }
+
+  const plantFilter =
+    plantIri === null ? "" : `FILTER(?plant = <${plantIri}>)`;
+
+  const varietyRows = await rows(`
+    ${PREFIXES}
+    SELECT ?variety ?label ?plant ?plantLabel
+    WHERE {
+      ?plant a ptp:TanamanPangan ;
+             ptp:memilikiVarietas ?variety .
+      OPTIONAL { ?variety rdfs:label ?label }
+      OPTIONAL { ?plant rdfs:label ?plantLabel }
+      ${plantFilter}
+    }
+    ORDER BY ?label
+  `);
+
+  const resistanceRows = await rows(`
+    ${PREFIXES}
+    SELECT ?variety ?disease ?diseaseLabel ?relation
+    WHERE {
+      ?variety ?relation ?disease .
+      FILTER(?relation IN (ptp:tahanTerhadap, ptp:rentanTerhadap))
+      OPTIONAL { ?disease rdfs:label ?diseaseLabel }
+    }
+    ORDER BY ?diseaseLabel
+  `);
+
+  const resistant = new Map<string, NamedEntity[]>();
+  const susceptible = new Map<string, NamedEntity[]>();
+
+  for (const row of resistanceRows) {
+    const varietyIri = termValue(row, "variety");
+    const diseaseIri = termValue(row, "disease");
+    const relation = termValue(row, "relation");
+
+    if (varietyIri === undefined || diseaseIri === undefined || relation === undefined) {
+      continue;
+    }
+
+    const target = relation === `${ptpNamespace}tahanTerhadap`
+      ? resistant
+      : susceptible;
+    const list = target.get(varietyIri) ?? [];
+    list.push({
+      id: localName(diseaseIri),
+      iri: diseaseIri,
+      label: termValue(row, "diseaseLabel") ?? localName(diseaseIri),
+    });
+    target.set(varietyIri, list);
+  }
+
+  const seen = new Set<string>();
+
+  return varietyRows
+    .map((binding) => {
+      const iri = requireTerm(binding, "variety", "varietas");
+      const plantValue = requireTerm(binding, "plant", "tanaman");
+      return {
+        id: localName(iri),
+        iri,
+        label: labelOrFallback(binding, iri),
+        plantId: localName(plantValue),
+        plantLabel: termValue(binding, "plantLabel") ?? null,
+        resistantTo: resistant.get(iri) ?? [],
+        susceptibleTo: susceptible.get(iri) ?? [],
+      };
+    })
+    .filter((item) => {
+      if (seen.has(item.iri)) {
+        return false;
+      }
+      seen.add(item.iri);
+      return true;
+    });
+}
+
 export interface PlantDetail extends PlantSummary {
   diseases: DiseaseSummary[];
+  phases: NamedEntity[];
 }
 
 export async function getPlant(id: string): Promise<PlantDetail> {
@@ -134,8 +478,142 @@ export async function getPlant(id: string): Promise<PlantDetail> {
     throw new NotFoundError(`Tanaman tidak ditemukan: ${id}`);
   }
 
-  const diseases = await listDiseases(id);
-  return { ...plant, diseases };
+  const [diseases, phaseRows] = await Promise.all([
+    listDiseases(id),
+    rows(`
+      ${PREFIXES}
+      SELECT DISTINCT ?phase ?label
+      WHERE {
+        <${iri}> ptp:memilikiFasePertumbuhan ?phase .
+        OPTIONAL { ?phase rdfs:label ?label }
+      }
+      ORDER BY ?label
+    `),
+  ]);
+
+  return { ...plant, diseases, phases: namedEntities(phaseRows, "phase") };
+}
+
+export interface FusekiCategoryData {
+  categories: Record<string, string>;
+  counts: Record<string, number>;
+}
+
+export interface DiseaseReasoningFacts {
+  diseaseId: string;
+  categories: NamedEntity[];
+  parts: NamedEntity[];
+  source: "fuseki";
+}
+
+function categoryFilter(): string {
+  return DISEASE_CATEGORY_PRIORITY.map((item) => `ptp:${item}`).join(", ");
+}
+
+export async function getFusekiDiseaseCategories(
+  diseaseIris: string[]
+): Promise<FusekiCategoryData> {
+  const counts: Record<string, number> = {};
+  const countRows = await rows(`
+    ${PREFIXES}
+    SELECT ?category (COUNT(DISTINCT ?disease) AS ?count)
+    WHERE {
+      ?disease a ?category .
+      FILTER(?category IN (${categoryFilter()}))
+    }
+    GROUP BY ?category
+  `);
+
+  for (const row of countRows) {
+    const categoryIri = requireTerm(row, "category", "kategori");
+    counts[localName(categoryIri)] = requireIntegerTerm(row, "count");
+  }
+
+  const categories: Record<string, string> = {};
+
+  if (diseaseIris.length > 0) {
+    const values = diseaseIris.map((iri) => `<${iri}>`).join(" ");
+    const categoryRows = await rows(`
+      ${PREFIXES}
+      SELECT ?disease ?category
+      WHERE {
+        VALUES ?disease { ${values} }
+        ?disease a ?category .
+        FILTER(?category IN (${categoryFilter()}))
+      }
+    `);
+
+    const byDisease = new Map<string, string[]>();
+    for (const row of categoryRows) {
+      const diseaseIri = requireTerm(row, "disease", "penyakit");
+      const category = localName(requireTerm(row, "category", "kategori"));
+      const list = byDisease.get(diseaseIri) ?? [];
+      list.push(category);
+      byDisease.set(diseaseIri, list);
+    }
+
+    for (const [diseaseIri, list] of byDisease) {
+      const selected = DISEASE_CATEGORY_PRIORITY.find((item) =>
+        list.includes(item)
+      );
+      if (selected !== undefined) {
+        categories[diseaseIri] = selected;
+      }
+    }
+  }
+
+  return { categories, counts };
+}
+
+export async function getDiseaseReasoning(
+  id: string
+): Promise<DiseaseReasoningFacts> {
+  const iri = toIri(id);
+
+  const [categoryRows, partRows] = await Promise.all([
+    rows(`
+      ${PREFIXES}
+      SELECT DISTINCT ?category ?label
+      WHERE {
+        VALUES ?disease { <${iri}> }
+        ?disease a ?category .
+        FILTER(?category IN (${categoryFilter()}))
+        OPTIONAL { ?category rdfs:label ?label }
+      }
+      ORDER BY ?category
+    `),
+    rows(`
+      ${PREFIXES}
+      SELECT DISTINCT ?part ?label
+      WHERE {
+        VALUES ?disease { <${iri}> }
+        ?disease ptp:menyerangBagian ?part .
+        OPTIONAL { ?part rdfs:label ?label }
+      }
+      ORDER BY ?label
+    `),
+  ]);
+
+  return {
+    diseaseId: localName(iri),
+    source: "fuseki",
+    categories: categoryRows.map((row) => {
+      const categoryIri = requireTerm(row, "category", "kategori");
+      return {
+        id: localName(categoryIri),
+        iri: categoryIri,
+        label: labelOrFallback(row, categoryIri),
+      };
+    }),
+    parts: partRows.map((row) => {
+      const partIri = requireTerm(row, "part", "bagian");
+      return {
+        id: localName(partIri),
+        iri: partIri,
+        label: labelOrFallback(row, partIri),
+      };
+    }),
+  };
 }
 
 export async function listDiseases(plantId?: string): Promise<DiseaseSummary[]> {
@@ -148,23 +626,54 @@ export async function listDiseases(plantId?: string): Promise<DiseaseSummary[]> 
   const plantFilter =
     plantIri === null ? "" : `FILTER(?plant = <${plantIri}>)`;
 
-  const result = await select(`
-    ${PREFIXES}
-    SELECT ?disease ?label ?plant ?plantLabel
-           (COUNT(DISTINCT ?symptom) AS ?symptomCount)
-    WHERE {
-      ?disease a ptp:Penyakit .
-      OPTIONAL { ?disease rdfs:label ?label }
-      OPTIONAL {
-        ?disease ptp:menyerangTanaman ?plant .
-        OPTIONAL { ?plant rdfs:label ?plantLabel }
+  const [result, symptomRows] = await Promise.all([
+    select(`
+      ${PREFIXES}
+      SELECT ?disease ?label ?plant ?plantLabel ?description
+             (SAMPLE(?severity) AS ?severity)
+             (COUNT(DISTINCT ?symptom) AS ?symptomCount)
+      WHERE {
+        ?disease a ptp:Penyakit .
+        OPTIONAL { ?disease rdfs:label ?label }
+        OPTIONAL { ?disease ptp:deskripsiPenyakit ?description }
+        OPTIONAL { ?disease ptp:tingkatKeparahan ?severity }
+        OPTIONAL {
+          ?disease ptp:menyerangTanaman ?plant .
+          OPTIONAL { ?plant rdfs:label ?plantLabel }
+        }
+        OPTIONAL { ?disease ptp:memilikiGejala ?symptom }
+        ${plantFilter}
       }
-      OPTIONAL { ?disease ptp:memilikiGejala ?symptom }
-      ${plantFilter}
+      GROUP BY ?disease ?label ?plant ?plantLabel ?description
+      ORDER BY ?label
+    `),
+    rows(`
+      ${PREFIXES}
+      SELECT DISTINCT ?disease ?symptom
+      WHERE {
+        ?disease a ptp:Penyakit ;
+                 ptp:memilikiGejala ?observation .
+        ?observation ptp:memilikiGejalaKanonik ?symptom .
+      }
+    `),
+  ]);
+
+  const imagesByDisease = new Map<string, EntityImage>();
+  for (const row of symptomRows) {
+    const diseaseIri = termValue(row, "disease");
+    const symptomIri = termValue(row, "symptom");
+    if (
+      diseaseIri === undefined ||
+      symptomIri === undefined ||
+      imagesByDisease.has(diseaseIri)
+    ) {
+      continue;
     }
-    GROUP BY ?disease ?label ?plant ?plantLabel
-    ORDER BY ?label
-  `);
+    const image = imageFor("symptom", localName(symptomIri));
+    if (image !== null) {
+      imagesByDisease.set(diseaseIri, image);
+    }
+  }
 
   return result.results.bindings.map((binding) => {
     const iri = termValue(binding, "disease");
@@ -180,6 +689,9 @@ export async function listDiseases(plantId?: string): Promise<DiseaseSummary[]> 
       plantId: plantValue === undefined ? null : localName(plantValue),
       plantLabel: termValue(binding, "plantLabel") ?? null,
       symptomCount: requireIntegerTerm(binding, "symptomCount"),
+      description: termValue(binding, "description") ?? null,
+      severity: termValue(binding, "severity") ?? null,
+      image: imagesByDisease.get(iri) ?? null,
     };
   });
 }
@@ -194,11 +706,13 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
 
   const infoRows = await rows(`
     ${PREFIXES}
-    SELECT ?disease ?label ?plant ?plantLabel
+    SELECT ?disease ?label ?plant ?plantLabel ?description ?severity
     WHERE {
       VALUES ?disease { <${iri}> }
       ?disease a ptp:Penyakit .
       OPTIONAL { ?disease rdfs:label ?label }
+      OPTIONAL { ?disease ptp:deskripsiPenyakit ?description }
+      OPTIONAL { ?disease ptp:tingkatKeparahan ?severity }
       OPTIONAL {
         ?disease ptp:menyerangTanaman ?plant .
         OPTIONAL { ?plant rdfs:label ?plantLabel }
@@ -212,13 +726,24 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
     throw new NotFoundError(`Penyakit tidak ditemukan: ${id}`);
   }
 
-  const [symptomRows, controlRows, pathogenRows, partRows, phaseRows, riskRows] =
-    await Promise.all([
+  const [
+    symptomRows,
+    controlRows,
+    pathogenRows,
+    partRows,
+    phaseRows,
+    riskRows,
+    growthRows,
+  ] = await Promise.all([
       rows(`
         ${PREFIXES}
         SELECT ?symptom ?label
                (SAMPLE(?part) AS ?part)
                (SAMPLE(?partLabel) AS ?partLabel)
+               (SAMPLE(?code) AS ?code)
+               (SAMPLE(?canonical) AS ?canonical)
+               (SAMPLE(?canonicalLabel) AS ?canonicalLabel)
+               (SAMPLE(?definition) AS ?definition)
         WHERE {
           VALUES ?disease { <${iri}> }
           ?disease ptp:memilikiGejala ?symptom .
@@ -227,19 +752,34 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
             ?symptom ptp:terdapatPada ?part .
             OPTIONAL { ?part rdfs:label ?partLabel }
           }
+          OPTIONAL {
+            ?symptom ptp:memilikiGejalaKanonik ?canonical .
+            OPTIONAL { ?canonical rdfs:label ?canonicalLabel }
+            OPTIONAL { ?canonical ptp:kodeGejala ?code }
+            OPTIONAL { ?canonical skos:definition ?definition }
+          }
         }
         GROUP BY ?symptom ?label
         ORDER BY ?label
       `),
       rows(`
         ${PREFIXES}
-        SELECT DISTINCT ?control ?label ?description
+        SELECT ?control ?label
+               (SAMPLE(?globalDescription) AS ?globalDescription)
+               (GROUP_CONCAT(DISTINCT ?quote; separator=" ") AS ?quotes)
         WHERE {
           VALUES ?disease { <${iri}> }
           ?disease ptp:dikendalikanDengan ?control .
           OPTIONAL { ?control rdfs:label ?label }
-          OPTIONAL { ?control ptp:deskripsiPengendalian ?description }
+          OPTIONAL { ?control ptp:deskripsiPengendalian ?globalDescription }
+          OPTIONAL {
+            ?disease ptp:didukungOleh ?evidence .
+            ?evidence a ptp:BuktiPengendalian ;
+                      ptp:kutipanSumber ?quote .
+            ?control ptp:didukungOleh ?evidence .
+          }
         }
+        GROUP BY ?control ?label
         ORDER BY ?label
       `),
       rows(`
@@ -283,9 +823,31 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
         }
         ORDER BY ?label
       `),
+      rows(`
+        ${PREFIXES}
+        SELECT DISTINCT ?condition ?label
+        WHERE {
+          VALUES ?disease { <${iri}> }
+          ?disease ptp:menyerangTanaman ?plant .
+          ?plant ptp:memilikiKondisiTumbuh ?condition .
+          OPTIONAL { ?condition rdfs:label ?label }
+        }
+        ORDER BY ?label
+      `),
     ]);
 
   const plantIri = termValue(info, "plant");
+  const detailImage =
+    symptomRows
+      .map((binding) => {
+        const symptomIri = requireTerm(binding, "symptom", "gejala");
+        return imageFor(
+          "symptom",
+          optionalLocalName(termValue(binding, "canonical")) ??
+            localName(symptomIri)
+        );
+      })
+      .find((image) => image !== null) ?? null;
 
   return {
     id: localName(iri),
@@ -293,24 +855,42 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
     label: labelOrFallback(info, iri),
     plantId: plantIri === undefined ? null : localName(plantIri),
     plantLabel: termValue(info, "plantLabel") ?? null,
+    description: termValue(info, "description") ?? null,
+    severity: termValue(info, "severity") ?? null,
+    image: detailImage,
     symptomCount: symptomRows.length,
     symptoms: symptomRows.map((binding) => {
       const symptomIri = requireTerm(binding, "symptom", "gejala");
+      const partId = optionalLocalName(termValue(binding, "part"));
       return {
         id: localName(symptomIri),
         iri: symptomIri,
         label: labelOrFallback(binding, symptomIri),
-        partId: optionalLocalName(termValue(binding, "part")),
+        partId,
         partLabel: termValue(binding, "partLabel") ?? null,
+        canonicalId: optionalLocalName(termValue(binding, "canonical")),
+        canonicalLabel: termValue(binding, "canonicalLabel") ?? null,
+        code: termValue(binding, "code") ?? null,
+        definition: termValue(binding, "definition") ?? null,
+        image: imageFor(
+          "symptom",
+          optionalLocalName(termValue(binding, "canonical")) ??
+            localName(symptomIri)
+        ),
+        isGeneric: partId === "TidakSpesifik",
       };
     }),
     controls: controlRows.map((binding) => {
       const controlIri = requireTerm(binding, "control", "pengendalian");
+      const quotes = termValue(binding, "quotes");
       return {
         id: localName(controlIri),
         iri: controlIri,
         label: labelOrFallback(binding, controlIri),
-        description: termValue(binding, "description") ?? null,
+        description:
+          (quotes !== undefined && quotes.trim() !== "" ? quotes : null) ??
+          termValue(binding, "globalDescription") ??
+          null,
       };
     }),
     pathogens: pathogenRows.map((binding) => {
@@ -325,6 +905,7 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
     parts: namedEntities(partRows, "part"),
     phases: namedEntities(phaseRows, "phase"),
     riskFactors: namedEntities(riskRows, "factor"),
+    plantGrowthConditions: namedEntities(growthRows, "condition"),
   };
 }
 
@@ -372,12 +953,18 @@ export async function listSymptoms(plantId?: string): Promise<SymptomSummary[]> 
         SELECT ?symptom ?label
                (SAMPLE(?part) AS ?part)
                (SAMPLE(?partLabel) AS ?partLabel)
+               (SAMPLE(?code) AS ?code)
+               (SAMPLE(?definition) AS ?definition)
+               (COUNT(DISTINCT ?disease) AS ?diseaseCount)
+               (COUNT(DISTINCT ?observation) AS ?observationCount)
         WHERE {
-          ?symptom a/rdfs:subClassOf* ptp:Gejala .
-          FILTER EXISTS { ?disease ptp:memilikiGejala ?symptom }
+          ?disease ptp:memilikiGejala ?observation .
+          ?observation ptp:memilikiGejalaKanonik ?symptom .
           OPTIONAL { ?symptom rdfs:label ?label }
+          OPTIONAL { ?symptom ptp:kodeGejala ?code }
+          OPTIONAL { ?symptom skos:definition ?definition }
           OPTIONAL {
-            ?symptom ptp:terdapatPada ?part .
+            ?observation ptp:terdapatPada ?part .
             OPTIONAL { ?part rdfs:label ?partLabel }
           }
         }
@@ -389,12 +976,19 @@ export async function listSymptoms(plantId?: string): Promise<SymptomSummary[]> 
         SELECT ?symptom ?label
                (SAMPLE(?part) AS ?part)
                (SAMPLE(?partLabel) AS ?partLabel)
+               (SAMPLE(?code) AS ?code)
+               (SAMPLE(?definition) AS ?definition)
+               (COUNT(DISTINCT ?disease) AS ?diseaseCount)
+               (COUNT(DISTINCT ?observation) AS ?observationCount)
         WHERE {
           ?disease ptp:menyerangTanaman <${plantIri}> ;
-                   ptp:memilikiGejala ?symptom .
+                   ptp:memilikiGejala ?observation .
+          ?observation ptp:memilikiGejalaKanonik ?symptom .
           OPTIONAL { ?symptom rdfs:label ?label }
+          OPTIONAL { ?symptom ptp:kodeGejala ?code }
+          OPTIONAL { ?symptom skos:definition ?definition }
           OPTIONAL {
-            ?symptom ptp:terdapatPada ?part .
+            ?observation ptp:terdapatPada ?part .
             OPTIONAL { ?part rdfs:label ?partLabel }
           }
         }
@@ -406,58 +1000,270 @@ export async function listSymptoms(plantId?: string): Promise<SymptomSummary[]> 
 
   return bindings.map((binding) => {
     const iri = requireTerm(binding, "symptom", "gejala");
+    const id = localName(iri);
+    const label = labelOrFallback(binding, iri);
+    const partId = optionalLocalName(termValue(binding, "part"));
     return {
-      id: localName(iri),
+      id,
       iri,
-      label: labelOrFallback(binding, iri),
-      partId: optionalLocalName(termValue(binding, "part")),
+      label,
+      partId,
       partLabel: termValue(binding, "partLabel") ?? null,
+      canonicalId: id,
+      canonicalLabel: label,
+      code: termValue(binding, "code") ?? null,
+      definition: termValue(binding, "definition") ?? null,
+      image: imageFor("symptom", id),
+      isGeneric: partId === "TidakSpesifik",
+      observationCount: requireIntegerTerm(binding, "observationCount"),
+      diseaseCount: requireIntegerTerm(binding, "diseaseCount"),
     };
   });
 }
 
 export async function getDiagnosisDataset(
   plantId: string
-): Promise<DiagnosisDisease[]> {
+): Promise<DiagnosisDataset> {
   const plantIri = toIri(plantId);
 
-  const bindings = await rows(`
-    ${PREFIXES}
-    SELECT ?disease ?diseaseLabel ?symptom ?symptomLabel
-    WHERE {
-      ?disease ptp:menyerangTanaman <${plantIri}> ;
-               ptp:memilikiGejala ?symptom .
-      OPTIONAL { ?disease rdfs:label ?diseaseLabel }
-      OPTIONAL { ?symptom rdfs:label ?symptomLabel }
-    }
-  `);
+  const [plants, diseaseRows, symptomRows, riskRows, phaseRows, phaseOptions] =
+    await Promise.all([
+      listPlants(),
+      rows(`
+        ${PREFIXES}
+        SELECT ?disease ?label ?description ?severity
+        WHERE {
+          ?disease a ptp:Penyakit ;
+                   ptp:menyerangTanaman <${plantIri}> .
+          OPTIONAL { ?disease rdfs:label ?label }
+          OPTIONAL { ?disease ptp:deskripsiPenyakit ?description }
+          OPTIONAL { ?disease ptp:tingkatKeparahan ?severity }
+        }
+        ORDER BY ?label
+      `),
+      rows(`
+        ${PREFIXES}
+        SELECT ?disease ?symptom ?symptomLabel ?canonical ?canonicalLabel
+               ?canonicalDefinition ?part
+        WHERE {
+          ?disease ptp:menyerangTanaman <${plantIri}> ;
+                   ptp:memilikiGejala ?symptom .
+          OPTIONAL { ?symptom rdfs:label ?symptomLabel }
+          OPTIONAL { ?symptom ptp:terdapatPada ?part }
+          OPTIONAL {
+            ?symptom ptp:memilikiGejalaKanonik ?canonical .
+            OPTIONAL { ?canonical rdfs:label ?canonicalLabel }
+            OPTIONAL { ?canonical skos:definition ?canonicalDefinition }
+          }
+        }
+      `),
+      rows(`
+        ${PREFIXES}
+        SELECT DISTINCT ?disease ?factor ?factorLabel ?group
+        WHERE {
+          ?disease ptp:menyerangTanaman <${plantIri}> ;
+                   ptp:dipengaruhiOleh ?factor .
+          OPTIONAL { ?factor rdfs:label ?factorLabel }
+          OPTIONAL { ?factor ptp:klasifikasiTurunan ?group }
+        }
+        ORDER BY ?factorLabel
+      `),
+      rows(`
+        ${PREFIXES}
+        SELECT DISTINCT ?disease ?phase ?label
+        WHERE {
+          ?disease ptp:menyerangTanaman <${plantIri}> ;
+                   ptp:menyerangFase ?phaseIndividual .
+          ?phaseIndividual a ?phase .
+          ?phase rdfs:subClassOf+ ptp:FasePertumbuhan .
+          OPTIONAL { ?phase rdfs:label ?label }
+        }
+        ORDER BY ?label
+      `),
+      listPhases(plantId),
+    ]);
+
+  const plant = plants.find((item) => item.iri === plantIri);
+
+  if (plant === undefined) {
+    throw new NotFoundError(`Tanaman tidak ditemukan: ${plantId}`);
+  }
 
   const byDisease = new Map<string, DiagnosisDisease>();
 
-  for (const binding of bindings) {
-    const diseaseIri = requireTerm(binding, "disease", "penyakit");
-    const symptomIri = requireTerm(binding, "symptom", "gejala");
+  const ensureDisease = (
+    iri: string,
+    binding: SparqlBinding
+  ): DiagnosisDisease => {
+    let disease = byDisease.get(iri);
 
-    let disease = byDisease.get(diseaseIri);
     if (disease === undefined) {
       disease = {
-        id: localName(diseaseIri),
-        iri: diseaseIri,
-        label: termValue(binding, "diseaseLabel") ?? localName(diseaseIri),
+        id: localName(iri),
+        iri,
+        label: labelOrFallback(binding, iri),
         symptoms: [],
+        riskFactors: [],
+        conditionGroups: [],
+        phases: [],
+        description: termValue(binding, "description") ?? null,
+        severity: termValue(binding, "severity") ?? null,
       };
-      byDisease.set(diseaseIri, disease);
+      byDisease.set(iri, disease);
     }
 
-    if (!disease.symptoms.some((item) => item.iri === symptomIri)) {
-      disease.symptoms.push({
-        id: localName(symptomIri),
-        iri: symptomIri,
-        label: termValue(binding, "symptomLabel") ?? localName(symptomIri),
+    return disease;
+  };
+
+  // Penyakit tetap dimasukkan walau belum punya gejala, supaya layer data
+  // jujur tentang isi ontology dan engine bisa memberi warning yang tepat.
+  for (const row of diseaseRows) {
+    ensureDisease(requireTerm(row, "disease", "penyakit"), row);
+  }
+
+  for (const row of symptomRows) {
+    const disease = ensureDisease(
+      requireTerm(row, "disease", "penyakit"),
+      row
+    );
+    const symptomIri = requireTerm(row, "symptom", "gejala");
+
+    if (disease.symptoms.some((item) => item.iri === symptomIri)) {
+      continue;
+    }
+
+    const canonicalIri = termValue(row, "canonical");
+    const definition = termValue(row, "canonicalDefinition") ?? null;
+    const symptomLocal = localName(symptomIri);
+    const canonicalLocal =
+      canonicalIri === undefined ? null : localName(canonicalIri);
+    const image = imageFor("symptom", canonicalLocal ?? symptomLocal);
+
+    disease.symptoms.push({
+      id: symptomLocal,
+      iri: symptomIri,
+      label: termValue(row, "symptomLabel") ?? localName(symptomIri),
+      definition,
+      image,
+      part: optionalLocalName(termValue(row, "part")),
+      canonical:
+        canonicalIri === undefined
+          ? null
+          : {
+              id: localName(canonicalIri),
+              iri: canonicalIri,
+              label:
+                termValue(row, "canonicalLabel") ?? localName(canonicalIri),
+              definition,
+              image,
+            },
+    });
+  }
+
+  for (const row of riskRows) {
+    const disease = byDisease.get(
+      requireTerm(row, "disease", "penyakit")
+    );
+
+    if (disease === undefined) {
+      continue;
+    }
+
+    const factorIri = requireTerm(row, "factor", "faktor risiko");
+    const factorLabel =
+      termValue(row, "factorLabel") ?? localName(factorIri);
+
+    if (!disease.riskFactors.some((item) => item.iri === factorIri)) {
+      disease.riskFactors.push({
+        id: localName(factorIri),
+        iri: factorIri,
+        label: factorLabel,
+      });
+    }
+
+    const group = termValue(row, "group") ?? factorLabel;
+    if (!disease.conditionGroups.includes(group)) {
+      disease.conditionGroups.push(group);
+    }
+  }
+
+  for (const row of phaseRows) {
+    const disease = byDisease.get(
+      requireTerm(row, "disease", "penyakit")
+    );
+
+    if (disease === undefined) {
+      continue;
+    }
+
+    const phaseIri = requireTerm(row, "phase", "fase pertumbuhan");
+
+    if (!disease.phases.some((item) => item.iri === phaseIri)) {
+      disease.phases.push({
+        id: localName(phaseIri),
+        iri: phaseIri,
+        label: labelOrFallback(row, phaseIri),
       });
     }
   }
-  return [...byDisease.values()];
+
+  const diseases = [...byDisease.values()];
+
+  // Urutan stabil: penting untuk hasil diagnosis yang deterministik.
+  diseases.sort(
+    (left, right) =>
+      left.label.localeCompare(right.label, "id") ||
+      left.iri.localeCompare(right.iri)
+  );
+
+  for (const disease of diseases) {
+    disease.symptoms.sort(
+      (left, right) =>
+        left.label.localeCompare(right.label, "id") ||
+        left.iri.localeCompare(right.iri)
+    );
+    disease.riskFactors.sort(
+      (left, right) =>
+        left.label.localeCompare(right.label, "id") ||
+        left.iri.localeCompare(right.iri)
+    );
+    disease.phases.sort(
+      (left, right) =>
+        left.label.localeCompare(right.label, "id") ||
+        left.iri.localeCompare(right.iri)
+    );
+  }
+
+  const observedSymptoms = new Set<string>();
+  const canonicalObservations = new Set<string>();
+  const canonicalConcepts = new Set<string>();
+
+  for (const disease of diseases) {
+    for (const symptom of disease.symptoms) {
+      observedSymptoms.add(symptom.iri);
+
+      if (symptom.canonical !== null) {
+        canonicalObservations.add(symptom.iri);
+        canonicalConcepts.add(symptom.canonical.iri);
+      }
+    }
+  }
+
+  return {
+    plant,
+    diseases,
+    phaseOptions,
+    conditionOptions: buildConditionOptions(plant, diseases),
+    stats: {
+      diseaseCount: diseases.length,
+      diseaseWithSymptomsCount: diseases.filter(
+        (disease) => disease.symptoms.length > 0
+      ).length,
+      symptomObservationCount: observedSymptoms.size,
+      canonicalObservationCount: canonicalObservations.size,
+      canonicalConceptCount: canonicalConcepts.size,
+    },
+  };
 }
 
 export async function getControlsForDiseases(
@@ -497,4 +1303,165 @@ export async function getControlsForDiseases(
   }
 
   return result;
+}
+
+async function countOf(query: string): Promise<number> {
+  const bindings = await rows(query);
+  return requireIntegerTerm(bindings[0] ?? {}, "n");
+}
+
+export async function getKnowledgeStats(): Promise<KnowledgeStats> {
+  const countPrefixes = `
+    ${PREFIXES}
+    PREFIX swrl: <http://www.w3.org/2003/11/swrl#>
+  `;
+
+  const [
+    triples,
+    plants,
+    diseases,
+    symptomObservations,
+    canonicalConcepts,
+    controls,
+    varieties,
+    phases,
+    swrlRules,
+  ] = await Promise.all([
+    countOf(`SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }`),
+    countOf(`${countPrefixes} SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a ptp:TanamanPangan }`),
+    countOf(`${countPrefixes} SELECT (COUNT(DISTINCT ?s) AS ?n) WHERE { ?s a ptp:Penyakit }`),
+    countOf(`${countPrefixes} SELECT (COUNT(*) AS ?n) WHERE { ?s ptp:memilikiGejala ?o }`),
+    countOf(
+      `${countPrefixes} SELECT (COUNT(DISTINCT ?o) AS ?n) WHERE { ?s ptp:memilikiGejalaKanonik ?o }`
+    ),
+    countOf(
+      `${countPrefixes} SELECT (COUNT(DISTINCT ?o) AS ?n) WHERE { ?s ptp:dikendalikanDengan ?o }`
+    ),
+    countOf(
+      `${countPrefixes} SELECT (COUNT(DISTINCT ?o) AS ?n) WHERE { ?s ptp:memilikiVarietas ?o }`
+    ),
+    countOf(
+      `${countPrefixes} SELECT (COUNT(DISTINCT ?phase) AS ?n) WHERE {
+        ?phase a owl:Class ;
+               rdfs:subClassOf+ ptp:FasePertumbuhan .
+      }`
+    ),
+    countOf(`${countPrefixes} SELECT (COUNT(*) AS ?n) WHERE { ?s a swrl:Imp }`),
+  ]);
+
+  return {
+    plants,
+    diseases,
+    symptomObservations,
+    canonicalConcepts,
+    controls,
+    varieties,
+    phases,
+    swrlRules,
+    triples,
+  };
+}
+
+export async function listConditionGroups(
+  plantId: string
+): Promise<ConditionGroup[]> {
+  const dataset = await getDiagnosisDataset(plantId);
+  return dataset.conditionOptions;
+}
+
+export interface DiseaseRecommendations {
+  diseaseId: string;
+  source: "SWRL";
+  available: boolean;
+  diagnosisId: string | null;
+  diagnosisLabel: string | null;
+  controls: NamedEntity[];
+  varieties: NamedEntity[];
+  relatedDiseases: NamedEntity[];
+}
+
+export async function getDiseaseRecommendations(
+  id: string
+): Promise<DiseaseRecommendations> {
+  const iri = toIri(id);
+  const diagnosisIri = `${ptpNamespace}Diagnosis${localName(iri)}`;
+
+  const [infoRows, itemRows] = await Promise.all([
+    rows(`
+      ${PREFIXES}
+      SELECT ?label
+      WHERE {
+        VALUES ?diagnosis { <${diagnosisIri}> }
+        ?diagnosis a ptp:Diagnosis .
+        OPTIONAL { ?diagnosis rdfs:label ?label }
+      }
+    `),
+    rows(`
+      ${PREFIXES}
+      SELECT ?kind ?item ?label
+      WHERE {
+        VALUES ?diagnosis { <${diagnosisIri}> }
+        {
+          ?diagnosis ptp:merekomendasikanPengendalian ?item .
+          BIND("control" AS ?kind)
+        }
+        UNION
+        {
+          ?diagnosis ptp:merekomendasikanVarietas ?item .
+          BIND("variety" AS ?kind)
+        }
+        UNION
+        {
+          ?diagnosis ptp:menandaiRisikoLingkungan ?item .
+          BIND("related" AS ?kind)
+        }
+        OPTIONAL { ?item rdfs:label ?label }
+      }
+      ORDER BY ?kind ?label
+    `),
+  ]);
+
+  const available = infoRows.length > 0;
+  const controls: NamedEntity[] = [];
+  const varieties: NamedEntity[] = [];
+  const relatedDiseases: NamedEntity[] = [];
+
+  for (const row of itemRows) {
+    const itemIri = termValue(row, "item");
+    const kind = termValue(row, "kind");
+
+    if (itemIri === undefined || kind === undefined) {
+      continue;
+    }
+    if (kind === "related" && itemIri === iri) {
+      continue;
+    }
+
+    const item: NamedEntity = {
+      id: localName(itemIri),
+      iri: itemIri,
+      label: labelOrFallback(row, itemIri),
+    };
+
+    if (kind === "control") {
+      controls.push(item);
+    } else if (kind === "variety") {
+      varieties.push(item);
+    } else if (kind === "related") {
+      relatedDiseases.push(item);
+    }
+  }
+
+  return {
+    diseaseId: localName(iri),
+    source: "SWRL",
+    available,
+    diagnosisId: available ? localName(diagnosisIri) : null,
+    diagnosisLabel: infoRows[0] === undefined
+      ? null
+      : termValue(infoRows[0], "label") ?? null,
+    controls,
+    varieties,
+    relatedDiseases,
+  };
 }

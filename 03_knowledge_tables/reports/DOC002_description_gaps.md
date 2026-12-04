@@ -4,102 +4,95 @@ Sumber baris: `DOC002_descriptions.csv`; seluruh literal verbatim dari sumber.
 
 | Kelompok subjek | Jumlah |
 |---|---:|
-| BagianTanaman | 10 |
-| FaktorLingkungan | 15 |
-| Gejala | 79 |
-| GejalaAkar | 7 |
-| GejalaBatang | 26 |
-| GejalaBiji | 7 |
-| GejalaBuah | 2 |
-| GejalaDaun | 62 |
+| BagianTanaman | 9 |
+| FaktorLingkungan | 26 |
+| Gejala | 21 |
+| GejalaAkar | 15 |
+| GejalaBatang | 35 |
+| GejalaBiji | 4 |
+| GejalaBuah | 1 |
+| GejalaDaun | 105 |
 | GejalaMalai | 2 |
-| GejalaPolong | 3 |
-| GejalaUmbi | 1 |
+| GejalaPolong | 2 |
+| GejalaPucuk | 4 |
+| GejalaUmbi | 3 |
 | Legum | 3 |
-| Patogen | 15 |
 | PengendalianBiologis | 8 |
-| PengendalianFisik | 1 |
-| PengendalianKimiawi | 6 |
-| PengendalianKulturTeknis | 14 |
+| PengendalianFisik | 2 |
+| PengendalianKimiawi | 8 |
+| PengendalianKulturTeknis | 17 |
 | PengendalianMekanis | 1 |
+| PengendalianTerpadu | 1 |
 | Penyakit | 53 |
 | Serealia | 2 |
 | UmbiUmbian | 2 |
-| Varietas | 34 |
-| owl:Class | 67 |
-| **Total baris** | **420** |
+| Varietas | 47 |
+| owl:Class | 54 |
+| **Total baris** | **425** |
 
 | Status verifikasi | Jumlah |
 |---|---:|
-| auto_ok | 299 |
-| needs_review | 121 |
+| auto_ok | 291 |
+| needs_review | 134 |
 
 | Asal baris | Jumlah |
 |---|---:|
-| disalin dari deskripsi kanonik | 219 |
-| kalimat terkait istilah kelas, bukan definisi | 64 |
+| disalin dari deskripsi kanonik | 229 |
 | disalin dari fakta enrichment | 60 |
-| frasa kunci pada kalimat sumber | 44 |
-| fallback korpus dokumen penuh (di luar filter 7 tanaman) | 8 |
-| definisi sumber | 7 |
-| kata kunci, bukan frasa utuh | 7 |
-| sel deskripsi pada baris tabel sumber | 4 |
-| kata terakhir frasa (manihotis) | 3 |
-| kata terakhir frasa (henningsii) | 1 |
-| kata terakhir frasa (gloeosporioides) | 1 |
-| kata terakhir frasa (spp) | 1 |
+| kalimat terkait istilah kelas, bukan definisi | 51 |
+| frasa kunci pada kalimat sumber | 49 |
+| fallback korpus dokumen penuh (di luar filter 7 tanaman) | 11 |
+| definisi kategori turunan | 11 |
+| definisi sumber | 8 |
+| kata kunci, bukan frasa utuh | 5 |
 | bukti tautan kondisi | 1 |
 
-Individu sasaran: 223, terisi: 206, kosong: 17.
-Kelas: 89, terisi: 67, kosong: 22.
+Individu sasaran: 175, terisi: 156, kosong: 19.
+Kelas: 70, terisi: 54, kosong: 16.
 
 ## Individu tanpa deskripsi
 
 | Subjek | Kelas | Frasa pencarian |
 |---|---|---|
-| KondisiIklimBasah | FaktorLingkungan | Iklim basah |
-| KondisiKelembapanUdaraRendah | FaktorLingkungan | Kelembapan udara rendah |
-| KondisiKelembapanUdaraSedang | FaktorLingkungan | Kelembapan udara sedang |
-| KondisiKelembapanUdaraTinggi | FaktorLingkungan | Kelembapan udara tinggi |
-| KondisiTanahBasa | FaktorLingkungan | Tanah basa |
-| KondisiTanahBerpasir | FaktorLingkungan | Tanah berpasir |
-| KondisiTanahLiat | FaktorLingkungan | Tanah liat |
-| KondisiTanahNetral | FaktorLingkungan | Tanah netral |
-| PengamatanBercakDaunPutihUbiKayuKecilBulatBerwarnaPutih | Gejala | Pengamatan gejala Bercak daun putih |
-| PengamatanPenyakitAntraknosaKedelaiTruncatumMelakukanPenetrasiJaringanMembentuk | Gejala | Pengamatan gejala Penyakit Antraknosa |
-| PengamatanPenyakitBercakDaunKacangTanahBerbedaBedaTergantungSpesiesPatogennya | Gejala | Pengamatan gejala Penyakit Bercak Daun |
-| PengamatanPenyakitBusukHitamBlackRotUbiJalarFimbriataABPascapanenC | Gejala | Pengamatan gejala Penyakit busuk hitam (black rot) |
-| PengamatanPenyakitEmbunPalsuDownyMildewKedelaiManshuricaAwalnyaTerdapatAdanya | Gejala | Pengamatan gejala Penyakit Embun Palsu (Downy mildew) |
-| PengamatanPenyakitHawarBakteriBacterialBlightKedelaiAkibatMakaBenihDihasilkanMenjadi | Gejala | Pengamatan gejala Penyakit Hawar Bakteri (Bacterial Blight) |
-| PengamatanPenyakitHawarBakteriBacterialBlightKedelaiGlycineDiawaliMunculnyaAwalnyaBerwarna | Gejala | Pengamatan gejala Penyakit Hawar Bakteri (Bacterial Blight) |
-| PengamatanPenyakitKerdilKedelaiSoybeanStuntVirusKedelaiMenusukkanAlatMulutStyletSehat | Gejala | Pengamatan gejala Penyakit Kerdil Kedelai (Soybean Stunt Virus) |
-| PengamatanPenyakitRebahKecambahKedelaiSolaniMakaBenihTidakBerkecambah | Gejala | Pengamatan gejala Penyakit Rebah Kecambah |
+| TidakSpesifik | BagianTanaman | Tidak spesifik |
+| VarietasBima10 | Varietas | Bima-10 |
+| VarietasBima11 | Varietas | Bima-11 |
+| VarietasBima16 | Varietas | Bima-16 |
+| VarietasBima17 | Varietas | Bima-17 |
+| VarietasBima18 | Varietas | Bima-18 |
+| VarietasBima4 | Varietas | Bima-4 |
+| VarietasBima5 | Varietas | Bima-5 |
+| VarietasBima7 | Varietas | Bima-7 |
+| VarietasBima8 | Varietas | Bima-8 |
+| VarietasBima9 | Varietas | Bima-9 |
+| VarietasCamar | Varietas | Camar |
+| VarietasKutilang | Varietas | Kutilang |
+| VarietasMerpati | Varietas | Merpati |
+| VarietasSemar10 | Varietas | Semar-10 |
+| VarietasSemar6 | Varietas | Semar-6 |
+| VarietasSemar7 | Varietas | Semar-7 |
+| VarietasSemar8 | Varietas | Semar-8 |
+| VarietasSemar9 | Varietas | Semar-9 |
 
 ## Kelas tanpa deskripsi
 
 | Kelas | Label |
 |---|---|
-| ArtikelIlmiah | Artikel Ilmiah |
 | BuktiGejala | Bukti Gejala |
 | BuktiPatogen | Bukti Patogen |
 | BuktiPengendalian | Bukti Pengendalian |
 | BuktiSumber | Bukti Sumber |
-| EntitasKBR | Entitas KBR |
 | FaktorRisiko | Faktor Risiko |
-| FaktorSanitasiLahan | Faktor Sanitasi Lahan |
 | GejalaKanonik | Gejala Kanonik |
 | JurnalIlmiah | Jurnal Ilmiah |
-| KandidatDiagnosis | Kandidat Diagnosis |
 | KetinggianTempat | Ketinggian Tempat |
 | KondisiDrainase | Kondisi Drainase |
 | Observasi | Observasi |
 | ObservasiLingkungan | Observasi Lingkungan |
 | Oomycete | Oomycete |
-| OrganismeLain | Organisme Lain |
 | PengendalianBiologis | Pengendalian Biologis |
 | PengendalianFisik | Pengendalian Fisik |
 | PenyakitOomycete | Penyakit Oomycete |
-| PenyakitPenyebabTidakDiketahui | Penyakit dengan Penyebab Tidak Diketahui |
 | PublikasiInstansi | Publikasi Instansi |
 
 Subjek kosong tidak diisi teks karangan: istilahnya memang tidak muncul di DOC002/DOC005 maupun di korpus terfilter.

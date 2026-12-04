@@ -17,13 +17,14 @@ import id.ac.uns.kbr.reasoning_api.service.ReasoningService;
  */
 class OntologyProviderGoldenTest {
 
-    private static final String ONTOLOGY_PATH = "../../04_ontology/ontology_md.ttl";
+    private static final String ONTOLOGY_PATH =
+            "../../04_ontology/ontology_md_inferred.ttl";
 
     @Test
     void loadsOntologyAndInfersDiseaseCategories() {
         OntologyProvider provider = new OntologyProvider(
                 ONTOLOGY_PATH,
-                120_000L,
+                600_000L,
                 false
         );
 
@@ -44,12 +45,13 @@ class OntologyProviderGoldenTest {
             Map<String, Long> counts =
                     (Map<String, Long>) status.get("diseaseCategoryCounts");
 
-            assertEquals(26L, counts.get("PenyakitJamur"));
-            assertEquals(5L, counts.get("PenyakitBakteri"));
-            assertEquals(5L, counts.get("PenyakitVirus"));
+            assertEquals(34L, counts.get("PenyakitJamur"));
+            assertEquals(7L, counts.get("PenyakitBakteri"));
+            assertEquals(10L, counts.get("PenyakitVirus"));
+            // Dua penyakit juga bertipe Jamur, jadi kategori terpilih = 1
+            // meskipun closure Pellet menandai 3 individu sebagai Oomycete.
             assertEquals(1L, counts.get("PenyakitOomycete"));
             assertEquals(1L, counts.get("PenyakitFitoplasma"));
-            assertEquals(0L, counts.get("PenyakitNematoda"));
             assertEquals(0L, counts.get("PenyakitLainnya"));
 
             Map<String, Object> categories =

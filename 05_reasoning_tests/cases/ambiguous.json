@@ -1,0 +1,194 @@
+[
+  {
+    "id": "PADI-AMBIG-HDB-01",
+    "type": "ambiguous",
+    "plantId": "Padi",
+    "symptoms": [
+      {
+        "id": "GejalaPenyakitHawarDaunBakteriPadiKresek",
+        "label": "Kresek pada Penyakit Hawar Daun Bakteri (Padi)"
+      },
+      {
+        "id": "GejalaPenyakitHawarPelepahDaunPadiBercakDaun",
+        "label": "Bercak daun pada Penyakit Hawar Pelepah Daun (Padi)"
+      },
+      {
+        "id": "GejalaPenyakitKerdilRumputDanKerdilHampaPadiKlorosisDaun",
+        "label": "Klorosis daun pada Penyakit Kerdil Rumput dan Kerdil Hampa (Padi)"
+      }
+    ],
+    "expectedDiseaseId": "PenyakitHawarDaunBakteriPadi",
+    "expectedTopK": 3,
+    "source": "ontology-temporary",
+    "ontology": "final-25255",
+    "verified": false,
+    "notes": "1 gejala khas HDB + 2 gejala generik milik penyakit lain"
+  },
+  {
+    "id": "KEDELAI-AMBIG-KARAT-01",
+    "type": "ambiguous",
+    "plantId": "Kedelai",
+    "symptoms": [
+      {
+        "id": "GejalaPenyakitKaratDaunKedelaiBercakTanaman",
+        "label": "Bercak pada tanaman pada Penyakit Karat Daun (Kedelai)"
+      },
+      {
+        "id": "GejalaPenyakitBercakBijiUnguKedelaiBercakDaun",
+        "label": "Bercak daun pada Penyakit Bercak Biji Ungu (Kedelai)"
+      },
+      {
+        "id": "GejalaPenyakitMosaikKedelaiSoybeanMosaicVirusKedelaiKlorosis",
+        "label": "Klorosis daun pada Penyakit Mosaik Kedelai (Soybean Mosaic Virus) (Kedelai)"
+      }
+    ],
+    "expectedDiseaseId": "PenyakitKaratDaunKedelai",
+    "expectedTopK": 3,
+    "source": "ontology-temporary",
+    "ontology": "final-25255",
+    "verified": false,
+    "notes": "1 gejala khas karat + bercak + klorosis dari penyakit lain"
+  },
+  {
+    "id": "JAGUNG-AMBIG-BULAI-01",
+    "type": "ambiguous",
+    "plantId": "Jagung",
+    "symptoms": [
+      {
+        "id": "GejalaPenyakitBulaiJagungKlorosisDaun",
+        "label": "Klorosis daun pada Penyakit Bulai (Jagung)"
+      },
+      {
+        "id": "GejalaPenyakitKaratDaunJagungKlorosisDaun",
+        "label": "Klorosis daun pada Penyakit Karat Daun (Jagung)"
+      },
+      {
+        "id": "GejalaPenyakitLayuStewartJagungKerdilTanaman",
+        "label": "Kerdil tanaman pada Penyakit Layu Stewart (Jagung)"
+      }
+    ],
+    "expectedDiseaseId": "PenyakitBulaiJagung",
+    "expectedTopK": 3,
+    "source": "ontology-temporary",
+    "ontology": "final-25255",
+    "verified": false,
+    "notes": "1 gejala khas bulai + klorosis + kerdil dari penyakit lain"
+  },
+  {
+    "id": "UBIKAYU-AMBIG-HDB-01",
+    "type": "ambiguous",
+    "plantId": "UbiKayu",
+    "symptoms": [
+      {
+        "id": "GejalaHawarDaunBakteriUbiKayuHawarDaun",
+        "label": "Hawar daun pada Hawar daun bakteri (Ubi kayu)"
+      },
+      {
+        "id": "GejalaBercakDaunCoklatUbiKayuBercakDaun",
+        "label": "Bercak daun pada Bercak daun Coklat (Ubi kayu)"
+      },
+      {
+        "id": "GejalaBusukPangkalBatangUbiKayuLayuDaun",
+        "label": "Layu daun pada Busuk pangkal batang (Ubi kayu)"
+      }
+    ],
+    "expectedDiseaseId": "HawarDaunBakteriUbiKayu",
+    "expectedTopK": 3,
+    "source": "ontology-temporary",
+    "ontology": "final-25255",
+    "verified": false,
+    "notes": "hawar HDB + bercak + layu dari penyakit lain"
+  },
+  {
+    "id": "KACANGTANAH-AMBIG-KARAT-01",
+    "type": "ambiguous",
+    "plantId": "KacangTanah",
+    "symptoms": [
+      {
+        "id": "GejalaPenyakitKaratDaunKacangTanahBercakTanaman",
+        "label": "Bercak pada tanaman pada Penyakit Karat Daun (Kacang tanah)"
+      },
+      {
+        "id": "GejalaPenyakitBercakDaunKacangTanahBercakDaun",
+        "label": "Bercak daun pada Penyakit Bercak Daun (Kacang tanah)"
+      },
+      {
+        "id": "GejalaPenyakitBercakDaunKacangTanahKlorosisDaun",
+        "label": "Klorosis daun pada Penyakit Bercak Daun (Kacang tanah)"
+      }
+    ],
+    "expectedDiseaseId": "PenyakitKaratDaunKacangTanah",
+    "expectedTopK": 3,
+    "source": "ontology-temporary",
+    "ontology": "final-25255",
+    "verified": false,
+    "notes": "bercak tanaman karat + bercak + klorosis dari penyakit lain"
+  },
+  {
+    "id": "UBIJALAR-AMBIG-BERCAKKUNING-01",
+    "type": "ambiguous",
+    "plantId": "UbiJalar",
+    "symptoms": [
+      {
+        "id": "GejalaPenyakitBercakKuningUbiJalarPucukMati",
+        "label": "Pucuk mati pada Penyakit bercak kuning (Ubi jalar)"
+      },
+      {
+        "id": "GejalaPenyakitKudisUbiJalarBercakDaun",
+        "label": "Bercak daun pada Penyakit kudis (Ubi jalar)"
+      },
+      {
+        "id": "GejalaLayuFusariumUbiJalarKlorosisDaun",
+        "label": "Klorosis daun pada layu fusarium (Ubi jalar)"
+      }
+    ],
+    "expectedDiseaseId": "PenyakitBercakKuningUbiJalar",
+    "expectedTopK": 3,
+    "source": "ontology-temporary",
+    "ontology": "final-25255",
+    "verified": false,
+    "notes": "pucuk mati + bercak + klorosis dari penyakit lain"
+  },
+  {
+    "id": "PADI-PURE-HDB-01",
+    "type": "ambiguous",
+    "plantId": "Padi",
+    "symptoms": [
+      {
+        "id": "GejalaPenyakitHawarPelepahDaunPadiBercakDaun",
+        "label": "Bercak daun pada Penyakit Hawar Pelepah Daun (Padi)"
+      },
+      {
+        "id": "GejalaPenyakitKerdilRumputDanKerdilHampaPadiKlorosisDaun",
+        "label": "Klorosis daun pada Penyakit Kerdil Rumput dan Kerdil Hampa (Padi)"
+      }
+    ],
+    "expectedDiseaseId": "PenyakitHawarDaunBakteriPadi",
+    "expectedTopK": 3,
+    "source": "ontology-temporary",
+    "ontology": "final-25255",
+    "verified": false,
+    "notes": "tanpa exact match target; murni pencocokan kanonik"
+  },
+  {
+    "id": "KACANGTANAH-PURE-KARAT-01",
+    "type": "ambiguous",
+    "plantId": "KacangTanah",
+    "symptoms": [
+      {
+        "id": "GejalaPenyakitBercakDaunKacangTanahBercakDaun",
+        "label": "Bercak daun pada Penyakit Bercak Daun (Kacang tanah)"
+      },
+      {
+        "id": "GejalaPenyakitBercakDaunKacangTanahKlorosisDaun",
+        "label": "Klorosis daun pada Penyakit Bercak Daun (Kacang tanah)"
+      }
+    ],
+    "expectedDiseaseId": "PenyakitKaratDaunKacangTanah",
+    "expectedTopK": 3,
+    "source": "ontology-temporary",
+    "ontology": "final-25255",
+    "verified": false,
+    "notes": "tanpa exact match target; murni pencocokan kanonik"
+  }
+]

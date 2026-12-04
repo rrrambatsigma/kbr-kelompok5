@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { compareCandidates, scoreCandidate } from "../src/lib/scoring.js";
-import { parseDiagnosisInput } from "../src/services/diagnosis.service.js";
+import { parseDiagnosisInput } from "../src/modules/m1-diagnosis/service.js";
 import { InvalidRequestError } from "../src/lib/errors.js";
 import {
   localName,
@@ -58,8 +58,62 @@ test("parseDiagnosisInput applies defaults and trims values", () => {
   });
 
   assert.equal(parsed.plantId, "Padi");
+  assert.equal(parsed.phaseId, null);
   assert.deepEqual(parsed.symptomIds, ["GejalaA", "GejalaB"]);
   assert.equal(parsed.topN, 5);
+});
+
+test("parseDiagnosisInput accepts and trims phaseId", () => {
+  const parsed = parseDiagnosisInput({
+    plantId: "Padi",
+    phaseId: " FaseAnakanTanaman ",
+    symptomIds: ["GejalaA"],
+  });
+
+  assert.equal(parsed.phaseId, "FaseAnakanTanaman");
+});
+
+test("parseDiagnosisInput accepts and trims conditionIds", () => {
+  const parsed = parseDiagnosisInput({
+    plantId: "Padi",
+    symptomIds: ["GejalaA"],
+    conditionIds: [" Musim hujan ", "Suhu tinggi"],
+  });
+
+  assert.deepEqual(parsed.conditionIds, ["Musim hujan", "Suhu tinggi"]);
+});
+
+test("parseDiagnosisInput defaults conditionIds to empty", () => {
+  const parsed = parseDiagnosisInput({
+    plantId: "Padi",
+    symptomIds: ["GejalaA"],
+  });
+
+  assert.deepEqual(parsed.conditionIds, []);
+});
+
+test("parseDiagnosisInput rejects non-string conditionIds", () => {
+  assert.throws(
+    () =>
+      parseDiagnosisInput({
+        plantId: "Padi",
+        symptomIds: ["GejalaA"],
+        conditionIds: [1],
+      }),
+    InvalidRequestError
+  );
+});
+
+test("parseDiagnosisInput rejects empty phaseId", () => {
+  assert.throws(
+    () =>
+      parseDiagnosisInput({
+        plantId: "Padi",
+        phaseId: "  ",
+        symptomIds: ["GejalaA"],
+      }),
+    InvalidRequestError
+  );
 });
 
 test("parseDiagnosisInput rejects empty symptom list", () => {
