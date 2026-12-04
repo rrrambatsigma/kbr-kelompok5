@@ -4,11 +4,7 @@ import { Link, NavLink } from "react-router-dom";
 
 import { AuthMenu } from "../auth/AuthMenu";
 import { Logo } from "../common/Logo";
-import {
-  APP_MODULES,
-  moduleStatusLabel,
-  type AppModule,
-} from "../../modules/registry";
+import { APP_MODULES, type AppModule } from "../../modules/registry";
 
 function linkClass({ isActive }: { isActive: boolean }): string {
   return `rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
@@ -24,7 +20,6 @@ function closeDetails(event: MouseEvent<HTMLElement>) {
 
 function ModuleMenuItem({ appModule }: { appModule: AppModule }) {
   const Icon = appModule.icon;
-  const status = moduleStatusLabel(appModule);
 
   if (!appModule.available) {
     return (
@@ -38,9 +33,6 @@ function ModuleMenuItem({ appModule }: { appModule: AppModule }) {
           <span className="block text-sm font-semibold text-foreground">
             {appModule.label}
           </span>
-        </span>
-        <span className="rounded-full bg-surface-muted px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-muted">
-          {status}
         </span>
       </span>
     );
@@ -60,9 +52,6 @@ function ModuleMenuItem({ appModule }: { appModule: AppModule }) {
         <span className="block text-[11px] text-muted">
           {appModule.description}
         </span>
-      </span>
-      <span className="rounded-full bg-secondary-container px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#0b4a2b]">
-        {status}
       </span>
     </Link>
   );

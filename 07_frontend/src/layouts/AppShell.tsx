@@ -10,11 +10,7 @@ import { NavLink, Outlet } from "react-router-dom";
 import { AuthMenu } from "../components/auth/AuthMenu";
 import { Footer } from "../components/layout/Footer";
 import { Logo } from "../components/common/Logo";
-import {
-  APP_MODULES,
-  moduleStatusLabel,
-  type AppModule,
-} from "../modules/registry";
+import { APP_MODULES, type AppModule } from "../modules/registry";
 
 interface SidebarItem {
   to: string;
@@ -30,7 +26,6 @@ const referenceItems: SidebarItem[] = [
 
 function ModuleNavItem({ appModule }: { appModule: AppModule }) {
   const Icon = appModule.icon;
-  const label = moduleStatusLabel(appModule);
 
   if (!appModule.available) {
     return (
@@ -41,9 +36,6 @@ function ModuleNavItem({ appModule }: { appModule: AppModule }) {
       >
         <Icon className="h-5 w-5" aria-hidden="true" />
         <span className="min-w-0 flex-1 truncate">{appModule.label}</span>
-        <span className="rounded-full bg-surface-muted px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-muted">
-          {label}
-        </span>
       </span>
     );
   }
@@ -57,9 +49,6 @@ function ModuleNavItem({ appModule }: { appModule: AppModule }) {
     >
       <Icon className="h-5 w-5" aria-hidden="true" />
       <span className="min-w-0 flex-1 truncate">{appModule.label}</span>
-      <span className="rounded-full bg-secondary-container px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-[#0b4a2b]">
-        {label}
-      </span>
     </NavLink>
   );
 }
