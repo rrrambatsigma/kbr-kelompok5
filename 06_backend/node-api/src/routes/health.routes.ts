@@ -1,6 +1,7 @@
 import { Router } from "express";
 
 import { fusekiConfig } from "../config/fuseki.js";
+import { isDatabaseConfigured, query } from "../db/pool.js";
 import { fail, meta, ok, requestIdOf } from "../lib/response.js";
 import {
   getOntologyHealth,
@@ -49,6 +50,39 @@ router.get("/live", (_req, res) => {
       uptimeSeconds: Math.round(process.uptime()),
     })
   );
+});
+
+router.get("/database", async (_req, res) => {
+  if (!isDatabaseConfigured()) {
+    res.status(200).json(
+      ok(res, {
+        service: "postgresql",
+        status: "NOT_CONFIGURED",
+        latencyMs: 0,
+      })
+    );
+    return;
+  }
+
+  const startedAt = Date.now();
+  try {
+    await query("SELECT 1");
+    res.status(200).json(
+      ok(res, {
+        service: "postgresql",
+        status: "UP",
+        latencyMs: Date.now() - startedAt,
+      })
+    );
+  } catch {
+    res.status(503).json(
+      fail(
+        res,
+        "DATABASE_UNAVAILABLE",
+        "Database akun belum dapat dihubungi."
+      )
+    );
+  }
 });
 
 router.get("/fuseki", async (_req, res) => {

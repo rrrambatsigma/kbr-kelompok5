@@ -17,20 +17,17 @@ services:
       retries: 10
 
   auth-migrate:
-    image: postgres:16-alpine
+    build:
+      context: ..
+      dockerfile: deploy/node-api/Dockerfile
     depends_on:
       auth-db:
         condition: service_healthy
     environment:
-      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in 06_backend/.env}
-    volumes:
-      - ./node-api/db/migrations:/migrations:ro
-    entrypoint:
-      - sh
-      - -c
-      - >
-        psql -h auth-db -U ${POSTGRES_USER:-tanicare} -d ${POSTGRES_DB:-tanicare}
-        -v ON_ERROR_STOP=1 -f /migrations/001_auth.sql
+      NODE_ENV: production
+      DATABASE_URL: postgresql://${POSTGRES_USER:-tanicare}:${POSTGRES_PASSWORD:?}@auth-db:5432/${POSTGRES_DB:-tanicare}
+      DATABASE_SSL: "false"
+    command: ["node", "dist/db/migrate.js"]
     restart: "no"
 
   fuseki:
@@ -73,6 +70,8 @@ services:
       TRUST_PROXY: "false"
       DATABASE_URL: postgresql://${POSTGRES_USER:-tanicare}:${POSTGRES_PASSWORD:?}@auth-db:5432/${POSTGRES_DB:-tanicare}
       DATABASE_SSL: "false"
+      DATABASE_SSL_REJECT_UNAUTHORIZED: "false"
+      DATABASE_POOL_MAX: 5
       SESSION_COOKIE_SECURE: "false"
       SESSION_COOKIE_SAME_SITE: lax
       FUSEKI_BASE_URL: http://fuseki:3030

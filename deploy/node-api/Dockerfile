@@ -22,6 +22,7 @@ COPY 06_backend/node-api/package.json 06_backend/node-api/package-lock.json ./
 RUN npm ci --omit=dev
 
 COPY --from=build /app/dist ./dist
+COPY 06_backend/node-api/db/migrations ./db/migrations
 COPY 04_ontology/ontology_md_inferred.ttl ./data/ontology_md_inferred.ttl
 COPY 03_knowledge_tables/curated/media/entity_images.csv /03_knowledge_tables/curated/media/entity_images.csv
 

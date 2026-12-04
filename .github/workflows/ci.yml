@@ -17,6 +17,23 @@ jobs:
     defaults:
       run:
         working-directory: 06_backend/node-api
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: tanicare
+          POSTGRES_PASSWORD: tanicare
+          POSTGRES_DB: tanicare
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U tanicare -d tanicare"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://tanicare:tanicare@127.0.0.1:5432/tanicare
+      DATABASE_SSL: "false"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,6 +42,7 @@ jobs:
           cache: npm
           cache-dependency-path: 06_backend/node-api/package-lock.json
       - run: npm ci
+      - run: npm run db:migrate
       - run: npm run typecheck
       - run: npm test
 
