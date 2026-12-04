@@ -34,12 +34,15 @@ Alur: `auto` → `review` → `curated`. Baris `auto` tidak pernah ditimpa kuras
 | Path | Isi |
 |---|---|
 | `config/chapter_map.json` | 15 bab → tanaman, level heading penyakit, nama ilmiah terverifikasi, grup tabel Bab 5 |
-| `build_knowledge_tables.py` | builder deterministik + gate verbatim (tanaman, penyakit, tabel 5) |
-| `curate.py` | menerapkan keputusan manual penyakit + verifikasi kutipan |
-| `build_extended_tables.py` | builder patogen, relasi penyakit-patogen, gejala, pengendalian |
-| `curate_pathogens.py` | menerapkan keputusan manual patogen + verifikasi kutipan |
-| `curate_sentences.py` | memverifikasi offset lalu menyalin gejala/pengendalian ke `curated/` |
-| `build_reports.py` | laporan cakupan + gate validasi G1–G7 |
+| `src/build_knowledge_tables.py` | builder deterministik + gate verbatim (tanaman, penyakit, tabel 5) |
+| `src/curate.py` | menerapkan keputusan manual penyakit + verifikasi kutipan |
+| `src/build_extended_tables.py` | builder patogen, relasi penyakit-patogen, gejala, pengendalian |
+| `src/curate_pathogens.py` | menerapkan keputusan manual patogen + verifikasi kutipan |
+| `src/curate_sentences.py` | memverifikasi offset lalu menyalin gejala/pengendalian ke `curated/` |
+| `src/build_reports.py` | laporan cakupan + gate validasi G1–G7 |
+| `src/build_md_chunks.py` | chunk MD DOC002 (prosa + tabel) sebagai bukti lintas-format |
+| `src/build_enrichment_facts.py` | fakta enrichment 7 tanaman utama → bahan `04_ontology/ontology_md.ttl` |
+| `src/build_descriptions.py` | 425 baris deskripsi (`rdfs:comment`) kelas + individu |
 | `schema/knowledge_tables.schema.json` | skema 7 tabel + invarian |
 | `auto/plants.csv` | 15 tanaman |
 | `auto/diseases.csv` | inventaris penyakit dari heading/tabel |
@@ -48,6 +51,10 @@ Alur: `auto` → `review` → `curated`. Baris `auto` tidak pernah ditimpa kuras
 | `auto/symptoms.csv` | kalimat gejala + offset |
 | `auto/controls.csv` | kalimat pengendalian + offset |
 | `auto/ubi_kayu_table_rows.csv` | baris tabel 5.1–5.3 termasuk penanda celah |
+| `auto/DOC002_md/DOC002_md_chunks.csv` | 31 chunk MD DOC002 (prosa dan tabel, nomor baris) |
+| `auto/DOC002_md/DOC002_enrichment_facts.csv` | 81 fakta enrichment berformat panjang + jejak sumber |
+| `auto/DOC002_md/DOC002_enrichment_entities.csv` | 93 individu hasil fakta (tanaman, penyakit, faktor) |
+| `auto/DOC002_md/DOC002_descriptions.csv` | 425 deskripsi + jejak sumber |
 | `review/curation_decisions.json` | keputusan manusia penyakit: kutipan + alasan |
 | `review/pathogen_decisions.json` | keputusan manusia patogen: tolak, takson, catatan |
 | `review/curation_log.csv` / `pathogen_log.csv` | log per field yang berubah |
@@ -62,38 +69,85 @@ Alur: `auto` → `review` → `curated`. Baris `auto` tidak pernah ditimpa kuras
 | `reports/build_report.json` / `.md` | ringkasan build penyakit |
 | `reports/coverage.md` / `.json` | cakupan per tanaman |
 | `reports/validation.json` | gate G1–G7 |
+| `reports/DOC002_enrichment_gaps.md` | gap dan cakupan enrichment (per predikat, per tanaman) |
+| `reports/DOC002_description_gaps.md` | cakupan deskripsi per kelas/individu + 7 individu dan 22 kelas kosong di teks sumber |
 | `tests/test_knowledge_tables.py` | 33 gate test |
+| `tests/test_md_chunks.py` | 8 gate test chunk MD |
+| `tests/test_enrichment_facts.py` | 12 gate test fakta enrichment |
+| `tests/test_descriptions.py` | 17 gate test baris deskripsi |
+| `schema/external_environment.schema.json` | skema sumber, card, dan observasi lingkungan eksternal |
+| `src/build_external_env_facts.py` | builder fakta lingkungan eksternal + guardrail `direct`/`vector_mediated` |
+| `curated/EXTERNAL_ENV/*.csv` | sumber, evidence card, dan observasi lingkungan terkurasi |
+| `auto/EXTERNAL_ENV/*.csv` | fakta, entitas, dan deskripsi lingkungan eksternal |
+| `reports/EXTERNAL_ENV/external_env_report.json` | hasil validasi dan hitungan relasi eksternal |
+| `src/build_coverage_matrix.py` | matriks cakupan penyakit terhadap sumber eksternal/internal |
+| `reports/EXTERNAL_ENV/coverage_matrix.csv` | status, jumlah observasi, dan sumber per penyakit |
+| `curated/EXTERNAL_ENV/plant_growth_conditions.csv` | kondisi tumbuh 7 tanaman dari sumber eksternal |
+| `src/build_kb_completeness_report.py` | audit kelengkapan KB lintas dimensi |
+| `reports/KB_COMPLETENESS.md` / `.json` | dashboard gap lingkungan, patogen, kendali, bagian, dan kondisi tumbuh |
+| `tests/test_external_env_facts.py` | 13 gate test kontrak lingkungan eksternal |
+| `tests/test_coverage_matrix.py` | 4 gate test matriks cakupan |
+| `tests/test_kb_completeness.py` | 3 gate test kelengkapan inti KB |
 | `config/DOC003_tables.json` / `DOC004_tables.json` | spesifikasi baris kurasi dokumen tambahan |
-| `build_document_tables.py` | builder + validator verbatim DOC003/DOC004 |
+| `src/build_document_tables.py` | builder + validator verbatim DOC003/DOC004 |
 | `schema/knowledge_tables_DOC003.schema.json` | skema 6 tabel DOC003 |
 | `schema/production_tables.schema.json` | skema 4 tabel produksi DOC004 |
 | `curated/DOC003/*.csv` | otoritas akhir tabel porang/suweg |
 | `curated/DOC004/*.csv` | otoritas akhir tabel nutrisi dan pupuk |
 | `reports/DOC003.tables.validation.json` / `DOC004.tables.validation.json` | hasil gate verbatim dokumen tambahan |
-| `tests/test_document_tables.py` | 22 gate test DOC003/DOC004/DOC005 |
+| `tests/test_document_tables.py` | 25 gate test DOC003/DOC004/DOC005 |
 
 ## Menjalankan
 
 ```powershell
 # dari root repo — urutan lengkap
-python 03_knowledge_tables/build_knowledge_tables.py
-python 03_knowledge_tables/curate.py
-python 03_knowledge_tables/build_extended_tables.py
-python 03_knowledge_tables/curate_pathogens.py
-python 03_knowledge_tables/curate_sentences.py
-python 03_knowledge_tables/build_reports.py
+python 03_knowledge_tables/src/build_knowledge_tables.py
+python 03_knowledge_tables/src/curate.py
+python 03_knowledge_tables/src/build_extended_tables.py
+python 03_knowledge_tables/src/curate_pathogens.py
+python 03_knowledge_tables/src/curate_sentences.py
+python 03_knowledge_tables/src/build_reports.py
 
 # dokumen tambahan DOC003/DOC004 (dari root repo atau folder ini)
-python 03_knowledge_tables/build_document_tables.py
+python 03_knowledge_tables/src/build_document_tables.py
+
+# bukti lintas-format MD + fakta enrichment (bahan ontology_md.ttl)
+python 02_extraction/build_doc005_chunks.py
+python 03_knowledge_tables/src/build_md_chunks.py
+python 03_knowledge_tables/src/build_enrichment_facts.py
+python 03_knowledge_tables/src/build_descriptions.py
+python 03_knowledge_tables/src/build_external_env_facts.py
+python 03_knowledge_tables/src/build_coverage_matrix.py
+python 03_knowledge_tables/src/build_kb_completeness_report.py
 
 # dari folder ini
-python -m unittest discover -s tests -p "test_*.py"
+python -m unittest discover -s tests -p "test_*.py"   # 115 test, 8 skip
 ```
 
 Test yang membutuhkan artefak `02_extraction/extracted_text/*.jsonl` akan
 di-skip dengan alasan eksplisit bila artefak tersebut tidak tersedia. Artefak
 yang ada tetap diuji; regenerate artefak dokumen terkait untuk menjalankan gate
 lengkap.
+
+Relasi `vector_mediated` hanya menghasilkan `dipengaruhiOleh` bila kutipan
+memuat istilah vektor/perantara sekaligus faktor lingkungan. `control_only`
+selalu di-skip dan tidak pernah menjadi fakta lingkungan.
+
+Matriks cakupan (`reports/EXTERNAL_ENV/coverage_matrix.csv`) memakai graf
+`ontology_md.ttl` sebagai sumber kebenaran, sehingga tautan baseline internal
+tetap dihitung. Status saat ini: **53/53 covered** (68 observasi eksternal + 14
+tautan baseline), tanpa `pending_3c` atau `no_verified_source`.
+
+Audit kelengkapan (`reports/KB_COMPLETENESS.md`) merangkum dimensi lain:
+lingkungan, patogen/takson, jalur pengendalian, bagian tanaman, kondisi tumbuh,
+severity, fase, varietas, dan pemetaan gejala/kendali. Gap inti saat ini 0;
+severity/fase/varietas tetap best-effort dan dicatat apa adanya. Metadata
+eksplisit yang lolos verifikasi manual disimpan di `curated/metadata.csv`
+(17 baris: 5 severity, 9 fase, 1 nama Inggris, 2 relasi varietas rentan).
+
+`02_extraction/extracted_text/DOC005.chunks.jsonl` bersifat generated dan
+gitignored. Jalankan `python 02_extraction/build_doc005_chunks.py` sebelum
+`build_enrichment_facts.py` pada checkout baru.
 
 Builder keluar dengan kode `2` bila ada pelanggaran verbatim, `0` bila bersih.
 `curate.py`/`curate_pathogens.py` keluar dengan kode `2` bila ada kutipan yang
@@ -141,8 +195,8 @@ gagal.
    `evidence_ref` (id chunk `DOC002_C…` atau blok `DOC002_P…`) dan
    `evidence_quote` yang tercetak persis di sumber (khusus `verifications`,
    bukti diambil dari `verbatim_text` dan chunk/tabel patogen itu sendiri).
-2. Jalankan `python 03_knowledge_tables/curate.py` lalu
-   `python 03_knowledge_tables/curate_pathogens.py`.
+2. Jalankan `python 03_knowledge_tables/src/curate.py` lalu
+   `python 03_knowledge_tables/src/curate_pathogens.py`.
 3. Periksa `review/curation_log.csv` dan `review/pathogen_log.csv`; satu baris =
    satu field yang berubah.
 4. Jalankan test. Jangan mengedit `curated/*.csv` langsung — perubahan akan
@@ -245,7 +299,7 @@ derau parser/OCR, sehingga hanya kalimat bersih dan tidak ambigu yang dikutip.
 Perintah dan gate:
 
 ```powershell
-python 03_knowledge_tables/build_document_tables.py --doc DOC003 --doc DOC004
+python 03_knowledge_tables/src/build_document_tables.py --doc DOC003 --doc DOC004
 ```
 
 Builder keluar `2` bila ada kutipan yang tidak ada di blok/chunk, nilai/unit
@@ -254,8 +308,88 @@ atau offset karakter gagal. Laporan per dokumen ditulis ke
 `reports/DOC003.tables.validation.json` dan
 `reports/DOC004.tables.validation.json`.
 
+## Enrichment fakta (bahan `04_ontology/ontology_md.ttl`)
+
+`src/build_md_chunks.py` memecah ulang DOC002 ke Markdown (prosa dan tabel
+5.1–5.3) menjadi 31 chunk bernomor baris di
+`auto/DOC002_md/DOC002_md_chunks.csv`. `src/build_enrichment_facts.py`
+menyusun **81 fakta** untuk **7 tanaman utama** dari baseline DOC002, chunk
+DOC005, chunk MD DOC002, dan MD DOC005.
+
+| Predikat | Jumlah | Sumber utama |
+|---|---:|---|
+| `deskripsiPenyakit` | 53 | prosa DOC002/DOC005 + baris tabel gejala ubi kayu |
+| `deskripsiTanaman` | 7 | pendahuluan tiap tanaman |
+| `dipengaruhiOleh` | 8 | kalimat faktor risiko |
+| `memilikiKondisiTumbuh` | 4 | kalimat syarat tumbuh eksplisit |
+| `tingkatKeparahan` | 9 | kalimat keparahan |
+
+Aturan dan catatan:
+
+- **Kutipan verbatim.** Setiap `evidence_quote` wajib substring dari sumber
+  yang dirujuk setelah normalisasi spasi; diuji untuk tipe sumber
+  `baseline_block`, `doc005_chunk`, `md_chunk`, dan `table_row`.
+- **Deskripsi ubi kayu.** 17 penyakit bab 5.2 tidak punya narasi prosa; teksnya
+  diambil dari `curated/ubi_kayu_tabel_5.csv` dan dipetakan per bagian tanaman
+  via `T5.1_DAUN`/`T5.2_BATANG`/`T5.3_AKAR`. 15 sel terbukti verbatim pada chunk
+  tabel MD; 2 sisanya (`Bercak daun Coklat` dan `Antraknosa` baris batang) hanya
+  ada di sel tabel terkurasi sehingga tetap `needs_review`.
+- **Gap yang sengaja dibiarkan.** Padi, Jagung, Ubi jalar, Kacang tanah, dan
+  Kacang hijau tidak diberi `memilikiKondisiTumbuh` karena tidak ada kalimat
+  syarat tumbuh eksplisit pada sumber dalam scope. Gap lain (tautan patogen,
+  pengendalian tingkat penyakit) tercatat di
+  `reports/DOC002_enrichment_gaps.md`.
+- Fakta untuk tanaman di luar 7 tanaman utama dibuang.
+
+```powershell
+python 03_knowledge_tables/src/build_enrichment_facts.py
+python -m unittest discover -s tests -p "test_enrichment_facts.py"   # 12 test
+```
+
+## Deskripsi rujukan (bahan `rdfs:comment`)
+
+`src/build_descriptions.py` menurunkan **425 baris deskripsi** untuk kelas dan
+individu ontologi ke `auto/DOC002_md/DOC002_descriptions.csv`, lalu mencatat
+celahnya di `reports/DOC002_description_gaps.md`. Semua jalur bersumber dari
+pengetahuan yang ada; definisi kategori turunan ditandai eksplisit:
+
+| Jalur | Jumlah | Sumber |
+|---|---:|---|
+| salinan deskripsi kanonik | 230 | `deskripsiGejala`/`deskripsiPengendalian` `ontology.ttl` |
+| kalimat terkait istilah kelas | 62 | kalimat sumber yang menyebut istilah kelas |
+| salinan fakta enrichment | 60 | `deskripsiPenyakit`/`deskripsiTanaman` baris fakta enrichment |
+| frasa kunci pada kalimat sumber | 38 | frasa yang ditemukan verbatim di kalimat sumber |
+| fallback korpus dokumen penuh | 11 | paragraf pendahuluan/kata pengantar di luar filter 7 tanaman |
+| definisi kategori turunan | 11 | kategori kondisi lingkungan terkontrol; bukan kutipan sumber |
+| definisi sumber | 8 | definisi eksplisit pada dokumen sumber |
+| kata kunci, bukan frasa utuh | 5 | kata kunci tunggal dari frasa sumber |
+| bukti tautan kondisi | 1 | `evidence_quote` fakta untuk kondisi tanpa frasa di sumber |
+
+Aturan:
+
+- **Verbatim.** Setiap `literal_value` substring dari sumber yang dirujuk
+  (kecuali jalur mirror yang menyalin literal kanonik apa adanya); urutan
+  pemilihan: frasa utuh → kata kunci → kata terakhir frasa, dan hanya untuk
+  subjek `Patogen` pada tahap terakhir.
+- **Jejak sumber.** Baris membawa `source_document`, `source_type`,
+  `source_id`, `evidence_quote`, `page`, serta `line_start`/`line_end`.
+- **Tanpa tebakan.** Subjek tanpa teks sumber eksplisit dibiarkan kosong: 7
+  pengamatan gejala serta 22 kelas antara lain `ArtikelIlmiah`, `FaktorRisiko`,
+  `JurnalIlmiah`, `KondisiDrainase`, `OrganismeLain`,
+  `PengendalianBiologis`, dan `PublikasiInstansi`. Komentar generik untuk
+  pengamatan tersebut tetap diisi oleh builder kanonik.
+- Cakupan: **191/198** individu dan **65/87** kelas terisi; status baris
+  `auto_ok` 311, `needs_review` 114.
+
+```powershell
+python 03_knowledge_tables/src/build_descriptions.py
+python -m unittest discover -s tests -p "test_descriptions.py"   # 16 test
+```
+
 ## Batas tahap ini
 
 Tidak ada model bahasa di dalam pipeline, RAG, embedding, basis vektor, backend,
 frontend, atau ontologi. Seluruh nilai berasal dari chunk/blok DOC002 dan dapat
-ditelusuri lewat `chunk_id`/`source_block_ids` serta offset karakter.
+ditelusuri lewat `chunk_id`/`source_block_ids` serta offset karakter. Fakta
+enrichment adalah produk tahap ini yang dikonsumsi `04_ontology/ontology_md.ttl`;
+TBox dan ABox ontologi tetap dibangun di `04_ontology/`.

@@ -1,0 +1,3367 @@
+{
+  "generatedAt": "2026-12-03T14:07:23.332Z",
+  "baseUrl": "http://127.0.0.1:3000",
+  "topN": 10,
+  "reasoning": {
+    "modelVersion": "rule-match-v2",
+    "ontology": {
+      "version": "39c090348729",
+      "checksum": "39c0903487290264109261d2afd546a2138a396f515fb30c7a684f24b007fb09"
+    }
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [
+      "PADI-BLAS-01: label berbeda untuk GejalaPenyakitBlasPadiBercakDaun (case: \"Bercak daun pada Penyakit Blas (Padi)\", ontology: \"Bercak daun\")",
+      "PADI-BLAS-01: label berbeda untuk GejalaPenyakitBlasPadiMalaiPatah (case: \"Malai patah pada Penyakit Blas (Padi)\", ontology: \"Malai patah\")",
+      "PADI-HDB-01: label berbeda untuk GejalaPenyakitHawarDaunBakteriPadiHawarDaun (case: \"Hawar daun pada Penyakit Hawar Daun Bakteri (Padi)\", ontology: \"Hawar daun\")",
+      "PADI-HDB-01: label berbeda untuk GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun (case: \"Klorosis daun pada Penyakit Hawar Daun Bakteri (Padi)\", ontology: \"Klorosis daun\")",
+      "PADI-HDB-01: label berbeda untuk GejalaPenyakitHawarDaunBakteriPadiLayuDaun (case: \"Layu daun pada Penyakit Hawar Daun Bakteri (Padi)\", ontology: \"Layu daun\")",
+      "KEDELAI-KARAT-01: label berbeda untuk GejalaPenyakitKaratDaunKedelaiBercakDaun (case: \"Bercak daun pada Penyakit Karat Daun (Kedelai)\", ontology: \"Bercak daun\")",
+      "KEDELAI-KARAT-01: label berbeda untuk GejalaPenyakitKaratDaunKedelaiKlorosisDaun (case: \"Klorosis daun pada Penyakit Karat Daun (Kedelai)\", ontology: \"Klorosis daun\")",
+      "KEDELAI-KARAT-01: label berbeda untuk GejalaPenyakitKaratDaunKedelaiBercakTanaman (case: \"Bercak pada tanaman pada Penyakit Karat Daun (Kedelai)\", ontology: \"Bercak pada tanaman\")",
+      "KEDELAI-BIJIUNGU-01: label berbeda untuk GejalaPenyakitBercakBijiUnguKedelaiBercakDaun (case: \"Bercak daun pada Penyakit Bercak Biji Ungu (Kedelai)\", ontology: \"Bercak daun\")",
+      "KEDELAI-BIJIUNGU-01: label berbeda untuk GejalaPenyakitBercakBijiUnguKedelaiHawarDaun (case: \"Hawar daun pada Penyakit Bercak Biji Ungu (Kedelai)\", ontology: \"Hawar daun\")",
+      "KEDELAI-BIJIUNGU-01: label berbeda untuk GejalaPenyakitBercakBijiUnguKedelaiNekrosisDaun (case: \"Nekrosis daun pada Penyakit Bercak Biji Ungu (Kedelai)\", ontology: \"Nekrosis daun\")",
+      "JAGUNG-BULAI-01: label berbeda untuk GejalaPenyakitBulaiJagungKlorosisDaun (case: \"Klorosis daun pada Penyakit Bulai (Jagung)\", ontology: \"Klorosis daun\")",
+      "JAGUNG-BULAI-01: label berbeda untuk GejalaPenyakitBulaiJagungKerdilTanaman (case: \"Kerdil tanaman pada Penyakit Bulai (Jagung)\", ontology: \"Kerdil tanaman\")",
+      "JAGUNG-BULAI-01: label berbeda untuk GejalaPenyakitBulaiJagungPertumbuhanTerhambat (case: \"Pertumbuhan terhambat pada Penyakit Bulai (Jagung)\", ontology: \"Pertumbuhan terhambat\")",
+      "JAGUNG-KARAT-01: label berbeda untuk GejalaPenyakitKaratDaunJagungKlorosisDaun (case: \"Klorosis daun pada Penyakit Karat Daun (Jagung)\", ontology: \"Klorosis daun\")",
+      "JAGUNG-KARAT-01: label berbeda untuk GejalaPenyakitKaratDaunJagungBercakTanaman (case: \"Bercak pada tanaman pada Penyakit Karat Daun (Jagung)\", ontology: \"Bercak pada tanaman\")",
+      "UBIJALAR-KUDIS-01: label berbeda untuk GejalaPenyakitKudisUbiJalarBercakDaun (case: \"Bercak daun pada Penyakit kudis (Ubi jalar)\", ontology: \"Bercak daun\")",
+      "UBIJALAR-KUDIS-01: label berbeda untuk GejalaPenyakitKudisUbiJalarKlorosisTanaman (case: \"Klorosis pada tanaman pada Penyakit kudis (Ubi jalar)\", ontology: \"Klorosis pada tanaman\")",
+      "UBIJALAR-KUDIS-01: label berbeda untuk GejalaPenyakitKudisUbiJalarBercakTanaman (case: \"Bercak pada tanaman pada Penyakit kudis (Ubi jalar)\", ontology: \"Bercak pada tanaman\")",
+      "UBIJALAR-BUSUKHITAM-01: label berbeda untuk GejalaPenyakitBusukHitamBlackRotUbiJalarBusukAkar (case: \"Busuk akar pada Penyakit busuk hitam (black rot) (Ubi jalar)\", ontology: \"Busuk akar\")",
+      "UBIJALAR-BUSUKHITAM-01: label berbeda untuk GejalaPenyakitBusukHitamBlackRotUbiJalarBusukTanaman (case: \"Busuk pada tanaman pada Penyakit busuk hitam (black rot) (Ubi jalar)\", ontology: \"Busuk pada tanaman\")",
+      "UBIKAYU-BUSUKAKAR-01: label berbeda untuk GejalaBusukAkarUbiKayuBusukAkar (case: \"Busuk akar pada Busuk akar (Ubi kayu)\", ontology: \"Busuk akar\")",
+      "UBIKAYU-BUSUKAKAR-01: label berbeda untuk GejalaBusukAkarUbiKayuBusukBatang (case: \"Busuk batang pada Busuk akar (Ubi kayu)\", ontology: \"Busuk batang\")",
+      "UBIKAYU-HDB-01: label berbeda untuk GejalaHawarDaunBakteriUbiKayuHawarDaun (case: \"Hawar daun pada Hawar daun bakteri (Ubi kayu)\", ontology: \"Hawar daun\")",
+      "UBIKAYU-HDB-01: label berbeda untuk GejalaHawarDaunBakteriUbiKayuLayuDaun (case: \"Layu daun pada Hawar daun bakteri (Ubi kayu)\", ontology: \"Layu daun\")",
+      "KACANGTANAH-BERCAK-01: label berbeda untuk GejalaPenyakitBercakDaunKacangTanahBercakDaun (case: \"Bercak daun pada Penyakit Bercak Daun (Kacang tanah)\", ontology: \"Bercak daun\")",
+      "KACANGTANAH-BERCAK-01: label berbeda untuk GejalaPenyakitBercakDaunKacangTanahKlorosisDaun (case: \"Klorosis daun pada Penyakit Bercak Daun (Kacang tanah)\", ontology: \"Klorosis daun\")",
+      "KACANGTANAH-BERCAK-01: label berbeda untuk GejalaPenyakitBercakDaunKacangTanahBercakTanaman (case: \"Bercak pada tanaman pada Penyakit Bercak Daun (Kacang tanah)\", ontology: \"Bercak pada tanaman\")",
+      "KACANGTANAH-KARAT-01: label berbeda untuk GejalaPenyakitKaratDaunKacangTanahBercakDaun (case: \"Bercak daun pada Penyakit Karat Daun (Kacang tanah)\", ontology: \"Bercak daun\")",
+      "KACANGTANAH-KARAT-01: label berbeda untuk GejalaPenyakitKaratDaunKacangTanahKlorosisDaun (case: \"Klorosis daun pada Penyakit Karat Daun (Kacang tanah)\", ontology: \"Klorosis daun\")",
+      "KACANGTANAH-KARAT-01: label berbeda untuk GejalaPenyakitKaratDaunKacangTanahBercakTanaman (case: \"Bercak pada tanaman pada Penyakit Karat Daun (Kacang tanah)\", ontology: \"Bercak pada tanaman\")",
+      "KACANGHIJAU-LAYU-01: label berbeda untuk GejalaPenyakitLayuKacangHijauLayuDaun (case: \"Layu daun pada Penyakit Layu (Kacang hijau)\", ontology: \"Layu daun\")",
+      "KACANGHIJAU-LAYU-01: label berbeda untuk GejalaPenyakitLayuKacangHijauBusukTanaman (case: \"Busuk pada tanaman pada Penyakit Layu (Kacang hijau)\", ontology: \"Busuk pada tanaman\")",
+      "KACANGHIJAU-EMBUN-01: label berbeda untuk GejalaPenyakitEmbunTepungKacangHijauTepungDaun (case: \"Tepung pada daun pada Penyakit Embun Tepung (Kacang hijau)\", ontology: \"Tepung pada daun\")",
+      "PADI-AMBIG-HDB-01: label berbeda untuk GejalaPenyakitHawarDaunBakteriPadiKresek (case: \"Kresek pada Penyakit Hawar Daun Bakteri (Padi)\", ontology: \"Kresek\")",
+      "PADI-AMBIG-HDB-01: label berbeda untuk GejalaPenyakitHawarPelepahDaunPadiBercakDaun (case: \"Bercak daun pada Penyakit Hawar Pelepah Daun (Padi)\", ontology: \"Bercak daun\")",
+      "PADI-AMBIG-HDB-01: label berbeda untuk GejalaPenyakitKerdilRumputDanKerdilHampaPadiKlorosisDaun (case: \"Klorosis daun pada Penyakit Kerdil Rumput dan Kerdil Hampa (Padi)\", ontology: \"Klorosis daun\")",
+      "KEDELAI-AMBIG-KARAT-01: label berbeda untuk GejalaPenyakitKaratDaunKedelaiBercakTanaman (case: \"Bercak pada tanaman pada Penyakit Karat Daun (Kedelai)\", ontology: \"Bercak pada tanaman\")",
+      "KEDELAI-AMBIG-KARAT-01: label berbeda untuk GejalaPenyakitBercakBijiUnguKedelaiBercakDaun (case: \"Bercak daun pada Penyakit Bercak Biji Ungu (Kedelai)\", ontology: \"Bercak daun\")",
+      "KEDELAI-AMBIG-KARAT-01: label berbeda untuk GejalaPenyakitMosaikKedelaiSoybeanMosaicVirusKedelaiKlorosis (case: \"Klorosis daun pada Penyakit Mosaik Kedelai (Soybean Mosaic Virus) (Kedelai)\", ontology: \"Klorosis daun\")",
+      "JAGUNG-AMBIG-BULAI-01: label berbeda untuk GejalaPenyakitBulaiJagungKlorosisDaun (case: \"Klorosis daun pada Penyakit Bulai (Jagung)\", ontology: \"Klorosis daun\")",
+      "JAGUNG-AMBIG-BULAI-01: label berbeda untuk GejalaPenyakitKaratDaunJagungKlorosisDaun (case: \"Klorosis daun pada Penyakit Karat Daun (Jagung)\", ontology: \"Klorosis daun\")",
+      "JAGUNG-AMBIG-BULAI-01: label berbeda untuk GejalaPenyakitLayuStewartJagungKerdilTanaman (case: \"Kerdil tanaman pada Penyakit Layu Stewart (Jagung)\", ontology: \"Kerdil tanaman\")",
+      "UBIKAYU-AMBIG-HDB-01: label berbeda untuk GejalaHawarDaunBakteriUbiKayuHawarDaun (case: \"Hawar daun pada Hawar daun bakteri (Ubi kayu)\", ontology: \"Hawar daun\")",
+      "UBIKAYU-AMBIG-HDB-01: label berbeda untuk GejalaBercakDaunCoklatUbiKayuBercakDaun (case: \"Bercak daun pada Bercak daun Coklat (Ubi kayu)\", ontology: \"Bercak daun\")",
+      "UBIKAYU-AMBIG-HDB-01: label berbeda untuk GejalaBusukPangkalBatangUbiKayuLayuDaun (case: \"Layu daun pada Busuk pangkal batang (Ubi kayu)\", ontology: \"Layu daun\")",
+      "KACANGTANAH-AMBIG-KARAT-01: label berbeda untuk GejalaPenyakitKaratDaunKacangTanahBercakTanaman (case: \"Bercak pada tanaman pada Penyakit Karat Daun (Kacang tanah)\", ontology: \"Bercak pada tanaman\")",
+      "KACANGTANAH-AMBIG-KARAT-01: label berbeda untuk GejalaPenyakitBercakDaunKacangTanahBercakDaun (case: \"Bercak daun pada Penyakit Bercak Daun (Kacang tanah)\", ontology: \"Bercak daun\")",
+      "KACANGTANAH-AMBIG-KARAT-01: label berbeda untuk GejalaPenyakitBercakDaunKacangTanahKlorosisDaun (case: \"Klorosis daun pada Penyakit Bercak Daun (Kacang tanah)\", ontology: \"Klorosis daun\")",
+      "UBIJALAR-AMBIG-BERCAKKUNING-01: label berbeda untuk GejalaPenyakitBercakKuningUbiJalarPucukMati (case: \"Pucuk mati pada Penyakit bercak kuning (Ubi jalar)\", ontology: \"Pucuk mati\")",
+      "UBIJALAR-AMBIG-BERCAKKUNING-01: label berbeda untuk GejalaPenyakitKudisUbiJalarBercakDaun (case: \"Bercak daun pada Penyakit kudis (Ubi jalar)\", ontology: \"Bercak daun\")",
+      "UBIJALAR-AMBIG-BERCAKKUNING-01: label berbeda untuk GejalaLayuFusariumUbiJalarKlorosisDaun (case: \"Klorosis daun pada layu fusarium (Ubi jalar)\", ontology: \"Klorosis daun\")",
+      "PADI-PURE-HDB-01: label berbeda untuk GejalaPenyakitHawarPelepahDaunPadiBercakDaun (case: \"Bercak daun pada Penyakit Hawar Pelepah Daun (Padi)\", ontology: \"Bercak daun\")",
+      "PADI-PURE-HDB-01: label berbeda untuk GejalaPenyakitKerdilRumputDanKerdilHampaPadiKlorosisDaun (case: \"Klorosis daun pada Penyakit Kerdil Rumput dan Kerdil Hampa (Padi)\", ontology: \"Klorosis daun\")",
+      "KACANGTANAH-PURE-KARAT-01: label berbeda untuk GejalaPenyakitBercakDaunKacangTanahBercakDaun (case: \"Bercak daun pada Penyakit Bercak Daun (Kacang tanah)\", ontology: \"Bercak daun\")",
+      "KACANGTANAH-PURE-KARAT-01: label berbeda untuk GejalaPenyakitBercakDaunKacangTanahKlorosisDaun (case: \"Klorosis daun pada Penyakit Bercak Daun (Kacang tanah)\", ontology: \"Klorosis daun\")"
+    ]
+  },
+  "summary": {
+    "totalNormal": 75,
+    "totalNegative": 5,
+    "requestErrors": 0,
+    "overall": {
+      "count": 75,
+      "errors": 0,
+      "top1": 72,
+      "top3": 75,
+      "top1Rate": 0.96,
+      "top3Rate": 1,
+      "mrr": 0.9778
+    },
+    "overallLegacy": {
+      "count": 75,
+      "errors": 0,
+      "top1": 67,
+      "top3": 73,
+      "top1Rate": 0.8933,
+      "top3Rate": 0.9733,
+      "mrr": 0.9267
+    },
+    "focus": {
+      "count": 22,
+      "errors": 0,
+      "top1": 19,
+      "top3": 22,
+      "top1Rate": 0.8636,
+      "top3Rate": 1,
+      "mrr": 0.9242
+    },
+    "focusLegacy": {
+      "count": 22,
+      "errors": 0,
+      "top1": 14,
+      "top3": 20,
+      "top1Rate": 0.6364,
+      "top3Rate": 0.9091,
+      "mrr": 0.75
+    },
+    "gold": {
+      "count": 14,
+      "errors": 0,
+      "top1": 14,
+      "top3": 14,
+      "top1Rate": 1,
+      "top3Rate": 1,
+      "mrr": 1
+    },
+    "goldLegacy": {
+      "count": 14,
+      "errors": 0,
+      "top1": 14,
+      "top3": 14,
+      "top1Rate": 1,
+      "top3Rate": 1,
+      "mrr": 1
+    },
+    "ambiguous": {
+      "count": 8,
+      "errors": 0,
+      "top1": 5,
+      "top3": 8,
+      "top1Rate": 0.625,
+      "top3Rate": 1,
+      "mrr": 0.7917
+    },
+    "ambiguousLegacy": {
+      "count": 8,
+      "errors": 0,
+      "top1": 0,
+      "top3": 6,
+      "top1Rate": 0,
+      "top3Rate": 0.75,
+      "mrr": 0.3125
+    },
+    "negativePassed": 5,
+    "negativeTotal": 5,
+    "failedThresholds": [],
+    "passed": true
+  },
+  "byType": {
+    "gold": {
+      "current": {
+        "count": 14,
+        "errors": 0,
+        "top1": 14,
+        "top3": 14,
+        "top1Rate": 1,
+        "top3Rate": 1,
+        "mrr": 1
+      },
+      "legacy": {
+        "count": 14,
+        "errors": 0,
+        "top1": 14,
+        "top3": 14,
+        "top1Rate": 1,
+        "top3Rate": 1,
+        "mrr": 1
+      }
+    },
+    "sanity": {
+      "current": {
+        "count": 53,
+        "errors": 0,
+        "top1": 53,
+        "top3": 53,
+        "top1Rate": 1,
+        "top3Rate": 1,
+        "mrr": 1
+      },
+      "legacy": {
+        "count": 53,
+        "errors": 0,
+        "top1": 53,
+        "top3": 53,
+        "top1Rate": 1,
+        "top3Rate": 1,
+        "mrr": 1
+      }
+    },
+    "ambiguous": {
+      "current": {
+        "count": 8,
+        "errors": 0,
+        "top1": 5,
+        "top3": 8,
+        "top1Rate": 0.625,
+        "top3Rate": 1,
+        "mrr": 0.7917
+      },
+      "legacy": {
+        "count": 8,
+        "errors": 0,
+        "top1": 0,
+        "top3": 6,
+        "top1Rate": 0,
+        "top3Rate": 0.75,
+        "mrr": 0.3125
+      }
+    }
+  },
+  "byPlant": {
+    "Padi": {
+      "current": {
+        "count": 9,
+        "errors": 0,
+        "top1": 8,
+        "top3": 9,
+        "top1Rate": 0.8889,
+        "top3Rate": 1,
+        "mrr": 0.9259
+      },
+      "legacy": {
+        "count": 9,
+        "errors": 0,
+        "top1": 7,
+        "top3": 8,
+        "top1Rate": 0.7778,
+        "top3Rate": 0.8889,
+        "mrr": 0.8148
+      }
+    },
+    "Kedelai": {
+      "current": {
+        "count": 18,
+        "errors": 0,
+        "top1": 18,
+        "top3": 18,
+        "top1Rate": 1,
+        "top3Rate": 1,
+        "mrr": 1
+      },
+      "legacy": {
+        "count": 18,
+        "errors": 0,
+        "top1": 17,
+        "top3": 18,
+        "top1Rate": 0.9444,
+        "top3Rate": 1,
+        "mrr": 0.963
+      }
+    },
+    "Jagung": {
+      "current": {
+        "count": 8,
+        "errors": 0,
+        "top1": 7,
+        "top3": 8,
+        "top1Rate": 0.875,
+        "top3Rate": 1,
+        "mrr": 0.9375
+      },
+      "legacy": {
+        "count": 8,
+        "errors": 0,
+        "top1": 7,
+        "top3": 8,
+        "top1Rate": 0.875,
+        "top3Rate": 1,
+        "mrr": 0.9375
+      }
+    },
+    "UbiJalar": {
+      "current": {
+        "count": 7,
+        "errors": 0,
+        "top1": 7,
+        "top3": 7,
+        "top1Rate": 1,
+        "top3Rate": 1,
+        "mrr": 1
+      },
+      "legacy": {
+        "count": 7,
+        "errors": 0,
+        "top1": 6,
+        "top3": 7,
+        "top1Rate": 0.8571,
+        "top3Rate": 1,
+        "mrr": 0.9286
+      }
+    },
+    "UbiKayu": {
+      "current": {
+        "count": 20,
+        "errors": 0,
+        "top1": 20,
+        "top3": 20,
+        "top1Rate": 1,
+        "top3Rate": 1,
+        "mrr": 1
+      },
+      "legacy": {
+        "count": 20,
+        "errors": 0,
+        "top1": 19,
+        "top3": 20,
+        "top1Rate": 0.95,
+        "top3Rate": 1,
+        "mrr": 0.9667
+      }
+    },
+    "KacangTanah": {
+      "current": {
+        "count": 8,
+        "errors": 0,
+        "top1": 7,
+        "top3": 8,
+        "top1Rate": 0.875,
+        "top3Rate": 1,
+        "mrr": 0.9375
+      },
+      "legacy": {
+        "count": 8,
+        "errors": 0,
+        "top1": 6,
+        "top3": 7,
+        "top1Rate": 0.75,
+        "top3Rate": 0.875,
+        "mrr": 0.8125
+      }
+    },
+    "KacangHijau": {
+      "current": {
+        "count": 5,
+        "errors": 0,
+        "top1": 5,
+        "top3": 5,
+        "top1Rate": 1,
+        "top3Rate": 1,
+        "mrr": 1
+      },
+      "legacy": {
+        "count": 5,
+        "errors": 0,
+        "top1": 5,
+        "top3": 5,
+        "top1Rate": 1,
+        "top3Rate": 1,
+        "mrr": 1
+      }
+    }
+  },
+  "cases": [
+    {
+      "id": "PADI-BLAS-01",
+      "type": "gold",
+      "plantId": "Padi",
+      "expectedDiseaseId": "PenyakitBlasPadi",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6095,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBlasPadi",
+          "label": "Penyakit Blas",
+          "score": 0.6095
+        },
+        {
+          "diseaseId": "PenyakitHawarPelepahDaunPadi",
+          "label": "Penyakit Hawar Pelepah Daun",
+          "score": 0.1756
+        },
+        {
+          "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "score": 0.1756
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBlasPadi",
+          "label": "Penyakit Blas",
+          "score": 0.9,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "PADI-HDB-01",
+      "type": "gold",
+      "plantId": "Padi",
+      "expectedDiseaseId": "PenyakitHawarDaunBakteriPadi",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5859,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitHawarDaunBakteriPadi",
+          "label": "Penyakit Hawar Daun Bakteri",
+          "score": 0.5859
+        },
+        {
+          "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "score": 0.1839
+        },
+        {
+          "diseaseId": "PenyakitTungroPadi",
+          "label": "Penyakit Tungro",
+          "score": 0.1839
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitHawarDaunBakteriPadi",
+          "label": "Penyakit Hawar Daun Bakteri",
+          "score": 0.8125,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "KEDELAI-KARAT-01",
+      "type": "gold",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitKaratDaunKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.4825,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKaratDaunKedelai",
+          "label": "Penyakit Karat Daun",
+          "score": 0.4825
+        },
+        {
+          "diseaseId": "PenyakitEmbunPalsuDownyMildewKedelai",
+          "label": "Penyakit Embun Palsu (Downy mildew)",
+          "score": 0.2757
+        },
+        {
+          "diseaseId": "PenyakitRebahSemaiKedelai",
+          "label": "Penyakit Rebah Semai",
+          "score": 0.2631
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKaratDaunKedelai",
+          "label": "Penyakit Karat Daun",
+          "score": 0.85,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "KEDELAI-BIJIUNGU-01",
+      "type": "gold",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitBercakBijiUnguKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.7197,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBercakBijiUnguKedelai",
+          "label": "Penyakit Bercak Biji Ungu",
+          "score": 0.7197
+        },
+        {
+          "diseaseId": "PenyakitAntraknosaKedelai",
+          "label": "Penyakit Antraknosa",
+          "score": 0.246
+        },
+        {
+          "diseaseId": "PenyakitEmbunPalsuDownyMildewKedelai",
+          "label": "Penyakit Embun Palsu (Downy mildew)",
+          "score": 0.246
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBercakBijiUnguKedelai",
+          "label": "Penyakit Bercak Biji Ungu",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "JAGUNG-BULAI-01",
+      "type": "gold",
+      "plantId": "Jagung",
+      "expectedDiseaseId": "PenyakitBulaiJagung",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.7155,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBulaiJagung",
+          "label": "Penyakit Bulai",
+          "score": 0.7155
+        },
+        {
+          "diseaseId": "PenyakitLayuStewartJagung",
+          "label": "Penyakit Layu Stewart",
+          "score": 0.2727
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 0.1839
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBulaiJagung",
+          "label": "Penyakit Bulai",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "JAGUNG-KARAT-01",
+      "type": "gold",
+      "plantId": "Jagung",
+      "expectedDiseaseId": "PenyakitKaratDaunJagung",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.4599,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 0.4599
+        },
+        {
+          "diseaseId": "PenyakitBulaiJagung",
+          "label": "Penyakit Bulai",
+          "score": 0.1954
+        },
+        {
+          "diseaseId": "PenyakitBusukPelepahJagung",
+          "label": "Penyakit Busuk Pelepah",
+          "score": 0.1954
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "UBIJALAR-KUDIS-01",
+      "type": "gold",
+      "plantId": "UbiJalar",
+      "expectedDiseaseId": "PenyakitKudisUbiJalar",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5532,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKudisUbiJalar",
+          "label": "Penyakit kudis",
+          "score": 0.5532
+        },
+        {
+          "diseaseId": "PenyakitBercakKuningUbiJalar",
+          "label": "Penyakit bercak kuning",
+          "score": 0.271
+        },
+        {
+          "diseaseId": "PenyakitBusukHitamBlackRotUbiJalar",
+          "label": "Penyakit busuk hitam (black rot)",
+          "score": 0.15
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKudisUbiJalar",
+          "label": "Penyakit kudis",
+          "score": 1,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "UBIJALAR-BUSUKHITAM-01",
+      "type": "gold",
+      "plantId": "UbiJalar",
+      "expectedDiseaseId": "PenyakitBusukHitamBlackRotUbiJalar",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6298,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBusukHitamBlackRotUbiJalar",
+          "label": "Penyakit busuk hitam (black rot)",
+          "score": 0.6298
+        },
+        {
+          "diseaseId": "LayuFusariumUbiJalar",
+          "label": "layu fusarium",
+          "score": 0.189
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBusukHitamBlackRotUbiJalar",
+          "label": "Penyakit busuk hitam (black rot)",
+          "score": 0.9,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "UBIKAYU-BUSUKAKAR-01",
+      "type": "gold",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "BusukAkarUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6075,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "BusukAkarUbiKayu",
+          "label": "Busuk akar",
+          "score": 0.6075
+        },
+        {
+          "diseaseId": "BusukAkarDanUmbiUbiKayu",
+          "label": "Busuk akar dan umbi",
+          "score": 0.2582
+        },
+        {
+          "diseaseId": "BusukPangkalBatangUbiKayu",
+          "label": "Busuk pangkal batang",
+          "score": 0.2582
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "BusukAkarUbiKayu",
+          "label": "Busuk akar",
+          "score": 0.85,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "UBIKAYU-HDB-01",
+      "type": "gold",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "HawarDaunBakteriUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6415,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "HawarDaunBakteriUbiKayu",
+          "label": "Hawar daun bakteri",
+          "score": 0.6415
+        },
+        {
+          "diseaseId": "AntraknosaUbiKayuDaun",
+          "label": "Antraknosa",
+          "score": 0.23
+        },
+        {
+          "diseaseId": "BusukPangkalBatangUbiKayu",
+          "label": "Busuk pangkal batang",
+          "score": 0.23
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "HawarDaunBakteriUbiKayu",
+          "label": "Hawar daun bakteri",
+          "score": 0.85,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "KACANGTANAH-BERCAK-01",
+      "type": "gold",
+      "plantId": "KacangTanah",
+      "expectedDiseaseId": "PenyakitBercakDaunKacangTanah",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.4599,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.4599
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunKacangTanah",
+          "label": "Penyakit Karat Daun",
+          "score": 0.309
+        },
+        {
+          "diseaseId": "PenyakitBelangMottleKacangTanah",
+          "label": "Penyakit Belang (Mottle)",
+          "score": 0.1708
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.8286,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "KACANGTANAH-KARAT-01",
+      "type": "gold",
+      "plantId": "KacangTanah",
+      "expectedDiseaseId": "PenyakitKaratDaunKacangTanah",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.515,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKaratDaunKacangTanah",
+          "label": "Penyakit Karat Daun",
+          "score": 0.515
+        },
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.2759
+        },
+        {
+          "diseaseId": "PenyakitBelangMottleKacangTanah",
+          "label": "Penyakit Belang (Mottle)",
+          "score": 0.1708
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKaratDaunKacangTanah",
+          "label": "Penyakit Karat Daun",
+          "score": 0.88,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "KACANGHIJAU-LAYU-01",
+      "type": "gold",
+      "plantId": "KacangHijau",
+      "expectedDiseaseId": "PenyakitLayuKacangHijau",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.675,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitLayuKacangHijau",
+          "label": "Penyakit Layu",
+          "score": 0.675
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitLayuKacangHijau",
+          "label": "Penyakit Layu",
+          "score": 0.9,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "KACANGHIJAU-EMBUN-01",
+      "type": "gold",
+      "plantId": "KacangHijau",
+      "expectedDiseaseId": "PenyakitEmbunTepungKacangHijau",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5625,
+      "expectedExplanation": "1 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitEmbunTepungKacangHijau",
+          "label": "Penyakit Embun Tepung",
+          "score": 0.5625
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitEmbunTepungKacangHijau",
+          "label": "Penyakit Embun Tepung",
+          "score": 0.85,
+          "matched": 1
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitBulaiJagung",
+      "type": "sanity",
+      "plantId": "Jagung",
+      "expectedDiseaseId": "PenyakitBulaiJagung",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.7155,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBulaiJagung",
+          "label": "Penyakit Bulai",
+          "score": 0.7155
+        },
+        {
+          "diseaseId": "PenyakitLayuStewartJagung",
+          "label": "Penyakit Layu Stewart",
+          "score": 0.2727
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 0.1839
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBulaiJagung",
+          "label": "Penyakit Bulai",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitBusukPelepahJagung",
+      "type": "sanity",
+      "plantId": "Jagung",
+      "expectedDiseaseId": "PenyakitBusukPelepahJagung",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6212,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBusukPelepahJagung",
+          "label": "Penyakit Busuk Pelepah",
+          "score": 0.6212
+        },
+        {
+          "diseaseId": "PenyakitHawarDaunJagung",
+          "label": "Penyakit Hawar Daun",
+          "score": 0.1954
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 0.1954
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBusukPelepahJagung",
+          "label": "Penyakit Busuk Pelepah",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitHawarDaunJagung",
+      "type": "sanity",
+      "plantId": "Jagung",
+      "expectedDiseaseId": "PenyakitHawarDaunJagung",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.7457,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitHawarDaunJagung",
+          "label": "Penyakit Hawar Daun",
+          "score": 0.7457
+        },
+        {
+          "diseaseId": "PenyakitBusukPelepahJagung",
+          "label": "Penyakit Busuk Pelepah",
+          "score": 0.1839
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 0.1839
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitHawarDaunJagung",
+          "label": "Penyakit Hawar Daun",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitKaratDaunJagung",
+      "type": "sanity",
+      "plantId": "Jagung",
+      "expectedDiseaseId": "PenyakitKaratDaunJagung",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.4599,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 0.4599
+        },
+        {
+          "diseaseId": "PenyakitBulaiJagung",
+          "label": "Penyakit Bulai",
+          "score": 0.1954
+        },
+        {
+          "diseaseId": "PenyakitBusukPelepahJagung",
+          "label": "Penyakit Busuk Pelepah",
+          "score": 0.1954
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitLayuStewartJagung",
+      "type": "sanity",
+      "plantId": "Jagung",
+      "expectedDiseaseId": "PenyakitLayuStewartJagung",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.7155,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitLayuStewartJagung",
+          "label": "Penyakit Layu Stewart",
+          "score": 0.7155
+        },
+        {
+          "diseaseId": "PenyakitBulaiJagung",
+          "label": "Penyakit Bulai",
+          "score": 0.2727
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 0.1839
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitLayuStewartJagung",
+          "label": "Penyakit Layu Stewart",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitBercakDaunKacangHijau",
+      "type": "sanity",
+      "plantId": "KacangHijau",
+      "expectedDiseaseId": "PenyakitBercakDaunKacangHijau",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.7875,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBercakDaunKacangHijau",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.7875
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBercakDaunKacangHijau",
+          "label": "Penyakit Bercak Daun",
+          "score": 1,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitEmbunTepungKacangHijau",
+      "type": "sanity",
+      "plantId": "KacangHijau",
+      "expectedDiseaseId": "PenyakitEmbunTepungKacangHijau",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6195,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitEmbunTepungKacangHijau",
+          "label": "Penyakit Embun Tepung",
+          "score": 0.6195
+        },
+        {
+          "diseaseId": "PenyakitLayuKacangHijau",
+          "label": "Penyakit Layu",
+          "score": 0.1924
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitEmbunTepungKacangHijau",
+          "label": "Penyakit Embun Tepung",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitLayuKacangHijau",
+      "type": "sanity",
+      "plantId": "KacangHijau",
+      "expectedDiseaseId": "PenyakitLayuKacangHijau",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.7443,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitLayuKacangHijau",
+          "label": "Penyakit Layu",
+          "score": 0.7443
+        },
+        {
+          "diseaseId": "PenyakitEmbunTepungKacangHijau",
+          "label": "Penyakit Embun Tepung",
+          "score": 0.1811
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitLayuKacangHijau",
+          "label": "Penyakit Layu",
+          "score": 1,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitBelangMottleKacangTanah",
+      "type": "sanity",
+      "plantId": "KacangTanah",
+      "expectedDiseaseId": "PenyakitBelangMottleKacangTanah",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6911,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBelangMottleKacangTanah",
+          "label": "Penyakit Belang (Mottle)",
+          "score": 0.6911
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunKacangTanah",
+          "label": "Penyakit Karat Daun",
+          "score": 0.2152
+        },
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.1976
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBelangMottleKacangTanah",
+          "label": "Penyakit Belang (Mottle)",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitBercakDaunKacangTanah",
+      "type": "sanity",
+      "plantId": "KacangTanah",
+      "expectedDiseaseId": "PenyakitBercakDaunKacangTanah",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5854,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.5854
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunKacangTanah",
+          "label": "Penyakit Karat Daun",
+          "score": 0.249
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.8286,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitKaratDaunKacangTanah",
+      "type": "sanity",
+      "plantId": "KacangTanah",
+      "expectedDiseaseId": "PenyakitKaratDaunKacangTanah",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.515,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKaratDaunKacangTanah",
+          "label": "Penyakit Karat Daun",
+          "score": 0.515
+        },
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.2759
+        },
+        {
+          "diseaseId": "PenyakitBelangMottleKacangTanah",
+          "label": "Penyakit Belang (Mottle)",
+          "score": 0.1708
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKaratDaunKacangTanah",
+          "label": "Penyakit Karat Daun",
+          "score": 0.88,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitLayuBakteriKacangTanah",
+      "type": "sanity",
+      "plantId": "KacangTanah",
+      "expectedDiseaseId": "PenyakitLayuBakteriKacangTanah",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.675,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitLayuBakteriKacangTanah",
+          "label": "Penyakit Layu Bakteri",
+          "score": 0.675
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitLayuBakteriKacangTanah",
+          "label": "Penyakit Layu Bakteri",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitAntraknosaKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitAntraknosaKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.4752,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitAntraknosaKedelai",
+          "label": "Penyakit Antraknosa",
+          "score": 0.4752
+        },
+        {
+          "diseaseId": "PenyakitBakteriPustulKedelai",
+          "label": "Penyakit Bakteri Pustul",
+          "score": 0.3492
+        },
+        {
+          "diseaseId": "PenyakitHawarBakteriBacterialBlightKedelai",
+          "label": "Penyakit Hawar Bakteri (Bacterial Blight)",
+          "score": 0.2994
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitAntraknosaKedelai",
+          "label": "Penyakit Antraknosa",
+          "score": 0.8286,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitBakteriPustulKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitBakteriPustulKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5821,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBakteriPustulKedelai",
+          "label": "Penyakit Bakteri Pustul",
+          "score": 0.5821
+        },
+        {
+          "diseaseId": "PenyakitHawarBakteriBacterialBlightKedelai",
+          "label": "Penyakit Hawar Bakteri (Bacterial Blight)",
+          "score": 0.2994
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunKedelai",
+          "label": "Penyakit Karat Daun",
+          "score": 0.2994
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBakteriPustulKedelai",
+          "label": "Penyakit Bakteri Pustul",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitBercakBijiUnguKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitBercakBijiUnguKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.693,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBercakBijiUnguKedelai",
+          "label": "Penyakit Bercak Biji Ungu",
+          "score": 0.693
+        },
+        {
+          "diseaseId": "PenyakitBakteriPustulKedelai",
+          "label": "Penyakit Bakteri Pustul",
+          "score": 0.2351
+        },
+        {
+          "diseaseId": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+          "label": "Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot)",
+          "score": 0.2351
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBercakBijiUnguKedelai",
+          "label": "Penyakit Bercak Biji Ungu",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.4353,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+          "label": "Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot)",
+          "score": 0.4353
+        },
+        {
+          "diseaseId": "PenyakitBakteriPustulKedelai",
+          "label": "Penyakit Bakteri Pustul",
+          "score": 0.2612
+        },
+        {
+          "diseaseId": "PenyakitBercakBijiUnguKedelai",
+          "label": "Penyakit Bercak Biji Ungu",
+          "score": 0.2612
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+          "label": "Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot)",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitBercakTargetKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitBercakTargetKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5629,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBercakTargetKedelai",
+          "label": "Penyakit Bercak Target",
+          "score": 0.5629
+        },
+        {
+          "diseaseId": "PenyakitBakteriPustulKedelai",
+          "label": "Penyakit Bakteri Pustul",
+          "score": 0.3377
+        },
+        {
+          "diseaseId": "PenyakitHawarBakteriBacterialBlightKedelai",
+          "label": "Penyakit Hawar Bakteri (Bacterial Blight)",
+          "score": 0.2895
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBercakTargetKedelai",
+          "label": "Penyakit Bercak Target",
+          "score": 1,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitEmbunPalsuDownyMildewKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitEmbunPalsuDownyMildewKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.4595,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitEmbunPalsuDownyMildewKedelai",
+          "label": "Penyakit Embun Palsu (Downy mildew)",
+          "score": 0.4595
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunKedelai",
+          "label": "Penyakit Karat Daun",
+          "score": 0.2895
+        },
+        {
+          "diseaseId": "PenyakitRebahSemaiKedelai",
+          "label": "Penyakit Rebah Semai",
+          "score": 0.2631
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitEmbunPalsuDownyMildewKedelai",
+          "label": "Penyakit Embun Palsu (Downy mildew)",
+          "score": 0.8286,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitEmbunTepungPowderyMildewKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitEmbunTepungPowderyMildewKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6159,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitEmbunTepungPowderyMildewKedelai",
+          "label": "Penyakit Embun Tepung (Powdery Mildew)",
+          "score": 0.6159
+        },
+        {
+          "diseaseId": "PenyakitBakteriPustulKedelai",
+          "label": "Penyakit Bakteri Pustul",
+          "score": 0.1864
+        },
+        {
+          "diseaseId": "PenyakitBercakBijiUnguKedelai",
+          "label": "Penyakit Bercak Biji Ungu",
+          "score": 0.1864
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitEmbunTepungPowderyMildewKedelai",
+          "label": "Penyakit Embun Tepung (Powdery Mildew)",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitHawarBakteriBacterialBlightKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitHawarBakteriBacterialBlightKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.594,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitHawarBakteriBacterialBlightKedelai",
+          "label": "Penyakit Hawar Bakteri (Bacterial Blight)",
+          "score": 0.594
+        },
+        {
+          "diseaseId": "PenyakitBakteriPustulKedelai",
+          "label": "Penyakit Bakteri Pustul",
+          "score": 0.2351
+        },
+        {
+          "diseaseId": "PenyakitBercakBijiUnguKedelai",
+          "label": "Penyakit Bercak Biji Ungu",
+          "score": 0.2351
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitHawarBakteriBacterialBlightKedelai",
+          "label": "Penyakit Hawar Bakteri (Bacterial Blight)",
+          "score": 0.85,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitKaratDaunKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitKaratDaunKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.594,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKaratDaunKedelai",
+          "label": "Penyakit Karat Daun",
+          "score": 0.594
+        },
+        {
+          "diseaseId": "PenyakitBakteriPustulKedelai",
+          "label": "Penyakit Bakteri Pustul",
+          "score": 0.2351
+        },
+        {
+          "diseaseId": "PenyakitBercakBijiUnguKedelai",
+          "label": "Penyakit Bercak Biji Ungu",
+          "score": 0.2351
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKaratDaunKedelai",
+          "label": "Penyakit Karat Daun",
+          "score": 0.85,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6563,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+          "label": "Penyakit Kerdil Kedelai (Soybean Stunt Virus)",
+          "score": 0.6563
+        },
+        {
+          "diseaseId": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+          "label": "Penyakit Mosaik Kedelai (Soybean Mosaic Virus)",
+          "score": 0.36
+        },
+        {
+          "diseaseId": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+          "label": "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)",
+          "score": 0.3037
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+          "label": "Penyakit Kerdil Kedelai (Soybean Stunt Virus)",
+          "score": 1,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitLayuFusariumKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitLayuFusariumKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6865,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitLayuFusariumKedelai",
+          "label": "Penyakit Layu Fusarium",
+          "score": 0.6865
+        },
+        {
+          "diseaseId": "PenyakitRebahKecambahKedelai",
+          "label": "Penyakit Rebah Kecambah",
+          "score": 0.3363
+        },
+        {
+          "diseaseId": "PenyakitRebahSemaiKedelai",
+          "label": "Penyakit Rebah Semai",
+          "score": 0.225
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitLayuFusariumKedelai",
+          "label": "Penyakit Layu Fusarium",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6703,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+          "label": "Penyakit Mosaik Kedelai (Soybean Mosaic Virus)",
+          "score": 0.6703
+        },
+        {
+          "diseaseId": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+          "label": "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)",
+          "score": 0.2963
+        },
+        {
+          "diseaseId": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+          "label": "Penyakit Kerdil Kedelai (Soybean Stunt Virus)",
+          "score": 0.225
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+          "label": "Penyakit Mosaik Kedelai (Soybean Mosaic Virus)",
+          "score": 0.88,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitRebahKecambahKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitRebahKecambahKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5449,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitRebahKecambahKedelai",
+          "label": "Penyakit Rebah Kecambah",
+          "score": 0.5449
+        },
+        {
+          "diseaseId": "PenyakitRebahSemaiKedelai",
+          "label": "Penyakit Rebah Semai",
+          "score": 0.301
+        },
+        {
+          "diseaseId": "PenyakitLayuFusariumKedelai",
+          "label": "Penyakit Layu Fusarium",
+          "score": 0.2406
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitRebahKecambahKedelai",
+          "label": "Penyakit Rebah Kecambah",
+          "score": 0.8286,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitRebahSemaiKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitRebahSemaiKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6492,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitRebahSemaiKedelai",
+          "label": "Penyakit Rebah Semai",
+          "score": 0.6492
+        },
+        {
+          "diseaseId": "PenyakitRebahKecambahKedelai",
+          "label": "Penyakit Rebah Kecambah",
+          "score": 0.258
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunKedelai",
+          "label": "Penyakit Karat Daun",
+          "score": 0.2338
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitRebahSemaiKedelai",
+          "label": "Penyakit Rebah Semai",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+      "type": "sanity",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6456,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+          "label": "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)",
+          "score": 0.6456
+        },
+        {
+          "diseaseId": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+          "label": "Penyakit Mosaik Kedelai (Soybean Mosaic Virus)",
+          "score": 0.3542
+        },
+        {
+          "diseaseId": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+          "label": "Penyakit Kerdil Kedelai (Soybean Stunt Virus)",
+          "score": 0.3037
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+          "label": "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitBlasPadi",
+      "type": "sanity",
+      "plantId": "Padi",
+      "expectedDiseaseId": "PenyakitBlasPadi",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6948,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBlasPadi",
+          "label": "Penyakit Blas",
+          "score": 0.6948
+        },
+        {
+          "diseaseId": "PenyakitHawarPelepahDaunPadi",
+          "label": "Penyakit Hawar Pelepah Daun",
+          "score": 0.242
+        },
+        {
+          "diseaseId": "PenyakitTungroPadi",
+          "label": "Penyakit Tungro",
+          "score": 0.1839
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBlasPadi",
+          "label": "Penyakit Blas",
+          "score": 1,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitHawarDaunBakteriPadi",
+      "type": "sanity",
+      "plantId": "Padi",
+      "expectedDiseaseId": "PenyakitHawarDaunBakteriPadi",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5459,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitHawarDaunBakteriPadi",
+          "label": "Penyakit Hawar Daun Bakteri",
+          "score": 0.5459
+        },
+        {
+          "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "score": 0.242
+        },
+        {
+          "diseaseId": "PenyakitTungroPadi",
+          "label": "Penyakit Tungro",
+          "score": 0.1839
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitHawarDaunBakteriPadi",
+          "label": "Penyakit Hawar Daun Bakteri",
+          "score": 0.8125,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitHawarPelepahDaunPadi",
+      "type": "sanity",
+      "plantId": "Padi",
+      "expectedDiseaseId": "PenyakitHawarPelepahDaunPadi",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6948,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitHawarPelepahDaunPadi",
+          "label": "Penyakit Hawar Pelepah Daun",
+          "score": 0.6948
+        },
+        {
+          "diseaseId": "PenyakitBlasPadi",
+          "label": "Penyakit Blas",
+          "score": 0.242
+        },
+        {
+          "diseaseId": "PenyakitTungroPadi",
+          "label": "Penyakit Tungro",
+          "score": 0.1839
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitHawarPelepahDaunPadi",
+          "label": "Penyakit Hawar Pelepah Daun",
+          "score": 1,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitKerdilRumputDanKerdilHampaPadi",
+      "type": "sanity",
+      "plantId": "Padi",
+      "expectedDiseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5743,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "score": 0.5743
+        },
+        {
+          "diseaseId": "PenyakitTungroPadi",
+          "label": "Penyakit Tungro",
+          "score": 0.2727
+        },
+        {
+          "diseaseId": "PenyakitHawarDaunBakteriPadi",
+          "label": "Penyakit Hawar Daun Bakteri",
+          "score": 0.2017
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitTungroPadi",
+      "type": "sanity",
+      "plantId": "Padi",
+      "expectedDiseaseId": "PenyakitTungroPadi",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5833,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitTungroPadi",
+          "label": "Penyakit Tungro",
+          "score": 0.5833
+        },
+        {
+          "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "score": 0.2727
+        },
+        {
+          "diseaseId": "PenyakitBlasPadi",
+          "label": "Penyakit Blas",
+          "score": 0.1839
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitTungroPadi",
+          "label": "Penyakit Tungro",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitBercakKuningUbiJalar",
+      "type": "sanity",
+      "plantId": "UbiJalar",
+      "expectedDiseaseId": "PenyakitBercakKuningUbiJalar",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5665,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBercakKuningUbiJalar",
+          "label": "Penyakit bercak kuning",
+          "score": 0.5665
+        },
+        {
+          "diseaseId": "PenyakitKudisUbiJalar",
+          "label": "Penyakit kudis",
+          "score": 0.2507
+        },
+        {
+          "diseaseId": "PenyakitBusukHitamBlackRotUbiJalar",
+          "label": "Penyakit busuk hitam (black rot)",
+          "score": 0.15
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBercakKuningUbiJalar",
+          "label": "Penyakit bercak kuning",
+          "score": 0.8286,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitBusukHitamBlackRotUbiJalar",
+      "type": "sanity",
+      "plantId": "UbiJalar",
+      "expectedDiseaseId": "PenyakitBusukHitamBlackRotUbiJalar",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.694,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBusukHitamBlackRotUbiJalar",
+          "label": "Penyakit busuk hitam (black rot)",
+          "score": 0.694
+        },
+        {
+          "diseaseId": "LayuFusariumUbiJalar",
+          "label": "layu fusarium",
+          "score": 0.2089
+        },
+        {
+          "diseaseId": "PenyakitKudisUbiJalar",
+          "label": "Penyakit kudis",
+          "score": 0.15
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBusukHitamBlackRotUbiJalar",
+          "label": "Penyakit busuk hitam (black rot)",
+          "score": 1,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-PenyakitKudisUbiJalar",
+      "type": "sanity",
+      "plantId": "UbiJalar",
+      "expectedDiseaseId": "PenyakitKudisUbiJalar",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5532,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKudisUbiJalar",
+          "label": "Penyakit kudis",
+          "score": 0.5532
+        },
+        {
+          "diseaseId": "PenyakitBercakKuningUbiJalar",
+          "label": "Penyakit bercak kuning",
+          "score": 0.271
+        },
+        {
+          "diseaseId": "PenyakitBusukHitamBlackRotUbiJalar",
+          "label": "Penyakit busuk hitam (black rot)",
+          "score": 0.15
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKudisUbiJalar",
+          "label": "Penyakit kudis",
+          "score": 1,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-LayuFusariumUbiJalar",
+      "type": "sanity",
+      "plantId": "UbiJalar",
+      "expectedDiseaseId": "LayuFusariumUbiJalar",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5453,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "LayuFusariumUbiJalar",
+          "label": "layu fusarium",
+          "score": 0.5453
+        },
+        {
+          "diseaseId": "PenyakitBusukHitamBlackRotUbiJalar",
+          "label": "Penyakit busuk hitam (black rot)",
+          "score": 0.2507
+        },
+        {
+          "diseaseId": "PenyakitKudisUbiJalar",
+          "label": "Penyakit kudis",
+          "score": 0.15
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "LayuFusariumUbiJalar",
+          "label": "layu fusarium",
+          "score": 0.8125,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-AntraknosaUbiKayuBatang",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "AntraknosaUbiKayuBatang",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5909,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "AntraknosaUbiKayuBatang",
+          "label": "Antraknosa",
+          "score": 0.5909
+        },
+        {
+          "diseaseId": "HawarBakteriUbiKayu",
+          "label": "Hawar bakteri",
+          "score": 0.2582
+        },
+        {
+          "diseaseId": "AntraknosaUbiKayuDaun",
+          "label": "Antraknosa",
+          "score": 0.23
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "AntraknosaUbiKayuBatang",
+          "label": "Antraknosa",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-AntraknosaUbiKayuDaun",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "AntraknosaUbiKayuDaun",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6829,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "AntraknosaUbiKayuDaun",
+          "label": "Antraknosa",
+          "score": 0.6829
+        },
+        {
+          "diseaseId": "HawarDaunBakteriUbiKayu",
+          "label": "Hawar daun bakteri",
+          "score": 0.3191
+        },
+        {
+          "diseaseId": "AntraknosaUbiKayuBatang",
+          "label": "Antraknosa",
+          "score": 0.2165
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "AntraknosaUbiKayuDaun",
+          "label": "Antraknosa",
+          "score": 1,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-BercakDaunCoklatUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "BercakDaunCoklatUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.585,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "BercakDaunCoklatUbiKayu",
+          "label": "Bercak daun Coklat",
+          "score": 0.585
+        },
+        {
+          "diseaseId": "BercakDaunBaurUbiKayu",
+          "label": "Bercak daun baur",
+          "score": 0.351
+        },
+        {
+          "diseaseId": "BercakDaunPutihUbiKayu",
+          "label": "Bercak daun putih",
+          "score": 0.22
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "BercakDaunCoklatUbiKayu",
+          "label": "Bercak daun Coklat",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-BercakDaunBaurUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "BercakDaunBaurUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.585,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "BercakDaunBaurUbiKayu",
+          "label": "Bercak daun baur",
+          "score": 0.585
+        },
+        {
+          "diseaseId": "BercakDaunCoklatUbiKayu",
+          "label": "Bercak daun Coklat",
+          "score": 0.351
+        },
+        {
+          "diseaseId": "BercakDaunPutihUbiKayu",
+          "label": "Bercak daun putih",
+          "score": 0.22
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "BercakDaunBaurUbiKayu",
+          "label": "Bercak daun baur",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-BercakDaunPutihUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "BercakDaunPutihUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.585,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "BercakDaunPutihUbiKayu",
+          "label": "Bercak daun putih",
+          "score": 0.585
+        },
+        {
+          "diseaseId": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+          "label": "Nekrosis pada titik tunas (Cassava bud necrosis)",
+          "score": 0.2582
+        },
+        {
+          "diseaseId": "BercakDaunBaurUbiKayu",
+          "label": "Bercak daun baur",
+          "score": 0.22
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "BercakDaunPutihUbiKayu",
+          "label": "Bercak daun putih",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-BusukUmbiUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "BusukUmbiUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6415,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "BusukUmbiUbiKayu",
+          "label": "Busuk Umbi",
+          "score": 0.6415
+        },
+        {
+          "diseaseId": "AntraknosaUbiKayuDaun",
+          "label": "Antraknosa",
+          "score": 0.23
+        },
+        {
+          "diseaseId": "BusukPangkalBatangUbiKayu",
+          "label": "Busuk pangkal batang",
+          "score": 0.23
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "BusukUmbiUbiKayu",
+          "label": "Busuk Umbi",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-BusukAkarUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "BusukAkarUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.7612,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "BusukAkarUbiKayu",
+          "label": "Busuk akar",
+          "score": 0.7612
+        },
+        {
+          "diseaseId": "BusukAkarDanUmbiUbiKayu",
+          "label": "Busuk akar dan umbi",
+          "score": 0.243
+        },
+        {
+          "diseaseId": "BusukPangkalBatangUbiKayu",
+          "label": "Busuk pangkal batang",
+          "score": 0.243
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "BusukAkarUbiKayu",
+          "label": "Busuk akar",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-BusukAkarDanUmbiUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "BusukAkarDanUmbiUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6075,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "BusukAkarDanUmbiUbiKayu",
+          "label": "Busuk akar dan umbi",
+          "score": 0.6075
+        },
+        {
+          "diseaseId": "BusukAkarUbiKayu",
+          "label": "Busuk akar",
+          "score": 0.2582
+        },
+        {
+          "diseaseId": "TanamanKerdilStuntUbiKayu",
+          "label": "Tanaman kerdil (stunt)",
+          "score": 0.2582
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "BusukAkarDanUmbiUbiKayu",
+          "label": "Busuk akar dan umbi",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-BusukPangkalBatangUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "BusukPangkalBatangUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5909,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "BusukPangkalBatangUbiKayu",
+          "label": "Busuk pangkal batang",
+          "score": 0.5909
+        },
+        {
+          "diseaseId": "BusukAkarUbiKayu",
+          "label": "Busuk akar",
+          "score": 0.2582
+        },
+        {
+          "diseaseId": "AntraknosaUbiKayuDaun",
+          "label": "Antraknosa",
+          "score": 0.23
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "BusukPangkalBatangUbiKayu",
+          "label": "Busuk pangkal batang",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-CassavaBrownStreakDiseaseCBSDUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.585,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+          "label": "Cassava Brown Streak Disease (CBSD)",
+          "score": 0.585
+        },
+        {
+          "diseaseId": "CassavaMosaicBegomovirusCMBsUbiKayu",
+          "label": "Cassava Mosaic Begomovirus (CMBs)",
+          "score": 0.2582
+        },
+        {
+          "diseaseId": "BercakDaunBaurUbiKayu",
+          "label": "Bercak daun baur",
+          "score": 0.22
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+          "label": "Cassava Brown Streak Disease (CBSD)",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-CassavaMosaicBegomovirusCMBsUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "CassavaMosaicBegomovirusCMBsUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6581,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "CassavaMosaicBegomovirusCMBsUbiKayu",
+          "label": "Cassava Mosaic Begomovirus (CMBs)",
+          "score": 0.6581
+        },
+        {
+          "diseaseId": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+          "label": "Cassava Brown Streak Disease (CBSD)",
+          "score": 0.2582
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "CassavaMosaicBegomovirusCMBsUbiKayu",
+          "label": "Cassava Mosaic Begomovirus (CMBs)",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-HawarBakteriUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "HawarBakteriUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6075,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "HawarBakteriUbiKayu",
+          "label": "Hawar bakteri",
+          "score": 0.6075
+        },
+        {
+          "diseaseId": "AntraknosaUbiKayuBatang",
+          "label": "Antraknosa",
+          "score": 0.2582
+        },
+        {
+          "diseaseId": "BusukAkarUbiKayu",
+          "label": "Busuk akar",
+          "score": 0.2582
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "HawarBakteriUbiKayu",
+          "label": "Hawar bakteri",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-HawarDaunBakteriUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "HawarDaunBakteriUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.7438,
+      "expectedExplanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "HawarDaunBakteriUbiKayu",
+          "label": "Hawar daun bakteri",
+          "score": 0.7438
+        },
+        {
+          "diseaseId": "AntraknosaUbiKayuDaun",
+          "label": "Antraknosa",
+          "score": 0.243
+        },
+        {
+          "diseaseId": "BercakDaunBaurUbiKayu",
+          "label": "Bercak daun baur",
+          "score": 0.207
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "HawarDaunBakteriUbiKayu",
+          "label": "Hawar daun bakteri",
+          "score": 0.925,
+          "matched": 3
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5909,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+          "label": "Nekrosis pada titik tunas (Cassava bud necrosis)",
+          "score": 0.5909
+        },
+        {
+          "diseaseId": "BercakDaunPutihUbiKayu",
+          "label": "Bercak daun putih",
+          "score": 0.2582
+        },
+        {
+          "diseaseId": "AntraknosaUbiKayuBatang",
+          "label": "Antraknosa",
+          "score": 0.23
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+          "label": "Nekrosis pada titik tunas (Cassava bud necrosis)",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-SapuSetanWitchesBroomUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "SapuSetanWitchesBroomUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6075,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "SapuSetanWitchesBroomUbiKayu",
+          "label": "Sapu setan (Witches broom)",
+          "score": 0.6075
+        },
+        {
+          "diseaseId": "SuperelongasiUbiKayu",
+          "label": "Superelongasi",
+          "score": 0.2582
+        },
+        {
+          "diseaseId": "TanamanKerdilStuntUbiKayu",
+          "label": "Tanaman kerdil (stunt)",
+          "score": 0.2582
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "SapuSetanWitchesBroomUbiKayu",
+          "label": "Sapu setan (Witches broom)",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-SuperelongasiUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "SuperelongasiUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.5909,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "SuperelongasiUbiKayu",
+          "label": "Superelongasi",
+          "score": 0.5909
+        },
+        {
+          "diseaseId": "SapuSetanWitchesBroomUbiKayu",
+          "label": "Sapu setan (Witches broom)",
+          "score": 0.2582
+        },
+        {
+          "diseaseId": "AntraknosaUbiKayuBatang",
+          "label": "Antraknosa",
+          "score": 0.23
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "SuperelongasiUbiKayu",
+          "label": "Superelongasi",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "SANITY-TanamanKerdilStuntUbiKayu",
+      "type": "sanity",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "TanamanKerdilStuntUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 1,
+      "expectedScore": 0.6075,
+      "expectedExplanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "TanamanKerdilStuntUbiKayu",
+          "label": "Tanaman kerdil (stunt)",
+          "score": 0.6075
+        },
+        {
+          "diseaseId": "BusukAkarDanUmbiUbiKayu",
+          "label": "Busuk akar dan umbi",
+          "score": 0.2582
+        },
+        {
+          "diseaseId": "SapuSetanWitchesBroomUbiKayu",
+          "label": "Sapu setan (Witches broom)",
+          "score": 0.2582
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "TanamanKerdilStuntUbiKayu",
+          "label": "Tanaman kerdil (stunt)",
+          "score": 1,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "PADI-AMBIG-HDB-01",
+      "type": "ambiguous",
+      "plantId": "Padi",
+      "expectedDiseaseId": "PenyakitHawarDaunBakteriPadi",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 3,
+      "expectedScore": 0.4925,
+      "expectedExplanation": "1 gejala cocok persis dan 2 gejala cocok pada konsep Bercak daun dan Klorosis daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitHawarDaunBakteriPadi",
+          "label": "Penyakit Hawar Daun Bakteri",
+          "score": 0.4925
+        },
+        {
+          "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "score": 0.3662
+        },
+        {
+          "diseaseId": "PenyakitHawarPelepahDaunPadi",
+          "label": "Penyakit Hawar Pelepah Daun",
+          "score": 0.2754
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitHawarPelepahDaunPadi",
+          "label": "Penyakit Hawar Pelepah Daun",
+          "score": 0.3333,
+          "matched": 1
+        },
+        {
+          "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "score": 0.3083,
+          "matched": 1
+        },
+        {
+          "diseaseId": "PenyakitHawarDaunBakteriPadi",
+          "label": "Penyakit Hawar Daun Bakteri",
+          "score": 0.2708,
+          "matched": 1
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "KEDELAI-AMBIG-KARAT-01",
+      "type": "ambiguous",
+      "plantId": "Kedelai",
+      "expectedDiseaseId": "PenyakitKaratDaunKedelai",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 3,
+      "expectedScore": 0.3784,
+      "expectedExplanation": "1 gejala cocok persis dan 2 gejala cocok pada konsep Bercak daun dan Klorosis daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKaratDaunKedelai",
+          "label": "Penyakit Karat Daun",
+          "score": 0.3784
+        },
+        {
+          "diseaseId": "PenyakitBercakBijiUnguKedelai",
+          "label": "Penyakit Bercak Biji Ungu",
+          "score": 0.3535
+        },
+        {
+          "diseaseId": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+          "label": "Penyakit Mosaik Kedelai (Soybean Mosaic Virus)",
+          "score": 0.3249
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBercakBijiUnguKedelai",
+          "label": "Penyakit Bercak Biji Ungu",
+          "score": 0.3083,
+          "matched": 1
+        },
+        {
+          "diseaseId": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+          "label": "Penyakit Mosaik Kedelai (Soybean Mosaic Virus)",
+          "score": 0.2933,
+          "matched": 1
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunKedelai",
+          "label": "Penyakit Karat Daun",
+          "score": 0.2833,
+          "matched": 1
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "JAGUNG-AMBIG-BULAI-01",
+      "type": "ambiguous",
+      "plantId": "Jagung",
+      "expectedDiseaseId": "PenyakitBulaiJagung",
+      "expectedTopK": 3,
+      "rank": 2,
+      "legacyRank": 2,
+      "expectedScore": 0.3806,
+      "expectedExplanation": "1 gejala cocok persis dan 1 gejala cocok pada konsep Kerdil tanaman. 1 gejala belum dijelaskan kandidat ini.",
+      "top": [
+        {
+          "diseaseId": "PenyakitLayuStewartJagung",
+          "label": "Penyakit Layu Stewart",
+          "score": 0.4131
+        },
+        {
+          "diseaseId": "PenyakitBulaiJagung",
+          "label": "Penyakit Bulai",
+          "score": 0.3806
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 0.1839
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 0.3833,
+          "matched": 1
+        },
+        {
+          "diseaseId": "PenyakitBulaiJagung",
+          "label": "Penyakit Bulai",
+          "score": 0.3083,
+          "matched": 1
+        },
+        {
+          "diseaseId": "PenyakitLayuStewartJagung",
+          "label": "Penyakit Layu Stewart",
+          "score": 0.3083,
+          "matched": 1
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "UBIKAYU-AMBIG-HDB-01",
+      "type": "ambiguous",
+      "plantId": "UbiKayu",
+      "expectedDiseaseId": "HawarDaunBakteriUbiKayu",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 3,
+      "expectedScore": 0.6485,
+      "expectedExplanation": "1 gejala cocok persis dan 2 gejala cocok pada konsep Bercak daun dan Layu daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "HawarDaunBakteriUbiKayu",
+          "label": "Hawar daun bakteri",
+          "score": 0.6485
+        },
+        {
+          "diseaseId": "BusukPangkalBatangUbiKayu",
+          "label": "Busuk pangkal batang",
+          "score": 0.3608
+        },
+        {
+          "diseaseId": "BercakDaunCoklatUbiKayu",
+          "label": "Bercak daun Coklat",
+          "score": 0.345
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "BercakDaunCoklatUbiKayu",
+          "label": "Bercak daun Coklat",
+          "score": 0.3833,
+          "matched": 1
+        },
+        {
+          "diseaseId": "BusukPangkalBatangUbiKayu",
+          "label": "Busuk pangkal batang",
+          "score": 0.3833,
+          "matched": 1
+        },
+        {
+          "diseaseId": "HawarDaunBakteriUbiKayu",
+          "label": "Hawar daun bakteri",
+          "score": 0.3083,
+          "matched": 1
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "KACANGTANAH-AMBIG-KARAT-01",
+      "type": "ambiguous",
+      "plantId": "KacangTanah",
+      "expectedDiseaseId": "PenyakitKaratDaunKacangTanah",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 2,
+      "expectedScore": 0.4495,
+      "expectedExplanation": "1 gejala cocok persis dan 2 gejala cocok pada konsep Bercak daun dan Klorosis daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKaratDaunKacangTanah",
+          "label": "Penyakit Karat Daun",
+          "score": 0.4495
+        },
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.4285
+        },
+        {
+          "diseaseId": "PenyakitBelangMottleKacangTanah",
+          "label": "Penyakit Belang (Mottle)",
+          "score": 0.1708
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.5524,
+          "matched": 2
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunKacangTanah",
+          "label": "Penyakit Karat Daun",
+          "score": 0.2933,
+          "matched": 1
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "UBIJALAR-AMBIG-BERCAKKUNING-01",
+      "type": "ambiguous",
+      "plantId": "UbiJalar",
+      "expectedDiseaseId": "PenyakitBercakKuningUbiJalar",
+      "expectedTopK": 3,
+      "rank": 1,
+      "legacyRank": 2,
+      "expectedScore": 0.5227,
+      "expectedExplanation": "1 gejala cocok persis dan 2 gejala cocok pada konsep Bercak daun dan Klorosis daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBercakKuningUbiJalar",
+          "label": "Penyakit bercak kuning",
+          "score": 0.5227
+        },
+        {
+          "diseaseId": "PenyakitKudisUbiJalar",
+          "label": "Penyakit kudis",
+          "score": 0.3293
+        },
+        {
+          "diseaseId": "LayuFusariumUbiJalar",
+          "label": "layu fusarium",
+          "score": 0.2964
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKudisUbiJalar",
+          "label": "Penyakit kudis",
+          "score": 0.3333,
+          "matched": 1
+        },
+        {
+          "diseaseId": "PenyakitBercakKuningUbiJalar",
+          "label": "Penyakit bercak kuning",
+          "score": 0.2762,
+          "matched": 1
+        },
+        {
+          "diseaseId": "LayuFusariumUbiJalar",
+          "label": "layu fusarium",
+          "score": 0.2708,
+          "matched": 1
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "PADI-PURE-HDB-01",
+      "type": "ambiguous",
+      "plantId": "Padi",
+      "expectedDiseaseId": "PenyakitHawarDaunBakteriPadi",
+      "expectedTopK": 3,
+      "rank": 3,
+      "legacyRank": null,
+      "expectedScore": 0.2241,
+      "expectedExplanation": "2 gejala cocok pada konsep Bercak daun dan Klorosis daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "score": 0.4069
+        },
+        {
+          "diseaseId": "PenyakitHawarPelepahDaunPadi",
+          "label": "Penyakit Hawar Pelepah Daun",
+          "score": 0.2927
+        },
+        {
+          "diseaseId": "PenyakitHawarDaunBakteriPadi",
+          "label": "Penyakit Hawar Daun Bakteri",
+          "score": 0.2241
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitHawarPelepahDaunPadi",
+          "label": "Penyakit Hawar Pelepah Daun",
+          "score": 0.45,
+          "matched": 1
+        },
+        {
+          "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "score": 0.425,
+          "matched": 1
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "KACANGTANAH-PURE-KARAT-01",
+      "type": "ambiguous",
+      "plantId": "KacangTanah",
+      "expectedDiseaseId": "PenyakitKaratDaunKacangTanah",
+      "expectedTopK": 3,
+      "rank": 2,
+      "legacyRank": null,
+      "expectedScore": 0.2673,
+      "expectedExplanation": "2 gejala cocok pada konsep Bercak daun dan Klorosis daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.4091
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunKacangTanah",
+          "label": "Penyakit Karat Daun",
+          "score": 0.2673
+        },
+        {
+          "diseaseId": "PenyakitBelangMottleKacangTanah",
+          "label": "Penyakit Belang (Mottle)",
+          "score": 0.1815
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.7857,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "top1Misses": [
+    {
+      "id": "JAGUNG-AMBIG-BULAI-01",
+      "type": "ambiguous",
+      "plantId": "Jagung",
+      "expectedDiseaseId": "PenyakitBulaiJagung",
+      "expectedTopK": 3,
+      "rank": 2,
+      "legacyRank": 2,
+      "expectedScore": 0.3806,
+      "expectedExplanation": "1 gejala cocok persis dan 1 gejala cocok pada konsep Kerdil tanaman. 1 gejala belum dijelaskan kandidat ini.",
+      "top": [
+        {
+          "diseaseId": "PenyakitLayuStewartJagung",
+          "label": "Penyakit Layu Stewart",
+          "score": 0.4131
+        },
+        {
+          "diseaseId": "PenyakitBulaiJagung",
+          "label": "Penyakit Bulai",
+          "score": 0.3806
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 0.1839
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "score": 0.3833,
+          "matched": 1
+        },
+        {
+          "diseaseId": "PenyakitBulaiJagung",
+          "label": "Penyakit Bulai",
+          "score": 0.3083,
+          "matched": 1
+        },
+        {
+          "diseaseId": "PenyakitLayuStewartJagung",
+          "label": "Penyakit Layu Stewart",
+          "score": 0.3083,
+          "matched": 1
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "PADI-PURE-HDB-01",
+      "type": "ambiguous",
+      "plantId": "Padi",
+      "expectedDiseaseId": "PenyakitHawarDaunBakteriPadi",
+      "expectedTopK": 3,
+      "rank": 3,
+      "legacyRank": null,
+      "expectedScore": 0.2241,
+      "expectedExplanation": "2 gejala cocok pada konsep Bercak daun dan Klorosis daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "score": 0.4069
+        },
+        {
+          "diseaseId": "PenyakitHawarPelepahDaunPadi",
+          "label": "Penyakit Hawar Pelepah Daun",
+          "score": 0.2927
+        },
+        {
+          "diseaseId": "PenyakitHawarDaunBakteriPadi",
+          "label": "Penyakit Hawar Daun Bakteri",
+          "score": 0.2241
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitHawarPelepahDaunPadi",
+          "label": "Penyakit Hawar Pelepah Daun",
+          "score": 0.45,
+          "matched": 1
+        },
+        {
+          "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "score": 0.425,
+          "matched": 1
+        }
+      ],
+      "warnings": []
+    },
+    {
+      "id": "KACANGTANAH-PURE-KARAT-01",
+      "type": "ambiguous",
+      "plantId": "KacangTanah",
+      "expectedDiseaseId": "PenyakitKaratDaunKacangTanah",
+      "expectedTopK": 3,
+      "rank": 2,
+      "legacyRank": null,
+      "expectedScore": 0.2673,
+      "expectedExplanation": "2 gejala cocok pada konsep Bercak daun dan Klorosis daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+      "top": [
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.4091
+        },
+        {
+          "diseaseId": "PenyakitKaratDaunKacangTanah",
+          "label": "Penyakit Karat Daun",
+          "score": 0.2673
+        },
+        {
+          "diseaseId": "PenyakitBelangMottleKacangTanah",
+          "label": "Penyakit Belang (Mottle)",
+          "score": 0.1815
+        }
+      ],
+      "legacyTop": [
+        {
+          "diseaseId": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "score": 0.7857,
+          "matched": 2
+        }
+      ],
+      "warnings": []
+    }
+  ],
+  "negative": [
+    {
+      "id": "NEG-PLANT-01",
+      "expectedStatus": 404,
+      "actualStatus": 404,
+      "expectedErrorCode": "NOT_FOUND",
+      "actualErrorCode": "NOT_FOUND",
+      "expectedWarning": null,
+      "warnings": [],
+      "pass": true,
+      "notes": "tanaman tidak dikenal"
+    },
+    {
+      "id": "NEG-SYMPTOM-01",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "expectedErrorCode": "INVALID_REQUEST",
+      "actualErrorCode": "INVALID_REQUEST",
+      "expectedWarning": null,
+      "warnings": [],
+      "pass": true,
+      "notes": "gejala milik tanaman lain"
+    },
+    {
+      "id": "NEG-EMPTY-01",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "expectedErrorCode": "INVALID_REQUEST",
+      "actualErrorCode": "INVALID_REQUEST",
+      "expectedWarning": null,
+      "warnings": [],
+      "pass": true,
+      "notes": "symptomIds kosong"
+    },
+    {
+      "id": "NEG-TOPN-01",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "expectedErrorCode": "INVALID_REQUEST",
+      "actualErrorCode": "INVALID_REQUEST",
+      "expectedWarning": null,
+      "warnings": [],
+      "pass": true,
+      "notes": "topN di luar 1-10"
+    },
+    {
+      "id": "NEG-DUP-01",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "expectedErrorCode": null,
+      "actualErrorCode": null,
+      "expectedWarning": "DUPLICATE_SYMPTOM_IDS_IGNORED",
+      "warnings": [
+        "DUPLICATE_SYMPTOM_IDS_IGNORED"
+      ],
+      "pass": true,
+      "notes": "duplikat dihapus dengan warning"
+    }
+  ],
+  "determinism": {
+    "caseId": "PADI-BLAS-01",
+    "stable": true
+  },
+  "performance": {
+    "samples": 20,
+    "p50Ms": 43.6641,
+    "p95Ms": 71.3591
+  },
+  "thresholds": [
+    {
+      "name": "Top-1 fokus (gold+ambiguous)",
+      "actual": 0.8636,
+      "target": 0.7,
+      "pass": true
+    },
+    {
+      "name": "Top-3 fokus (gold+ambiguous)",
+      "actual": 1,
+      "target": 0.9,
+      "pass": true
+    },
+    {
+      "name": "MRR fokus (gold+ambiguous)",
+      "actual": 0.9242,
+      "target": 0.8,
+      "pass": true
+    },
+    {
+      "name": "Top-1 ambiguous",
+      "actual": 0.625,
+      "target": 0.5,
+      "pass": true
+    }
+  ]
+}
