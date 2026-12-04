@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { NavLink, Outlet } from "react-router-dom";
 
+import { AuthMenu } from "../components/auth/AuthMenu";
 import { Footer } from "../components/layout/Footer";
 import { Logo } from "../components/common/Logo";
 import {
@@ -35,7 +36,7 @@ function ModuleNavItem({ appModule }: { appModule: AppModule }) {
     return (
       <span
         aria-disabled="true"
-        title={appModule.statusNote ?? "Modul segera hadir"}
+        title="Modul belum tersedia"
         className="sidebar-link cursor-not-allowed opacity-55"
       >
         <Icon className="h-5 w-5" aria-hidden="true" />
@@ -120,6 +121,9 @@ export function AppShell() {
                   </NavLink>
                 );
               })}
+              <div className="mt-4">
+                <AuthMenu stacked />
+              </div>
             </nav>
           </div>
 
@@ -149,7 +153,7 @@ export function AppShell() {
                   <span
                     key={appModule.id}
                     aria-disabled="true"
-                    title={appModule.statusNote ?? "Modul segera hadir"}
+                    title="Modul belum tersedia"
                     className="flex min-h-11 shrink-0 cursor-not-allowed items-center gap-2 rounded-xl border border-border bg-surface-low px-3 text-xs font-semibold text-muted opacity-60"
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
@@ -182,6 +186,9 @@ export function AppShell() {
               Eksplorasi Penyakit
             </NavLink>
           </nav>
+          <div className="px-4 pb-3 lg:hidden">
+            <AuthMenu stacked />
+          </div>
         </aside>
         <div className="flex min-w-0 flex-1 flex-col">
           <main className="flex-1 px-4 py-6 sm:px-6 lg:px-10 lg:py-9">

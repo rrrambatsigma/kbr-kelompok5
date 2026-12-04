@@ -1,560 +1,1275 @@
-﻿[
-    {
-        "id":  "PADI-BLAS-01",
-        "note":  "3 gejala khas Blas",
-        "request":  {
-                        "symptomIds":  [
-                                           "PengamatanPenyakitBlasPadiBercakDaun",
-                                           "PengamatanPenyakitBlasPadiKhasMalai",
-                                           "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian"
-                                       ],
-                        "plantId":  "Padi",
-                        "topN":  5
-                    },
-        "message":  "Ditemukan 4 kandidat penyakit berdasarkan gejala yang dipilih.",
-        "reasoning":  {
-                          "status":  "UP",
-                          "modelVersion":  "forward-chaining-cf-v1",
-                          "ontologyVersion":  "17cabff2112e",
-                          "checksum":  "17cabff2112e3e8dea6b12d1d4c1c2ced1790c46e16475c81c4f207c8f16bf90",
-                          "categoryCounts":  {
-                                                 "PenyakitVirus":  5,
-                                                 "PenyakitJamur":  26,
-                                                 "PenyakitNematoda":  0,
-                                                 "PenyakitOomycete":  1,
-                                                 "PenyakitBakteri":  5,
-                                                 "PenyakitLainnya":  0,
-                                                 "PenyakitFitoplasma":  1
-                                             }
-                      },
-        "warnings":  [
-                         "DISEASE_CATEGORY_UNCLASSIFIED"
-                     ],
-        "candidates":  [
-                           {
-                               "diseaseId":  "PenyakitBlasPadi",
-                               "label":  "Penyakit Blas",
-                               "score":  0.7466,
-                               "confidence":  "TINGGI",
-                               "category":  "PenyakitJamur",
-                               "matchedCount":  3,
-                               "selectedCount":  3,
-                               "totalSymptoms":  6,
-                               "scoreComponents":  {
-                                                       "evidence":  0.9955,
-                                                       "completeness":  1,
-                                                       "coverage":  0.5
-                                                   },
-                               "explanation":  "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
-                               "matchedSymptoms":  [
-                                                       "PengamatanPenyakitBlasPadiBercakDaun",
-                                                       "PengamatanPenyakitBlasPadiKhasMalai",
-                                                       "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian"
-                                                   ],
-                               "unmatchedSelectedSymptoms":  [
-
-                                                             ],
-                               "evidence":  [
-                                                {
-                                                    "type":  "exact",
-                                                    "ruleId":  "R-EXACT-PenyakitBlasPadi-PengamatanPenyakitBlasPadiBercakDaun",
-                                                    "symptomId":  "PengamatanPenyakitBlasPadiBercakDaun",
-                                                    "matchedObservationId":  "PengamatanPenyakitBlasPadiBercakDaun",
-                                                    "canonicalSymptomId":  "BercakDaun",
-                                                    "canonicalSymptomLabel":  "Bercak daun",
-                                                    "weight":  0.5509,
-                                                    "cfAfter":  0.5509
-                                                },
-                                                {
-                                                    "type":  "exact",
-                                                    "ruleId":  "R-EXACT-PenyakitBlasPadi-PengamatanPenyakitBlasPadiKhasMalai",
-                                                    "symptomId":  "PengamatanPenyakitBlasPadiKhasMalai",
-                                                    "matchedObservationId":  "PengamatanPenyakitBlasPadiKhasMalai",
-                                                    "canonicalSymptomId":  null,
-                                                    "canonicalSymptomLabel":  null,
-                                                    "weight":  0.9,
-                                                    "cfAfter":  0.9551
-                                                },
-                                                {
-                                                    "type":  "exact",
-                                                    "ruleId":  "R-EXACT-PenyakitBlasPadi-PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian",
-                                                    "symptomId":  "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian",
-                                                    "matchedObservationId":  "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian",
-                                                    "canonicalSymptomId":  null,
-                                                    "canonicalSymptomLabel":  null,
-                                                    "weight":  0.9,
-                                                    "cfAfter":  0.9955
-                                                }
-                                            ]
-                           },
-                           {
-                               "diseaseId":  "PenyakitKerdilRumputDanKerdilHampaPadi",
-                               "label":  "Penyakit Kerdil Rumput dan Kerdil Hampa",
-                               "score":  0.1653,
-                               "confidence":  "RENDAH",
-                               "category":  null,
-                               "matchedCount":  1,
-                               "selectedCount":  3,
-                               "totalSymptoms":  4,
-                               "scoreComponents":  {
-                                                       "evidence":  0.3305,
-                                                       "completeness":  0.3333,
-                                                       "coverage":  0.25
-                                                   },
-                               "explanation":  "1 gejala cocok pada konsep Bercak daun. 2 gejala belum dijelaskan kandidat ini.",
-                               "matchedSymptoms":  [
-                                                       "PengamatanPenyakitBlasPadiBercakDaun"
-                                                   ],
-                               "unmatchedSelectedSymptoms":  [
-                                                                 "PengamatanPenyakitBlasPadiKhasMalai",
-                                                                 "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian"
-                                                             ],
-                               "evidence":  [
-                                                {
-                                                    "type":  "canonical",
-                                                    "ruleId":  "R-CANON-PenyakitKerdilRumputDanKerdilHampaPadi-BercakDaun",
-                                                    "symptomId":  "PengamatanPenyakitBlasPadiBercakDaun",
-                                                    "matchedObservationId":  "PengamatanPenyakitKerdilRumputDanKerdilHampaPadiBercakDaun",
-                                                    "canonicalSymptomId":  "BercakDaun",
-                                                    "canonicalSymptomLabel":  "Bercak daun",
-                                                    "weight":  0.3305,
-                                                    "cfAfter":  0.3305
-                                                }
-                                            ]
-                           },
-                           {
-                               "diseaseId":  "PenyakitHawarPelepahDaunPadi",
-                               "label":  "Penyakit Hawar Pelepah Daun",
-                               "score":  0.1511,
-                               "confidence":  "RENDAH",
-                               "category":  "PenyakitJamur",
-                               "matchedCount":  1,
-                               "selectedCount":  3,
-                               "totalSymptoms":  7,
-                               "scoreComponents":  {
-                                                       "evidence":  0.3305,
-                                                       "completeness":  0.3333,
-                                                       "coverage":  0.1429
-                                                   },
-                               "explanation":  "1 gejala cocok pada konsep Bercak daun. 2 gejala belum dijelaskan kandidat ini.",
-                               "matchedSymptoms":  [
-                                                       "PengamatanPenyakitBlasPadiBercakDaun"
-                                                   ],
-                               "unmatchedSelectedSymptoms":  [
-                                                                 "PengamatanPenyakitBlasPadiKhasMalai",
-                                                                 "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian"
-                                                             ],
-                               "evidence":  [
-                                                {
-                                                    "type":  "canonical",
-                                                    "ruleId":  "R-CANON-PenyakitHawarPelepahDaunPadi-BercakDaun",
-                                                    "symptomId":  "PengamatanPenyakitBlasPadiBercakDaun",
-                                                    "matchedObservationId":  "PengamatanPenyakitHawarPelepahDaunPadiBercakDaun",
-                                                    "canonicalSymptomId":  "BercakDaun",
-                                                    "canonicalSymptomLabel":  "Bercak daun",
-                                                    "weight":  0.3305,
-                                                    "cfAfter":  0.3305
-                                                }
-                                            ]
-                           },
-                           {
-                               "diseaseId":  "PenyakitHawarDaunBakteriPadi",
-                               "label":  "Penyakit Hawar Daun Bakteri",
-                               "score":  0.1469,
-                               "confidence":  "RENDAH",
-                               "category":  "PenyakitBakteri",
-                               "matchedCount":  1,
-                               "selectedCount":  3,
-                               "totalSymptoms":  9,
-                               "scoreComponents":  {
-                                                       "evidence":  0.3305,
-                                                       "completeness":  0.3333,
-                                                       "coverage":  0.1111
-                                                   },
-                               "explanation":  "1 gejala cocok pada konsep Bercak daun. 2 gejala belum dijelaskan kandidat ini.",
-                               "matchedSymptoms":  [
-                                                       "PengamatanPenyakitBlasPadiBercakDaun"
-                                                   ],
-                               "unmatchedSelectedSymptoms":  [
-                                                                 "PengamatanPenyakitBlasPadiKhasMalai",
-                                                                 "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian"
-                                                             ],
-                               "evidence":  [
-                                                {
-                                                    "type":  "canonical",
-                                                    "ruleId":  "R-CANON-PenyakitHawarDaunBakteriPadi-BercakDaun",
-                                                    "symptomId":  "PengamatanPenyakitBlasPadiBercakDaun",
-                                                    "matchedObservationId":  "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "canonicalSymptomId":  "BercakDaun",
-                                                    "canonicalSymptomLabel":  "Bercak daun",
-                                                    "weight":  0.3305,
-                                                    "cfAfter":  0.3305
-                                                }
-                                            ]
-                           }
-                       ]
+[
+  {
+    "id": "PADI-BLAS-01",
+    "note": "3 gejala khas Blas",
+    "request": {
+      "plantId": "Padi",
+      "symptomIds": [
+        "GejalaPenyakitBlasPadiBercakDaun",
+        "GejalaPenyakitBlasPadiMalaiPatah"
+      ],
+      "topN": 5
     },
-    {
-        "id":  "PADI-BLAS-02",
-        "note":  "1 gejala BercakDaun milik HDB + 2 gejala khas Blas",
-        "request":  {
-                        "symptomIds":  [
-                                           "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                           "PengamatanPenyakitBlasPadiKhasMalai",
-                                           "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian"
-                                       ],
-                        "plantId":  "Padi",
-                        "topN":  5
-                    },
-        "message":  "Ditemukan 4 kandidat penyakit berdasarkan gejala yang dipilih.",
-        "reasoning":  {
-                          "status":  "UP",
-                          "modelVersion":  "forward-chaining-cf-v1",
-                          "ontologyVersion":  "17cabff2112e",
-                          "checksum":  "17cabff2112e3e8dea6b12d1d4c1c2ced1790c46e16475c81c4f207c8f16bf90",
-                          "categoryCounts":  {
-                                                 "PenyakitVirus":  5,
-                                                 "PenyakitJamur":  26,
-                                                 "PenyakitNematoda":  0,
-                                                 "PenyakitOomycete":  1,
-                                                 "PenyakitBakteri":  5,
-                                                 "PenyakitLainnya":  0,
-                                                 "PenyakitFitoplasma":  1
-                                             }
-                      },
-        "warnings":  [
-                         "DISEASE_CATEGORY_UNCLASSIFIED"
-                     ],
-        "candidates":  [
-                           {
-                               "diseaseId":  "PenyakitBlasPadi",
-                               "label":  "Penyakit Blas",
-                               "score":  0.745,
-                               "confidence":  "TINGGI",
-                               "category":  "PenyakitJamur",
-                               "matchedCount":  3,
-                               "selectedCount":  3,
-                               "totalSymptoms":  6,
-                               "scoreComponents":  {
-                                                       "evidence":  0.9933,
-                                                       "completeness":  1,
-                                                       "coverage":  0.5
-                                                   },
-                               "explanation":  "2 gejala cocok persis dan 1 gejala cocok pada konsep Bercak daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
-                               "matchedSymptoms":  [
-                                                       "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                       "PengamatanPenyakitBlasPadiKhasMalai",
-                                                       "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian"
-                                                   ],
-                               "unmatchedSelectedSymptoms":  [
-
-                                                             ],
-                               "evidence":  [
-                                                {
-                                                    "type":  "canonical",
-                                                    "ruleId":  "R-CANON-PenyakitBlasPadi-BercakDaun",
-                                                    "symptomId":  "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "matchedObservationId":  "PengamatanPenyakitBlasPadiBercakDaun",
-                                                    "canonicalSymptomId":  "BercakDaun",
-                                                    "canonicalSymptomLabel":  "Bercak daun",
-                                                    "weight":  0.3305,
-                                                    "cfAfter":  0.3305
-                                                },
-                                                {
-                                                    "type":  "exact",
-                                                    "ruleId":  "R-EXACT-PenyakitBlasPadi-PengamatanPenyakitBlasPadiKhasMalai",
-                                                    "symptomId":  "PengamatanPenyakitBlasPadiKhasMalai",
-                                                    "matchedObservationId":  "PengamatanPenyakitBlasPadiKhasMalai",
-                                                    "canonicalSymptomId":  null,
-                                                    "canonicalSymptomLabel":  null,
-                                                    "weight":  0.9,
-                                                    "cfAfter":  0.9331
-                                                },
-                                                {
-                                                    "type":  "exact",
-                                                    "ruleId":  "R-EXACT-PenyakitBlasPadi-PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian",
-                                                    "symptomId":  "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian",
-                                                    "matchedObservationId":  "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian",
-                                                    "canonicalSymptomId":  null,
-                                                    "canonicalSymptomLabel":  null,
-                                                    "weight":  0.9,
-                                                    "cfAfter":  0.9933
-                                                }
-                                            ]
-                           },
-                           {
-                               "diseaseId":  "PenyakitHawarDaunBakteriPadi",
-                               "label":  "Penyakit Hawar Daun Bakteri",
-                               "score":  0.2448,
-                               "confidence":  "RENDAH",
-                               "category":  "PenyakitBakteri",
-                               "matchedCount":  1,
-                               "selectedCount":  3,
-                               "totalSymptoms":  9,
-                               "scoreComponents":  {
-                                                       "evidence":  0.5509,
-                                                       "completeness":  0.3333,
-                                                       "coverage":  0.1111
-                                                   },
-                               "explanation":  "1 gejala cocok persis. 2 gejala belum dijelaskan kandidat ini.",
-                               "matchedSymptoms":  [
-                                                       "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun"
-                                                   ],
-                               "unmatchedSelectedSymptoms":  [
-                                                                 "PengamatanPenyakitBlasPadiKhasMalai",
-                                                                 "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian"
-                                                             ],
-                               "evidence":  [
-                                                {
-                                                    "type":  "exact",
-                                                    "ruleId":  "R-EXACT-PenyakitHawarDaunBakteriPadi-PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "symptomId":  "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "matchedObservationId":  "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "canonicalSymptomId":  "BercakDaun",
-                                                    "canonicalSymptomLabel":  "Bercak daun",
-                                                    "weight":  0.5509,
-                                                    "cfAfter":  0.5509
-                                                }
-                                            ]
-                           },
-                           {
-                               "diseaseId":  "PenyakitKerdilRumputDanKerdilHampaPadi",
-                               "label":  "Penyakit Kerdil Rumput dan Kerdil Hampa",
-                               "score":  0.1653,
-                               "confidence":  "RENDAH",
-                               "category":  null,
-                               "matchedCount":  1,
-                               "selectedCount":  3,
-                               "totalSymptoms":  4,
-                               "scoreComponents":  {
-                                                       "evidence":  0.3305,
-                                                       "completeness":  0.3333,
-                                                       "coverage":  0.25
-                                                   },
-                               "explanation":  "1 gejala cocok pada konsep Bercak daun. 2 gejala belum dijelaskan kandidat ini.",
-                               "matchedSymptoms":  [
-                                                       "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun"
-                                                   ],
-                               "unmatchedSelectedSymptoms":  [
-                                                                 "PengamatanPenyakitBlasPadiKhasMalai",
-                                                                 "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian"
-                                                             ],
-                               "evidence":  [
-                                                {
-                                                    "type":  "canonical",
-                                                    "ruleId":  "R-CANON-PenyakitKerdilRumputDanKerdilHampaPadi-BercakDaun",
-                                                    "symptomId":  "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "matchedObservationId":  "PengamatanPenyakitKerdilRumputDanKerdilHampaPadiBercakDaun",
-                                                    "canonicalSymptomId":  "BercakDaun",
-                                                    "canonicalSymptomLabel":  "Bercak daun",
-                                                    "weight":  0.3305,
-                                                    "cfAfter":  0.3305
-                                                }
-                                            ]
-                           },
-                           {
-                               "diseaseId":  "PenyakitHawarPelepahDaunPadi",
-                               "label":  "Penyakit Hawar Pelepah Daun",
-                               "score":  0.1511,
-                               "confidence":  "RENDAH",
-                               "category":  "PenyakitJamur",
-                               "matchedCount":  1,
-                               "selectedCount":  3,
-                               "totalSymptoms":  7,
-                               "scoreComponents":  {
-                                                       "evidence":  0.3305,
-                                                       "completeness":  0.3333,
-                                                       "coverage":  0.1429
-                                                   },
-                               "explanation":  "1 gejala cocok pada konsep Bercak daun. 2 gejala belum dijelaskan kandidat ini.",
-                               "matchedSymptoms":  [
-                                                       "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun"
-                                                   ],
-                               "unmatchedSelectedSymptoms":  [
-                                                                 "PengamatanPenyakitBlasPadiKhasMalai",
-                                                                 "PengamatanPenyakitBlasPadiBerwarnaAbuAbuPutihBagian"
-                                                             ],
-                               "evidence":  [
-                                                {
-                                                    "type":  "canonical",
-                                                    "ruleId":  "R-CANON-PenyakitHawarPelepahDaunPadi-BercakDaun",
-                                                    "symptomId":  "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "matchedObservationId":  "PengamatanPenyakitHawarPelepahDaunPadiBercakDaun",
-                                                    "canonicalSymptomId":  "BercakDaun",
-                                                    "canonicalSymptomLabel":  "Bercak daun",
-                                                    "weight":  0.3305,
-                                                    "cfAfter":  0.3305
-                                                }
-                                            ]
-                           }
-                       ]
+    "message": "Ditemukan 4 kandidat penyakit berdasarkan gejala yang dipilih.",
+    "reasoning": {
+      "status": "UP",
+      "modelVersion": "rule-match-v2",
+      "ontologyVersion": "39c090348729",
+      "checksum": "39c0903487290264109261d2afd546a2138a396f515fb30c7a684f24b007fb09",
+      "categoryCounts": {
+        "PenyakitBakteri": 7,
+        "PenyakitVirus": 10,
+        "PenyakitOomycete": 3,
+        "PenyakitFitoplasma": 1,
+        "PenyakitJamur": 34
+      },
+      "categorySource": "FUSEKI"
     },
-    {
-        "id":  "PADI-BERCAK-01",
-        "note":  "hanya 1 gejala generik BercakDaun",
-        "request":  {
-                        "symptomIds":  [
-                                           "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun"
-                                       ],
-                        "plantId":  "Padi",
-                        "topN":  5
-                    },
-        "message":  "Ditemukan 4 kandidat penyakit berdasarkan gejala yang dipilih.",
-        "reasoning":  {
-                          "status":  "UP",
-                          "modelVersion":  "forward-chaining-cf-v1",
-                          "ontologyVersion":  "17cabff2112e",
-                          "checksum":  "17cabff2112e3e8dea6b12d1d4c1c2ced1790c46e16475c81c4f207c8f16bf90",
-                          "categoryCounts":  {
-                                                 "PenyakitVirus":  5,
-                                                 "PenyakitJamur":  26,
-                                                 "PenyakitNematoda":  0,
-                                                 "PenyakitOomycete":  1,
-                                                 "PenyakitBakteri":  5,
-                                                 "PenyakitLainnya":  0,
-                                                 "PenyakitFitoplasma":  1
-                                             }
-                      },
-        "warnings":  [
-                         "DISEASE_CATEGORY_UNCLASSIFIED"
-                     ],
-        "candidates":  [
-                           {
-                               "diseaseId":  "PenyakitHawarDaunBakteriPadi",
-                               "label":  "Penyakit Hawar Daun Bakteri",
-                               "score":  0.306,
-                               "confidence":  "RENDAH",
-                               "category":  "PenyakitBakteri",
-                               "matchedCount":  1,
-                               "selectedCount":  1,
-                               "totalSymptoms":  9,
-                               "scoreComponents":  {
-                                                       "evidence":  0.5509,
-                                                       "completeness":  1,
-                                                       "coverage":  0.1111
-                                                   },
-                               "explanation":  "1 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
-                               "matchedSymptoms":  [
-                                                       "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun"
-                                                   ],
-                               "unmatchedSelectedSymptoms":  [
-
-                                                             ],
-                               "evidence":  [
-                                                {
-                                                    "type":  "exact",
-                                                    "ruleId":  "R-EXACT-PenyakitHawarDaunBakteriPadi-PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "symptomId":  "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "matchedObservationId":  "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "canonicalSymptomId":  "BercakDaun",
-                                                    "canonicalSymptomLabel":  "Bercak daun",
-                                                    "weight":  0.5509,
-                                                    "cfAfter":  0.5509
-                                                }
-                                            ]
-                           },
-                           {
-                               "diseaseId":  "PenyakitKerdilRumputDanKerdilHampaPadi",
-                               "label":  "Penyakit Kerdil Rumput dan Kerdil Hampa",
-                               "score":  0.2066,
-                               "confidence":  "RENDAH",
-                               "category":  null,
-                               "matchedCount":  1,
-                               "selectedCount":  1,
-                               "totalSymptoms":  4,
-                               "scoreComponents":  {
-                                                       "evidence":  0.3305,
-                                                       "completeness":  1,
-                                                       "coverage":  0.25
-                                                   },
-                               "explanation":  "1 gejala cocok pada konsep Bercak daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
-                               "matchedSymptoms":  [
-                                                       "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun"
-                                                   ],
-                               "unmatchedSelectedSymptoms":  [
-
-                                                             ],
-                               "evidence":  [
-                                                {
-                                                    "type":  "canonical",
-                                                    "ruleId":  "R-CANON-PenyakitKerdilRumputDanKerdilHampaPadi-BercakDaun",
-                                                    "symptomId":  "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "matchedObservationId":  "PengamatanPenyakitKerdilRumputDanKerdilHampaPadiBercakDaun",
-                                                    "canonicalSymptomId":  "BercakDaun",
-                                                    "canonicalSymptomLabel":  "Bercak daun",
-                                                    "weight":  0.3305,
-                                                    "cfAfter":  0.3305
-                                                }
-                                            ]
-                           },
-                           {
-                               "diseaseId":  "PenyakitBlasPadi",
-                               "label":  "Penyakit Blas",
-                               "score":  0.1928,
-                               "confidence":  "RENDAH",
-                               "category":  "PenyakitJamur",
-                               "matchedCount":  1,
-                               "selectedCount":  1,
-                               "totalSymptoms":  6,
-                               "scoreComponents":  {
-                                                       "evidence":  0.3305,
-                                                       "completeness":  1,
-                                                       "coverage":  0.1667
-                                                   },
-                               "explanation":  "1 gejala cocok pada konsep Bercak daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
-                               "matchedSymptoms":  [
-                                                       "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun"
-                                                   ],
-                               "unmatchedSelectedSymptoms":  [
-
-                                                             ],
-                               "evidence":  [
-                                                {
-                                                    "type":  "canonical",
-                                                    "ruleId":  "R-CANON-PenyakitBlasPadi-BercakDaun",
-                                                    "symptomId":  "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "matchedObservationId":  "PengamatanPenyakitBlasPadiBercakDaun",
-                                                    "canonicalSymptomId":  "BercakDaun",
-                                                    "canonicalSymptomLabel":  "Bercak daun",
-                                                    "weight":  0.3305,
-                                                    "cfAfter":  0.3305
-                                                }
-                                            ]
-                           },
-                           {
-                               "diseaseId":  "PenyakitHawarPelepahDaunPadi",
-                               "label":  "Penyakit Hawar Pelepah Daun",
-                               "score":  0.1889,
-                               "confidence":  "RENDAH",
-                               "category":  "PenyakitJamur",
-                               "matchedCount":  1,
-                               "selectedCount":  1,
-                               "totalSymptoms":  7,
-                               "scoreComponents":  {
-                                                       "evidence":  0.3305,
-                                                       "completeness":  1,
-                                                       "coverage":  0.1429
-                                                   },
-                               "explanation":  "1 gejala cocok pada konsep Bercak daun. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
-                               "matchedSymptoms":  [
-                                                       "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun"
-                                                   ],
-                               "unmatchedSelectedSymptoms":  [
-
-                                                             ],
-                               "evidence":  [
-                                                {
-                                                    "type":  "canonical",
-                                                    "ruleId":  "R-CANON-PenyakitHawarPelepahDaunPadi-BercakDaun",
-                                                    "symptomId":  "PengamatanPenyakitHawarDaunBakteriPadiBercakDaun",
-                                                    "matchedObservationId":  "PengamatanPenyakitHawarPelepahDaunPadiBercakDaun",
-                                                    "canonicalSymptomId":  "BercakDaun",
-                                                    "canonicalSymptomLabel":  "Bercak daun",
-                                                    "weight":  0.3305,
-                                                    "cfAfter":  0.3305
-                                                }
-                                            ]
-                           }
-                       ]
-    }
+    "warnings": [],
+    "candidates": [
+      {
+        "diseaseId": "PenyakitBlasPadi",
+        "diseaseIri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitBlasPadi",
+        "label": "Penyakit Blas",
+        "score": 0.6095,
+        "matchRatio": 1,
+        "coverage": 0.5,
+        "matchedCount": 2,
+        "selectedCount": 2,
+        "totalSymptoms": 3,
+        "matchedSymptoms": [
+          {
+            "id": "GejalaPenyakitBlasPadiBercakDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitBlasPadiBercakDaun",
+            "label": "Bercak daun"
+          },
+          {
+            "id": "GejalaPenyakitBlasPadiMalaiPatah",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitBlasPadiMalaiPatah",
+            "label": "Malai patah"
+          }
+        ],
+        "unmatchedSelectedSymptoms": [],
+        "category": "PenyakitJamur",
+        "varietyMatch": "unknown",
+        "controls": [
+          {
+            "id": "Planting_Date_Adjustment",
+            "iri": "https://gwsp.cs.ksu.edu/disease-management/management/Planting_Date_Adjustment",
+            "label": "Planting Date Adjustment"
+          },
+          {
+            "id": "PemupukanBerimbang",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PemupukanBerimbang",
+            "label": "Pemupukan berimbang"
+          },
+          {
+            "id": "PengairanDanDrainase",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengairanDanDrainase",
+            "label": "Pengairan dan drainase"
+          },
+          {
+            "id": "PengaturanWaktuTanam",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengaturanWaktuTanam",
+            "label": "Pengaturan waktu tanam"
+          },
+          {
+            "id": "PenggunaanBacillus",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBacillus",
+            "label": "Penggunaan Bacillus"
+          },
+          {
+            "id": "PenggunaanPseudomonas",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanPseudomonas",
+            "label": "Penggunaan Pseudomonas"
+          },
+          {
+            "id": "PenggunaanTrichoderma",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanTrichoderma",
+            "label": "Penggunaan Trichoderma"
+          },
+          {
+            "id": "PenggunaanAgensHayati",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanAgensHayati",
+            "label": "Penggunaan agens hayati"
+          },
+          {
+            "id": "PenggunaanBakterisida",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBakterisida",
+            "label": "Penggunaan bakterisida"
+          },
+          {
+            "id": "PenggunaanBenihSehat",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBenihSehat",
+            "label": "Penggunaan benih sehat"
+          },
+          {
+            "id": "PenggunaanFungisida",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanFungisida",
+            "label": "Penggunaan fungisida"
+          },
+          {
+            "id": "PengumpulanDanPemusnahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengumpulanDanPemusnahan",
+            "label": "Pengumpulan dan pemusnahan"
+          },
+          {
+            "id": "PerlakuanBenih",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PerlakuanBenih",
+            "label": "Perlakuan benih"
+          },
+          {
+            "id": "SanitasiLahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#SanitasiLahan",
+            "label": "Sanitasi lahan"
+          }
+        ],
+        "riskFactors": [
+          {
+            "id": "KondisiMusimHujan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#KondisiMusimHujan",
+            "label": "Musim hujan"
+          }
+        ],
+        "conditionMatchCount": 0,
+        "phaseMatch": "unknown",
+        "evidence": [
+          {
+            "type": "exact",
+            "ruleId": "R-EXACT-PenyakitBlasPadi-GejalaPenyakitBlasPadiBercakDaun",
+            "symptomId": "GejalaPenyakitBlasPadiBercakDaun",
+            "symptomLabel": "Bercak daun",
+            "matchedObservationId": "GejalaPenyakitBlasPadiBercakDaun",
+            "canonicalSymptomId": "BercakDaun",
+            "canonicalSymptomLabel": "Bercak daun",
+            "weight": 0.5509
+          },
+          {
+            "type": "exact",
+            "ruleId": "R-EXACT-PenyakitBlasPadi-GejalaPenyakitBlasPadiMalaiPatah",
+            "symptomId": "GejalaPenyakitBlasPadiMalaiPatah",
+            "symptomLabel": "Malai patah",
+            "matchedObservationId": "GejalaPenyakitBlasPadiMalaiPatah",
+            "canonicalSymptomId": "MalaiPatah",
+            "canonicalSymptomLabel": "Malai patah",
+            "weight": 0.9
+          }
+        ],
+        "explanation": "2 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+        "scoreComponents": {
+          "evidenceStrength": 0.8127,
+          "completeness": 1,
+          "coverage": 0.5,
+          "phase": 1
+        }
+      },
+      {
+        "diseaseId": "PenyakitHawarPelepahDaunPadi",
+        "diseaseIri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitHawarPelepahDaunPadi",
+        "label": "Penyakit Hawar Pelepah Daun",
+        "score": 0.1756,
+        "matchRatio": 0.5,
+        "coverage": 0.25,
+        "matchedCount": 1,
+        "selectedCount": 2,
+        "totalSymptoms": 3,
+        "matchedSymptoms": [
+          {
+            "id": "GejalaPenyakitBlasPadiBercakDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitBlasPadiBercakDaun",
+            "label": "Bercak daun"
+          }
+        ],
+        "unmatchedSelectedSymptoms": [
+          {
+            "id": "GejalaPenyakitBlasPadiMalaiPatah",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitBlasPadiMalaiPatah",
+            "label": "Malai patah"
+          }
+        ],
+        "category": "PenyakitJamur",
+        "varietyMatch": "unknown",
+        "controls": [
+          {
+            "id": "PengaturanJarakTanam",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengaturanJarakTanam",
+            "label": "Pengaturan jarak tanam"
+          },
+          {
+            "id": "PenggunaanPseudomonas",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanPseudomonas",
+            "label": "Penggunaan Pseudomonas"
+          },
+          {
+            "id": "PenggunaanTrichoderma",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanTrichoderma",
+            "label": "Penggunaan Trichoderma"
+          },
+          {
+            "id": "PenggunaanAgensHayati",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanAgensHayati",
+            "label": "Penggunaan agens hayati"
+          },
+          {
+            "id": "PenggunaanFungisida",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanFungisida",
+            "label": "Penggunaan fungisida"
+          },
+          {
+            "id": "PengumpulanDanPemusnahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengumpulanDanPemusnahan",
+            "label": "Pengumpulan dan pemusnahan"
+          },
+          {
+            "id": "SanitasiLahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#SanitasiLahan",
+            "label": "Sanitasi lahan"
+          }
+        ],
+        "riskFactors": [
+          {
+            "id": "KelembapanRelatifPadaPenyakitHawarPelepahDaunPadi",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanRelatifPadaPenyakitHawarPelepahDaunPadi",
+            "label": "Kelembapan relatif pada Penyakit Hawar Pelepah Daun"
+          },
+          {
+            "id": "SuhuPadaPenyakitHawarPelepahDaunPadi",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#SuhuPadaPenyakitHawarPelepahDaunPadi",
+            "label": "Suhu pada Penyakit Hawar Pelepah Daun"
+          }
+        ],
+        "conditionMatchCount": 0,
+        "phaseMatch": "unknown",
+        "evidence": [
+          {
+            "type": "canonical",
+            "ruleId": "R-CANON-PenyakitHawarPelepahDaunPadi-BercakDaun",
+            "symptomId": "GejalaPenyakitBlasPadiBercakDaun",
+            "symptomLabel": "Bercak daun",
+            "matchedObservationId": "GejalaPenyakitHawarPelepahDaunPadiBercakDaun",
+            "canonicalSymptomId": "BercakDaun",
+            "canonicalSymptomLabel": "Bercak daun",
+            "weight": 0.3305
+          }
+        ],
+        "explanation": "1 gejala cocok pada konsep Bercak daun. 1 gejala belum dijelaskan kandidat ini.",
+        "scoreComponents": {
+          "evidenceStrength": 0.3305,
+          "completeness": 0.5,
+          "coverage": 0.25,
+          "phase": 1
+        }
+      },
+      {
+        "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+        "diseaseIri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitKerdilRumputDanKerdilHampaPadi",
+        "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+        "score": 0.1756,
+        "matchRatio": 0.5,
+        "coverage": 0.25,
+        "matchedCount": 1,
+        "selectedCount": 2,
+        "totalSymptoms": 4,
+        "matchedSymptoms": [
+          {
+            "id": "GejalaPenyakitBlasPadiBercakDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitBlasPadiBercakDaun",
+            "label": "Bercak daun"
+          }
+        ],
+        "unmatchedSelectedSymptoms": [
+          {
+            "id": "GejalaPenyakitBlasPadiMalaiPatah",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitBlasPadiMalaiPatah",
+            "label": "Malai patah"
+          }
+        ],
+        "category": "PenyakitVirus",
+        "varietyMatch": "unknown",
+        "controls": [
+          {
+            "id": "PengelolaanGulma",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengelolaanGulma",
+            "label": "Pengelolaan gulma"
+          },
+          {
+            "id": "PengendalianVektor",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianVektor",
+            "label": "Pengendalian vektor"
+          },
+          {
+            "id": "PenggunaanBeauveria",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBeauveria",
+            "label": "Penggunaan Beauveria"
+          },
+          {
+            "id": "PenggunaanMetarhizium",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanMetarhizium",
+            "label": "Penggunaan Metarhizium"
+          },
+          {
+            "id": "SanitasiLahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#SanitasiLahan",
+            "label": "Sanitasi lahan"
+          }
+        ],
+        "riskFactors": [
+          {
+            "id": "KondisiTropisDenganPadiSepanjangTahunPadaPenyakitKerdilRumputDanKerdilHampaPadi",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#KondisiTropisDenganPadiSepanjangTahunPadaPenyakitKerdilRumputDanKerdilHampaPadi",
+            "label": "Kondisi tropis dengan padi sepanjang tahun pada Penyakit Kerdil Rumput dan Kerdil Hampa"
+          }
+        ],
+        "conditionMatchCount": 0,
+        "phaseMatch": "unknown",
+        "evidence": [
+          {
+            "type": "canonical",
+            "ruleId": "R-CANON-PenyakitKerdilRumputDanKerdilHampaPadi-BercakDaun",
+            "symptomId": "GejalaPenyakitBlasPadiBercakDaun",
+            "symptomLabel": "Bercak daun",
+            "matchedObservationId": "GejalaPenyakitKerdilRumputDanKerdilHampaPadiBercakDaun",
+            "canonicalSymptomId": "BercakDaun",
+            "canonicalSymptomLabel": "Bercak daun",
+            "weight": 0.3305
+          }
+        ],
+        "explanation": "1 gejala cocok pada konsep Bercak daun. 1 gejala belum dijelaskan kandidat ini.",
+        "scoreComponents": {
+          "evidenceStrength": 0.3305,
+          "completeness": 0.5,
+          "coverage": 0.25,
+          "phase": 1
+        }
+      },
+      {
+        "diseaseId": "PenyakitHawarDaunBakteriPadi",
+        "diseaseIri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitHawarDaunBakteriPadi",
+        "label": "Penyakit Hawar Daun Bakteri",
+        "score": 0.158,
+        "matchRatio": 0.5,
+        "coverage": 0.125,
+        "matchedCount": 1,
+        "selectedCount": 2,
+        "totalSymptoms": 8,
+        "matchedSymptoms": [
+          {
+            "id": "GejalaPenyakitBlasPadiBercakDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitBlasPadiBercakDaun",
+            "label": "Bercak daun"
+          }
+        ],
+        "unmatchedSelectedSymptoms": [
+          {
+            "id": "GejalaPenyakitBlasPadiMalaiPatah",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitBlasPadiMalaiPatah",
+            "label": "Malai patah"
+          }
+        ],
+        "category": "PenyakitBakteri",
+        "varietyMatch": "unknown",
+        "controls": [
+          {
+            "id": "PemupukanBerimbang",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PemupukanBerimbang",
+            "label": "Pemupukan berimbang"
+          },
+          {
+            "id": "PencabutanTanaman",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PencabutanTanaman",
+            "label": "Pencabutan tanaman"
+          },
+          {
+            "id": "PenerapanPengendalianFisik",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenerapanPengendalianFisik",
+            "label": "Penerapan pengendalian fisik"
+          },
+          {
+            "id": "PengairanDanDrainase",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengairanDanDrainase",
+            "label": "Pengairan dan drainase"
+          },
+          {
+            "id": "PengelolaanGulma",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengelolaanGulma",
+            "label": "Pengelolaan gulma"
+          },
+          {
+            "id": "PenggunaanBacillus",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBacillus",
+            "label": "Penggunaan Bacillus"
+          },
+          {
+            "id": "PenggunaanPseudomonas",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanPseudomonas",
+            "label": "Penggunaan Pseudomonas"
+          },
+          {
+            "id": "PenggunaanAgensHayati",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanAgensHayati",
+            "label": "Penggunaan agens hayati"
+          },
+          {
+            "id": "PenggunaanBakterisida",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBakterisida",
+            "label": "Penggunaan bakterisida"
+          },
+          {
+            "id": "PenggunaanBenihSehat",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBenihSehat",
+            "label": "Penggunaan benih sehat"
+          },
+          {
+            "id": "PenggunaanVarietasTahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanVarietasTahan",
+            "label": "Penggunaan varietas tahan"
+          },
+          {
+            "id": "PerlakuanAirPanas",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PerlakuanAirPanas",
+            "label": "Perlakuan air panas"
+          },
+          {
+            "id": "PerlakuanBenih",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PerlakuanBenih",
+            "label": "Perlakuan benih"
+          }
+        ],
+        "riskFactors": [
+          {
+            "id": "HujanLebatDanAnginKencangPadaPenyakitHawarDaunBakteriPadi",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#HujanLebatDanAnginKencangPadaPenyakitHawarDaunBakteriPadi",
+            "label": "Hujan lebat dan angin kencang pada Penyakit Hawar Daun Bakteri"
+          },
+          {
+            "id": "KelembapanRelatifDiAtas70PersenPadaPenyakitHawarDaunBakteriPadi",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanRelatifDiAtas70PersenPadaPenyakitHawarDaunBakteriPadi",
+            "label": "Kelembapan relatif >70% pada Penyakit Hawar Daun Bakteri"
+          },
+          {
+            "id": "Suhu2534CPadaPenyakitHawarDaunBakteriPadi",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#Suhu2534CPadaPenyakitHawarDaunBakteriPadi",
+            "label": "Suhu 25–34°C pada Penyakit Hawar Daun Bakteri"
+          }
+        ],
+        "conditionMatchCount": 0,
+        "phaseMatch": "unknown",
+        "evidence": [
+          {
+            "type": "canonical",
+            "ruleId": "R-CANON-PenyakitHawarDaunBakteriPadi-BercakDaun",
+            "symptomId": "GejalaPenyakitBlasPadiBercakDaun",
+            "symptomLabel": "Bercak daun",
+            "matchedObservationId": "GejalaPenyakitHawarDaunBakteriPadiBercakDaun",
+            "canonicalSymptomId": "BercakDaun",
+            "canonicalSymptomLabel": "Bercak daun",
+            "weight": 0.3305
+          }
+        ],
+        "explanation": "1 gejala cocok pada konsep Bercak daun. 1 gejala belum dijelaskan kandidat ini.",
+        "scoreComponents": {
+          "evidenceStrength": 0.3305,
+          "completeness": 0.5,
+          "coverage": 0.125,
+          "phase": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "PADI-HDB-01",
+    "note": "3 gejala kanonik HDB",
+    "request": {
+      "plantId": "Padi",
+      "symptomIds": [
+        "GejalaPenyakitHawarDaunBakteriPadiHawarDaun",
+        "GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun",
+        "GejalaPenyakitHawarDaunBakteriPadiLayuDaun"
+      ],
+      "topN": 5
+    },
+    "message": "Ditemukan 3 kandidat penyakit berdasarkan gejala yang dipilih.",
+    "reasoning": {
+      "status": "UP",
+      "modelVersion": "rule-match-v2",
+      "ontologyVersion": "39c090348729",
+      "checksum": "39c0903487290264109261d2afd546a2138a396f515fb30c7a684f24b007fb09",
+      "categoryCounts": {
+        "PenyakitBakteri": 7,
+        "PenyakitVirus": 10,
+        "PenyakitOomycete": 3,
+        "PenyakitFitoplasma": 1,
+        "PenyakitJamur": 34
+      },
+      "categorySource": "FUSEKI"
+    },
+    "warnings": [],
+    "candidates": [
+      {
+        "diseaseId": "PenyakitHawarDaunBakteriPadi",
+        "diseaseIri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitHawarDaunBakteriPadi",
+        "label": "Penyakit Hawar Daun Bakteri",
+        "score": 0.5859,
+        "matchRatio": 1,
+        "coverage": 0.375,
+        "matchedCount": 3,
+        "selectedCount": 3,
+        "totalSymptoms": 8,
+        "matchedSymptoms": [
+          {
+            "id": "GejalaPenyakitHawarDaunBakteriPadiHawarDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitHawarDaunBakteriPadiHawarDaun",
+            "label": "Hawar daun"
+          },
+          {
+            "id": "GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun",
+            "label": "Klorosis daun"
+          },
+          {
+            "id": "GejalaPenyakitHawarDaunBakteriPadiLayuDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitHawarDaunBakteriPadiLayuDaun",
+            "label": "Layu daun"
+          }
+        ],
+        "unmatchedSelectedSymptoms": [],
+        "category": "PenyakitBakteri",
+        "varietyMatch": "unknown",
+        "controls": [
+          {
+            "id": "PemupukanBerimbang",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PemupukanBerimbang",
+            "label": "Pemupukan berimbang"
+          },
+          {
+            "id": "PencabutanTanaman",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PencabutanTanaman",
+            "label": "Pencabutan tanaman"
+          },
+          {
+            "id": "PenerapanPengendalianFisik",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenerapanPengendalianFisik",
+            "label": "Penerapan pengendalian fisik"
+          },
+          {
+            "id": "PengairanDanDrainase",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengairanDanDrainase",
+            "label": "Pengairan dan drainase"
+          },
+          {
+            "id": "PengelolaanGulma",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengelolaanGulma",
+            "label": "Pengelolaan gulma"
+          },
+          {
+            "id": "PenggunaanBacillus",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBacillus",
+            "label": "Penggunaan Bacillus"
+          },
+          {
+            "id": "PenggunaanPseudomonas",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanPseudomonas",
+            "label": "Penggunaan Pseudomonas"
+          },
+          {
+            "id": "PenggunaanAgensHayati",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanAgensHayati",
+            "label": "Penggunaan agens hayati"
+          },
+          {
+            "id": "PenggunaanBakterisida",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBakterisida",
+            "label": "Penggunaan bakterisida"
+          },
+          {
+            "id": "PenggunaanBenihSehat",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBenihSehat",
+            "label": "Penggunaan benih sehat"
+          },
+          {
+            "id": "PenggunaanVarietasTahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanVarietasTahan",
+            "label": "Penggunaan varietas tahan"
+          },
+          {
+            "id": "PerlakuanAirPanas",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PerlakuanAirPanas",
+            "label": "Perlakuan air panas"
+          },
+          {
+            "id": "PerlakuanBenih",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PerlakuanBenih",
+            "label": "Perlakuan benih"
+          }
+        ],
+        "riskFactors": [
+          {
+            "id": "HujanLebatDanAnginKencangPadaPenyakitHawarDaunBakteriPadi",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#HujanLebatDanAnginKencangPadaPenyakitHawarDaunBakteriPadi",
+            "label": "Hujan lebat dan angin kencang pada Penyakit Hawar Daun Bakteri"
+          },
+          {
+            "id": "KelembapanRelatifDiAtas70PersenPadaPenyakitHawarDaunBakteriPadi",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanRelatifDiAtas70PersenPadaPenyakitHawarDaunBakteriPadi",
+            "label": "Kelembapan relatif >70% pada Penyakit Hawar Daun Bakteri"
+          },
+          {
+            "id": "Suhu2534CPadaPenyakitHawarDaunBakteriPadi",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#Suhu2534CPadaPenyakitHawarDaunBakteriPadi",
+            "label": "Suhu 25–34°C pada Penyakit Hawar Daun Bakteri"
+          }
+        ],
+        "conditionMatchCount": 0,
+        "phaseMatch": "unknown",
+        "evidence": [
+          {
+            "type": "exact",
+            "ruleId": "R-EXACT-PenyakitHawarDaunBakteriPadi-GejalaPenyakitHawarDaunBakteriPadiHawarDaun",
+            "symptomId": "GejalaPenyakitHawarDaunBakteriPadiHawarDaun",
+            "symptomLabel": "Hawar daun",
+            "matchedObservationId": "GejalaPenyakitHawarDaunBakteriPadiHawarDaun",
+            "canonicalSymptomId": "HawarDaun",
+            "canonicalSymptomLabel": "Hawar daun",
+            "weight": 0.9
+          },
+          {
+            "type": "exact",
+            "ruleId": "R-EXACT-PenyakitHawarDaunBakteriPadi-GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun",
+            "symptomId": "GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun",
+            "symptomLabel": "Klorosis daun",
+            "matchedObservationId": "GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun",
+            "canonicalSymptomId": "KlorosisDaun",
+            "canonicalSymptomLabel": "Klorosis daun",
+            "weight": 0.6131
+          },
+          {
+            "type": "exact",
+            "ruleId": "R-EXACT-PenyakitHawarDaunBakteriPadi-GejalaPenyakitHawarDaunBakteriPadiLayuDaun",
+            "symptomId": "GejalaPenyakitHawarDaunBakteriPadiLayuDaun",
+            "symptomLabel": "Layu daun",
+            "matchedObservationId": "GejalaPenyakitHawarDaunBakteriPadiLayuDaun",
+            "canonicalSymptomId": "LayuDaun",
+            "canonicalSymptomLabel": "Layu daun",
+            "weight": 0.9
+          }
+        ],
+        "explanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+        "scoreComponents": {
+          "evidenceStrength": 0.8522,
+          "completeness": 1,
+          "coverage": 0.375,
+          "phase": 1
+        }
+      },
+      {
+        "diseaseId": "PenyakitKerdilRumputDanKerdilHampaPadi",
+        "diseaseIri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitKerdilRumputDanKerdilHampaPadi",
+        "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+        "score": 0.1839,
+        "matchRatio": 0.3333,
+        "coverage": 0.25,
+        "matchedCount": 1,
+        "selectedCount": 3,
+        "totalSymptoms": 4,
+        "matchedSymptoms": [
+          {
+            "id": "GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun",
+            "label": "Klorosis daun"
+          }
+        ],
+        "unmatchedSelectedSymptoms": [
+          {
+            "id": "GejalaPenyakitHawarDaunBakteriPadiHawarDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitHawarDaunBakteriPadiHawarDaun",
+            "label": "Hawar daun"
+          },
+          {
+            "id": "GejalaPenyakitHawarDaunBakteriPadiLayuDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitHawarDaunBakteriPadiLayuDaun",
+            "label": "Layu daun"
+          }
+        ],
+        "category": "PenyakitVirus",
+        "varietyMatch": "unknown",
+        "controls": [
+          {
+            "id": "PengelolaanGulma",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengelolaanGulma",
+            "label": "Pengelolaan gulma"
+          },
+          {
+            "id": "PengendalianVektor",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianVektor",
+            "label": "Pengendalian vektor"
+          },
+          {
+            "id": "PenggunaanBeauveria",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBeauveria",
+            "label": "Penggunaan Beauveria"
+          },
+          {
+            "id": "PenggunaanMetarhizium",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanMetarhizium",
+            "label": "Penggunaan Metarhizium"
+          },
+          {
+            "id": "SanitasiLahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#SanitasiLahan",
+            "label": "Sanitasi lahan"
+          }
+        ],
+        "riskFactors": [
+          {
+            "id": "KondisiTropisDenganPadiSepanjangTahunPadaPenyakitKerdilRumputDanKerdilHampaPadi",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#KondisiTropisDenganPadiSepanjangTahunPadaPenyakitKerdilRumputDanKerdilHampaPadi",
+            "label": "Kondisi tropis dengan padi sepanjang tahun pada Penyakit Kerdil Rumput dan Kerdil Hampa"
+          }
+        ],
+        "conditionMatchCount": 0,
+        "phaseMatch": "unknown",
+        "evidence": [
+          {
+            "type": "canonical",
+            "ruleId": "R-CANON-PenyakitKerdilRumputDanKerdilHampaPadi-KlorosisDaun",
+            "symptomId": "GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun",
+            "symptomLabel": "Klorosis daun",
+            "matchedObservationId": "GejalaPenyakitKerdilRumputDanKerdilHampaPadiKlorosisDaun",
+            "canonicalSymptomId": "KlorosisDaun",
+            "canonicalSymptomLabel": "Klorosis daun",
+            "weight": 0.3679
+          }
+        ],
+        "explanation": "1 gejala cocok pada konsep Klorosis daun. 2 gejala belum dijelaskan kandidat ini.",
+        "scoreComponents": {
+          "evidenceStrength": 0.3679,
+          "completeness": 0.3333,
+          "coverage": 0.25,
+          "phase": 1
+        }
+      },
+      {
+        "diseaseId": "PenyakitTungroPadi",
+        "diseaseIri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitTungroPadi",
+        "label": "Penyakit Tungro",
+        "score": 0.1839,
+        "matchRatio": 0.3333,
+        "coverage": 0.25,
+        "matchedCount": 1,
+        "selectedCount": 3,
+        "totalSymptoms": 4,
+        "matchedSymptoms": [
+          {
+            "id": "GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun",
+            "label": "Klorosis daun"
+          }
+        ],
+        "unmatchedSelectedSymptoms": [
+          {
+            "id": "GejalaPenyakitHawarDaunBakteriPadiHawarDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitHawarDaunBakteriPadiHawarDaun",
+            "label": "Hawar daun"
+          },
+          {
+            "id": "GejalaPenyakitHawarDaunBakteriPadiLayuDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitHawarDaunBakteriPadiLayuDaun",
+            "label": "Layu daun"
+          }
+        ],
+        "category": "PenyakitVirus",
+        "varietyMatch": "unknown",
+        "controls": [
+          {
+            "id": "Planting_Date_Adjustment",
+            "iri": "https://gwsp.cs.ksu.edu/disease-management/management/Planting_Date_Adjustment",
+            "label": "Planting Date Adjustment"
+          },
+          {
+            "id": "PengaturanWaktuTanam",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengaturanWaktuTanam",
+            "label": "Pengaturan waktu tanam"
+          },
+          {
+            "id": "PengelolaanGulma",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengelolaanGulma",
+            "label": "Pengelolaan gulma"
+          },
+          {
+            "id": "PengendalianVektor",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianVektor",
+            "label": "Pengendalian vektor"
+          },
+          {
+            "id": "PenggunaanMetarhizium",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanMetarhizium",
+            "label": "Penggunaan Metarhizium"
+          },
+          {
+            "id": "PenggunaanVarietasTahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanVarietasTahan",
+            "label": "Penggunaan varietas tahan"
+          },
+          {
+            "id": "PengumpulanDanPemusnahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengumpulanDanPemusnahan",
+            "label": "Pengumpulan dan pemusnahan"
+          },
+          {
+            "id": "SanitasiLahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#SanitasiLahan",
+            "label": "Sanitasi lahan"
+          }
+        ],
+        "riskFactors": [
+          {
+            "id": "MusimHujanPadaPenyakitTungroPadi",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#MusimHujanPadaPenyakitTungroPadi",
+            "label": "Musim hujan pada Penyakit Tungro"
+          }
+        ],
+        "conditionMatchCount": 0,
+        "phaseMatch": "unknown",
+        "evidence": [
+          {
+            "type": "canonical",
+            "ruleId": "R-CANON-PenyakitTungroPadi-KlorosisDaun",
+            "symptomId": "GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun",
+            "symptomLabel": "Klorosis daun",
+            "matchedObservationId": "GejalaPenyakitTungroPadiKlorosisDaun",
+            "canonicalSymptomId": "KlorosisDaun",
+            "canonicalSymptomLabel": "Klorosis daun",
+            "weight": 0.3679
+          }
+        ],
+        "explanation": "1 gejala cocok pada konsep Klorosis daun. 2 gejala belum dijelaskan kandidat ini.",
+        "scoreComponents": {
+          "evidenceStrength": 0.3679,
+          "completeness": 0.3333,
+          "coverage": 0.25,
+          "phase": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "KACANGTANAH-KARAT-01",
+    "note": "bercak + klorosis + pustul",
+    "request": {
+      "plantId": "KacangTanah",
+      "symptomIds": [
+        "GejalaPenyakitKaratDaunKacangTanahBercakDaun",
+        "GejalaPenyakitKaratDaunKacangTanahKlorosisDaun",
+        "GejalaPenyakitKaratDaunKacangTanahBercakTanaman"
+      ],
+      "topN": 5
+    },
+    "message": "Ditemukan 3 kandidat penyakit berdasarkan gejala yang dipilih.",
+    "reasoning": {
+      "status": "UP",
+      "modelVersion": "rule-match-v2",
+      "ontologyVersion": "39c090348729",
+      "checksum": "39c0903487290264109261d2afd546a2138a396f515fb30c7a684f24b007fb09",
+      "categoryCounts": {
+        "PenyakitBakteri": 7,
+        "PenyakitVirus": 10,
+        "PenyakitOomycete": 3,
+        "PenyakitFitoplasma": 1,
+        "PenyakitJamur": 34
+      },
+      "categorySource": "FUSEKI"
+    },
+    "warnings": [],
+    "candidates": [
+      {
+        "diseaseId": "PenyakitKaratDaunKacangTanah",
+        "diseaseIri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitKaratDaunKacangTanah",
+        "label": "Penyakit Karat Daun",
+        "score": 0.515,
+        "matchRatio": 1,
+        "coverage": 0.6,
+        "matchedCount": 3,
+        "selectedCount": 3,
+        "totalSymptoms": 5,
+        "matchedSymptoms": [
+          {
+            "id": "GejalaPenyakitKaratDaunKacangTanahBercakDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitKaratDaunKacangTanahBercakDaun",
+            "label": "Bercak daun"
+          },
+          {
+            "id": "GejalaPenyakitKaratDaunKacangTanahKlorosisDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitKaratDaunKacangTanahKlorosisDaun",
+            "label": "Klorosis daun"
+          },
+          {
+            "id": "GejalaPenyakitKaratDaunKacangTanahBercakTanaman",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitKaratDaunKacangTanahBercakTanaman",
+            "label": "Bercak pada tanaman"
+          }
+        ],
+        "unmatchedSelectedSymptoms": [],
+        "category": "PenyakitJamur",
+        "varietyMatch": "unknown",
+        "controls": [
+          {
+            "id": "Crop_Rotation",
+            "iri": "https://gwsp.cs.ksu.edu/disease-management/management/Crop_Rotation",
+            "label": "Crop Rotation"
+          },
+          {
+            "id": "PengelolaanGulma",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengelolaanGulma",
+            "label": "Pengelolaan gulma"
+          },
+          {
+            "id": "PenggunaanVarietasTahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanVarietasTahan",
+            "label": "Penggunaan varietas tahan"
+          },
+          {
+            "id": "RotasiTanaman",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#RotasiTanaman",
+            "label": "Rotasi tanaman"
+          },
+          {
+            "id": "SanitasiLahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#SanitasiLahan",
+            "label": "Sanitasi lahan"
+          }
+        ],
+        "riskFactors": [
+          {
+            "id": "KelembapanRelatifDiAtas78PersenPadaPenyakitKaratDaunKacangTanah",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanRelatifDiAtas78PersenPadaPenyakitKaratDaunKacangTanah",
+            "label": "Kelembapan relatif >78% pada Penyakit Karat Daun"
+          },
+          {
+            "id": "SuhuPadaPenyakitKaratDaunKacangTanah",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#SuhuPadaPenyakitKaratDaunKacangTanah",
+            "label": "Suhu pada Penyakit Karat Daun"
+          }
+        ],
+        "conditionMatchCount": 0,
+        "phaseMatch": "unknown",
+        "evidence": [
+          {
+            "type": "exact",
+            "ruleId": "R-EXACT-PenyakitKaratDaunKacangTanah-GejalaPenyakitKaratDaunKacangTanahBercakDaun",
+            "symptomId": "GejalaPenyakitKaratDaunKacangTanahBercakDaun",
+            "symptomLabel": "Bercak daun",
+            "matchedObservationId": "GejalaPenyakitKaratDaunKacangTanahBercakDaun",
+            "canonicalSymptomId": "BercakDaun",
+            "canonicalSymptomLabel": "Bercak daun",
+            "weight": 0.6587
+          },
+          {
+            "type": "exact",
+            "ruleId": "R-EXACT-PenyakitKaratDaunKacangTanah-GejalaPenyakitKaratDaunKacangTanahKlorosisDaun",
+            "symptomId": "GejalaPenyakitKaratDaunKacangTanahKlorosisDaun",
+            "symptomLabel": "Klorosis daun",
+            "matchedObservationId": "GejalaPenyakitKaratDaunKacangTanahKlorosisDaun",
+            "canonicalSymptomId": "KlorosisDaun",
+            "canonicalSymptomLabel": "Klorosis daun",
+            "weight": 0.5693
+          },
+          {
+            "type": "exact",
+            "ruleId": "R-EXACT-PenyakitKaratDaunKacangTanah-GejalaPenyakitKaratDaunKacangTanahBercakTanaman",
+            "symptomId": "GejalaPenyakitKaratDaunKacangTanahBercakTanaman",
+            "symptomLabel": "Bercak pada tanaman",
+            "matchedObservationId": "GejalaPenyakitKaratDaunKacangTanahBercakTanaman",
+            "canonicalSymptomId": "BercakTanaman",
+            "canonicalSymptomLabel": "Bercak pada tanaman",
+            "weight": 0.6587
+          }
+        ],
+        "explanation": "3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+        "scoreComponents": {
+          "evidenceStrength": 0.6438,
+          "completeness": 1,
+          "coverage": 0.6,
+          "phase": 1
+        }
+      },
+      {
+        "diseaseId": "PenyakitBercakDaunKacangTanah",
+        "diseaseIri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitBercakDaunKacangTanah",
+        "label": "Penyakit Bercak Daun",
+        "score": 0.2759,
+        "matchRatio": 1,
+        "coverage": 0.4286,
+        "matchedCount": 3,
+        "selectedCount": 3,
+        "totalSymptoms": 7,
+        "matchedSymptoms": [
+          {
+            "id": "GejalaPenyakitKaratDaunKacangTanahBercakDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitKaratDaunKacangTanahBercakDaun",
+            "label": "Bercak daun"
+          },
+          {
+            "id": "GejalaPenyakitKaratDaunKacangTanahKlorosisDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitKaratDaunKacangTanahKlorosisDaun",
+            "label": "Klorosis daun"
+          },
+          {
+            "id": "GejalaPenyakitKaratDaunKacangTanahBercakTanaman",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitKaratDaunKacangTanahBercakTanaman",
+            "label": "Bercak pada tanaman"
+          }
+        ],
+        "unmatchedSelectedSymptoms": [],
+        "category": "PenyakitJamur",
+        "varietyMatch": "unknown",
+        "controls": [
+          {
+            "id": "Crop_Rotation",
+            "iri": "https://gwsp.cs.ksu.edu/disease-management/management/Crop_Rotation",
+            "label": "Crop Rotation"
+          },
+          {
+            "id": "PenerapanPengendalianKimiawi",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenerapanPengendalianKimiawi",
+            "label": "Penerapan pengendalian kimiawi"
+          },
+          {
+            "id": "PengelolaanTerpadu",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengelolaanTerpadu",
+            "label": "Pengelolaan terpadu"
+          },
+          {
+            "id": "PenggunaanTrichoderma",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanTrichoderma",
+            "label": "Penggunaan Trichoderma"
+          },
+          {
+            "id": "PenggunaanAgensHayati",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanAgensHayati",
+            "label": "Penggunaan agens hayati"
+          },
+          {
+            "id": "PenggunaanBakterisida",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBakterisida",
+            "label": "Penggunaan bakterisida"
+          },
+          {
+            "id": "PenggunaanEkstrakTanaman",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanEkstrakTanaman",
+            "label": "Penggunaan ekstrak tanaman"
+          },
+          {
+            "id": "PenggunaanFungisida",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanFungisida",
+            "label": "Penggunaan fungisida"
+          },
+          {
+            "id": "PenggunaanHerbisida",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanHerbisida",
+            "label": "Penggunaan herbisida"
+          },
+          {
+            "id": "PenggunaanInsektisida",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanInsektisida",
+            "label": "Penggunaan insektisida"
+          },
+          {
+            "id": "PenggunaanPestisidaNabati",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanPestisidaNabati",
+            "label": "Penggunaan pestisida nabati"
+          },
+          {
+            "id": "PenggunaanVarietasTahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanVarietasTahan",
+            "label": "Penggunaan varietas tahan"
+          },
+          {
+            "id": "RotasiTanaman",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#RotasiTanaman",
+            "label": "Rotasi tanaman"
+          },
+          {
+            "id": "SanitasiLahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#SanitasiLahan",
+            "label": "Sanitasi lahan"
+          }
+        ],
+        "riskFactors": [
+          {
+            "id": "KelembapanRelatifDiAtas90PersenPadaPenyakitBercakDaunKacangTanah",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanRelatifDiAtas90PersenPadaPenyakitBercakDaunKacangTanah",
+            "label": "Kelembapan relatif >90% pada Penyakit Bercak Daun"
+          },
+          {
+            "id": "SuhuPadaPenyakitBercakDaunKacangTanah",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#SuhuPadaPenyakitBercakDaunKacangTanah",
+            "label": "Suhu pada Penyakit Bercak Daun"
+          }
+        ],
+        "conditionMatchCount": 0,
+        "phaseMatch": "unknown",
+        "evidence": [
+          {
+            "type": "canonical",
+            "ruleId": "R-CANON-PenyakitBercakDaunKacangTanah-BercakDaun",
+            "symptomId": "GejalaPenyakitKaratDaunKacangTanahBercakDaun",
+            "symptomLabel": "Bercak daun",
+            "matchedObservationId": "GejalaPenyakitBercakDaunKacangTanahBercakDaun",
+            "canonicalSymptomId": "BercakDaun",
+            "canonicalSymptomLabel": "Bercak daun",
+            "weight": 0.3952
+          },
+          {
+            "type": "canonical",
+            "ruleId": "R-CANON-PenyakitBercakDaunKacangTanah-KlorosisDaun",
+            "symptomId": "GejalaPenyakitKaratDaunKacangTanahKlorosisDaun",
+            "symptomLabel": "Klorosis daun",
+            "matchedObservationId": "GejalaPenyakitBercakDaunKacangTanahKlorosisDaun",
+            "canonicalSymptomId": "KlorosisDaun",
+            "canonicalSymptomLabel": "Klorosis daun",
+            "weight": 0.3416
+          },
+          {
+            "type": "canonical",
+            "ruleId": "R-CANON-PenyakitBercakDaunKacangTanah-BercakTanaman",
+            "symptomId": "GejalaPenyakitKaratDaunKacangTanahBercakTanaman",
+            "symptomLabel": "Bercak pada tanaman",
+            "matchedObservationId": "GejalaPenyakitBercakDaunKacangTanahBercakTanaman",
+            "canonicalSymptomId": "BercakTanaman",
+            "canonicalSymptomLabel": "Bercak pada tanaman",
+            "weight": 0.3952
+          }
+        ],
+        "explanation": "3 gejala cocok pada konsep Bercak daun, Klorosis daun, dan 1 konsep lainnya. Kandidat ini menjelaskan seluruh gejala yang dipilih.",
+        "scoreComponents": {
+          "evidenceStrength": 0.3863,
+          "completeness": 1,
+          "coverage": 0.4286,
+          "phase": 1
+        }
+      },
+      {
+        "diseaseId": "PenyakitBelangMottleKacangTanah",
+        "diseaseIri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitBelangMottleKacangTanah",
+        "label": "Penyakit Belang (Mottle)",
+        "score": 0.1708,
+        "matchRatio": 0.3333,
+        "coverage": 0.25,
+        "matchedCount": 1,
+        "selectedCount": 3,
+        "totalSymptoms": 4,
+        "matchedSymptoms": [
+          {
+            "id": "GejalaPenyakitKaratDaunKacangTanahKlorosisDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitKaratDaunKacangTanahKlorosisDaun",
+            "label": "Klorosis daun"
+          }
+        ],
+        "unmatchedSelectedSymptoms": [
+          {
+            "id": "GejalaPenyakitKaratDaunKacangTanahBercakDaun",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitKaratDaunKacangTanahBercakDaun",
+            "label": "Bercak daun"
+          },
+          {
+            "id": "GejalaPenyakitKaratDaunKacangTanahBercakTanaman",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPenyakitKaratDaunKacangTanahBercakTanaman",
+            "label": "Bercak pada tanaman"
+          }
+        ],
+        "category": "PenyakitVirus",
+        "varietyMatch": "unknown",
+        "controls": [
+          {
+            "id": "Crop_Rotation",
+            "iri": "https://gwsp.cs.ksu.edu/disease-management/management/Crop_Rotation",
+            "label": "Crop Rotation"
+          },
+          {
+            "id": "Planting_Date_Adjustment",
+            "iri": "https://gwsp.cs.ksu.edu/disease-management/management/Planting_Date_Adjustment",
+            "label": "Planting Date Adjustment"
+          },
+          {
+            "id": "KulturMeristem",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#KulturMeristem",
+            "label": "Kultur meristem"
+          },
+          {
+            "id": "PemupukanBerimbang",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PemupukanBerimbang",
+            "label": "Pemupukan berimbang"
+          },
+          {
+            "id": "PengaturanWaktuTanam",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengaturanWaktuTanam",
+            "label": "Pengaturan waktu tanam"
+          },
+          {
+            "id": "PengendalianVektor",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianVektor",
+            "label": "Pengendalian vektor"
+          },
+          {
+            "id": "PenggunaanBenihSehat",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanBenihSehat",
+            "label": "Penggunaan benih sehat"
+          },
+          {
+            "id": "PenggunaanInsektisida",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanInsektisida",
+            "label": "Penggunaan insektisida"
+          },
+          {
+            "id": "PenggunaanMulsa",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanMulsa",
+            "label": "Penggunaan mulsa"
+          },
+          {
+            "id": "PenggunaanVarietasTahan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenggunaanVarietasTahan",
+            "label": "Penggunaan varietas tahan"
+          },
+          {
+            "id": "RotasiTanaman",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#RotasiTanaman",
+            "label": "Rotasi tanaman"
+          }
+        ],
+        "riskFactors": [
+          {
+            "id": "KondisiMusimHujan",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#KondisiMusimHujan",
+            "label": "Musim hujan"
+          },
+          {
+            "id": "KondisiMusimKemarau",
+            "iri": "http://kbr.kelompok5.org/penyakit-tanaman-pangan#KondisiMusimKemarau",
+            "label": "Musim kemarau"
+          }
+        ],
+        "conditionMatchCount": 0,
+        "phaseMatch": "unknown",
+        "evidence": [
+          {
+            "type": "canonical",
+            "ruleId": "R-CANON-PenyakitBelangMottleKacangTanah-KlorosisDaun",
+            "symptomId": "GejalaPenyakitKaratDaunKacangTanahKlorosisDaun",
+            "symptomLabel": "Klorosis daun",
+            "matchedObservationId": "GejalaPenyakitBelangMottleKacangTanahKlorosisDaun",
+            "canonicalSymptomId": "KlorosisDaun",
+            "canonicalSymptomLabel": "Klorosis daun",
+            "weight": 0.3416
+          }
+        ],
+        "explanation": "1 gejala cocok pada konsep Klorosis daun. 2 gejala belum dijelaskan kandidat ini.",
+        "scoreComponents": {
+          "evidenceStrength": 0.3416,
+          "completeness": 0.3333,
+          "coverage": 0.25,
+          "phase": 1
+        }
+      }
+    ]
+  }
 ]

@@ -1,3 +1,4 @@
+import { EntityPhoto } from "../../../components/common/EntityPhoto";
 import type { M2Symptom } from "../types";
 
 function groupByPart(symptoms: M2Symptom[]): Array<[string, M2Symptom[]]> {
@@ -41,14 +42,27 @@ export function SymptomList({ symptoms }: { symptoms: M2Symptom[] }) {
             {items.map((symptom) => (
               <li
                 key={symptom.id}
-                className="flex items-start gap-2 text-sm leading-6 text-muted"
+                className="flex items-start gap-2.5 text-sm leading-6 text-muted"
               >
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" />
-                <span>
-                  {symptom.label}
-                  {symptom.code !== null && (
-                    <span className="ml-2 rounded bg-surface-low px-1.5 py-0.5 font-mono text-[10px] text-muted">
-                      {symptom.code}
+                <EntityPhoto
+                  image={symptom.image}
+                  alt={`Gejala ${symptom.label}`}
+                  className="h-11 w-11 shrink-0"
+                  rounded="rounded-lg"
+                  fallback={<span className="mt-2 h-1.5 w-1.5 rounded-full bg-secondary" />}
+                />
+                <span className="min-w-0">
+                  <span className="block">
+                    {symptom.label}
+                    {symptom.code !== null && (
+                      <span className="ml-2 rounded bg-surface-low px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                        {symptom.code}
+                      </span>
+                    )}
+                  </span>
+                  {symptom.definition && (
+                    <span className="mt-0.5 block text-[11px] leading-5 text-muted">
+                      {symptom.definition}
                     </span>
                   )}
                 </span>

@@ -13,24 +13,19 @@ import { useNavigate } from "react-router-dom";
 
 import { Badge } from "../../components/common/Badge";
 import { Button } from "../../components/common/Button";
+import { EntityPhoto } from "../../components/common/EntityPhoto";
 import { ErrorState } from "../../components/common/ErrorState";
 import { PageHeader } from "../../components/common/PageHeader";
 import { SearchInput } from "../../components/common/SearchInput";
 import { Spinner } from "../../components/common/Spinner";
 import { Stepper } from "../../components/common/Stepper";
-import { listConditions } from "../../services/api/conditions";
 import { listPlants } from "../../services/api/plants";
 import { listPhases } from "../../services/api/phases";
 import { listSymptoms } from "../../services/api/symptoms";
 import { listVarieties } from "../../services/api/varieties";
-import type {
-  ConditionGroup,
-  Phase,
-  Plant,
-  Symptom,
-  Variety,
-} from "../../types/api";
+import type { Phase, Plant, Symptom, Variety } from "../../types/api";
 import { friendlyApiError } from "../../utils/apiError";
+import { FormLegend } from "../shared/FormLegend";
 import { ModulePage } from "../shared/ModulePage";
 import { submitDiagnosis } from "./api";
 import { useDiagnosis } from "./DiagnosisContext";
@@ -38,7 +33,7 @@ import { useDiagnosis } from "./DiagnosisContext";
 const steps = [
   { label: "Cari Tanaman", shortLabel: "Tanaman" },
   { label: "Pilih Varietas", shortLabel: "Varietas" },
-  { label: "Fase & Kondisi", shortLabel: "Fase" },
+  { label: "Fase Pertumbuhan", shortLabel: "Fase" },
   { label: "Pilih Gejala", shortLabel: "Gejala" },
   { label: "Konfirmasi", shortLabel: "Konfirmasi" },
 ];
@@ -71,7 +66,6 @@ export function DiagnosisPage() {
     setPlant,
     setVariety,
     setPhase,
-    setConditions: setDraftConditions,
     setSymptoms: setDraftSymptoms,
     setTopN,
     setResult,
@@ -82,17 +76,14 @@ export function DiagnosisPage() {
   const [plants, setPlants] = useState<Plant[]>([]);
   const [varieties, setVarieties] = useState<Variety[]>([]);
   const [phases, setPhases] = useState<Phase[]>([]);
-  const [conditionOptions, setConditionOptions] = useState<ConditionGroup[]>([]);
   const [symptoms, setSymptoms] = useState<Symptom[]>([]);
   const [loadingPlants, setLoadingPlants] = useState(true);
   const [loadingVarieties, setLoadingVarieties] = useState(false);
   const [loadingPhases, setLoadingPhases] = useState(false);
-  const [loadingConditions, setLoadingConditions] = useState(false);
   const [loadingSymptoms, setLoadingSymptoms] = useState(false);
   const [plantsError, setPlantsError] = useState<string | null>(null);
   const [varietiesError, setVarietiesError] = useState<string | null>(null);
   const [phasesError, setPhasesError] = useState<string | null>(null);
-  const [conditionsError, setConditionsError] = useState<string | null>(null);
   const [symptomsError, setSymptomsError] = useState<string | null>(null);
   const [search, setSearch] = useState("");
   const [varietySearch, setVarietySearch] = useState("");
@@ -157,26 +148,6 @@ export function DiagnosisPage() {
     void loadPhases(plantId);
   }, [plantId, loadPhases]);
 
-  const loadConditions = useCallback(async (selectedPlantId: string) => {
-    setLoadingConditions(true);
-    setConditionsError(null);
-    try {
-      setConditionOptions(await listConditions(selectedPlantId));
-    } catch (error) {
-      setConditionsError(friendlyApiError(error));
-    } finally {
-      setLoadingConditions(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (plantId === null) {
-      setConditionOptions([]);
-      return;
-    }
-    void loadConditions(plantId);
-  }, [plantId, loadConditions]);
-
   const loadSymptoms = useCallback(async (selectedPlantId: string) => {
     setLoadingSymptoms(true);
     setSymptomsError(null);
@@ -205,6 +176,7 @@ export function DiagnosisPage() {
     return symptoms.filter(
       (symptom) =>
         symptom.label.toLowerCase().includes(query) ||
+        (symptom.definition ?? "").toLowerCase().includes(query) ||
         (symptom.partLabel ?? "").toLowerCase().includes(query)
     );
   }, [search, symptoms]);
@@ -228,20 +200,6 @@ export function DiagnosisPage() {
     () => new Set(draft.symptoms.map((symptom) => symptom.id)),
     [draft.symptoms]
   );
-
-  const selectedConditionIds = useMemo(
-    () => new Set(draft.conditions.map((condition) => condition.id)),
-    [draft.conditions]
-  );
-
-  const toggleCondition = (condition: ConditionGroup) => {
-    const exists = draft.conditions.some((item) => item.id === condition.id);
-    setDraftConditions(
-      exists
-        ? draft.conditions.filter((item) => item.id !== condition.id)
-        : [...draft.conditions, condition]
-    );
-  };
 
   const toggleSymptom = (symptom: Symptom) => {
     const exists = draft.symptoms.some((item) => item.id === symptom.id);
@@ -278,7 +236,6 @@ export function DiagnosisPage() {
         ...(draft.variety === null ? {} : { varietyId: draft.variety.id }),
         ...(draft.phase === null ? {} : { phaseId: draft.phase.id }),
         symptomIds: draft.symptoms.map((symptom) => symptom.id),
-        conditionIds: draft.conditions.map((condition) => condition.id),
         topN: draft.topN,
       });
       setResult(result);
@@ -293,25 +250,26 @@ export function DiagnosisPage() {
   return (
     <ModulePage taskNo={1} label="Diagnosis" status="ready">
       <PageHeader
-        eyebrow="Sistem Pakar Terpadu"
+        eyebrow="Panduan Diagnosis"
         title="Kenali Penyakit Tanaman Pangan Sejak Dini"
-        description="Pilih tanaman dan gejala yang terlihat. TaniCare akan menampilkan kandidat penyakit beserta bukti dan langkah pengendalian dari knowledge base."
+        description="Pilih tanaman dan gejala yang terlihat. TaniCare akan menampilkan kemungkinan penyakit beserta gejala pendukung dan langkah pengendaliannya."
       />
 
       <section className="card p-5 sm:p-6">
         <Stepper steps={steps} current={step} />
+        <FormLegend className="mt-4 border-t border-border pt-3" />
       </section>
 
       {step === 1 && (
         <section className="space-y-5">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-heading text-lg font-bold text-foreground">
-                Pilih komoditas
-              </p>
-              <p className="mt-1 text-sm text-muted">
-                Daftar tanaman diambil langsung dari backend TaniCare.
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-heading text-lg font-bold text-foreground">
+                  Pilih komoditas
+                </p>
+                <Badge tone="warning">Wajib</Badge>
+              </div>
             </div>
             <Badge tone="neutral">
               {loadingPlants ? "Memuat…" : `${plants.length} tanaman`}
@@ -344,9 +302,15 @@ export function DiagnosisPage() {
                     }`}
                     aria-pressed={selected}
                   >
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-low text-primary">
-                      <Leaf className="h-5 w-5" aria-hidden="true" />
-                    </span>
+                    <EntityPhoto
+                      image={plant.image}
+                      alt={`Tanaman ${plant.label}`}
+                      className="h-40 w-full"
+                      rounded="rounded-2xl"
+                      showCredit
+                      linkCredit={false}
+                      fallback={<Leaf className="h-7 w-7" aria-hidden="true" />}
+                    />
                     <span>
                       <span className="block font-heading text-base font-bold text-foreground">
                         {plant.label}
@@ -386,12 +350,15 @@ export function DiagnosisPage() {
         <section className="space-y-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-heading text-lg font-bold text-foreground">
-                Varietas {draft.plant?.label ?? "tanaman"}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-heading text-lg font-bold text-foreground">
+                  Varietas {draft.plant?.label ?? "tanaman"}
+                </p>
+                <Badge tone="neutral">Opsional</Badge>
+              </div>
               <p className="mt-1 text-sm text-muted">
-                Varietas bersifat opsional. Pilih varietas yang ditanam agar
-                catatan ketahanannya bisa ditampilkan.
+                Varietas bersifat opsional. Pilih varietas yang ditanam jika
+                ingin dipakai sebagai konteks diagnosis.
               </p>
             </div>
             <Badge tone={draft.variety === null ? "neutral" : "success"}>
@@ -420,8 +387,8 @@ export function DiagnosisPage() {
                     Belum ada data varietas
                   </p>
                   <p className="max-w-md text-xs leading-5 text-muted">
-                    Knowledge base belum mencatat varietas untuk tanaman ini.
-                    Anda tetap bisa melanjutkan diagnosis.
+                    Belum ada data varietas untuk tanaman ini. Anda tetap bisa
+                    melanjutkan diagnosis.
                   </p>
                 </div>
               ) : (
@@ -481,11 +448,6 @@ export function DiagnosisPage() {
                             </span>
                             <span className="font-heading text-base font-bold text-foreground">
                               {variety.label}
-                            </span>
-                            <span className="text-xs text-muted">
-                              {variety.resistantTo.length === 0
-                                ? "Belum ada catatan ketahanan"
-                                : `${variety.resistantTo.length} penyakit tercatat tahan`}
                             </span>
                           </button>
                         );
@@ -547,11 +509,14 @@ export function DiagnosisPage() {
         <section className="space-y-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-heading text-lg font-bold text-foreground">
-                Fase pertumbuhan {draft.plant?.label ?? "tanaman"}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-heading text-lg font-bold text-foreground">
+                  Fase pertumbuhan {draft.plant?.label ?? "tanaman"}
+                </p>
+                <Badge tone="neutral">Opsional</Badge>
+              </div>
               <p className="mt-1 text-sm text-muted">
-                Fase bersifat opsional. Pilih fase yang paling mendekati kondisi
+                Fase bersifat opsional. Pilih fase yang paling mendekati umur
                 tanaman saat ini.
               </p>
             </div>
@@ -581,8 +546,8 @@ export function DiagnosisPage() {
                     Belum ada data fase pertumbuhan
                   </p>
                   <p className="max-w-md text-xs leading-5 text-muted">
-                    Knowledge base belum mencatat fase untuk tanaman ini. Anda
-                    tetap bisa melanjutkan diagnosis dengan tanaman dan gejala.
+                    Belum ada data fase untuk tanaman ini. Anda tetap bisa
+                    melanjutkan diagnosis dengan tanaman dan gejala.
                   </p>
                 </div>
               ) : (
@@ -645,80 +610,6 @@ export function DiagnosisPage() {
             </>
           )}
 
-          <div className="space-y-3 border-t border-border pt-5">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <p className="font-heading text-lg font-bold text-foreground">
-                  Kondisi lingkungan {draft.plant?.label ?? "tanaman"}
-                </p>
-                <p className="mt-1 text-sm text-muted">
-                  Opsional. Pilih kondisi yang sedang terjadi agar kandidat
-                  penyakit yang terkait bisa dibedakan.
-                </p>
-              </div>
-              <Badge
-                tone={draft.conditions.length > 0 ? "success" : "neutral"}
-              >
-                {draft.conditions.length} kondisi dipilih
-              </Badge>
-            </div>
-
-            {loadingConditions && (
-              <Spinner label="Memuat kondisi lingkungan" />
-            )}
-            {conditionsError && (
-              <ErrorState
-                message={conditionsError}
-                onRetry={() => {
-                  if (plantId !== null) {
-                    void loadConditions(plantId);
-                  }
-                }}
-              />
-            )}
-
-            {!loadingConditions &&
-              !conditionsError &&
-              conditionOptions.length === 0 && (
-                <p className="text-xs text-muted">
-                  Knowledge base belum mencatat kondisi lingkungan untuk
-                  tanaman ini.
-                </p>
-              )}
-
-            {!loadingConditions &&
-              !conditionsError &&
-              conditionOptions.length > 0 && (
-                <div className="flex flex-wrap gap-2">
-                  {conditionOptions.map((condition) => {
-                    const selected = selectedConditionIds.has(condition.id);
-                    return (
-                      <button
-                        key={condition.id}
-                        type="button"
-                        onClick={() => toggleCondition(condition)}
-                        aria-pressed={selected}
-                        className={`rounded-xl border px-3 py-2 text-left transition-colors ${
-                          selected
-                            ? "border-primary-container bg-surface-low ring-2 ring-primary-soft/60"
-                            : "border-border bg-white hover:border-secondary/50"
-                        }`}
-                      >
-                        <span className="block text-sm font-medium text-foreground">
-                          {condition.label}
-                        </span>
-                        <span className="mt-0.5 block text-[11px] text-muted">
-                          {condition.kind === "growth"
-                            ? "Kondisi tumbuh"
-                            : `${condition.diseaseCount} penyakit terkait`}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-          </div>
-
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
             <Button variant="ghost" onClick={() => setStep(2)}>
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -745,9 +636,12 @@ export function DiagnosisPage() {
         <section className="space-y-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-heading text-lg font-bold text-foreground">
-                Pilih gejala pada {draft.plant?.label ?? "tanaman"}
-              </p>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="font-heading text-lg font-bold text-foreground">
+                  Pilih gejala pada {draft.plant?.label ?? "tanaman"}
+                </p>
+                <Badge tone="warning">Wajib</Badge>
+              </div>
               <p className="mt-1 text-sm text-muted">
                 Pilih minimal satu gejala yang benar-benar terlihat.
               </p>
@@ -774,7 +668,7 @@ export function DiagnosisPage() {
               <SearchInput
                 value={search}
                 onChange={setSearch}
-                placeholder="Cari gejala atau bagian tanaman…"
+                placeholder="Cari gejala, arti, atau bagian tanaman…"
               />
 
               {grouped.length === 0 && (
@@ -812,6 +706,13 @@ export function DiagnosisPage() {
                             data-selected={selected}
                             aria-pressed={selected}
                           >
+                            <EntityPhoto
+                              image={symptom.image}
+                              alt={`Gejala ${symptom.label}`}
+                              className="h-11 w-11 shrink-0"
+                              rounded="rounded-lg"
+                              fallback={<Leaf className="h-5 w-5" aria-hidden="true" />}
+                            />
                             <span
                               className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
                                 selected
@@ -830,6 +731,19 @@ export function DiagnosisPage() {
                                   ? "Gejala umum"
                                   : symptom.partLabel ?? "Bagian belum tercatat"}
                               </span>
+                              {symptom.definition && (
+                                <span className="symptom-definition mt-1 block text-[11px] leading-5 text-muted">
+                                  {symptom.definition}
+                                </span>
+                              )}
+                              {symptom.image && (
+                                <span
+                                  className="symptom-part mt-1 block truncate text-[9px] leading-4 text-muted"
+                                  title={`Sumber foto: ${symptom.image.credit} (${symptom.image.license})`}
+                                >
+                                  Foto: {symptom.image.credit} · {symptom.image.license}
+                                </span>
+                              )}
                             </span>
                           </button>
                         );
@@ -864,15 +778,15 @@ export function DiagnosisPage() {
       )}
 
       {step === 5 && (
-        <section className="grid gap-5 lg:grid-cols-12">
-          <div className="card space-y-5 p-6 lg:col-span-7">
+        <section className="space-y-5">
+          <div className="card space-y-5 p-6">
             <div>
               <p className="font-heading text-lg font-bold text-foreground">
                 Konfirmasi data diagnosis
               </p>
               <p className="mt-1 text-sm text-muted">
-                Periksa kembali tanaman dan gejala sebelum mengirim permintaan
-                ke mesin reasoning.
+                Periksa kembali tanaman dan gejala sebelum memproses
+                diagnosis.
               </p>
             </div>
 
@@ -898,7 +812,7 @@ export function DiagnosisPage() {
                 <dd className="text-xs text-muted">
                   {draft.variety === null
                     ? "Diagnosis tanpa varietas."
-                    : `${draft.variety.resistantTo.length} catatan ketahanan`}
+                    : "Varietas dipakai sebagai konteks diagnosis."}
                 </dd>
               </div>
               <div className="rounded-xl bg-surface-low p-4">
@@ -915,19 +829,20 @@ export function DiagnosisPage() {
                 </dd>
               </div>
               <div className="rounded-xl bg-surface-low p-4">
-                <dt className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-                  Jumlah kandidat
+                <dt className="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wide text-muted">
+                  Jumlah kemungkinan
+                  <Badge tone="neutral">Opsional</Badge>
                 </dt>
                 <dd className="mt-1">
                   <select
                     className="select min-h-10 py-1"
                     value={draft.topN}
                     onChange={(event) => setTopN(Number(event.target.value))}
-                    aria-label="Jumlah kandidat penyakit"
+                    aria-label="Jumlah kemungkinan penyakit"
                   >
                     {[3, 5, 10].map((value) => (
                       <option key={value} value={value}>
-                        {value} kandidat
+                        {value} kemungkinan
                       </option>
                     ))}
                   </select>
@@ -939,43 +854,35 @@ export function DiagnosisPage() {
               <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
                 Gejala terpilih
               </p>
-              <ul className="mt-2 flex flex-wrap gap-2">
+              <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                 {draft.symptoms.map((symptom) => (
                   <li
                     key={symptom.id}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-2.5 py-1.5 text-xs text-foreground"
+                    className="flex items-start gap-2 rounded-xl border border-border bg-white px-3 py-2 text-xs text-foreground"
                   >
+                    <EntityPhoto
+                      image={symptom.image}
+                      alt={`Gejala ${symptom.label}`}
+                      className="h-11 w-11 shrink-0"
+                      rounded="rounded-lg"
+                      fallback={<Leaf className="h-5 w-5" aria-hidden="true" />}
+                    />
                     <CheckCircle2
-                      className="h-3.5 w-3.5 text-secondary"
+                      className="mt-0.5 h-3.5 w-3.5 shrink-0 text-secondary"
                       aria-hidden="true"
                     />
-                    {symptom.label}
+                    <span className="min-w-0">
+                      <span className="block font-medium">{symptom.label}</span>
+                      {symptom.definition && (
+                        <span className="mt-0.5 block text-[11px] leading-5 text-muted">
+                          {symptom.definition}
+                        </span>
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
-
-            {draft.conditions.length > 0 && (
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-                  Kondisi lingkungan
-                </p>
-                <ul className="mt-2 flex flex-wrap gap-2">
-                  {draft.conditions.map((condition) => (
-                    <li
-                      key={condition.id}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-white px-2.5 py-1.5 text-xs text-foreground"
-                    >
-                      <CheckCircle2
-                        className="h-3.5 w-3.5 text-secondary"
-                        aria-hidden="true"
-                      />
-                      {condition.label}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
 
             {submitError && (
               <ErrorState title="Diagnosis gagal" message={submitError} />
@@ -996,25 +903,6 @@ export function DiagnosisPage() {
               </Button>
             </div>
           </div>
-
-          <aside className="card space-y-3 p-6 lg:col-span-5">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-low text-primary">
-              <Leaf className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <h3 className="font-heading text-base font-bold text-foreground">
-              Apa yang akan terjadi?
-            </h3>
-            <p className="text-sm leading-6 text-muted">
-              TaniCare mengirim tanaman dan gejala terpilih ke backend. Mesin
-              reasoning mencocokkan gejala dengan knowledge base, lalu
-              mengembalikan kandidat penyakit, skor kecocokan, bukti, dan
-              pengendalian.
-            </p>
-            <p className="rounded-xl bg-surface-low p-3 text-xs leading-5 text-muted">
-              Hasil adalah kandidat berbasis aturan, bukan diagnosis pasti.
-              Konsultasikan dengan ahli agronomi untuk keputusan penanganan.
-            </p>
-          </aside>
         </section>
       )}
     </ModulePage>

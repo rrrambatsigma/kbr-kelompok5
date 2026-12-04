@@ -1,8 +1,8 @@
 # Hasil Validasi Reasoning Diagnosis
 
-- Waktu: 2026-11-29T08:51:21.600Z
+- Waktu: 2026-12-03T14:07:23.332Z
 - Base URL: http://127.0.0.1:3000
-- Model: forward-chaining-cf-v1
+- Model: rule-match-v2
 - Ontology: 39c090348729 / 39c0903487290264109261d2afd546a2138a396f515fb30c7a684f24b007fb09
 
 ## Ringkasan (fokus: gold + ambiguous)
@@ -11,7 +11,7 @@
 |---|---:|---:|---:|
 | Top-1 | 0.636 | 0.864 | +0.227 |
 | Top-3 | 0.909 | 1.000 | +0.091 |
-| MRR | 0.750 | 0.932 | +0.182 |
+| MRR | 0.750 | 0.924 | +0.174 |
 
 Kasus fokus: **22**; semua kasus normal: **75**; error request: **0**; negative: **5/5** lulus.
 Sanity (53 kasus) tidak masuk fokus karena dibuat dari gejala penyakit itu sendiri.
@@ -22,13 +22,13 @@ Sanity (53 kasus) tidak masuk fokus karena dibuat dari gejala penyakit itu sendi
 |---|---:|---:|---:|---:|---:|---:|
 | gold | 14 | 100.0% | 100.0% | 1.000 | 100.0% | 100.0% |
 | sanity | 53 | 100.0% | 100.0% | 1.000 | 100.0% | 100.0% |
-| ambiguous | 8 | 62.5% | 100.0% | 0.813 | 0.0% | 75.0% |
+| ambiguous | 8 | 62.5% | 100.0% | 0.792 | 0.0% | 75.0% |
 
 ## Per tanaman (semua kasus normal)
 
 | Tanaman | Kasus | Top-1 | Top-3 | MRR |
 |---|---:|---:|---:|---:|
-| Padi | 9 | 88.9% | 100.0% | 0.944 |
+| Padi | 9 | 88.9% | 100.0% | 0.926 |
 | Kedelai | 18 | 100.0% | 100.0% | 1.000 |
 | Jagung | 8 | 87.5% | 100.0% | 0.938 |
 | UbiJalar | 7 | 100.0% | 100.0% | 1.000 |
@@ -52,16 +52,8 @@ Sanity (53 kasus) tidak masuk fokus karena dibuat dari gejala penyakit itu sendi
 |---|---:|---:|---|
 | Top-1 fokus (gold+ambiguous) | 0.700 | 0.864 | lulus |
 | Top-3 fokus (gold+ambiguous) | 0.900 | 1.000 | lulus |
-| MRR fokus (gold+ambiguous) | 0.800 | 0.932 | lulus |
+| MRR fokus (gold+ambiguous) | 0.800 | 0.924 | lulus |
 | Top-1 ambiguous | 0.500 | 0.625 | lulus |
-
-## Kalibrasi confidence (fokus)
-
-| Confidence | Kasus | Top-1 | Top-3 |
-|---|---:|---:|---:|
-| TINGGI | 11 | 100.0% | 100.0% |
-| SEDANG | 9 | 77.8% | 100.0% |
-| RENDAH | 2 | 50.0% | 100.0% |
 
 ## Peringatan validasi
 
@@ -129,16 +121,16 @@ Tidak ada kasus yang gagal.
 ## Top-1 meleset (masih dalam top-3)
 
 - **JAGUNG-AMBIG-BULAI-01** expected `PenyakitBulaiJagung`, rank 2
-  - top-3: PenyakitLayuStewartJagung (0.544, SEDANG); PenyakitBulaiJagung (0.522, SEDANG); PenyakitKaratDaunJagung (0.184, RENDAH)
-- **PADI-PURE-HDB-01** expected `PenyakitHawarDaunBakteriPadi`, rank 2
-  - top-3: PenyakitKerdilRumputDanKerdilHampaPadi (0.556, SEDANG); PenyakitHawarDaunBakteriPadi (0.360, RENDAH); PenyakitHawarPelepahDaunPadi (0.293, RENDAH)
+  - top-3: PenyakitLayuStewartJagung (0.413); PenyakitBulaiJagung (0.381); PenyakitKaratDaunJagung (0.184)
+- **PADI-PURE-HDB-01** expected `PenyakitHawarDaunBakteriPadi`, rank 3
+  - top-3: PenyakitKerdilRumputDanKerdilHampaPadi (0.407); PenyakitHawarPelepahDaunPadi (0.293); PenyakitHawarDaunBakteriPadi (0.224)
 - **KACANGTANAH-PURE-KARAT-01** expected `PenyakitKaratDaunKacangTanah`, rank 2
-  - top-3: PenyakitBercakDaunKacangTanah (0.548, SEDANG); PenyakitKaratDaunKacangTanah (0.421, SEDANG); PenyakitBelangMottleKacangTanah (0.181, RENDAH)
+  - top-3: PenyakitBercakDaunKacangTanah (0.409); PenyakitKaratDaunKacangTanah (0.267); PenyakitBelangMottleKacangTanah (0.181)
 
 ## Determinism & performa
 
 - Determinism: stabil (PADI-BLAS-01)
-- Performa: tidak dijalankan (pakai `--perf`)
+- Performa: p50 43.6641 ms; p95 71.3591 ms (20 sampel)
 
 ## Catatan
 

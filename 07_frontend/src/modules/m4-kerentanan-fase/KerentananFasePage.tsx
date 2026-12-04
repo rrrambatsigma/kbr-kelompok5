@@ -1,27 +1,40 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { CalendarRange, Leaf } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
-import { EmptyState } from "../../components/common/EmptyState";
+import { EntityPhoto } from "../../components/common/EntityPhoto";
 import { ErrorState } from "../../components/common/ErrorState";
-import { PageHeader } from "../../components/common/PageHeader";
 import { Spinner } from "../../components/common/Spinner";
 import { listPlants } from "../../services/api/plants";
-import { listVarieties } from "../../services/api/varieties";
-import type { Plant, Variety } from "../../types/api";
+import type { Plant } from "../../types/api";
 import { friendlyApiError } from "../../utils/apiError";
+import { FormLegend } from "../shared/FormLegend";
+import { ModuleHero } from "../shared/ModuleHero";
 import { ModulePage } from "../shared/ModulePage";
+import { PlantPhotoGrid } from "../shared/PlantPhotoGrid";
+import { WizardFooter } from "../shared/WizardFooter";
+import { WizardProgress } from "../shared/WizardProgress";
 import { getPhaseVulnerability } from "./api";
 import { PhaseCard } from "./components/PhaseCard";
-import { PhaseDiseaseList } from "./components/PhaseDiseaseList";
-import type { KerentananFaseResult } from "./types";
+import { phaseWindowLabel } from "./format";
+import type { M4Phase } from "./types";
+
+const STEPS = [
+  { label: "Tanaman", shortLabel: "Tanaman" },
+  { label: "Fase", shortLabel: "Fase" },
+  { label: "Konfirmasi", shortLabel: "Konfirmasi" },
+];
 
 export function KerentananFasePage() {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [plants, setPlants] = useState<Plant[]>([]);
-  const [varieties, setVarieties] = useState<Variety[]>([]);
+  const [phases, setPhases] = useState<M4Phase[]>([]);
   const [loadingLists, setLoadingLists] = useState(true);
+  const [loadingPhases, setLoadingPhases] = useState(false);
   const [listsError, setListsError] = useState<string | null>(null);
+  const [phasesError, setPhasesError] = useState<string | null>(null);
 
   const [plantId, setPlantId] = useState<string | null>(
     searchParams.get("plantId")
@@ -29,14 +42,14 @@ export function KerentananFasePage() {
   const [phaseId, setPhaseId] = useState<string | null>(
     searchParams.get("phaseId")
   );
-  const [varietyId, setVarietyId] = useState<string | null>(
-    searchParams.get("varietyId")
+  const [step, setStep] = useState(() =>
+    searchParams.get("phaseId") !== null
+      ? 2
+      : searchParams.get("plantId") !== null
+        ? 1
+        : 0
   );
   const [deepLinkError, setDeepLinkError] = useState<string | null>(null);
-
-  const [result, setResult] = useState<KerentananFaseResult | null>(null);
-  const [loadingResult, setLoadingResult] = useState(false);
-  const [resultError, setResultError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -79,20 +92,37 @@ export function KerentananFasePage() {
 
   useEffect(() => {
     if (plantId === null) {
-      setVarieties([]);
+      setPhases([]);
       return;
     }
 
     let cancelled = false;
-    listVarieties(plantId)
-      .then((items) => {
-        if (!cancelled) {
-          setVarieties(items);
+    setLoadingPhases(true);
+    setPhasesError(null);
+
+    getPhaseVulnerability({ plantId })
+      .then((data) => {
+        if (cancelled) {
+          return;
+        }
+        setPhases(data.phases);
+
+        if (
+          phaseId !== null &&
+          !data.phases.some((phase) => phase.id === phaseId)
+        ) {
+          setPhaseId(null);
+          setDeepLinkError(`Fase pada tautan tidak ditemukan: ${phaseId}`);
         }
       })
       .catch((error) => {
         if (!cancelled) {
-          setListsError(friendlyApiError(error));
+          setPhasesError(friendlyApiError(error));
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadingPhases(false);
         }
       });
 
@@ -101,21 +131,8 @@ export function KerentananFasePage() {
     };
   }, [plantId]);
 
-  useEffect(() => {
-    if (
-      varietyId !== null &&
-      !varieties.some((variety) => variety.id === varietyId)
-    ) {
-      setVarietyId(null);
-    }
-  }, [varieties, varietyId]);
-
   const updateQuery = useCallback(
-    (next: {
-      plantId: string | null;
-      phaseId: string | null;
-      varietyId: string | null;
-    }) => {
+    (next: { plantId: string | null; phaseId: string | null }) => {
       const params = new URLSearchParams();
       if (next.plantId !== null) {
         params.set("plantId", next.plantId);
@@ -123,257 +140,208 @@ export function KerentananFasePage() {
       if (next.phaseId !== null) {
         params.set("phaseId", next.phaseId);
       }
-      if (next.varietyId !== null) {
-        params.set("varietyId", next.varietyId);
-      }
       setSearchParams(params, { replace: true });
     },
     [setSearchParams]
   );
 
-  const handlePlantChange = (value: string) => {
-    const nextPlantId = value === "" ? null : value;
+  const selectedPlant = plants.find((plant) => plant.id === plantId) ?? null;
+  const selectedPhase = phases.find((phase) => phase.id === phaseId) ?? null;
+  const selectedWindow = selectedPhase === null ? null : phaseWindowLabel(selectedPhase);
+
+  const handlePlantSelect = (plant: Plant | null) => {
+    const nextPlantId = plant?.id ?? null;
     setPlantId(nextPlantId);
     setPhaseId(null);
-    setVarietyId(null);
     setDeepLinkError(null);
-    updateQuery({ plantId: nextPlantId, phaseId: null, varietyId: null });
+    updateQuery({ plantId: nextPlantId, phaseId: null });
+    setStep(1);
   };
 
-  const handlePhaseChange = (nextPhaseId: string) => {
-    setPhaseId(nextPhaseId);
+  const handlePhaseSelect = (phase: M4Phase) => {
+    setPhaseId(phase.id);
     setDeepLinkError(null);
-    updateQuery({ plantId, phaseId: nextPhaseId, varietyId });
+    updateQuery({ plantId, phaseId: phase.id });
+    setStep(2);
   };
 
-  const handleVarietyChange = (value: string) => {
-    const nextVarietyId = value === "" ? null : value;
-    setVarietyId(nextVarietyId);
-    updateQuery({ plantId, phaseId, varietyId: nextVarietyId });
+  const handleSubmit = () => {
+    if (plantId === null || phaseId === null) {
+      return;
+    }
+    const params = new URLSearchParams({ plantId, phaseId });
+    navigate(`/kerentanan-fase/result?${params.toString()}`);
   };
 
-  const fetchResult = useCallback(() => {
-    if (plantId === null) {
-      return;
-    }
-
-    setLoadingResult(true);
-    setResultError(null);
-
-    getPhaseVulnerability({
-      plantId,
-      ...(varietyId === null ? {} : { varietyId }),
-    })
-      .then(setResult)
-      .catch((error) => {
-        setResult(null);
-        setResultError(friendlyApiError(error));
-      })
-      .finally(() => setLoadingResult(false));
-  }, [plantId, varietyId]);
-
-  useEffect(() => {
-    if (plantId === null || loadingLists || listsError !== null) {
-      if (!loadingLists) {
-        setResult(null);
-        setResultError(null);
-      }
-      return;
-    }
-
-    let cancelled = false;
-    setLoadingResult(true);
-    setResultError(null);
-
-    getPhaseVulnerability({
-      plantId,
-      ...(varietyId === null ? {} : { varietyId }),
-    })
-      .then((data) => {
-        if (!cancelled) {
-          setResult(data);
-        }
-      })
-      .catch((error) => {
-        if (!cancelled) {
-          setResult(null);
-          setResultError(friendlyApiError(error));
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setLoadingResult(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [plantId, varietyId, loadingLists, listsError]);
-
-  useEffect(() => {
-    if (result === null || phaseId === null) {
-      return;
-    }
-
-    if (!result.phases.some((phase) => phase.id === phaseId)) {
-      setPhaseId(null);
-      setDeepLinkError(`Fase pada tautan tidak ditemukan: ${phaseId}`);
-    }
-  }, [result, phaseId]);
-
-  const selectedPhase = useMemo(
-    () => result?.phases.find((phase) => phase.id === phaseId) ?? null,
-    [result, phaseId]
-  );
+  const hero = [
+    {
+      title: "Pilih Tanaman",
+      description: "Tanaman wajib dipilih sebelum melihat fase pertumbuhan.",
+    },
+    {
+      title: "Pilih Fase Pertumbuhan",
+      description:
+        "Fase menampilkan rentang umur, deskripsi, dan penyakit yang tercatat.",
+    },
+    {
+      title: "Konfirmasi Pilihan",
+      description:
+        "Periksa tanaman dan fase sebelum melihat hasil kerentanan.",
+    },
+  ][step] ?? { title: "", description: "" };
 
   return (
     <ModulePage
       taskNo={4}
       label="Kerentanan Fase"
       status="partial"
-      statusNote="Data fase baru sebagian (11/53 penyakit)"
+
     >
-      <PageHeader
-        eyebrow="Modul Fase"
-        title="Kerentanan Penyakit per Fase"
-        description="Pilih tanaman dan fase pertumbuhan untuk melihat penyakit yang berpotensi menyerang pada fase tersebut."
-      />
+      <div className="space-y-5">
+        <ModuleHero
+          tone="light"
+          icon={CalendarRange}
+          eyebrow={`Langkah ${step + 1} — ${STEPS[step]?.label ?? ""}`}
+          title={hero.title}
+          description={hero.description}
+        />
 
-      <section className="card space-y-4 p-5 sm:p-6">
-        <div className="grid gap-4 lg:grid-cols-2">
-          <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted">
-              Tanaman
-            </span>
-            <select
-              className="select"
-              value={plantId ?? ""}
-              onChange={(event) => handlePlantChange(event.target.value)}
-              disabled={loadingLists}
-            >
-              <option value="">Pilih tanaman</option>
-              {plants.map((plant) => (
-                <option key={plant.id} value={plant.id}>
-                  {plant.label}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          {plantId !== null && (
-            <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted">
-                Varietas (konteks, opsional)
-              </span>
-              <select
-                className="select"
-                value={varietyId ?? ""}
-                onChange={(event) => handleVarietyChange(event.target.value)}
-              >
-                <option value="">Tanpa varietas</option>
-                {varieties.map((variety) => (
-                  <option key={variety.id} value={variety.id}>
-                    {variety.label}
-                  </option>
-                ))}
-              </select>
-              <span className="mt-1 block text-[11px] text-muted">
-                Kerentanan fase masih level tanaman, belum per varietas.
-              </span>
-            </label>
-          )}
-        </div>
-
-        {listsError !== null && (
-          <p className="rounded-xl border border-warning/25 bg-warning/5 p-3 text-xs text-warning">
-            {listsError}
-          </p>
-        )}
-
-        {deepLinkError !== null && (
-          <p className="rounded-xl border border-warning/25 bg-warning/5 p-3 text-xs text-warning">
-            {deepLinkError}
-          </p>
-        )}
-      </section>
-
-      {loadingResult && <Spinner label="Memuat kerentanan fase" />}
-
-      {!loadingResult && resultError !== null && (
-        <ErrorState message={resultError} onRetry={fetchResult} />
-      )}
-
-      {!loadingResult &&
-        resultError === null &&
-        plantId === null && (
-          <EmptyState
-            title="Pilih tanaman dulu"
-            description="Setelah tanaman dipilih, enam fase pertumbuhan dan jumlah penyakitnya akan ditampilkan."
+        <section className="card space-y-5 p-5 sm:p-6">
+          <WizardProgress
+            steps={STEPS}
+            current={step}
+            onSelect={(index) => setStep(index)}
           />
-        )}
+          <FormLegend />
 
-      {!loadingResult && result !== null && (
-        <>
-          <section className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-heading text-lg font-bold text-foreground">
-                Fase pertumbuhan {result.plant.label}
-              </h2>
-              {result.plant.scientificName !== null && (
-                <span className="text-xs italic text-muted">
-                  {result.plant.scientificName}
-                </span>
-              )}
-            </div>
+          {listsError !== null && <ErrorState message={listsError} />}
+          {phasesError !== null && <ErrorState message={phasesError} />}
+          {deepLinkError !== null && (
+            <p className="rounded-xl border border-warning/25 bg-warning/5 p-3 text-xs text-warning">
+              {deepLinkError}
+            </p>
+          )}
 
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {result.phases.map((phase) => (
-                <PhaseCard
-                  key={phase.id}
-                  phase={phase}
-                  selected={phaseId === phase.id}
-                  onSelect={() => handlePhaseChange(phase.id)}
+          {step === 0 && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="font-heading text-lg font-bold text-foreground">
+                  Tanaman
+                </h2>
+                <p className="mt-1 text-sm leading-6 text-muted">
+                  Pilih satu komoditas untuk memuat fase pertumbuhannya.
+                </p>
+              </div>
+              {loadingLists ? (
+                <Spinner label="Memuat tanaman" />
+              ) : (
+                <PlantPhotoGrid
+                  plants={plants}
+                  selectedId={plantId}
+                  onSelect={handlePlantSelect}
                 />
-              ))}
+              )}
+              <WizardFooter
+                onNext={() => setStep(1)}
+                disabled={plantId === null}
+                nextLabel="Lanjut ke fase"
+                hint="Tanaman wajib dipilih."
+              />
             </div>
-          </section>
-
-          {result.notes.length > 0 && (
-            <ul className="space-y-1.5">
-              {result.notes.map((note) => (
-                <li
-                  key={note}
-                  className="rounded-xl border border-border bg-surface-low p-2.5 text-xs leading-5 text-muted"
-                >
-                  {note}
-                </li>
-              ))}
-            </ul>
           )}
 
-          {phaseId === null ? (
-            <EmptyState
-              title="Pilih fase pertumbuhan"
-              description="Klik salah satu fase di atas untuk melihat penyakit yang berpotensi menyerang."
-            />
-          ) : (
-            selectedPhase !== null && (
-              <section className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="font-heading text-lg font-bold text-foreground">
-                    Penyakit pada {selectedPhase.label}
-                  </h2>
-                  <span className="text-xs text-muted">
-                    {selectedPhase.diseaseCount} penyakit
-                  </span>
+          {step === 1 && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="font-heading text-lg font-bold text-foreground">
+                  Fase pertumbuhan
+                </h2>
+                <p className="mt-1 text-sm leading-6 text-muted">
+                  Pilih fase yang paling mendekati umur tanaman saat ini.
+                </p>
+              </div>
+              {loadingPhases ? (
+                <Spinner label="Memuat fase pertumbuhan" />
+              ) : phases.length === 0 ? (
+                <p className="text-sm text-muted">
+                  Belum ada data fase untuk tanaman ini.
+                </p>
+              ) : (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {phases.map((phase) => (
+                    <PhaseCard
+                      key={phase.id}
+                      phase={phase}
+                      selected={phase.id === phaseId}
+                      onSelect={() => handlePhaseSelect(phase)}
+                    />
+                  ))}
                 </div>
-                <PhaseDiseaseList phase={selectedPhase} />
-              </section>
-            )
+              )}
+              <WizardFooter
+                onBack={() => setStep(0)}
+                onNext={() => setStep(2)}
+                disabled={phaseId === null}
+                nextLabel="Lanjut ke konfirmasi"
+                hint="Fase wajib dipilih."
+              />
+            </div>
           )}
-        </>
-      )}
+
+          {step === 2 && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="font-heading text-lg font-bold text-foreground">
+                  Konfirmasi pilihan
+                </h2>
+                <p className="mt-1 text-sm leading-6 text-muted">
+                  Periksa tanaman dan fase sebelum melihat penyakit yang
+                  berpotensi menyerang.
+                </p>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl border border-border bg-white p-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
+                    Tanaman
+                  </p>
+                  <div className="mt-2 flex items-center gap-3">
+                    <EntityPhoto
+                      image={selectedPlant?.image}
+                      alt={`Tanaman ${selectedPlant?.label ?? "tanaman"}`}
+                      className="h-14 w-14 shrink-0"
+                      rounded="rounded-xl"
+                      fallback={<Leaf className="h-5 w-5" aria-hidden="true" />}
+                    />
+                    <span className="font-heading text-sm font-bold text-foreground">
+                      {selectedPlant?.label ?? "Belum dipilih"}
+                    </span>
+                  </div>
+                </div>
+                <div className="rounded-2xl border border-border bg-white p-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
+                    Fase
+                  </p>
+                  <p className="mt-2 font-heading text-sm font-bold text-foreground">
+                    {selectedPhase?.label ?? "Belum dipilih"}
+                  </p>
+                  <p className="mt-1 text-[11px] text-muted">
+                    {selectedWindow ?? selectedPhase?.description ?? "Rentang umur belum tersedia"}
+                  </p>
+                </div>
+              </div>
+
+              <WizardFooter
+                onBack={() => setStep(1)}
+                onNext={handleSubmit}
+                disabled={plantId === null || phaseId === null}
+                nextLabel="Lihat hasil"
+                hint="Hasil menampilkan penyakit, patogen, dan gejala pada fase ini."
+              />
+            </div>
+          )}
+        </section>
+      </div>
     </ModulePage>
   );
 }

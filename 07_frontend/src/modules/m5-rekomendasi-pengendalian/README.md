@@ -5,8 +5,9 @@ deskripsi dan bukti sumber.
 
 ## Route
 
-- `/rekomendasi-pengendalian`
-- Deep link: `/rekomendasi-pengendalian?diseaseId=PenyakitBlasPadi`
+- `/rekomendasi-pengendalian` — input
+- `/rekomendasi-pengendalian/result` — hasil
+- Deep link: `/rekomendasi-pengendalian/result?diseaseId=PenyakitBlasPadi`
 
 ## API
 
@@ -20,8 +21,10 @@ Parameter opsional:
 
 Selection-only:
 
-- tanaman dari `GET /api/plants` (filter);
-- penyakit dari `GET /api/diseases?plantId=`.
+- tanaman dari `GET /api/plants` — **opsional** (filter);
+- penyakit dari `GET /api/diseases?plantId=` — **wajib**.
+
+Status wajib/opsional tampil sebagai badge di samping label input.
 
 ## Output
 
@@ -46,7 +49,8 @@ Selection-only:
 
 ## File
 
-- `RekomendasiPengendalianPage.tsx`
+- `RekomendasiPengendalianPage.tsx` (input)
+- `RekomendasiPengendalianResultPage.tsx` (hasil)
 - `api.ts`
 - `types.ts`
 - `components/ControlCard.tsx`

@@ -7,7 +7,7 @@ export function DiseaseCard({ disease }: { disease: DiseaseSummary }) {
   return (
     <Link
       to={`/knowledge-base/${encodeURIComponent(disease.id)}`}
-      className="card-interactive group flex flex-col gap-4 p-5"
+      className="card-interactive group flex h-full flex-col gap-4 p-5"
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap gap-1.5">

@@ -27,10 +27,21 @@ export interface NamedEntity {
   label: string;
 }
 
+export interface EntityImage {
+  url: string;
+  alt: string;
+  caption: string | null;
+  credit: string;
+  license: string;
+  licenseUrl: string | null;
+  sourceUrl: string;
+}
+
 export interface Plant extends NamedEntity {
   scientificName: string | null;
   diseaseCount: number;
   growthConditions: NamedEntity[];
+  image?: EntityImage | null;
 }
 
 export interface Symptom extends NamedEntity {
@@ -39,9 +50,16 @@ export interface Symptom extends NamedEntity {
   canonicalId?: string | null;
   canonicalLabel?: string | null;
   code: string | null;
+  definition: string | null;
+  image?: EntityImage | null;
   isGeneric: boolean;
   observationCount?: number;
   diseaseCount?: number;
+}
+
+export interface ConditionView {
+  id: string;
+  label: string;
 }
 
 export interface ConditionGroup {
@@ -51,7 +69,7 @@ export interface ConditionGroup {
   diseaseCount: number;
 }
 
-export interface ConditionView {
+export interface PracticeOption {
   id: string;
   label: string;
 }
@@ -85,12 +103,15 @@ export interface DiseaseSummary extends NamedEntity {
   symptomCount: number;
   description: string | null;
   severity: string | null;
+  image?: EntityImage | null;
 }
 
 export interface DiseaseSymptom extends NamedEntity {
   partId: string | null;
   partLabel: string | null;
   code: string | null;
+  definition: string | null;
+  image?: EntityImage | null;
   isGeneric: boolean;
 }
 
@@ -123,12 +144,9 @@ export interface DiseaseRecommendations {
   relatedDiseases: NamedEntity[];
 }
 
-export type Confidence = "TINGGI" | "SEDANG" | "RENDAH";
-
 interface EvidenceBase {
   ruleId: string;
   weight: number;
-  cfAfter: number;
 }
 
 export interface SymptomEvidence extends EvidenceBase {
@@ -140,19 +158,12 @@ export interface SymptomEvidence extends EvidenceBase {
   canonicalSymptomLabel: string | null;
 }
 
-export interface ConditionEvidence extends EvidenceBase {
-  type: "condition";
-  conditionId: string;
-  conditionLabel: string;
-}
-
-export type ReasoningEvidence = SymptomEvidence | ConditionEvidence;
+export type ReasoningEvidence = SymptomEvidence;
 
 export interface ScoreComponents {
-  evidence: number;
+  evidenceStrength: number;
   completeness: number;
   coverage: number;
-  condition: number;
   phase: number;
 }
 
@@ -160,6 +171,8 @@ export interface DiagnosisSymptom {
   id: string;
   iri: string;
   label: string;
+  definition: string | null;
+  image?: EntityImage | null;
 }
 
 export interface DiagnosisCandidate {
@@ -179,7 +192,6 @@ export interface DiagnosisCandidate {
   controls: NamedEntity[];
   riskFactors: NamedEntity[];
   conditionMatchCount: number;
-  confidence: Confidence;
   phaseMatch: "match" | "mismatch" | "unknown";
   evidence: ReasoningEvidence[];
   explanation: string;
@@ -230,7 +242,6 @@ export interface DiagnosisRequest {
   varietyId?: string;
   phaseId?: string;
   symptomIds: string[];
-  conditionIds?: string[];
   topN?: number;
 }
 

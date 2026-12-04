@@ -1,3 +1,4 @@
+import { PRACTICE_OPTIONS } from "../../config/practices.js";
 import { ptpNamespace } from "../../config/fuseki.js";
 import { InvalidRequestError, NotFoundError } from "../../lib/errors.js";
 import {
@@ -10,8 +11,10 @@ import {
 import { toIri } from "../../services/knowledge.service.js";
 import { rankVarieties, resistanceStatus } from "./ranking.js";
 import type {
+  M3Characteristic,
   M3Entity,
   M3Evidence,
+  M3Match,
   M3Variety,
   RekomendasiVarietasQuery,
   RekomendasiVarietasResult,
@@ -35,10 +38,7 @@ function labelOf(binding: SparqlBinding, iri: string, ...keys: string[]): string
   return localName(iri);
 }
 
-function toEntity(
-  iri: string,
-  label: string | undefined
-): M3Entity {
+function toEntity(iri: string, label: string | undefined): M3Entity {
   return {
     id: localName(iri),
     iri,
@@ -46,11 +46,188 @@ function toEntity(
   };
 }
 
+function round4(value: number): number {
+  return Math.round(value * 10_000) / 10_000;
+}
+
+function humanize(value: string): string {
+  return value
+    .replace(/_/g, " ")
+    .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+interface TraitMatch {
+  value: string;
+  source: string | null;
+}
+
+function findTrait(
+  text: string,
+  evidence: M3Evidence[],
+  patterns: RegExp[],
+  value: (match: RegExpMatchArray) => string
+): TraitMatch | null {
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (match !== null) {
+      const source =
+        evidence.find((item) =>
+          item.quote !== null ? pattern.test(item.quote) : false
+        ) ?? evidence[0];
+      return {
+        value: typeof value === "function" ? value(match) : value,
+        source:
+          source === undefined
+            ? null
+            : [source.document, source.page]
+                .filter((item): item is string => item !== null)
+                .join(" · ") || null,
+      };
+    }
+  }
+  return null;
+}
+
+const TRAIT_DEFINITIONS: Array<{
+  id: string;
+  label: string;
+  patterns: RegExp[];
+  value: (match: RegExpMatchArray) => string;
+}> = [
+  {
+    id: "umurPanen",
+    label: "Umur panen",
+    patterns: [/umur\s+genjah/i, /berumur\s+(\d+)\s*hari/i],
+    value: (match) => (match[1] !== undefined ? `${match[1]} hari` : "Genjah"),
+  },
+  {
+    id: "potensiHasil",
+    label: "Potensi hasil",
+    patterns: [/hasil\s+tinggi/i, /potensi\s+hasil\s+([\d.,]+)\s*(?:ton|t)\s*\/\s*ha/i],
+    value: (match) =>
+      match[1] !== undefined ? `${match[1]} ton/ha` : "Tinggi",
+  },
+  {
+    id: "pemasakan",
+    label: "Pemasakan",
+    patterns: [/masak\s+serempak/i],
+    value: () => "Serempak",
+  },
+  {
+    id: "tinggiTanaman",
+    label: "Tinggi tanaman",
+    patterns: [/tinggi\s+tanaman\s*([\d.,]+)\s*cm/i],
+    value: (match) => `${match[1] ?? "-"} cm`,
+  },
+];
+
+function buildCharacteristics(
+  variety: {
+    resistantTo: M3Entity[];
+    susceptibleTo: M3Entity[];
+    evidence: M3Evidence[];
+  },
+  conditionLabels: string[],
+  practiceLabels: string[]
+): M3Characteristic[] {
+  const text = [
+    ...variety.evidence.map((item) => item.quote ?? ""),
+  ]
+    .filter((quote) => quote !== "")
+    .join(" ");
+
+  const characteristics: M3Characteristic[] = [];
+
+  const resistanceParts: string[] = [];
+  if (variety.resistantTo.length > 0) {
+    resistanceParts.push(
+      `Tahan: ${variety.resistantTo.map((item) => item.label).join(", ")}`
+    );
+  }
+  if (variety.susceptibleTo.length > 0) {
+    resistanceParts.push(
+      `Rentan: ${variety.susceptibleTo.map((item) => item.label).join(", ")}`
+    );
+  }
+
+  characteristics.push({
+    id: "ketahananPenyakit",
+    label: "Ketahanan penyakit",
+    value:
+      resistanceParts.length > 0
+        ? resistanceParts.join(" · ")
+        : "Belum tercatat",
+    status: resistanceParts.length > 0 ? "recorded" : "not_recorded",
+    source:
+      resistanceParts.length > 0 && variety.evidence[0] !== undefined
+        ? [variety.evidence[0].document, variety.evidence[0].page]
+            .filter((item): item is string => item !== null)
+            .join(" · ") || null
+        : null,
+  });
+
+  for (const trait of TRAIT_DEFINITIONS) {
+    const found = findTrait(text, variety.evidence, trait.patterns, trait.value);
+    characteristics.push({
+      id: trait.id,
+      label: trait.label,
+      value: found?.value ?? "Belum tercatat",
+      status: found === null ? "not_recorded" : "recorded",
+      source: found?.source ?? null,
+    });
+  }
+
+  characteristics.push({
+    id: "lingkungan",
+    label: "Kesesuaian lingkungan",
+    value:
+      conditionLabels.length > 0
+        ? conditionLabels.join(", ")
+        : "Belum dipilih",
+    status: conditionLabels.length > 0 ? "recorded" : "not_recorded",
+    source: null,
+  });
+
+  characteristics.push({
+    id: "teknikBudidaya",
+    label: "Teknik budidaya",
+    value:
+      practiceLabels.length > 0 ? practiceLabels.join(", ") : "Belum dipilih",
+    status: practiceLabels.length > 0 ? "recorded" : "not_recorded",
+    source: null,
+  });
+
+  return characteristics;
+}
+
+function recommendationScore(
+  characteristics: M3Characteristic[],
+  evidenceCount: number,
+  status: "tahan" | "rentan" | "tidak_tercatat"
+): number {
+  const recorded = characteristics.filter(
+    (item) => item.status === "recorded"
+  ).length;
+  const evidenceFactor = Math.min(1, evidenceCount / 2);
+  const resistanceFactor =
+    status === "tahan" ? 1 : status === "rentan" ? 0.35 : 0.6;
+
+  return round4(
+    Math.min(
+      1,
+      (recorded / characteristics.length) * 0.6 +
+        evidenceFactor * 0.2 +
+        resistanceFactor * 0.2
+    )
+  );
+}
+
 export async function recommendVarieties(
   query: RekomendasiVarietasQuery
 ): Promise<RekomendasiVarietasResult> {
   const plantIri = toIri(query.plantId);
-  const diseaseIri = toIri(query.diseaseId);
 
   const plantExists = await ask(`
     ${PREFIXES}
@@ -61,46 +238,62 @@ export async function recommendVarieties(
     throw new NotFoundError(`Tanaman tidak ditemukan: ${query.plantId}`);
   }
 
-  const infoResult = await select(`
+  const plantResult = await select(`
     ${PREFIXES}
-    SELECT ?disease ?diseaseLabel ?plant ?plantLabel ?plantScientific
+    SELECT ?plant ?plantLabel ?plantScientific
     WHERE {
-      VALUES ?disease { <${diseaseIri}> }
-      ?disease a ptp:Penyakit .
-      OPTIONAL {
-        ?disease ptp:menyerangTanaman ?plant .
-        OPTIONAL { ?plant rdfs:label ?plantLabel }
-        OPTIONAL { ?plant ptp:namaIlmiah ?plantScientific }
-      }
-      OPTIONAL { ?disease rdfs:label ?diseaseLabel }
+      VALUES ?plant { <${plantIri}> }
+      ?plant a ptp:TanamanPangan .
+      OPTIONAL { ?plant rdfs:label ?plantLabel }
+      OPTIONAL { ?plant ptp:namaIlmiah ?plantScientific }
     }
   `);
 
-  const info = infoResult.results.bindings[0];
+  const plantRow = plantResult.results.bindings[0];
 
-  if (info === undefined) {
-    throw new NotFoundError(`Penyakit tidak ditemukan: ${query.diseaseId}`);
+  if (plantRow === undefined) {
+    throw new NotFoundError(`Tanaman tidak ditemukan: ${query.plantId}`);
   }
 
-  const diseasePlantIri = termValue(info, "plant");
+  let diseaseIri: string | null = null;
+  let diseaseLabel: string | null = null;
 
-  if (diseasePlantIri === undefined) {
-    throw new InvalidRequestError(
-      "Penyakit tidak memiliki tanaman inang tercatat",
-      [{ field: "diseaseId", message: "Tanaman penyakit tidak ditemukan" }]
-    );
-  }
+  if (query.diseaseId !== undefined) {
+    diseaseIri = toIri(query.diseaseId);
+    const diseaseResult = await select(`
+      ${PREFIXES}
+      SELECT ?disease ?diseaseLabel ?plant
+      WHERE {
+        VALUES ?disease { <${diseaseIri}> }
+        ?disease a ptp:Penyakit .
+        OPTIONAL { ?disease rdfs:label ?diseaseLabel }
+        OPTIONAL { ?disease ptp:menyerangTanaman ?plant }
+      }
+    `);
 
-  if (diseasePlantIri !== plantIri) {
-    throw new InvalidRequestError(
-      "Penyakit bukan milik tanaman yang dipilih",
-      [
-        {
-          field: "diseaseId",
-          message: `Penyakit ${query.diseaseId} bukan penyakit tanaman ${query.plantId}`,
-        },
-      ]
-    );
+    const diseaseRow = diseaseResult.results.bindings[0];
+    if (diseaseRow === undefined) {
+      throw new NotFoundError(`Penyakit tidak ditemukan: ${query.diseaseId}`);
+    }
+    const diseasePlantIri = termValue(diseaseRow, "plant");
+    if (diseasePlantIri === undefined) {
+      throw new InvalidRequestError(
+        "Penyakit tidak memiliki tanaman inang tercatat",
+        [{ field: "diseaseId", message: "Tanaman penyakit tidak ditemukan" }]
+      );
+    }
+    if (diseasePlantIri !== plantIri) {
+      throw new InvalidRequestError(
+        "Penyakit bukan milik tanaman yang dipilih",
+        [
+          {
+            field: "diseaseId",
+            message: `Penyakit ${query.diseaseId} bukan penyakit tanaman ${query.plantId}`,
+          },
+        ]
+      );
+    }
+    diseaseLabel = termValue(diseaseRow, "diseaseLabel") ?? null;
   }
 
   const [conditionResult, varietyResult, resistanceResult] = await Promise.all([
@@ -141,6 +334,60 @@ export async function recommendVarieties(
       ORDER BY ?targetLabel
     `),
   ]);
+
+  const conditionEntities: M3Entity[] = conditionResult.results.bindings
+    .map((row) => {
+      const iri = termValue(row, "condition");
+      if (iri === undefined) {
+        return null;
+      }
+      return toEntity(iri, labelOf(row, iri, "label"));
+    })
+    .filter((item): item is M3Entity => item !== null);
+
+  const selectedConditionIds = query.conditionIds ?? [];
+  const selectedConditions: M3Entity[] = [];
+  for (const raw of selectedConditionIds) {
+    const found = conditionEntities.find(
+      (item) => item.id === raw || item.iri === raw || item.label === raw
+    );
+    if (found === undefined) {
+      throw new InvalidRequestError(
+        "Kondisi lingkungan tidak dikenali untuk tanaman ini",
+        [
+          {
+            field: "conditionIds",
+            message: `Kondisi tidak ditemukan: ${raw}`,
+          },
+        ]
+      );
+    }
+    if (!selectedConditions.some((item) => item.id === found.id)) {
+      selectedConditions.push(found);
+    }
+  }
+
+  const selectedPracticeIds = query.practiceIds ?? [];
+  const selectedPractices: M3Entity[] = [];
+  for (const raw of selectedPracticeIds) {
+    const found = PRACTICE_OPTIONS.find(
+      (item) => item.id === raw || item.label === raw
+    );
+    if (found === undefined) {
+      throw new InvalidRequestError(
+        "Teknik budidaya tidak dikenali",
+        [
+          {
+            field: "practiceIds",
+            message: `Teknik budidaya tidak ditemukan: ${raw}`,
+          },
+        ]
+      );
+    }
+    if (!selectedPractices.some((item) => item.id === found.id)) {
+      selectedPractices.push(toEntity(`urn:practice:${found.id}`, found.label));
+    }
+  }
 
   type VarietyAccumulator = {
     iri: string;
@@ -227,6 +474,9 @@ export async function recommendVarieties(
     entry.labels.set(targetIri, termValue(row, "targetLabel"));
   }
 
+  const conditionLabels = selectedConditions.map((item) => item.label);
+  const practiceLabels = selectedPractices.map((item) => item.label);
+
   const varieties: M3Variety[] = [...varietyAcc.values()].map((entry) => {
     const relations = relationAcc.get(entry.iri);
     const resistantIris = relations?.resistant ?? new Set<string>();
@@ -239,29 +489,71 @@ export async function recommendVarieties(
       toEntity(iri, relations?.labels.get(iri))
     );
 
-    const status = resistanceStatus(
-      resistantIris.has(diseaseIri),
-      susceptibleIris.has(diseaseIri)
+    const resistance =
+      diseaseIri === null
+        ? "tidak_tercatat"
+        : resistanceStatus(
+            resistantIris.has(diseaseIri),
+            susceptibleIris.has(diseaseIri)
+          );
+
+    const evidence = [...entry.evidence.values()];
+    const characteristics = buildCharacteristics(
+      { resistantTo, susceptibleTo, evidence },
+      conditionLabels,
+      practiceLabels
     );
 
     return {
       id: localName(entry.iri),
       iri: entry.iri,
       label: entry.label ?? localName(entry.iri),
-      resistance: status,
+      resistance,
       resistantTo,
       susceptibleTo,
       comment: entry.comment,
-      evidence: [...entry.evidence.values()],
+      evidence,
+      characteristics,
+      environment: selectedConditions.map((item) => ({
+        id: item.id,
+        label: item.label,
+        matched: true,
+      })),
+      practices: selectedPractices.map((item) => ({
+        id: item.id,
+        label: item.label,
+        matched: true,
+      })),
+      recommendationScore: recommendationScore(
+        characteristics,
+        evidence.length,
+        resistance
+      ),
     };
   });
 
-  const ranked = rankVarieties(varieties);
+  const ranked = rankVarieties(varieties).sort((left, right) => {
+    if (query.varietyId !== undefined) {
+      if (left.id === query.varietyId || left.iri === query.varietyId) {
+        return -1;
+      }
+      if (right.id === query.varietyId || right.iri === query.varietyId) {
+        return 1;
+      }
+    }
+    return (
+      right.recommendationScore - left.recommendationScore ||
+      left.label.localeCompare(right.label, "id")
+    );
+  });
 
   let selectedVariety: M3Variety | null = null;
   if (query.varietyId !== undefined) {
     const requestedIri = toIri(query.varietyId);
-    selectedVariety = ranked.find((item) => item.iri === requestedIri) ?? null;
+    selectedVariety =
+      ranked.find(
+        (item) => item.id === query.varietyId || item.iri === requestedIri
+      ) ?? null;
 
     if (selectedVariety === null) {
       throw new InvalidRequestError(
@@ -284,66 +576,65 @@ export async function recommendVarieties(
     (item) => item.resistance === "tidak_tercatat"
   ).length;
   const withEvidence = ranked.filter((item) => item.evidence.length > 0).length;
+  const withCharacteristics = ranked.filter((item) =>
+    item.characteristics.some(
+      (characteristic) =>
+        characteristic.status === "recorded" &&
+        !["ketahananPenyakit", "lingkungan", "teknikBudidaya"].includes(
+          characteristic.id
+        )
+    )
+  ).length;
 
   const notes: string[] = [];
 
   if (ranked.length === 0) {
     notes.push("Belum ada varietas tercatat untuk tanaman ini.");
-  } else if (resistant === 0) {
-    notes.push("Belum ada varietas tahan tercatat untuk penyakit ini.");
   }
-
-  if (withEvidence < ranked.length) {
-    notes.push("Sebagian varietas belum punya bukti sumber.");
-  }
-
-  if (selectedVariety !== null && selectedVariety.resistance === "tidak_tercatat") {
+  if (diseaseIri === null) {
     notes.push(
-      `Varietas ${selectedVariety.label} belum punya catatan ketahanan terhadap penyakit ini.`
+      "Penyakit tidak dipilih; status ketahanan ditampilkan sebagai karakteristik umum."
     );
   }
-
+  if (withCharacteristics === 0) {
+    notes.push(
+      "Karakteristik agronomis (umur, hasil, tinggi) belum banyak tercatat di sumber."
+    );
+  }
   notes.push(
-    "Karakteristik varietas, kondisi lingkungan, dan teknik budidaya belum tersedia di ontology."
+    "Kesesuaian lingkungan dan teknik budidaya masih level tanaman; belum ada relasi varietas × lingkungan/praktik."
   );
-  notes.push(
-    "Kondisi tumbuh tanaman ditampilkan sebagai konteks, bukan filter rekomendasi."
-  );
-
-  const plantLabel = termValue(info, "plantLabel");
+  if (selectedVariety !== null) {
+    notes.push(
+      `${selectedVariety.label} ditampilkan sebagai varietas pembanding.`
+    );
+  }
 
   return {
     plant: {
       id: localName(plantIri),
       iri: plantIri,
-      label: plantLabel ?? localName(plantIri),
-      scientificName: termValue(info, "plantScientific") ?? null,
-      growthConditions: conditionResult.results.bindings
-        .map((row) => {
-          const iri = termValue(row, "condition");
-          if (iri === undefined) {
-            return null;
-          }
-          return {
-            id: localName(iri),
-            iri,
-            label: labelOf(row, iri, "label"),
-          };
-        })
-        .filter((item): item is M3Entity => item !== null),
+      label: labelOf(plantRow, plantIri, "plantLabel"),
+      scientificName: termValue(plantRow, "plantScientific") ?? null,
+      growthConditions: conditionEntities,
     },
-    disease: {
-      id: localName(diseaseIri),
-      iri: diseaseIri,
-      label: labelOf(info, diseaseIri, "diseaseLabel"),
-    },
+    disease:
+      diseaseIri === null
+        ? null
+        : {
+            id: localName(diseaseIri),
+            iri: diseaseIri,
+            label: diseaseLabel ?? localName(diseaseIri),
+          },
     context: {
       varietyId: selectedVariety?.id ?? null,
       varietyLabel: selectedVariety?.label ?? null,
+      conditions: selectedConditions,
+      practices: selectedPractices,
       note:
         selectedVariety === null
           ? null
-          : "Varietas hanya sebagai konteks; rekomendasi tetap ditampilkan untuk semua varietas.",
+          : "Varietas pembanding ditampilkan paling atas.",
     },
     varieties: ranked,
     summary: {
@@ -352,6 +643,7 @@ export async function recommendVarieties(
       susceptible,
       notRecorded,
       withEvidence,
+      withCharacteristics,
       hasResistantData: resistant > 0,
     },
     notes,

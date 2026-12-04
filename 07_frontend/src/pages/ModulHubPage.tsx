@@ -9,9 +9,9 @@ export function ModulHubPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-7">
       <PageHeader
-        eyebrow="Modul Expert System"
+        eyebrow="Modul TaniCare"
         title="Pilih Modul"
-        description="Setiap task berdiri sendiri. Pilih modul yang ingin dipakai; input berupa pilihan yang sudah disediakan."
+        description="Setiap modul dapat digunakan secara terpisah. Pilih modul yang ingin dipakai; input berupa pilihan yang sudah disediakan."
         actions={
           <Link to="/knowledge-base" className="btn-secondary">
             <BookOpen className="h-4 w-4" aria-hidden="true" />
@@ -51,11 +51,6 @@ export function ModulHubPage() {
                 <p className="text-sm leading-6 text-muted">
                   {appModule.description}
                 </p>
-                {appModule.statusNote !== undefined && (
-                  <p className="text-[11px] text-muted">
-                    {appModule.statusNote}
-                  </p>
-                )}
               </div>
 
               {appModule.available ? (
@@ -81,7 +76,7 @@ export function ModulHubPage() {
           <h2 className="font-heading text-lg font-bold text-foreground">
             Referensi
           </h2>
-          <span className="text-xs text-muted">Eksplorasi pengetahuan</span>
+          <span className="text-xs text-muted">Katalog penyakit</span>
         </div>
         <article className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-4">

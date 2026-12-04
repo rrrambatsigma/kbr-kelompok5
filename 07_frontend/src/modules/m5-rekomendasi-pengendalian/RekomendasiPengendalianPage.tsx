@@ -1,59 +1,29 @@
+import { ShieldCheck } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
-import { Badge } from "../../components/common/Badge";
-import { EmptyState } from "../../components/common/EmptyState";
-import { ErrorState } from "../../components/common/ErrorState";
-import { PageHeader } from "../../components/common/PageHeader";
+import { EntityPhoto } from "../../components/common/EntityPhoto";
 import { Spinner } from "../../components/common/Spinner";
 import { listDiseases } from "../../services/api/diseases";
 import { listPlants } from "../../services/api/plants";
 import type { DiseaseSummary, Plant } from "../../types/api";
 import { friendlyApiError } from "../../utils/apiError";
-import { ModuleLink } from "../shared/ModuleLink";
+import { DiseasePhotoList } from "../shared/DiseasePhotoList";
+import { FormLegend } from "../shared/FormLegend";
+import { ModuleHero } from "../shared/ModuleHero";
 import { ModulePage } from "../shared/ModulePage";
-import { OptionPicker } from "../shared/OptionPicker";
-import { getControlRecommendation } from "./api";
-import { ControlCard } from "./components/ControlCard";
-import { ControlGroup } from "./components/ControlGroup";
-import { ControlSummary } from "./components/ControlSummary";
-import type {
-  M5Control,
-  RekomendasiPengendalianResult,
-} from "./types";
+import { PlantPhotoGrid } from "../shared/PlantPhotoGrid";
+import { WizardFooter } from "../shared/WizardFooter";
+import { WizardProgress } from "../shared/WizardProgress";
 
-interface ControlGroupData {
-  key: string;
-  label: string;
-  order: number;
-  controls: M5Control[];
-}
-
-function groupControls(controls: M5Control[]): ControlGroupData[] {
-  const groups = new Map<string, ControlGroupData>();
-
-  for (const control of controls) {
-    const type = control.types[0];
-    const key = type?.id ?? "Lainnya";
-    const group =
-      groups.get(key) ??
-      {
-        key,
-        label: type?.label ?? "Lainnya",
-        order: type?.order ?? 99,
-        controls: [],
-      };
-    group.controls.push(control);
-    groups.set(key, group);
-  }
-
-  return [...groups.values()].sort(
-    (left, right) =>
-      left.order - right.order || left.label.localeCompare(right.label, "id")
-  );
-}
+const STEPS = [
+  { label: "Tanaman", shortLabel: "Tanaman" },
+  { label: "Penyakit", shortLabel: "Penyakit" },
+  { label: "Konfirmasi", shortLabel: "Konfirmasi" },
+];
 
 export function RekomendasiPengendalianPage() {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [plants, setPlants] = useState<Plant[]>([]);
@@ -67,12 +37,14 @@ export function RekomendasiPengendalianPage() {
   const [diseaseId, setDiseaseId] = useState<string | null>(
     searchParams.get("diseaseId")
   );
+  const [step, setStep] = useState(() =>
+    searchParams.get("diseaseId") !== null
+      ? 2
+      : searchParams.get("plantId") !== null
+        ? 1
+        : 0
+  );
   const [deepLinkError, setDeepLinkError] = useState<string | null>(null);
-
-  const [result, setResult] =
-    useState<RekomendasiPengendalianResult | null>(null);
-  const [loadingResult, setLoadingResult] = useState(false);
-  const [resultError, setResultError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -146,21 +118,10 @@ export function RekomendasiPengendalianPage() {
     [diseases, plantId]
   );
 
-  const diseaseOptions = useMemo(
-    () =>
-      filteredDiseases.map((disease) => ({
-        id: disease.id,
-        label: disease.label,
-        hint: `${disease.plantLabel ?? "Tanaman"} · ${disease.symptomCount} gejala`,
-      })),
-    [filteredDiseases]
-  );
-
   useEffect(() => {
     if (loadingLists || listsError !== null) {
       return;
     }
-
     if (
       diseaseId !== null &&
       !filteredDiseases.some((disease) => disease.id === diseaseId)
@@ -168,6 +129,10 @@ export function RekomendasiPengendalianPage() {
       setDiseaseId(null);
     }
   }, [filteredDiseases, diseaseId, loadingLists, listsError]);
+
+  const selectedPlant = plants.find((plant) => plant.id === plantId) ?? null;
+  const selectedDisease =
+    diseases.find((disease) => disease.id === diseaseId) ?? null;
 
   const updateQuery = useCallback(
     (next: { plantId: string | null; diseaseId: string | null }) => {
@@ -183,277 +148,206 @@ export function RekomendasiPengendalianPage() {
     [setSearchParams]
   );
 
-  const handlePlantChange = (value: string) => {
-    const nextPlantId = value === "" ? null : value;
+  const handlePlantSelect = (plant: Plant | null) => {
+    const nextPlantId = plant?.id ?? null;
     setPlantId(nextPlantId);
     setDiseaseId(null);
     setDeepLinkError(null);
     updateQuery({ plantId: nextPlantId, diseaseId: null });
+    setStep(1);
   };
 
-  const handleDiseaseChange = (nextDiseaseId: string) => {
-    setDiseaseId(nextDiseaseId);
+  const handleDiseaseSelect = (disease: DiseaseSummary) => {
+    setDiseaseId(disease.id);
+    setPlantId(disease.plantId);
     setDeepLinkError(null);
-    updateQuery({ plantId, diseaseId: nextDiseaseId });
+    updateQuery({ plantId: disease.plantId, diseaseId: disease.id });
+    setStep(2);
   };
 
-  const fetchResult = useCallback(() => {
+  const handleSubmit = () => {
     if (diseaseId === null) {
       return;
     }
-
-    setLoadingResult(true);
-    setResultError(null);
-
-    getControlRecommendation({
-      diseaseId,
-      ...(plantId === null ? {} : { plantId }),
-    })
-      .then(setResult)
-      .catch((error) => {
-        setResult(null);
-        setResultError(friendlyApiError(error));
-      })
-      .finally(() => setLoadingResult(false));
-  }, [diseaseId, plantId]);
-
-  useEffect(() => {
-    if (
-      diseaseId === null ||
-      loadingLists ||
-      listsError !== null
-    ) {
-      if (!loadingLists) {
-        setResult(null);
-        setResultError(null);
-      }
-      return;
+    const params = new URLSearchParams();
+    params.set("diseaseId", diseaseId);
+    if (plantId !== null) {
+      params.set("plantId", plantId);
     }
+    navigate(`/rekomendasi-pengendalian/result?${params.toString()}`);
+  };
 
-    let cancelled = false;
-    setLoadingResult(true);
-    setResultError(null);
-
-    getControlRecommendation({
-      diseaseId,
-      ...(plantId === null ? {} : { plantId }),
-    })
-      .then((data) => {
-        if (!cancelled) {
-          setResult(data);
-        }
-      })
-      .catch((error) => {
-        if (!cancelled) {
-          setResult(null);
-          setResultError(friendlyApiError(error));
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setLoadingResult(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [diseaseId, plantId, loadingLists, listsError]);
-
-  const groups = useMemo(
-    () => (result === null ? [] : groupControls(result.controls)),
-    [result]
-  );
+  const hero = [
+    {
+      title: "Pilih Tanaman",
+      description:
+        "Tanaman hanya menjadi filter daftar penyakit. Langkah ini boleh dilewati.",
+    },
+    {
+      title: "Pilih Penyakit",
+      description:
+        "Pilih penyakit untuk melihat metode pengendalian.",
+    },
+    {
+      title: "Konfirmasi Pilihan",
+      description:
+        "Periksa tanaman dan penyakit sebelum melihat rekomendasi pengendalian.",
+    },
+  ][step] ?? { title: "", description: "" };
 
   return (
     <ModulePage
       taskNo={5}
       label="Rekomendasi Pengendalian"
       status="ready"
-      statusNote="52/53 penyakit punya pengendalian; 13 aksi tanpa deskripsi"
+
     >
-      <PageHeader
-        eyebrow="Modul Pengendalian"
-        title="Rekomendasi Pengendalian"
-        description="Pilih penyakit untuk melihat metode pengendalian per tipe, deskripsi, dan bukti sumbernya."
-      />
-
-      <section className="card space-y-4 p-5 sm:p-6">
-        <div className="grid gap-4 lg:grid-cols-3">
-          <label className="block">
-            <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-muted">
-              Tanaman (filter)
-            </span>
-            <select
-              className="select"
-              value={plantId ?? ""}
-              onChange={(event) => handlePlantChange(event.target.value)}
-              disabled={loadingLists}
-            >
-              <option value="">Semua tanaman</option>
-              {plants.map((plant) => (
-                <option key={plant.id} value={plant.id}>
-                  {plant.label}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          <div className="lg:col-span-2">
-            <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
-              Penyakit
-            </p>
-            <OptionPicker
-              options={diseaseOptions}
-              value={diseaseId}
-              onChange={handleDiseaseChange}
-              placeholder="Pilih penyakit untuk melihat pengendalian."
-              searchPlaceholder="Cari penyakit…"
-              loading={loadingLists}
-              error={listsError}
-              emptyLabel="Belum ada penyakit untuk filter ini."
-              maxHeight="16rem"
-            />
-          </div>
-        </div>
-
-        {deepLinkError !== null && (
-          <p className="rounded-xl border border-warning/25 bg-warning/5 p-3 text-xs text-warning">
-            {deepLinkError}
-          </p>
-        )}
-      </section>
-
-      {loadingResult && <Spinner label="Memuat rekomendasi pengendalian" />}
-
-      {!loadingResult && resultError !== null && (
-        <ErrorState message={resultError} onRetry={fetchResult} />
-      )}
-
-      {!loadingResult && resultError === null && diseaseId === null && (
-        <EmptyState
-          title="Pilih penyakit dulu"
-          description="Setelah penyakit dipilih, metode pengendalian yang tercatat akan ditampilkan."
+      <div className="space-y-5">
+        <ModuleHero
+          tone="light"
+          icon={ShieldCheck}
+          eyebrow={`Langkah ${step + 1} — ${STEPS[step]?.label ?? ""}`}
+          title={hero.title}
+          description={hero.description}
         />
-      )}
 
-      {!loadingResult && result !== null && (
-        <>
-          <section className="card space-y-4 p-5 sm:p-6">
-            <div className="flex flex-wrap items-start justify-between gap-3">
-              <div>
-                <p className="eyebrow">
-                  {result.plant?.label ?? "Tanaman"}
-                  {result.plant?.scientificName !== null &&
-                  result.plant?.scientificName !== undefined
-                    ? ` · ${result.plant.scientificName}`
-                    : ""}
-                </p>
-                <h2 className="mt-2 font-heading text-2xl font-extrabold text-primary">
-                  {result.disease.label}
-                </h2>
-              </div>
-              <Badge tone={result.summary.total > 0 ? "success" : "warning"}>
-                {result.summary.total} aksi spesifik
-              </Badge>
-            </div>
+        <section className="card space-y-5 p-5 sm:p-6">
+          <WizardProgress
+            steps={STEPS}
+            current={step}
+            onSelect={(index) => setStep(index)}
+          />
+          <FormLegend />
 
-            <ControlSummary summary={result.summary} />
-
-            {result.notes.length > 0 && (
-              <ul className="space-y-1.5">
-                {result.notes.map((note) => (
-                  <li
-                    key={note}
-                    className="rounded-xl border border-border bg-surface-low p-2.5 text-xs leading-5 text-muted"
-                  >
-                    {note}
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <div className="flex flex-wrap gap-2">
-              <ModuleLink
-                moduleId="m2-identifikasi-patogen"
-                to={`/identifikasi-patogen?diseaseId=${encodeURIComponent(result.disease.id)}`}
-                className="btn-secondary min-h-10 px-3 text-xs"
-              >
-                Lihat patogen
-              </ModuleLink>
-              {result.plant !== null && (
-                <ModuleLink
-                  moduleId="m4-kerentanan-fase"
-                  to={`/kerentanan-fase?plantId=${encodeURIComponent(result.plant.id)}`}
-                  className="btn-secondary min-h-10 px-3 text-xs"
-                >
-                  Kerentanan fase
-                </ModuleLink>
-              )}
-              <ModuleLink
-                moduleId="m3-rekomendasi-varietas"
-                to={`/rekomendasi-varietas?plantId=${encodeURIComponent(result.plant?.id ?? "")}&diseaseId=${encodeURIComponent(result.disease.id)}`}
-                className="btn-secondary min-h-10 px-3 text-xs"
-              >
-                Rekomendasi varietas
-              </ModuleLink>
-              <Link to="/diagnosis" className="btn-ghost min-h-10 px-3 text-xs">
-                Diagnosis dengan gejala
-              </Link>
-            </div>
-          </section>
-
-          {result.controls.length === 0 ? (
-            <EmptyState
-              title="Belum ada pengendalian spesifik"
-              description={
-                result.summary.generalCount > 0
-                  ? "Pengendalian umum tanaman ditampilkan di bawah."
-                  : "Belum ada pengendalian tercatat untuk penyakit ini."
-              }
-            />
-          ) : (
-            groups.map((group) => (
-              <ControlGroup
-                key={group.key}
-                label={group.label}
-                controls={group.controls}
-              />
-            ))
+          {loadingLists && <Spinner label="Memuat daftar tanaman dan penyakit" />}
+          {listsError !== null && (
+            <p className="rounded-xl border border-warning/25 bg-warning/5 p-3 text-xs text-warning">
+              {listsError}
+            </p>
+          )}
+          {deepLinkError !== null && (
+            <p className="rounded-xl border border-warning/25 bg-warning/5 p-3 text-xs text-warning">
+              {deepLinkError}
+            </p>
           )}
 
-          {result.generalControls.length > 0 &&
-            (result.summary.fallbackUsed ? (
-              <section className="space-y-3">
-                <div className="flex items-center gap-2">
-                  <h2 className="font-heading text-lg font-bold text-foreground">
-                    Pengendalian umum tanaman
-                  </h2>
-                  <span className="text-xs text-muted">
-                    {result.summary.generalCount} aksi
-                  </span>
+          {!loadingLists && step === 0 && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="font-heading text-lg font-bold text-foreground">
+                  Tanaman
+                </h2>
+                <p className="mt-1 text-sm leading-6 text-muted">
+                  Pilih tanaman untuk mempersempit daftar penyakit, atau lewati.
+                </p>
+              </div>
+              <PlantPhotoGrid
+                plants={plants}
+                selectedId={plantId}
+                onSelect={handlePlantSelect}
+                includeAll
+                allDescription="Tampilkan penyakit dari seluruh komoditas."
+              />
+              <WizardFooter
+                onNext={() => setStep(1)}
+                nextLabel="Lanjut ke penyakit"
+                hint="Tanaman bersifat opsional."
+              />
+            </div>
+          )}
+
+          {!loadingLists && step === 1 && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="font-heading text-lg font-bold text-foreground">
+                  Penyakit
+                </h2>
+                <p className="mt-1 text-sm leading-6 text-muted">
+                  {selectedPlant === null
+                    ? "Menampilkan penyakit dari semua tanaman."
+                    : `Menampilkan penyakit pada ${selectedPlant.label}.`}
+                </p>
+              </div>
+              <DiseasePhotoList
+                diseases={filteredDiseases}
+                selectedId={diseaseId}
+                onSelect={handleDiseaseSelect}
+                emptyLabel="Ubah filter tanaman atau pilih tanaman lain."
+              />
+              <WizardFooter
+                onBack={() => setStep(0)}
+                onNext={() => setStep(2)}
+                disabled={diseaseId === null}
+                nextLabel="Lanjut ke konfirmasi"
+                hint="Penyakit wajib dipilih."
+              />
+            </div>
+          )}
+
+          {!loadingLists && step === 2 && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="font-heading text-lg font-bold text-foreground">
+                  Konfirmasi pilihan
+                </h2>
+                <p className="mt-1 text-sm leading-6 text-muted">
+                  Periksa kembali data sebelum melihat rekomendasi pengendalian.
+                </p>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-2">
+                <div className="rounded-2xl border border-border bg-white p-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
+                    Tanaman
+                  </p>
+                  <div className="mt-2 flex items-center gap-3">
+                    <EntityPhoto
+                      image={selectedPlant?.image}
+                      alt={`Tanaman ${selectedPlant?.label ?? "semua"}`}
+                      className="h-14 w-14 shrink-0"
+                      rounded="rounded-xl"
+                      fallback={<ShieldCheck className="h-5 w-5" aria-hidden="true" />}
+                    />
+                    <span className="font-heading text-sm font-bold text-foreground">
+                      {selectedPlant?.label ?? "Semua tanaman"}
+                    </span>
+                  </div>
                 </div>
-                <div className="grid gap-4 md:grid-cols-2">
-                  {result.generalControls.map((control) => (
-                    <ControlCard key={control.iri} control={control} />
-                  ))}
+                <div className="rounded-2xl border border-border bg-white p-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
+                    Penyakit
+                  </p>
+                  <div className="mt-2 flex items-center gap-3">
+                    <EntityPhoto
+                      image={selectedDisease?.image}
+                      alt={`Gejala ${selectedDisease?.label ?? "penyakit"}`}
+                      className="h-14 w-14 shrink-0"
+                      rounded="rounded-xl"
+                      fallback={<ShieldCheck className="h-5 w-5" aria-hidden="true" />}
+                    />
+                    <span className="min-w-0">
+                      <span className="block font-heading text-sm font-bold text-foreground">
+                        {selectedDisease?.label ?? "Belum dipilih"}
+                      </span>
+                      <span className="text-[11px] text-muted">
+                        {selectedDisease?.plantLabel ?? ""}
+                      </span>
+                    </span>
+                  </div>
                 </div>
-              </section>
-            ) : (
-              <details className="rounded-2xl border border-border bg-surface p-4">
-                <summary className="cursor-pointer text-sm font-semibold text-foreground">
-                  Pengendalian umum tanaman (pendukung) ·{" "}
-                  {result.summary.generalCount} aksi
-                </summary>
-                <div className="mt-3 grid gap-4 md:grid-cols-2">
-                  {result.generalControls.map((control) => (
-                    <ControlCard key={control.iri} control={control} />
-                  ))}
-                </div>
-              </details>
-            ))}
-        </>
-      )}
+              </div>
+
+              <WizardFooter
+                onBack={() => setStep(1)}
+                onNext={handleSubmit}
+                disabled={diseaseId === null}
+                nextLabel="Lihat hasil"
+                hint="Hasil akan menampilkan metode pengendalian."
+              />
+            </div>
+          )}
+        </section>
+      </div>
     </ModulePage>
   );
 }

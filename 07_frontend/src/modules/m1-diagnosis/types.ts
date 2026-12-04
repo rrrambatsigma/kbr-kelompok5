@@ -6,8 +6,6 @@
  */
 export type {
   ConditionView,
-  Confidence,
-  ConditionEvidence,
   DiagnosisCandidate,
   DiagnosisReasoningInfo,
   DiagnosisRequest,

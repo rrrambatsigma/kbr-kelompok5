@@ -21,19 +21,15 @@ export type {
   DiagnosisSymptom,
 };
 
-export type Confidence = "TINGGI" | "SEDANG" | "RENDAH";
-
 export type PhaseMatch = "match" | "mismatch" | "unknown";
 
-export const REASONING_MODEL_VERSION = "forward-chaining-cf-v1";
+export const REASONING_MODEL_VERSION = "rule-match-v2";
 
 interface EvidenceBase {
   /** ID aturan yang menyala, mis. R-EXACT-PenyakitBlasPadi-... */
   ruleId: string;
   /** Bobot bukti setelah specificitas (0..1). */
   weight: number;
-  /** Nilai CF setelah bukti ini digabungkan (0..1). */
-  cfAfter: number;
 }
 
 export interface SymptomEvidence extends EvidenceBase {
@@ -47,24 +43,16 @@ export interface SymptomEvidence extends EvidenceBase {
   canonicalSymptomLabel: string | null;
 }
 
-export interface ConditionEvidence extends EvidenceBase {
-  type: "condition";
-  conditionId: string;
-  conditionLabel: string;
-}
-
 /** Satu bukti yang mendukung satu kandidat penyakit. */
-export type ReasoningEvidence = SymptomEvidence | ConditionEvidence;
+export type ReasoningEvidence = SymptomEvidence;
 
 export interface ScoreComponents {
-  /** Kekuatan bukti gabungan (CF). */
-  evidence: number;
+  /** Rata-rata bobot bukti aturan yang cocok (0..1). */
+  evidenceStrength: number;
   /** Proporsi gejala terpilih yang bisa dijelaskan kandidat. */
   completeness: number;
   /** Proporsi gejala penyakit yang terjelaskan. */
   coverage: number;
-  /** Proporsi kondisi lingkungan terpilih yang cocok dengan kandidat. */
-  condition: number;
   /** Faktor ranking fase pertumbuhan; 1.0 jika tidak ada kecocokan. */
   phase: number;
 }
@@ -72,7 +60,6 @@ export interface ScoreComponents {
 export interface ReasoningCandidate {
   disease: DiagnosisDisease;
   score: number;
-  confidence: Confidence;
   phaseMatch: PhaseMatch;
   evidence: ReasoningEvidence[];
   matchedSymptoms: DiagnosisSymptom[];
@@ -89,7 +76,7 @@ export interface ReasoningOptions {
   topN: number;
   /** Bobot bukti kanonik relatif terhadap exact match (0..1). */
   canonicalWeight: number;
-  /** Ambang minimum CF agar kandidat dipertimbangkan. */
+  /** Ambang minimum skor kecocokan agar kandidat dipertimbangkan. */
   evidenceFloor: number;
   /** IRI fase pertumbuhan yang dipilih, atau null bila tidak diisi. */
   phaseIri: string | null;

@@ -29,7 +29,7 @@ Lingkungan:
 | Gejala Padi | `GET /api/symptoms?plantId=Padi` | 13 konsep gejala kanonik tampil, dikelompokkan per bagian (termasuk Gejala umum) |
 | Fase Padi | `GET /api/phases?plantId=Padi` | 6 opsi fase tampil |
 | Fase Ubi Kayu | `GET /api/phases?plantId=UbiKayu` | 6 opsi fase tampil, semua tanpa tautan; diagnosis tetap bisa lanjut |
-| Kondisi lingkungan | `GET /api/conditions?plantId=Padi` | 8 grup kondisi tampil (1 kondisi tumbuh + 7 faktor risiko) |
+| Kondisi lingkungan | `GET /api/conditions?plantId=Padi` | Endpoint mengembalikan 8 grup; tidak ditampilkan di UI |
 | Diagnosis | `POST /api/diagnosis` | 200; Blas top-1 |
 | Detail penyakit | `GET /api/diseases/PenyakitBulaiJagung` | Detail patogen/gejala/pengendalian tampil |
 | Empty result | direct `/diagnosis/result` | Empty state tampil |
@@ -58,8 +58,7 @@ URL: /diagnosis/result
 Fase: Fase Anakan
 Top candidate: Penyakit Blas
 Status fase kandidat: Fase belum tercatat (Blas belum punya tautan fase)
-Skor: 75% (0.7466)
-Confidence: TINGGI
+Kecocokan: 3/3 gejala terpilih dijelaskan; 3/6 gejala penyakit cocok
 Penjelasan: 3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala yang dipilih.
 Patogen: Magnaporthe grisea
 Kandidat lain: 3 (Kerdil, Hawar Pelepah, HDB)

@@ -35,6 +35,7 @@ TABLE_DIR = PROJECT_ROOT / "03_knowledge_tables"
 CURATED2 = TABLE_DIR / "curated" / "DOC002"
 CURATED5 = TABLE_DIR / "curated" / "DOC005"
 METADATA_CSV = TABLE_DIR / "curated" / "metadata.csv"
+DISEASE_PHASE_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "disease_phases.csv"
 AUTO_DIR = TABLE_DIR / "auto"
 META_PATH = PROJECT_ROOT / "01_knowledge_sources" / "source_metadata" / "manual_metadata.json"
 SOURCE_REGISTRY_CSV = PROJECT_ROOT / "01_knowledge_sources" / "external" / "source_registry.csv"
@@ -933,7 +934,93 @@ def make_evidence(
     return uri
 
 
+def build_disease_phases(
+    builder: Builder,
+    entries: list[dict[str, str]],
+    report: dict,
+) -> None:
+    """Tambah relasi penyakit-fase dari tabel kurasi fase penyakit."""
+    if not DISEASE_PHASE_CSV.exists():
+        return
+
+    rows = read_csv(DISEASE_PHASE_CSV)
+
+    by_local: dict[str, dict[str, str]] = {}
+    for entry in entries:
+        by_local[entry["local"]] = entry
+
+    cache: dict[tuple, URIRef] = {}
+
+    for row in rows:
+        disease = (row.get("disease") or "").strip()
+        phase_local = (row.get("phase_local") or "").strip()
+        source_id = (row.get("source_id") or "").strip()
+        quote = (row.get("quote") or "").strip()
+
+        if not disease or disease not in by_local:
+            builder.errors.append(f"fase penyakit tidak dikenal: {disease!r}")
+            continue
+        if phase_local not in PHASE_DEFS:
+            builder.errors.append(
+                f"fase tidak dikenal untuk {disease}: {phase_local!r}"
+            )
+            continue
+        if not source_id or not quote:
+            builder.errors.append(
+                f"fase {disease}/{phase_local} tanpa source_id/quote"
+            )
+            continue
+
+        entry = by_local[disease]
+        reference_local = (
+            "ReferensiKurasiPakar"
+            if source_id == "KURASI_PAKAR"
+            else None
+        )
+        if reference_local is None:
+            builder.errors.append(
+                f"referensi fase tidak dikenal: {source_id!r}"
+            )
+            continue
+
+        record = {
+            "text": quote,
+            "source": source_id,
+            "source_id": source_id,
+            "page": (row.get("page") or "").strip() or None,
+            "kind": "disease_phase",
+        }
+        evidence = make_evidence(
+            builder,
+            "BuktiFase" + disease + pascal(phase_local),
+            record,
+            "BuktiSumber",
+            reference_local,
+            evidence_label("fase", entry),
+            cache,
+            report,
+        )
+        phase_uri = ensure_phase_individual(builder, phase_local)
+        builder.link(KBR[disease], "menyerangFase", phase_uri)
+        builder.link(phase_uri, "didukungOleh", evidence)
+        if not any(
+            item["disease"] == disease and item["phase"] == phase_local
+            for item in report["phases"]["links"]
+        ):
+            report["phases"]["links"].append(
+                {"disease": disease, "phase": phase_local}
+            )
+
+
 def build_referensi(builder: Builder) -> None:
+    kuri = builder.individual("ReferensiKurasiPakar", "Buku")
+    builder.label(kuri, "Kurasi pakar tim TaniCare")
+    builder.comment(kuri, "Rujukan kurasi pakar untuk pemetaan fase penyakit.")
+    builder.lang(kuri, "judulReferensi", "Kurasi pakar tim TaniCare")
+    builder.integer(kuri, "tahunTerbit", 2026)
+    builder.plain(kuri, "namaPenulis", "Tim TaniCare Kelompok 5")
+    builder.plain(kuri, "identifierSumber", "KURASI_PAKAR")
+
     meta = json.loads(META_PATH.read_text(encoding="utf-8"))
     for doc_id in ("DOC002", "DOC005"):
         info = meta["documents"][doc_id]
@@ -960,6 +1047,8 @@ def build_referensi(builder: Builder) -> None:
         source_type = (row.get("source_type") or "").strip()
         if source_type == "journal_article":
             cls_name, prefix = "JurnalIlmiah", "Jurnal"
+        elif source_type == "book_chapter":
+            cls_name, prefix = "Buku", "Buku"
         elif source_type in {"extension_publication", "extension_factsheet", "extension_article"}:
             cls_name, prefix = "PublikasiInstansi", "Publikasi"
         else:
@@ -1650,17 +1739,6 @@ def build_metadata(builder: Builder, entries: list[dict[str, str]], report: dict
             report,
         )
 
-        if re.search(r"fase\s+(?:[a-z]+\s+){0,3}hingga\s+panen|\bfase\s+panen\b", quote, re.I):
-            phase_local = "FasePanenTanaman"
-            phase_uri = ensure_phase_individual(builder, phase_local)
-            builder.link(KBR[disease], "menyerangFase", phase_uri)
-            builder.link(phase_uri, "didukungOleh", evidence)
-            if not any(
-                item["disease"] == disease and item["phase"] == phase_local
-                for item in report["phases"]["links"]
-            ):
-                report["phases"]["links"].append({"disease": disease, "phase": phase_local})
-
         if gap == "severity":
             builder.lang(KBR[disease], "tingkatKeparahan", value)
             builder.link(KBR[disease], "didukungOleh", evidence)
@@ -1892,6 +1970,7 @@ def build() -> tuple[Graph, dict, list[str], Builder]:
     build_varietas(builder, entries, all_context_records(symptom_rows, control_rows), report)
     build_fase(builder, entries, all_context_records(symptom_rows, control_rows), report)
     build_metadata(builder, entries, report)
+    build_disease_phases(builder, entries, report)
     build_lingkungan(builder, entries, all_context_records(symptom_rows, control_rows), report)
 
     definition_types = [

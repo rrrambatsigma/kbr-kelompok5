@@ -36,7 +36,7 @@ Pemeriksaan final yang lolos:
 - [x] `npm run typecheck`, `npm test` (64 test) hijau
 - [x] `mvnw test` (4 test, termasuk golden Openllet) hijau
 - [x] `smoke-test.ps1` dan `integration-test.ps1` OK
-- [x] Harness: top-1 86.4%, top-3 100%, MRR 0.932, ambiguous 62.5%
+- [x] Harness: top-1 86.4%, top-3 100%, MRR 0.924, ambiguous 62.5%
 
 ## Ringkasan data ontology final
 
@@ -109,9 +109,9 @@ npm run dataset:inspect -- Padi
 
 Kontrak engine ada di `src/lib/reasoning/types.ts`:
 
-- `ReasoningCandidate` - kandidat + skor + keyakinan + evidence
-- `ReasoningEvidence` - union `exact` / `canonical` / `condition`
-- `ScoreComponents` - `evidence`, `completeness`, `coverage`, `condition`, `phase`
+- `ReasoningCandidate` - kandidat + skor + evidence
+- `ReasoningEvidence` - `exact` / `canonical`
+- `ScoreComponents` - `evidenceStrength`, `completeness`, `coverage`, `phase`
 - `ReasoningOptions` - `topN`, `canonicalWeight`, `evidenceFloor`, `phaseIri`,
   `conditionGroups`
 - `ReasoningResult` - `candidates`, `totalMatched`, `warnings`, `modelVersion`
@@ -148,7 +148,7 @@ File: `baseline/before.json`. Diambil dari API yang berjalan dengan skor lama
 2. **Satu gejala generik hanya memunculkan satu penyakit.** Pada
    `PADI-BERCAK-01`, Blas/Hawar Pelepah/Kerdil juga memiliki `BercakDaun`,
    tetapi tidak muncul karena ID-nya berbeda.
-3. **Tidak ada `confidence`, `evidence`, atau `explanation`** di response.
+3. **Tidak ada `evidence` atau `explanation`** di response.
 4. **Skor belum mempertimbangkan specificitas gejala.** Gejala umum dan gejala
    khas diberi bobot sama.
 
@@ -186,7 +186,7 @@ Engine ada di `06_backend/node-api/src/lib/reasoning/`:
 
 - `specificity.ts` - bobot gejala khas vs umum.
 - `rules.ts` - index observasi/kanonik dan `df`.
-- `certainty.ts` - CF, skor, klasifikasi keyakinan.
+- `rule-score.ts` - kekuatan bukti dan skor aturan.
 - `engine.ts` - `reason(dataset, selectedIds, options)`.
 - `explain.ts` - narasi alasan.
 
@@ -195,35 +195,34 @@ Rumus:
 ```text
 spec = 0.5 + 0.5 * log((N+1)/(df+1)) / log(N+1)
 w    = min(0.9, bobot_dasar * spec)
-CF   = 1 - produk(1 - w)
-score = CF * (0.7 + 0.3*completeness) * (0.5 + 0.5*coverage) * faktor_fase
+evidenceStrength = 0.5*max(w) + 0.5*rata-rata(w)
+score = evidenceStrength * (0.7 + 0.3*completeness) * (0.5 + 0.5*coverage) * faktor_fase
 ```
 
 `coverage = matched / max(total gejala penyakit, 4)`. Penyebut minimum 4
 mencegah penyakit dengan 1-2 gejala tercatat mendapat coverage 1.0.
 
-Jika `conditionIds` dikirim, setiap grup kondisi yang cocok menambah bukti
-`condition` berbobot 0.15 ke CF. Kondisi tidak menambah `matchedCount` gejala;
-tanpa `conditionIds` skor tidak berubah.
+`conditionIds` masih diterima untuk kompatibilitas endpoint, tetapi kondisi
+tidak lagi menambah skor atau bukti.
 
 Specificitas memakai `df` konsep kanonik (bukan ID pengamatan), karena
 pengamatan di ontology ini spesifik per penyakit.
 
-Perbandingan sebelum/sesudah:
+Contoh hasil saat ini (dari `results.json`):
 
-| Kasus | Sebelum | Sesudah |
-|---|---|---|
-| `PADI-BLAS-01` | Blas 0,85; 1 kandidat | Blas 0,7466 `TINGGI`; 4 kandidat |
-| `PADI-BLAS-02` | Blas 0,5667; HDB 0,2667 | Blas 0,745 `TINGGI`; HDB 0,2448 `RENDAH` |
-| `PADI-BERCAK-01` | hanya HDB 0,7333 | HDB 0,306 `RENDAH`; Blas/Kerdil/Hawar Pelepah muncul |
+| Kasus | Hasil |
+|---|---|
+| `PADI-BLAS-01` | Blas 0,6095; 4 kandidat |
+| `PADI-HDB-01` | HDB 0,5859; kandidat lain di bawah 0,2 |
+| `JAGUNG-BULAI-01` | Bulai 0,7155 |
+| `KACANGTANAH-KARAT-01` | Karat 0,515 |
 
 Temuan:
 
-- `PADI-BLAS-02`: BercakDaun milik HDB sekarang menjadi bukti **kanonik**
-  untuk Blas (2 exact + 1 kanonik), sesuai tujuan M5.
-- `PADI-BERCAK-01`: empat penyakit Padi yang punya `BercakDaun` muncul;
-  HDB tetap top karena exact match.
-- Satu bukti selalu `RENDAH`; `TINGGI` butuh minimal 2 bukti.
+- Pencocokan kanonik membuat gejala generik milik penyakit lain tetap menjadi
+  bukti untuk target, sesuai tujuan M5.
+- `PADI-BLAS-01` tetap top-1 walau coverage rendah karena penalti coverage
+  menjaga skor di bawah 1,0.
 - Saat Java dimatikan, diagnosis tetap `200` dengan `DEGRADED`,
   `category = null`, dan warning `REASONING_UNAVAILABLE`.
 
@@ -277,7 +276,7 @@ Hasil 29 Nov 2026 (ontology `39c09034...`):
 |---|---:|---:|
 | Top-1 fokus (gold + ambiguous) | 0,636 | **0,864** |
 | Top-3 fokus | 0,909 | **1,000** |
-| MRR fokus | 0,750 | **0,932** |
+| MRR fokus | 0,750 | **0,924** |
 | Top-1 ambiguous | 0,000 | **0,625** |
 | Top-3 ambiguous | 0,750 | **1,000** |
 | Top-1 gold | 1,000 | 1,000 |
@@ -299,7 +298,7 @@ Catatan penting:
 - UI mengirim ID **konsep kanonik**; kasus `gold`/`ambiguous`/`sanity` tetap
   memakai ID observasi untuk menguji exact-match. Evaluasi dengan pemetaan
   observasi → kanonik (input seperti UI) menghasilkan top-1 fokus **0,864**,
-  top-3 **1,000**, dan MRR **0,932** pada ontology `39c09034...`.
+  top-3 **1,000**, dan MRR **0,924** pada ontology `39c09034...`.
 
 ## Dokumentasi M5
 
@@ -316,8 +315,8 @@ Catatan penting:
 
 - [x] Layer data: `memilikiGejalaKanonik`, `dipengaruhiOleh`,
       `deskripsiPenyakit`, `tingkatKeparahan` di `knowledge.service.ts`.
-- [x] Engine reasoning: rule + certainty factor + specificitas.
-- [x] Penjelasan: `evidence`, `explanation`, `confidence`.
+- [x] Engine reasoning: aturan gejala + skor bukti + specificitas.
+- [x] Penjelasan: `evidence` dan `explanation`.
 - [x] Validasi: kasus gold/ambiguous/sanity/negative + metrik + baseline.
 - [x] Dokumentasi dan demo M5 (Langkah 5).
 - [x] Integrasi Node–Java M6: kontrak, health checksum, request id, integration test.

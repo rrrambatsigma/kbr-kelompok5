@@ -42,6 +42,7 @@ const detail: DiseaseDetail = {
       partId: "Daun",
       partLabel: "Daun",
       code: "BercakDaun",
+      definition: "Bercak atau noda berwarna berbeda pada daun.",
       isGeneric: false,
     },
   ],
@@ -163,6 +164,9 @@ describe("DiseaseDetailPage (Eksplorasi Penyakit)", () => {
     expect(await screen.findByText("Magnaporthe grisea")).toBeTruthy();
     expect(screen.getAllByText("Jamur").length).toBeGreaterThan(0);
     expect(screen.getByText("Penyakit Hawar Pelepah Daun")).toBeTruthy();
+    expect(
+      screen.getByText("Bercak atau noda berwarna berbeda pada daun.")
+    ).toBeTruthy();
     expect(
       screen.getByText("Penyakit Tanaman dan Pengendaliannya")
     ).toBeTruthy();

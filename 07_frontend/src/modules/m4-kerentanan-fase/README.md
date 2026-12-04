@@ -5,8 +5,9 @@ pertumbuhan tertentu.
 
 ## Route
 
-- `/kerentanan-fase`
-- Deep link: `/kerentanan-fase?plantId=Padi&phaseId=FaseAnakan`
+- `/kerentanan-fase` — input
+- `/kerentanan-fase/result` — hasil
+- Deep link: `/kerentanan-fase/result?plantId=Padi&phaseId=FaseAnakan`
 
 ## API
 
@@ -21,29 +22,35 @@ Parameter opsional:
 
 Selection-only:
 
-- tanaman dari `GET /api/plants`;
-- fase dari hasil API modul (6 kelas);
-- varietas dari `GET /api/varieties?plantId=` (opsional, konteks).
+- tanaman dari `GET /api/plants` — **wajib**;
+- fase dari hasil API modul untuk tanaman terpilih — **wajib**.
+
+Status wajib tampil sebagai badge di samping label input.
 
 Tidak ada input kondisi lingkungan atau teknik budidaya.
 
 ## Output
 
 - tanaman;
-- 6 fase dengan `diseaseCount` dan daftar penyakit;
-- fase terpilih;
-- catatan data.
+- fase yang berlaku dan punya data penyakit, lengkap dengan rentang umur
+  (`HST`/`MST`/bulan), deskripsi, dan jumlah penyakit;
+- fase terpilih beserta daftar penyakit;
+- detail penyakit: patogen, tipe patogen, tingkat keparahan, deskripsi, dan
+  gejala utama beserta definisi;
+- coverage data dan catatan status verifikasi.
 
 ## Batasan data
 
-- 11/53 penyakit punya `menyerangFase`.
-- UbiJalar dan UbiKayu belum punya tautan penyakit–fase.
+- Hanya fase yang punya data penyakit yang ditampilkan.
 - Relasi fase bersifat level tanaman; belum ada relasi varietas × fase.
 - Pencocokan memakai kelas fase, bukan individu fase.
+- Sebagian tautan penyakit–fase masih berstatus kurasi pakar dan ditandai
+  sebagai perlu verifikasi; tautan yang tidak didukung sumber tidak ditampilkan.
 
 ## File
 
-- `KerentananFasePage.tsx`
+- `KerentananFasePage.tsx` (input)
+- `KerentananFaseResultPage.tsx` (hasil)
 - `api.ts`
 - `types.ts`
 - `components/PhaseCard.tsx`

@@ -8,6 +8,7 @@ import {
   type SparqlBinding,
 } from "../../services/fuseki.service.js";
 import { toIri } from "../../services/knowledge.service.js";
+import { imageFor } from "../../services/media.service.js";
 import type {
   IdentifyPathogenQuery,
   IdentifyPathogenResult,
@@ -21,6 +22,7 @@ import type {
 const PREFIXES = `
 PREFIX ptp: <${ptpNamespace}>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 `;
 
 const TAXON_ORDER = [
@@ -184,6 +186,7 @@ export async function identifyPathogen(
                (SAMPLE(?canonical) AS ?canonical)
                (SAMPLE(?canonicalLabel) AS ?canonicalLabel)
                (SAMPLE(?code) AS ?code)
+               (SAMPLE(?definition) AS ?definition)
         WHERE {
           VALUES ?disease { <${diseaseIri}> }
           ?disease ptp:memilikiGejala ?symptom .
@@ -196,6 +199,7 @@ export async function identifyPathogen(
             ?symptom ptp:memilikiGejalaKanonik ?canonical .
             OPTIONAL { ?canonical rdfs:label ?canonicalLabel }
             OPTIONAL { ?canonical ptp:kodeGejala ?code }
+            OPTIONAL { ?canonical skos:definition ?definition }
           }
         }
         GROUP BY ?symptom ?label
@@ -328,14 +332,18 @@ export async function identifyPathogen(
       if (iri === undefined) {
         return null;
       }
+      const canonicalId = optionalLocalName(termValue(row, "canonical"));
+      const symptomId = localName(iri);
       return {
-        id: localName(iri),
+        id: symptomId,
         iri,
         label: labelOf(row, iri, "label"),
         partId: optionalLocalName(termValue(row, "part")),
         partLabel: termValue(row, "partLabel") ?? null,
         code: termValue(row, "code") ?? null,
-        canonicalId: optionalLocalName(termValue(row, "canonical")),
+        definition: termValue(row, "definition") ?? null,
+        image: imageFor("symptom", canonicalId ?? symptomId),
+        canonicalId,
         canonicalLabel: termValue(row, "canonicalLabel") ?? null,
       } satisfies M2Symptom;
     })

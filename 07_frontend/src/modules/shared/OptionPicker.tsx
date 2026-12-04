@@ -18,6 +18,7 @@ export function OptionPicker({
   error = null,
   emptyLabel = "Belum ada pilihan",
   maxHeight = "20rem",
+  required = false,
 }: {
   options: PickerOption[];
   value: string | null;
@@ -28,6 +29,7 @@ export function OptionPicker({
   error?: string | null;
   emptyLabel?: string;
   maxHeight?: string;
+  required?: boolean;
 }) {
   const [search, setSearch] = useState("");
 
@@ -60,7 +62,11 @@ export function OptionPicker({
   }
 
   return (
-    <div className="space-y-2">
+    <div
+      className="space-y-2"
+      role="group"
+      aria-required={required || undefined}
+    >
       {options.length > 8 && (
         <input
           type="search"

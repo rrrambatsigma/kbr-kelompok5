@@ -1,3 +1,5 @@
+import type { EntityImage } from "../../services/media.service.js";
+
 export interface IdentifyPathogenQuery {
   diseaseId: string;
   plantId?: string;
@@ -38,6 +40,8 @@ export interface M2Symptom extends M2Entity {
   partId: string | null;
   partLabel: string | null;
   code: string | null;
+  definition: string | null;
+  image: EntityImage | null;
   canonicalId: string | null;
   canonicalLabel: string | null;
 }

@@ -5,15 +5,15 @@ import {
   Info,
   Leaf,
   SearchCheck,
-  ShieldCheck,
   Sprout,
-  Stethoscope,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 
+import { Badge } from "../components/common/Badge";
 import { SectionHeading } from "../components/common/SectionHeading";
 import { Spinner } from "../components/common/Spinner";
+import { APP_MODULES, moduleStatusLabel } from "../modules/registry";
 import { listDiseases } from "../services/api/diseases";
 import { getKnowledgeStats } from "../services/api/knowledge";
 import { listPlants } from "../services/api/plants";
@@ -32,37 +32,18 @@ const workflow = [
     step: "Langkah 02",
     title: "Identifikasi Gejala",
     description:
-      "Pilih gejala yang terlihat di lapangan. Semakin banyak ciri yang sesuai, semakin terbantu proses penalaran.",
+      "Pilih gejala yang terlihat di lapangan. Semakin banyak ciri yang sesuai, semakin jelas kemungkinan penyakit yang ditampilkan.",
   },
   {
     icon: BadgeCheck,
     step: "Langkah 03",
     title: "Hasil dan Rekomendasi",
     description:
-      "Lihat kandidat penyakit, skor kecocokan, bukti gejala, dan pengendalian yang tersedia di knowledge base.",
+      "Lihat kemungkinan penyakit, tingkat kecocokan, gejala pendukung, dan langkah pengendalian yang tersedia.",
   },
 ];
 
-const features = [
-  {
-    icon: Stethoscope,
-    title: "Identifikasi Kemungkinan Penyakit",
-    description:
-      "Mesin reasoning mencocokkan gejala yang dipilih dengan pengetahuan penyakit pada tanaman.",
-  },
-  {
-    icon: BookOpen,
-    title: "Informasi Penyakit Tanaman",
-    description:
-      "Telusuri katalog penyakit, patogen, bagian tanaman terdampak, fase, dan faktor risiko.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Rekomendasi Pengendalian",
-    description:
-      "Pelajari tindakan pengendalian yang tercatat di sumber pengetahuan, bukan rekomendasi karangan.",
-  },
-];
+const taskModules = APP_MODULES.filter((appModule) => appModule.taskNo <= 5);
 
 function previewDiseases(
   diseases: DiseaseSummary[],
@@ -99,7 +80,7 @@ export function HomePage() {
       .catch(() => {
         if (!cancelled) {
           setError(
-            "Data knowledge base belum dapat dimuat. Pastikan backend TaniCare berjalan."
+            "Data belum dapat dimuat. Periksa koneksi lalu coba lagi."
           );
         }
       })
@@ -129,17 +110,18 @@ export function HomePage() {
           <div className="animate-rise space-y-6 lg:col-span-7">
             <span className="eyebrow">
               <Leaf className="h-3.5 w-3.5" aria-hidden="true" />
-              Sistem Pakar Penyakit Tanaman Pangan
+              Panduan Penyakit Tanaman Pangan
             </span>
             <h1 className="text-balance font-heading text-4xl font-extrabold leading-[1.08] tracking-tight text-primary sm:text-5xl lg:text-6xl">
               Kenali Penyakit Tanaman, Temukan Langkah Pengendalian yang Tepat.
             </h1>
             <p className="max-w-2xl text-base leading-8 text-muted sm:text-lg">
-              Sistem pakar untuk {stats?.plants ?? 7} komoditas pangan tropis,{" "}
+              Panduan untuk {stats?.plants ?? 7} komoditas pangan tropis,{" "}
               {stats?.diseases ?? 53} penyakit, dan{" "}
               {stats?.symptomObservations ?? 192} pengamatan gejala. Pilih
-              tanaman, varietas, kondisi lingkungan, dan gejala yang terlihat
-              untuk melihat kandidat penyakit beserta bukti dan pengendaliannya.
+              tanaman, varietas, fase tumbuh, dan gejala yang terlihat
+              untuk melihat kemungkinan penyakit beserta gejala pendukung dan
+              langkah pengendaliannya.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link to="/diagnosis" className="btn-primary">
@@ -179,46 +161,36 @@ export function HomePage() {
                 </svg>
                 <div className="relative flex items-center justify-between">
                   <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider">
-                    Agroekosistem Tropis
+                    Tanaman Pangan Tropis
                   </span>
                   <Leaf className="h-6 w-6 text-[#c4e19c]" aria-hidden="true" />
                 </div>
                 <div className="relative space-y-3">
                   <p className="max-w-xs font-heading text-2xl font-bold leading-tight">
-                    Pengetahuan yang bisa ditelusuri, bukan kotak hitam.
+                    Informasi jelas untuk membantu mengambil keputusan.
                   </p>
-                  <div className="grid grid-cols-3 gap-2 text-xs">
-                    <div className="rounded-xl bg-white/10 p-3 backdrop-blur">
-                      <p className="text-white/70">Tanaman</p>
-                      <p className="mt-1 font-mono text-xl font-bold">
-                        {error ? "—" : loading ? "…" : plants.length}
-                      </p>
+                  {!loading && !error && stats !== null && (
+                    <div className="grid grid-cols-3 gap-2 text-xs">
+                      <div className="rounded-xl bg-white/10 p-3 backdrop-blur">
+                        <p className="text-white/70">Tanaman</p>
+                        <p className="mt-1 font-mono text-xl font-bold">
+                          {plants.length}
+                        </p>
+                      </div>
+                      <div className="rounded-xl bg-white/10 p-3 backdrop-blur">
+                        <p className="text-white/70">Penyakit</p>
+                        <p className="mt-1 font-mono text-xl font-bold">
+                          {diseases.length}
+                        </p>
+                      </div>
+                      <div className="rounded-xl bg-white/10 p-3 backdrop-blur">
+                        <p className="text-white/70">Gejala</p>
+                        <p className="mt-1 font-mono text-xl font-bold">
+                          {stats.symptomObservations}
+                        </p>
+                      </div>
                     </div>
-                    <div className="rounded-xl bg-white/10 p-3 backdrop-blur">
-                      <p className="text-white/70">Penyakit</p>
-                      <p className="mt-1 font-mono text-xl font-bold">
-                        {error ? "—" : loading ? "…" : diseases.length}
-                      </p>
-                    </div>
-                    <div className="rounded-xl bg-white/10 p-3 backdrop-blur">
-                      <p className="text-white/70">Gejala</p>
-                      <p className="mt-1 font-mono text-xl font-bold">
-                        {error
-                          ? "—"
-                          : loading
-                            ? "…"
-                            : stats?.symptomObservations ?? "—"}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div className="space-y-2 p-4 text-xs text-muted">
-                <div className="flex items-center justify-between gap-3">
-                  <span>Metode penalaran</span>
-                  <span className="font-semibold text-primary">
-                    Knowledge-Based Reasoning
-                  </span>
+                  )}
                 </div>
               </div>
             </div>
@@ -234,7 +206,55 @@ export function HomePage() {
       <section className="section-space border-b border-border">
         <div className="container-page space-y-10">
           <SectionHeading
-            eyebrow="Alur Kerja Sistem"
+            eyebrow="Modul TaniCare"
+            title="Lima task yang tersedia"
+            description="TaniCare menyediakan Task 1 sampai Task 5 sebagai modul yang dapat dipakai secara terpisah sesuai kebutuhan."
+          />
+          <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {taskModules.map((appModule) => {
+              const Icon = appModule.icon;
+              return (
+                <Link
+                  key={appModule.id}
+                  to={appModule.path}
+                  className="card group flex flex-col gap-4 p-6 transition hover:-translate-y-0.5 hover:border-secondary/40"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <span className="badge-neutral">Task {appModule.taskNo}</span>
+                    <Badge
+                      tone={
+                        appModule.status === "ready" ? "success" : "warning"
+                      }
+                    >
+                      {moduleStatusLabel(appModule)}
+                    </Badge>
+                  </div>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-surface-low text-primary">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <div className="space-y-2">
+                    <h3 className="font-heading text-base font-bold text-foreground">
+                      {appModule.label}
+                    </h3>
+                    <p className="text-sm leading-6 text-muted">
+                      {appModule.description}
+                    </p>
+                  </div>
+                  <span className="mt-auto inline-flex items-center gap-1 text-xs font-semibold text-secondary transition group-hover:text-primary">
+                    Buka task
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-space border-b border-border">
+        <div className="container-page space-y-10">
+          <SectionHeading
+            eyebrow="Cara Kerja"
             title="Proses Identifikasi yang Mudah"
             description="Tiga langkah sederhana untuk memperoleh informasi kemungkinan penyakit tanaman pangan secara terstruktur."
           />
@@ -265,39 +285,11 @@ export function HomePage() {
       </section>
 
       <section className="section-space">
-        <div className="container-page space-y-10">
-          <SectionHeading
-            eyebrow="Expert System"
-            title="Fitur yang Membantu Anda"
-            description="Dirancang untuk membantu penanganan kesehatan tanaman pangan tropis dengan informasi yang dapat ditelusuri."
-          />
-          <div className="grid gap-5 md:grid-cols-3">
-            {features.map((item) => {
-              const Icon = item.icon;
-              return (
-                <article key={item.title} className="card p-6">
-                  <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-surface-low text-primary">
-                    <Icon className="h-6 w-6" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-5 font-heading text-lg font-bold text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-muted">
-                    {item.description}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-space">
         <div className="container-page">
           <div className="card grid gap-8 p-6 sm:p-10 lg:grid-cols-12">
             <div className="space-y-4 lg:col-span-5">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-secondary">
-                Katalog Pengetahuan
+                Katalog Penyakit
               </p>
               <h2 className="font-heading text-3xl font-bold tracking-tight text-primary">
                 Kenali lebih banyak penyakit tanaman
@@ -314,7 +306,7 @@ export function HomePage() {
             <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
               {loading && (
                 <div className="sm:col-span-2">
-                  <Spinner label="Memuat preview knowledge base" />
+                  <Spinner label="Memuat data penyakit" />
                 </div>
               )}
               {!loading &&
@@ -384,7 +376,7 @@ export function HomePage() {
               </h2>
               <p className="mt-1 text-sm leading-7 text-muted">
                 Hasil identifikasi merupakan kemungkinan penyakit berdasarkan
-                informasi yang dimasukkan dan pengetahuan yang tersedia. Hasil
+                informasi yang dimasukkan dan informasi yang tersedia. Hasil
                 ini adalah informasi pendukung keputusan awal, bukan pengganti
                 pemeriksaan langsung oleh ahli agronomi atau penyuluh pertanian.
               </p>

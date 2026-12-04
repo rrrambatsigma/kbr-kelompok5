@@ -4,8 +4,9 @@ Modul mandiri untuk melihat patogen penyebab dari penyakit yang dipilih.
 
 ## Route
 
-- `/identifikasi-patogen`
-- Deep link: `/identifikasi-patogen?diseaseId=PenyakitBlasPadi`
+- `/identifikasi-patogen` — input
+- `/identifikasi-patogen/result` — hasil
+- Deep link: `/identifikasi-patogen/result?diseaseId=PenyakitBlasPadi`
 
 ## API
 
@@ -13,18 +14,17 @@ Modul mandiri untuk melihat patogen penyebab dari penyakit yang dipilih.
 
 Parameter opsional:
 
-- `plantId` — filter/konteks tanaman;
-- `varietyId` — konteks varietas (tidak mengubah patogen).
+- `plantId` — filter/konteks tanaman.
 
 ## Input
 
 Selection-only:
 
-- penyakit dari `GET /api/diseases`;
-- tanaman dari `GET /api/plants` (filter);
-- varietas dari `GET /api/varieties?plantId=` (konteks).
+- penyakit dari `GET /api/diseases` — **wajib**;
+- tanaman dari `GET /api/plants` — **opsional** (filter).
 
-Pencarian hanya memfilter daftar penyakit.
+Pencarian hanya memfilter daftar penyakit. Status wajib/opsional tampil sebagai
+badge di samping label input.
 
 ## Output
 
@@ -32,7 +32,7 @@ Pencarian hanya memfilter daftar penyakit.
 - patogen: nama, nama ilmiah, tipe (Jamur/Bakteri/Virus/Oomycete/Fitoplasma);
 - penyakit terkait per patogen;
 - tanaman inang;
-- gejala per bagian + kode kanonik;
+- gejala per bagian + definisi singkat + kode kanonik;
 - referensi.
 
 ## Data
@@ -44,7 +44,8 @@ Pencarian hanya memfilter daftar penyakit.
 
 ## File
 
-- `IdentifikasiPatogenPage.tsx`
+- `IdentifikasiPatogenPage.tsx` (input)
+- `IdentifikasiPatogenResultPage.tsx` (hasil)
 - `api.ts`
 - `types.ts`
 - `components/PathogenCard.tsx`

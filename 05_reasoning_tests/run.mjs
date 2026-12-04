@@ -378,13 +378,11 @@ for (const caseItem of normalCases) {
       rank: index === -1 ? null : index + 1,
       legacyRank: legacy.rank,
       expectedScore: expected?.score ?? null,
-      expectedConfidence: expected?.confidence ?? null,
       expectedExplanation: expected?.explanation ?? null,
       top: data.candidates.slice(0, 3).map((candidate) => ({
         diseaseId: candidate.diseaseId,
         label: candidate.label,
         score: candidate.score,
-        confidence: candidate.confidence,
       })),
       legacyTop: legacy.top.slice(0, 3),
       warnings: data.warnings ?? [],
@@ -590,27 +588,6 @@ if (!noThresholds && ambiguousMetrics !== null) {
   });
 }
 
-const confidenceCalibration = new Map();
-for (const item of focusResults) {
-  if (item.error !== undefined || item.expectedConfidence === null) {
-    continue;
-  }
-  const entry =
-    confidenceCalibration.get(item.expectedConfidence) ?? {
-      count: 0,
-      top1: 0,
-      top3: 0,
-    };
-  entry.count += 1;
-  if (item.rank === 1) {
-    entry.top1 += 1;
-  }
-  if (item.rank !== null && item.rank <= 3) {
-    entry.top3 += 1;
-  }
-  confidenceCalibration.set(item.expectedConfidence, entry);
-}
-
 const failures = results.filter(
   (item) =>
     item.error !== undefined ||
@@ -675,7 +652,6 @@ const output = {
   determinism,
   performance,
   thresholds: thresholdChecks,
-  confidenceCalibration: Object.fromEntries(confidenceCalibration),
 };
 
 const jsonPath = join(scriptDir, `${outName}.json`);
@@ -768,21 +744,6 @@ if (thresholdChecks.length > 0) {
   }
 }
 
-if (confidenceCalibration.size > 0) {
-  lines.push(
-    "",
-    "## Kalibrasi confidence (fokus)",
-    "",
-    "| Confidence | Kasus | Top-1 | Top-3 |",
-    "|---|---:|---:|---:|"
-  );
-  for (const [label, value] of confidenceCalibration) {
-    lines.push(
-      `| ${label} | ${value.count} | ${pct(value.top1 / value.count)} | ${pct(value.top3 / value.count)} |`
-    );
-  }
-}
-
 if (validationWarnings.length > 0) {
   lines.push("", "## Peringatan validasi", "");
   for (const warning of validationWarnings) {
@@ -805,7 +766,7 @@ if (failures.length === 0) {
     );
     if (item.top.length > 0) {
       lines.push(
-        `  - top-3: ${item.top.map((candidate) => `${candidate.diseaseId} (${fmt(candidate.score)}, ${candidate.confidence})`).join("; ")}`
+        `  - top-3: ${item.top.map((candidate) => `${candidate.diseaseId} (${fmt(candidate.score)})`).join("; ")}`
       );
     }
     if (item.expectedExplanation !== null) {
@@ -825,7 +786,7 @@ if (top1Misses.length === 0) {
     );
     if (item.top.length > 0) {
       lines.push(
-        `  - top-3: ${item.top.map((candidate) => `${candidate.diseaseId} (${fmt(candidate.score)}, ${candidate.confidence})`).join("; ")}`
+        `  - top-3: ${item.top.map((candidate) => `${candidate.diseaseId} (${fmt(candidate.score)})`).join("; ")}`
       );
     }
   }

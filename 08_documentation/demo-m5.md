@@ -23,15 +23,15 @@ Invoke-RestMethod http://127.0.0.1:3000/api/health/ready
 
 ## Skenario 1 — kasus jelas (Blas)
 
-Tujuan: menunjukkan exact match, skor, keyakinan, dan alasan.
+Tujuan: menunjukkan pencocokan konsep, skor aturan, dan alasan.
 
 ```powershell
 $body = @{
   plantId = "Padi"
   symptomIds = @(
-    "PengamatanPenyakitBlasPadiBercakDaun",
-    "PengamatanPenyakitBlasPadiKhasMalai",
-    "PengamatanPenyakitBlasPadiMalaiPatah"
+    "BercakDaun",
+    "MalaiPatah",
+    "BercakTanaman"
   )
   topN = 5
 } | ConvertTo-Json -Depth 5
@@ -40,14 +40,14 @@ $r = Invoke-RestMethod http://127.0.0.1:3000/api/diagnosis `
   -Method Post -ContentType "application/json" -Body $body
 
 $r.data.candidates |
-  Select-Object diseaseId, score, confidence, explanation |
+  Select-Object diseaseId, score, explanation |
   Format-Table -Wrap
 ```
 
 Yang diharapkan:
 
-- Peringkat 1: `PenyakitBlasPadi`, skor **0,7466**, `TINGGI`.
-- Kandidat lain muncul dengan skor rendah dan `RENDAH`.
+- Peringkat 1: `PenyakitBlasPadi`, skor **0,6948**.
+- Kandidat lain muncul dengan skor lebih rendah.
 - `explanation`: “3 gejala cocok persis. Kandidat ini menjelaskan seluruh gejala
   yang dipilih.”
 
@@ -56,12 +56,12 @@ Tunjukkan komponen skor:
 ```powershell
 $r.data.candidates[0].scoreComponents | Format-List
 $r.data.candidates[0].evidence |
-  Select-Object type, ruleId, weight, cfAfter |
+  Select-Object type, ruleId, weight |
   Format-Table -Wrap
 ```
 
-Poin yang diucapkan: tiga gejala persis menghasilkan CF tinggi, tetapi coverage
-3/6 dan penalti kelengkapan menjaga skor tetap 0,7466, bukan 1,0.
+Poin yang diucapkan: tiga gejala persis menghasilkan kekuatan bukti 0,9,
+lalu coverage 3/6 dan penalti kelengkapan menjaga skor tetap di bawah 1,0.
 
 ## Skenario 2 — kasus ambigu (kanonik)
 
@@ -72,9 +72,9 @@ dikenali sebagai bukti untuk target melalui konsep kanonik.
 $body = @{
   plantId = "Padi"
   symptomIds = @(
-    "PengamatanPenyakitHawarDaunBakteriPadiIstilahKresekSendiriDiambilBahasa",
-    "PengamatanPenyakitHawarPelepahDaunPadiBercakDaun",
-    "PengamatanPenyakitKerdilRumputDanKerdilHampaPadiKlorosisDaun"
+    "BercakDaun",
+    "KlorosisDaun",
+    "LayuDaun"
   )
   topN = 5
 } | ConvertTo-Json -Depth 5
@@ -83,15 +83,15 @@ $r = Invoke-RestMethod http://127.0.0.1:3000/api/diagnosis `
   -Method Post -ContentType "application/json" -Body $body
 
 $r.data.candidates |
-  Select-Object diseaseId, score, confidence, explanation |
+  Select-Object diseaseId, score, explanation |
   Format-Table -Wrap
 ```
 
 Yang diharapkan:
 
-- Peringkat 1: `PenyakitHawarDaunBakteriPadi`, skor **0,6385**, `SEDANG`.
-- Peringkat 2: `PenyakitKerdilRumputDanKerdilHampaPadi`, skor **0,5002**.
-- Peringkat 3: `PenyakitHawarPelepahDaunPadi`, skor **0,2518**.
+- Peringkat 1: `PenyakitHawarDaunBakteriPadi`, skor **0,5459**.
+- Peringkat 2: `PenyakitKerdilRumputDanKerdilHampaPadi`, skor **0,4034**.
+- Peringkat 3: `PenyakitTungroPadi`, skor **0,3066**.
 
 Tunjukkan bukti kanonik:
 
@@ -191,6 +191,6 @@ cd .\06_backend\reasoning-api
 1. Masalah dan tujuan M5.
 2. Ontologi dan data (angka utama).
 3. Arsitektur Node–Fuseki–Java.
-4. Aturan + CF + specificitas.
+4. Aturan + skor bukti + specificitas.
 5. Hasil validasi (tabel before/after).
 6. Demo, keterbatasan, dan rencana M6.

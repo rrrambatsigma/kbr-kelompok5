@@ -61,8 +61,15 @@ Jangan membuat warna baru di luar token ini.
 - Tombol sekunder: outline `#156C43`, surface putih.
 - Input: 48px, border `#E5E9E5`, focus ring `#156C43`.
 - Chip gejala: putih saat belum dipilih, `#174B35` saat dipilih.
-- Confidence meter: track `#A8C9A5`/`#DBE5DC`, fill primary/secondary.
+- Ringkasan kecocokan: kartu hitungan bukti dengan track `#A8C9A5`/`#DBE5DC`.
 - Badge: pill, kontras cukup.
+- Hero modul: gradien hijau gelap untuk hasil, `hero-pattern` untuk input.
+- Stat strip: kartu angka + ikon + label untuk ringkasan modul.
+- Section header: ikon, judul, dan badge jumlah.
+- Info aside: panel samping untuk catatan data, konteks, dan aksi terkait.
+- Field label: label input dengan badge **Wajib** (warning) atau **Opsional**
+  (neutral).
+- Form legend: keterangan singkat “Wajib diisi · Opsional boleh dilewati”.
 
 ## Aksesibilitas
 

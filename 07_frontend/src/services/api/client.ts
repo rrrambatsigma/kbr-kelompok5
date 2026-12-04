@@ -38,6 +38,7 @@ export async function apiRequest<T>(
   try {
     const response = await fetch(`${apiBaseUrl}${path}`, {
       ...init,
+      credentials: "include",
       headers: {
         Accept: "application/json",
         ...(init.body === undefined ? {} : { "Content-Type": "application/json" }),
@@ -54,7 +55,7 @@ export async function apiRequest<T>(
     } catch {
       throw new ApiError(
         "INVALID_RESPONSE",
-        "Server mengembalikan response yang tidak dapat dibaca.",
+        "Terjadi kesalahan saat memuat data. Coba lagi.",
         response.status
       );
     }
@@ -62,7 +63,7 @@ export async function apiRequest<T>(
     if (!isRecord(body)) {
       throw new ApiError(
         "INVALID_RESPONSE",
-        "Struktur response server tidak valid.",
+        "Terjadi kesalahan saat memuat data. Coba lagi.",
         response.status
       );
     }
@@ -76,7 +77,7 @@ export async function apiRequest<T>(
       const message =
         typeof errorValue["message"] === "string"
           ? errorValue["message"]
-          : `Permintaan gagal (HTTP ${response.status}).`;
+          : "Permintaan belum dapat diproses. Coba lagi.";
       const details = Array.isArray(errorValue["details"])
         ? (errorValue["details"] as Array<{ field?: string; message: string }>)
         : null;
@@ -93,14 +94,14 @@ export async function apiRequest<T>(
     if (error instanceof DOMException && error.name === "AbortError") {
       throw new ApiError(
         "REQUEST_TIMEOUT",
-        "Permintaan melebihi batas waktu. Periksa koneksi ke backend.",
+        "Permintaan terlalu lama. Periksa koneksi lalu coba lagi.",
         0
       );
     }
 
     throw new ApiError(
       "NETWORK_ERROR",
-      "Tidak dapat terhubung ke server TaniCare. Pastikan backend berjalan.",
+      "Tidak dapat terhubung ke TaniCare. Periksa koneksi lalu coba lagi.",
       0
     );
   } finally {

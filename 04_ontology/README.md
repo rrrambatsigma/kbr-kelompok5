@@ -15,9 +15,9 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 | `ontology.ttl` | Turtle kanonik, **18.048 triple**, **1.214 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk ProtAcgAc dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **22.192 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **23.716 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **25.255 triple** |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **26.645 triple** |
 | `swrl_rules.ttl` | 7 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
@@ -29,7 +29,7 @@ Ringkasan kanonik:
 - **7 tanaman**, **53 penyakit**, **78 tautan penyakit-patogen**.
 - **192 pengamatan gejala kanonik**, **0 belum dipetakan**.
 - **257 baris pengendalian disease-scope + 45 baris chapter-scope**.
-- **70 varietas**, **15 tautan fase pertumbuhan**.
+- **70 varietas**, **118 tautan fase pertumbuhan**.
 - **3 observasi lingkungan numerik** dan **7 kondisi kualitatif**.
 - **21 observasi gejala generik** memakai bagian `TidakSpesifik`.
 
@@ -177,9 +177,9 @@ Restriksi kunci:
 - **Lingkungan**: 3 observasi numerik (suhu/kelembapan) dengan `nilaiMin`,
   `nilaiMaks`, atau `nilaiTunggal`, operator, satuan, dan bukti; 7 kondisi
   kualitatif seperti `KondisiMusimHujan`/`KondisiSuhuRendah`.
-- **Varietas/fase**: 40 item varietas dan 12 tautan fase. Tautan `tahanTerhadap`
+- **Varietas/fase**: 79 item varietas dan 118 tautan fase. Tautan `tahanTerhadap`
   hanya ditulis bila sumber menyatakan tahan/toleran tanpa penanda rentan.
-- **Metadata terkurasi**: 17 baris eksplisit di
+- **Metadata terkurasi**: 50 baris eksplisit di
   `03_knowledge_tables/curated/metadata.csv` mengisi severity, fase, nama
   Inggris, dan relasi varietas rentan; setiap baris membawa kutipan sumber.
 
@@ -200,7 +200,7 @@ ditambah TBox/ABox enrichment. Kanonik tidak pernah ditulis ulang.
 
 | Item | Nilai |
 |---|---|
-| Triple total | **22.192** = base **18.048** + tambahan **4.144** |
+| Triple total | **23.716** = base **19.572** + tambahan **4.144** |
 | Fakta enrichment | **1.334** (internal 81 + external 861 + fase 108 + varietas 28 + kontrol 256) |
 | Entitas yang dirujuk fakta | **386** (internal 93; external 220; varietas 14; kontrol 32; fase 27) |
 | Deskripsi `rdfs:comment` | **561** (internal 425 + external 136; `auto_ok` 311, `needs_review` 114, `verified` 136) |

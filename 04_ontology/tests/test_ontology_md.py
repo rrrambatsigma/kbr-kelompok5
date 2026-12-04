@@ -181,7 +181,7 @@ class TestOntologyMd(unittest.TestCase):
             self.assertTrue(self.graph.value(uri, RDFS.label), local)
 
     def test_fact_counts(self) -> None:
-        self.assertEqual(len(self.objects("Kedelai", "memilikiKondisiTumbuh")), 3)
+        self.assertEqual(len(self.objects("Kedelai", "memilikiKondisiTumbuh")), 5)
         self.assertIn(KBR("KondisiTanahSubur"), self.objects("UbiKayu", "memilikiKondisiTumbuh"))
         self.assertEqual(len(list(self.graph.triples((None, KBR("deskripsiTanaman"), None)))), 7)
         self.assertEqual(len(list(self.graph.triples((None, KBR("deskripsiPenyakit"), None)))), 53)

@@ -1,4 +1,4 @@
-import type { NamedEntity } from "../../types/api";
+import type { EntityImage, NamedEntity } from "../../types/api";
 
 export interface M4Entity extends NamedEntity {}
 
@@ -6,10 +6,38 @@ export interface M4Plant extends M4Entity {
   scientificName: string | null;
 }
 
+export interface M4Pathogen extends M4Entity {
+  taxon: string | null;
+}
+
+export interface M4Symptom extends M4Entity {
+  definition: string | null;
+  image?: EntityImage | null;
+}
+
+export interface M4Disease extends M4Entity {
+  description: string | null;
+  severity: string | null;
+  pathogens: M4Pathogen[];
+  symptoms: M4Symptom[];
+}
+
 export interface M4Phase extends M4Entity {
   order: number;
+  start: number | null;
+  end: number | null;
+  unit: string | null;
+  description: string | null;
   diseaseCount: number;
-  diseases: M4Entity[];
+  diseases: M4Disease[];
+}
+
+export interface M4Coverage {
+  totalDiseases: number;
+  diseasesWithPhase: number;
+  links: number;
+  sources: string[];
+  needsReview: boolean;
 }
 
 export interface KerentananFaseResult {
@@ -21,6 +49,7 @@ export interface KerentananFaseResult {
   };
   phases: M4Phase[];
   selectedPhase: M4Phase | null;
+  coverage: M4Coverage;
   notes: string[];
 }
 

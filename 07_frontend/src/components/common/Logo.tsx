@@ -22,7 +22,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
         </span>
         {!compact && (
           <span className="mt-1 text-[11px] font-medium text-muted">
-            Sistem Pakar Tanaman Pangan
+            Panduan Tanaman Pangan
           </span>
         )}
       </span>

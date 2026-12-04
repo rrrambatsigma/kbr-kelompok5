@@ -29,9 +29,6 @@ export function explainCandidate(candidate: ReasoningCandidate): string {
     (item) => item.type === "canonical"
   ).length;
   const unexplainedCount = candidate.unexplainedSymptoms.length;
-  const conditionCount = candidate.evidence.filter(
-    (item) => item.type === "condition"
-  ).length;
 
   if (candidate.evidence.length === 0) {
     return "Belum ada bukti gejala yang cocok untuk kandidat ini.";
@@ -64,10 +61,6 @@ export function explainCandidate(candidate: ReasoningCandidate): string {
     text += ` ${unexplainedCount} gejala belum dijelaskan kandidat ini.`;
   } else {
     text += " Kandidat ini menjelaskan seluruh gejala yang dipilih.";
-  }
-
-  if (conditionCount > 0) {
-    text += ` ${conditionCount} kondisi lingkungan yang dipilih juga cocok.`;
   }
 
   return text;

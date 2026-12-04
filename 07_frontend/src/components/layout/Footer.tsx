@@ -9,8 +9,8 @@ export function Footer() {
         <div className="space-y-3 md:col-span-8">
           <Logo />
           <p className="max-w-md text-sm leading-6 text-muted">
-            Sistem pakar berbasis pengetahuan untuk membantu identifikasi
-            kemungkinan penyakit tanaman pangan tropis secara terstruktur.
+            Panduan untuk membantu identifikasi kemungkinan penyakit tanaman
+            pangan tropis secara terstruktur.
           </p>
         </div>
         <div className="md:col-span-4">
@@ -32,9 +32,9 @@ export function Footer() {
       </div>
       <div className="border-t border-border">
         <div className="container-page flex flex-col gap-2 py-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 TaniCare — Sistem Pakar Penyakit Tanaman Pangan Tropis.</p>
+          <p>© 2026 TaniCare — Panduan Penyakit Tanaman Pangan Tropis.</p>
           <p className="font-semibold text-secondary">
-            Proyek Sistem Pakar • Kelompok 5
+            Proyek TaniCare • Kelompok 5
           </p>
         </div>
       </div>

@@ -21,7 +21,7 @@ export function ModuleLink({
     return (
       <span
         aria-disabled="true"
-        title={appModule?.statusNote ?? "Modul segera hadir"}
+        title="Modul belum tersedia"
         className={`inline-flex cursor-not-allowed items-center gap-1.5 opacity-60 ${className}`}
       >
         {children}

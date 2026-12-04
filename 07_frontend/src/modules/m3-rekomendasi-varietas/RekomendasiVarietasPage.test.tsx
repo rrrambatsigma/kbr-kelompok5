@@ -2,16 +2,19 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { listDiseases } from "../../services/api/diseases";
+import { listConditions } from "../../services/api/conditions";
 import { listPlants } from "../../services/api/plants";
+import { listPractices } from "../../services/api/practices";
 import { listVarieties } from "../../services/api/varieties";
 import { getVarietyRecommendation } from "./api";
 import { RekomendasiVarietasPage } from "./RekomendasiVarietasPage";
+import { RekomendasiVarietasResultPage } from "./RekomendasiVarietasResultPage";
 import type { RekomendasiVarietasResult } from "./types";
 
 vi.mock("../../services/api/plants", () => ({ listPlants: vi.fn() }));
-vi.mock("../../services/api/diseases", () => ({ listDiseases: vi.fn() }));
 vi.mock("../../services/api/varieties", () => ({ listVarieties: vi.fn() }));
+vi.mock("../../services/api/conditions", () => ({ listConditions: vi.fn() }));
+vi.mock("../../services/api/practices", () => ({ listPractices: vi.fn() }));
 vi.mock("./api", () => ({ getVarietyRecommendation: vi.fn() }));
 
 const plant = {
@@ -20,24 +23,7 @@ const plant = {
   label: "Padi",
   scientificName: "Oryza sativa",
   diseaseCount: 5,
-  growthConditions: [
-    {
-      id: "KondisiCurahHujanTinggi",
-      iri: "http://test.local/KondisiCurahHujanTinggi",
-      label: "Curah hujan tinggi",
-    },
-  ],
-};
-
-const disease = {
-  id: "PenyakitTungroPadi",
-  iri: "http://test.local/PenyakitTungroPadi",
-  label: "Penyakit Tungro",
-  plantId: "Padi",
-  plantLabel: "Padi",
-  symptomCount: 4,
-  description: "Deskripsi tungro.",
-  severity: null,
+  growthConditions: [],
 };
 
 const result: RekomendasiVarietasResult = {
@@ -46,93 +32,140 @@ const result: RekomendasiVarietasResult = {
     iri: plant.iri,
     label: plant.label,
     scientificName: plant.scientificName,
-    growthConditions: plant.growthConditions,
+    growthConditions: [],
   },
-  disease: {
-    id: disease.id,
-    iri: disease.iri,
-    label: disease.label,
-  },
+  disease: null,
   context: {
-    varietyId: null,
-    varietyLabel: null,
-    note: null,
+    varietyId: "VarietasBondoyudo",
+    varietyLabel: "Bondoyudo",
+    conditions: [{ id: "Suhu hangat", iri: "urn:condition", label: "Suhu hangat" }],
+    practices: [{ id: "PemupukanBerimbang", iri: "urn:practice", label: "Pemupukan berimbang" }],
+    note: "Varietas pembanding ditampilkan paling atas.",
   },
   varieties: [
     {
       id: "VarietasBondoyudo",
       iri: "http://test.local/VarietasBondoyudo",
       label: "Bondoyudo",
-      resistance: "tahan",
-      resistantTo: [{ id: disease.id, iri: disease.iri, label: disease.label }],
+      resistance: "tidak_tercatat",
+      resistantTo: [],
       susceptibleTo: [],
       comment: "Varietas tanaman yang disebut pada sumber.",
       evidence: [
         {
           id: "BuktiVarietasPadi",
           iri: "http://test.local/BuktiVarietasPadi",
-          quote: "Varietas tahan Tungro.",
+          quote: "Bondoyudo memiliki umur genjah dan hasil tinggi.",
           document: "DOC002",
           page: "84",
         },
       ],
+      characteristics: [
+        {
+          id: "ketahananPenyakit",
+          label: "Ketahanan penyakit",
+          value: "Belum tercatat",
+          status: "not_recorded",
+          source: null,
+        },
+        {
+          id: "umurPanen",
+          label: "Umur panen",
+          value: "Genjah",
+          status: "recorded",
+          source: "DOC002 · 84",
+        },
+        {
+          id: "potensiHasil",
+          label: "Potensi hasil",
+          value: "Tinggi",
+          status: "recorded",
+          source: "DOC002 · 84",
+        },
+        {
+          id: "tinggiTanaman",
+          label: "Tinggi tanaman",
+          value: "Belum tercatat",
+          status: "not_recorded",
+          source: null,
+        },
+        {
+          id: "lingkungan",
+          label: "Kesesuaian lingkungan",
+          value: "Suhu hangat",
+          status: "recorded",
+          source: null,
+        },
+        {
+          id: "teknikBudidaya",
+          label: "Teknik budidaya",
+          value: "Pemupukan berimbang",
+          status: "recorded",
+          source: null,
+        },
+      ],
+      environment: [
+        { id: "Suhu hangat", label: "Suhu hangat", matched: true },
+      ],
+      practices: [
+        { id: "PemupukanBerimbang", label: "Pemupukan berimbang", matched: true },
+      ],
+      recommendationScore: 0.8,
     },
   ],
   summary: {
     total: 1,
-    resistant: 1,
+    resistant: 0,
     susceptible: 0,
-    notRecorded: 0,
+    notRecorded: 1,
     withEvidence: 1,
-    hasResistantData: true,
+    withCharacteristics: 1,
+    hasResistantData: false,
   },
-  notes: [
-    "Karakteristik varietas, kondisi lingkungan, dan teknik budidaya belum tersedia di ontology.",
-  ],
+  notes: ["Data karakteristik masih terbatas."],
 };
 
 describe("RekomendasiVarietasPage", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.mocked(listPlants).mockResolvedValue([plant]);
-    vi.mocked(listDiseases).mockResolvedValue([disease]);
     vi.mocked(listVarieties).mockResolvedValue([]);
+    vi.mocked(listConditions).mockResolvedValue([]);
+    vi.mocked(listPractices).mockResolvedValue([]);
     vi.mocked(getVarietyRecommendation).mockResolvedValue(result);
   });
 
-  it("menampilkan varietas tahan dari deep link", async () => {
+  it("halaman input tidak memanggil endpoint hasil dan tombol menunggu tanaman", async () => {
     render(
-      <MemoryRouter
-        initialEntries={[
-          "/rekomendasi-varietas?plantId=Padi&diseaseId=PenyakitTungroPadi",
-        ]}
-      >
-        <RekomendasiVarietasPage />
-      </MemoryRouter>
-    );
-
-    expect(await screen.findByText("Bondoyudo")).toBeTruthy();
-    expect(screen.getByText("Varietas tahan")).toBeTruthy();
-    expect(screen.getByText("1 varietas tahan")).toBeTruthy();
-    expect(document.querySelectorAll('input[type="text"], textarea')).toHaveLength(
-      0
-    );
-  });
-
-  it("menampilkan pesan jika penyakit pada tautan tidak ditemukan", async () => {
-    render(
-      <MemoryRouter
-        initialEntries={[
-          "/rekomendasi-varietas?plantId=Padi&diseaseId=TidakAda",
-        ]}
-      >
+      <MemoryRouter initialEntries={["/rekomendasi-varietas"]}>
         <RekomendasiVarietasPage />
       </MemoryRouter>
     );
 
     expect(
-      await screen.findByText(/Penyakit pada tautan tidak ditemukan/)
-    ).toBeTruthy();
+      await screen.findByRole("button", { name: /Lanjut ke lingkungan/i })
+    ).toBeDisabled();
+    expect(screen.getAllByText(/Wajib/i).length).toBeGreaterThan(0);
     expect(vi.mocked(getVarietyRecommendation)).not.toHaveBeenCalled();
+  });
+
+  it("menampilkan rekomendasi dan karakteristik dari deep link", async () => {
+    render(
+      <MemoryRouter
+        initialEntries={[
+          "/rekomendasi-varietas/result?plantId=Padi&varietyId=VarietasBondoyudo",
+        ]}
+      >
+        <RekomendasiVarietasResultPage />
+      </MemoryRouter>
+    );
+
+    expect((await screen.findAllByText("Bondoyudo")).length).toBeGreaterThan(0);
+    expect(screen.getByText("Rekomendasi varietas")).toBeTruthy();
+    expect(screen.getAllByText("Umur panen").length).toBeGreaterThan(0);
+    expect(screen.getByText("Genjah")).toBeTruthy();
+    expect(document.querySelectorAll('input[type="text"], textarea')).toHaveLength(
+      0
+    );
   });
 });

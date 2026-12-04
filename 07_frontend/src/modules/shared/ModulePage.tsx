@@ -11,7 +11,6 @@ export function ModulePage({
   title,
   description,
   status,
-  statusNote,
   actions,
   children,
 }: {
@@ -20,7 +19,6 @@ export function ModulePage({
   title?: string;
   description?: string;
   status: ModuleStatus;
-  statusNote?: string;
   actions?: ReactNode;
   children: ReactNode;
 }) {
@@ -39,9 +37,6 @@ export function ModulePage({
         <Badge tone={status === "ready" ? "success" : "warning"}>
           {status === "ready" ? "Siap" : "Sebagian"}
         </Badge>
-        {statusNote !== undefined && (
-          <span className="text-xs text-muted">{statusNote}</span>
-        )}
       </div>
 
       {title !== undefined && (

@@ -2,10 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  classifyConfidence,
-  combineEvidence,
+  evidenceStrength,
   scoreCandidate,
-} from "../src/lib/reasoning/certainty.js";
+} from "../src/lib/reasoning/rule-score.js";
 import { reason } from "../src/lib/reasoning/engine.js";
 import { explainCandidate } from "../src/lib/reasoning/explain.js";
 import { prepareDataset } from "../src/lib/reasoning/rules.js";
@@ -24,6 +23,8 @@ function symptom(id: string, canonicalId?: string): DiagnosisSymptom {
     id,
     iri: `http://test.local/${id}`,
     label: id,
+    definition: null,
+    image: null,
     canonical:
       canonicalId === undefined
         ? null
@@ -31,6 +32,8 @@ function symptom(id: string, canonicalId?: string): DiagnosisSymptom {
             id: canonicalId,
             iri: `http://test.local/${canonicalId}`,
             label: canonicalId,
+            definition: null,
+            image: null,
           },
   };
 }
@@ -117,13 +120,13 @@ test("evidenceWeight: bobot dibatasi maxEvidenceWeight", () => {
   assert.equal(evidenceWeight(0.6, 1), 0.6);
 });
 
-test("certainty: CF gabungan dan confidence", () => {
-  assert.equal(combineEvidence([]), 0);
-  assert.equal(combineEvidence([0.5, 0.5]), 0.75);
+test("rule score: kekuatan bukti dan skor aturan", () => {
+  assert.equal(evidenceStrength([]), 0);
+  assert.equal(evidenceStrength([0.5, 0.5]), 0.5);
+  assert.equal(evidenceStrength([0.9, 0.9, 0.9]), 0.9);
+  assert.ok(evidenceStrength([0.3, 0.9]) > 0.6);
   assert.equal(scoreCandidate(1, 1, 1), 1);
-  assert.equal(classifyConfidence(0.9, 1), "RENDAH");
-  assert.equal(classifyConfidence(0.9, 2), "TINGGI");
-  assert.equal(classifyConfidence(0.5, 2), "SEDANG");
+  assert.ok(scoreCandidate(0.9, 1, 1) < 1);
 });
 
 test("engine: exact mengalahkan kanonik", () => {
@@ -140,7 +143,7 @@ test("engine: exact mengalahkan kanonik", () => {
   assert.ok(top.score > second.score);
 });
 
-test("engine: kondisi lingkungan yang cocok menambah bukti", () => {
+test("engine: kondisi lingkungan tidak mengubah skor kandidat", () => {
   const d1 = disease("D1", [symptom("s1", "c1")], [], ["Musim hujan"]);
   const d2 = disease("D2", [symptom("s2", "c1")], [], ["Suhu tinggi"]);
   const ds = dataset([d1, d2]);
@@ -158,10 +161,10 @@ test("engine: kondisi lingkungan yang cocok menambah bukti", () => {
     (item) => item.disease.id === "D2"
   )!;
 
-  assert.ok(after.score > before.score);
+  assert.equal(after.score, before.score);
   assert.equal(after.conditionMatchCount, 1);
   assert.equal(after.matchedSymptoms.length, before.matchedSymptoms.length);
-  assert.ok(after.evidence.some((item) => item.type === "condition"));
+  assert.equal(after.evidence.length, before.evidence.length);
   assert.equal(other.conditionMatchCount, 0);
 });
 
@@ -271,14 +274,16 @@ test("engine: completeness dan coverage memengaruhi skor", () => {
   );
 });
 
-test("engine: satu bukti selalu RENDAH", () => {
+test("engine: banyak bukti tidak melonjakkan kekuatan bukti", () => {
   const d1 = disease("D1", [symptom("s1")]);
   const single = reason(dataset([d1]), ["s1"]);
-  assert.equal(single.candidates[0]!.confidence, "RENDAH");
+  const singleStrength = single.candidates[0]!.scoreComponents.evidenceStrength;
+  assert.ok(singleStrength <= 0.9);
 
   const d2 = disease("D2", [symptom("s1"), symptom("s2")]);
   const two = reason(dataset([d2]), ["s1", "s2"]);
-  assert.equal(two.candidates[0]!.confidence, "TINGGI");
+  const twoStrength = two.candidates[0]!.scoreComponents.evidenceStrength;
+  assert.equal(twoStrength, singleStrength);
 });
 
 test("engine: topN, totalMatched, dan urutan deterministik", () => {
@@ -329,7 +334,7 @@ test("engine: evidence menyimpan rule ID dan komponen skor", () => {
   assert.equal(candidate.evidence[0]!.canonicalSymptomId, "c1");
   assert.equal(candidate.evidence[1]!.ruleId, "R-EXACT-D1-s2");
   assert.equal(candidate.evidence[1]!.canonicalSymptomId, null);
-  assert.ok(candidate.scoreComponents.evidence > 0);
+  assert.ok(candidate.scoreComponents.evidenceStrength > 0);
   assert.equal(candidate.scoreComponents.completeness, 1);
 });
 
