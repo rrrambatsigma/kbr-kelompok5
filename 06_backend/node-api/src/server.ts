@@ -1,6 +1,7 @@
 import "dotenv/config";
 import app from "./app.js";
 import { env } from "./config/env.js";
+import { closePool } from "./db/pool.js";
 
 const server = app.listen(env.port, env.host, () => {
   const baseUrl = `http://${env.host}:${env.port}`;
@@ -18,11 +19,14 @@ const server = app.listen(env.port, env.host, () => {
 
 function shutdown(signal: string): void {
   console.log(`\n${signal} diterima, menutup server...`);
-  server.close((error) => {
+  server.close(async (error) => {
     if (error) {
       console.error("Gagal menutup server:", error);
       process.exitCode = 1;
     }
+    await closePool().catch((poolError) => {
+      console.error("Gagal menutup PostgreSQL pool:", poolError);
+    });
     process.exit();
   });
 

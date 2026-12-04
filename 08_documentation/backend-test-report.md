@@ -24,9 +24,9 @@ Lingkungan:
 
 Backend **lolos pengujian teknis** untuk lingkup M5–M6:
 
-- 64 test Node lulus (termasuk kondisi lingkungan, route modul M1–M5, dan endpoint baru).
+- 65 test Node lulus (termasuk kondisi lingkungan, route modul M1-M5, dan endpoint baru).
 - 4 test Java lulus.
-- 21 test frontend lulus; build frontend lulus.
+- 27 test frontend lulus; build frontend lulus.
 - 115 test `03_knowledge_tables` lulus (8 skip), 101 test `04_ontology` lulus.
 - Smoke test dan integration test lulus pada dataset baru (25.255 triple), termasuk fase pertumbuhan.
 - 75 kasus evaluasi reasoning + 5 negative berjalan.
@@ -42,7 +42,7 @@ di-seed dari ontology.
 | Pemeriksaan | Hasil | Bukti |
 |---|---|---|
 | `npm run typecheck` | PASS | tanpa error |
-| `npm test` | PASS | 64 test |
+| `npm test` | PASS | 65 test |
 | `npm run build` | PASS | `tsc` sukses |
 | `mvnw.cmd test` | PASS | 4 test, termasuk golden Openllet |
 | `smoke-test.ps1` | PASS | plants=7, diseases=53, Padi symptom concepts=13, Padi phases=6, Padi varieties=4 |
@@ -56,9 +56,9 @@ Test Node mencakup:
 
 - 8 test client Node–Java: sukses, error envelope, invalid JSON, retry 503,
   timeout tanpa retry, server mati, header request ID, body kategori.
-- 21 test engine: exact/kanonik, specificitas, CF, completeness/coverage,
-  confidence, determinism, dataset kosong, evidence floor, faktor fase, dan
-  bukti kondisi lingkungan.
+- 21 test engine: exact/kanonik, specificitas, skor aturan, completeness/coverage,
+  determinism, dataset kosong, evidence floor, faktor fase, dan kondisi
+  lingkungan yang tidak mengubah skor.
 - 15 test scoring/parsing/util: termasuk validasi `phaseId` dan `conditionIds`.
 
 ## 2. Kesehatan dan konsistensi
@@ -107,7 +107,7 @@ Semua 18 skenario pemeriksaan manual lulus:
 
 | Kasus | Expected | Hasil |
 |---|---|---|
-| Diagnosis Blas | 200, Blas top-1, skor 0,7466, `TINGGI` | PASS |
+| Diagnosis Blas | 200, Blas top-1, skor 0,6948 | PASS |
 | Evidence Blas | 3 bukti | PASS |
 | `explanation` | terisi | PASS |
 | `reasoning.modelVersion` | `forward-chaining-cf-v1` | PASS |
@@ -130,8 +130,7 @@ Kasus ambigu kanonik:
 
 ```text
 top = PenyakitHawarDaunBakteriPadi
-score = 0.6385
-confidence = SEDANG
+score = 0.5859
 evidence = 1 exact + 2 canonical (Bercak daun, Klorosis daun)
 harness rank = 1; baseline legacyRank = 3
 ```
@@ -142,10 +141,10 @@ Sumber: `05_reasoning_tests/results.json`, dijalankan 24 Nov 2026.
 
 | Metrik | Baseline 0,7/0,3 | Model baru |
 |---|---:|---:|
-| Top-1 fokus (gold+ambiguous) | 0,6364 | **0,9091** |
+| Top-1 fokus (gold+ambiguous) | 0,6364 | **0,8636** |
 | Top-3 fokus | 0,9091 | **1,0000** |
-| MRR fokus | 0,7424 | **0,9545** |
-| Top-1 ambiguous | 0,0000 | **0,7500** |
+| MRR fokus | 0,7424 | **0,9242** |
+| Top-1 ambiguous | 0,0000 | **0,6250** |
 | Top-3 ambiguous | 0,7500 | **1,0000** |
 | Top-1 gold | 1,0000 | 1,0000 |
 | Top-1 sanity | 1,0000 | 1,0000 |

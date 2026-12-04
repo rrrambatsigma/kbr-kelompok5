@@ -6,7 +6,7 @@
  * agar mudah diuji dan diubah.
  */
 export const REASONING_CONFIG = {
-  /** Batas atas bobot satu bukti agar CF tidak langsung mentok. */
+  /** Batas atas bobot satu bukti agar satu gejala tidak mendominasi. */
   maxEvidenceWeight: 0.9,
 
   /** Specificitas minimum untuk gejala yang muncul di semua penyakit. */
@@ -28,27 +28,12 @@ export const REASONING_CONFIG = {
    */
   minCoverageDenominator: 4,
 
-  /** Ambang skor untuk keyakinan tinggi. */
-  highScoreThreshold: 0.7,
-
-  /** Ambang skor untuk keyakinan sedang. */
-  mediumScoreThreshold: 0.4,
-
-  /** Jumlah bukti minimum untuk boleh berlabel SEDANG/TINGGI. */
-  minEvidenceForConfidence: 2,
-
   /**
    * Faktor ranking lembut saat fase pertumbuhan yang dipilih cocok dengan
    * `menyerangFase` milik penyakit. Fase bukan bukti gejala, jadi faktornya
    * kecil dan tidak pernah menghukum kandidat yang tidak punya data fase.
    */
   phaseMatchFactor: 1.05,
-
-  /**
-   * Bobot satu kondisi lingkungan yang cocok. Kondisi hanya memperkuat bukti
-   * gejala; kandidat tanpa gejala yang cocok tetap tidak muncul.
-   */
-  conditionMatchWeight: 0.15,
 } as const;
 
 /**

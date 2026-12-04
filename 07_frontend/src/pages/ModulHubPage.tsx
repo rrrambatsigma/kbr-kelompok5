@@ -9,13 +9,13 @@ export function ModulHubPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-7">
       <PageHeader
-        eyebrow="Modul Expert System"
+        eyebrow="Modul TaniCare"
         title="Pilih Modul"
-        description="Setiap task berdiri sendiri. Pilih modul yang ingin dipakai; input berupa pilihan yang sudah disediakan."
+        description="Setiap modul dapat digunakan secara terpisah. Pilih modul yang ingin dipakai; input berupa pilihan yang sudah disediakan."
         actions={
           <Link to="/knowledge-base" className="btn-secondary">
             <BookOpen className="h-4 w-4" aria-hidden="true" />
-            Knowledge Base
+            Eksplorasi Penyakit
           </Link>
         }
       />
@@ -51,11 +51,6 @@ export function ModulHubPage() {
                 <p className="text-sm leading-6 text-muted">
                   {appModule.description}
                 </p>
-                {appModule.statusNote !== undefined && (
-                  <p className="text-[11px] text-muted">
-                    {appModule.statusNote}
-                  </p>
-                )}
               </div>
 
               {appModule.available ? (
@@ -75,6 +70,35 @@ export function ModulHubPage() {
           );
         })}
       </div>
+
+      <section className="space-y-3">
+        <div className="flex items-center gap-2">
+          <h2 className="font-heading text-lg font-bold text-foreground">
+            Referensi
+          </h2>
+          <span className="text-xs text-muted">Katalog penyakit</span>
+        </div>
+        <article className="card flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-surface-low text-primary">
+              <BookOpen className="h-5 w-5" aria-hidden="true" />
+            </span>
+            <div>
+              <h3 className="font-heading text-base font-bold text-foreground">
+                Eksplorasi Penyakit
+              </h3>
+              <p className="mt-1 text-sm leading-6 text-muted">
+                Telusuri katalog penyakit, patogen penyebab, tanaman inang,
+                gejala, pengendalian, dan referensi.
+              </p>
+            </div>
+          </div>
+          <Link to="/knowledge-base" className="btn-secondary w-fit">
+            Buka eksplorasi
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
+        </article>
+      </section>
     </div>
   );
 }

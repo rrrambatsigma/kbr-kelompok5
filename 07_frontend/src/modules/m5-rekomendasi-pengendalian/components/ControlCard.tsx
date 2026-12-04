@@ -1,3 +1,5 @@
+import { BookOpen } from "lucide-react";
+
 import { Badge } from "../../../components/common/Badge";
 import type { M5Control } from "../types";
 
@@ -39,7 +41,8 @@ function EvidenceList({ control }: { control: M5Control }) {
 
   return (
     <div>
-      <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+      <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-muted">
+        <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
         Bukti sumber
       </p>
       {items}
@@ -48,10 +51,12 @@ function EvidenceList({ control }: { control: M5Control }) {
 }
 
 export function ControlCard({ control }: { control: M5Control }) {
+  const primaryType = control.types[0];
+
   return (
-    <article className="card space-y-3 p-4">
+    <article className="card-interactive flex h-full flex-col gap-3 p-4">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <h3 className="font-heading text-sm font-bold text-foreground">
+        <h3 className="font-heading text-sm font-bold leading-5 text-foreground">
           {control.label}
         </h3>
         <div className="flex flex-wrap gap-1.5">
@@ -75,7 +80,14 @@ export function ControlCard({ control }: { control: M5Control }) {
         </p>
       )}
 
-      <EvidenceList control={control} />
+      <div className="mt-auto">
+        {primaryType !== undefined && (
+          <span className="mb-2 inline-flex items-center rounded-lg bg-surface-low px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-secondary">
+            {primaryType.label}
+          </span>
+        )}
+        <EvidenceList control={control} />
+      </div>
     </article>
   );
 }

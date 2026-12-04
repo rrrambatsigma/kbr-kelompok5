@@ -40,18 +40,18 @@ menyimpan RDF dan melayani SPARQL read-only.
 
 - Ontologi kanonik: **18.048 triple**, **1.214 individu**, **70 kelas**,
   **34 object property**, **53 penyakit**, **7 tanaman**, **78 tautan penyakit-patogen**.
-- `ontology_md_inferred.ttl`: **25.255 triple**, **1.557 individu**, **7 aturan
+- `ontology_md_inferred.ttl`: **26.645 triple**, **1.757 individu**, **7 aturan
   SWRL**, dan **53 diagnosis demo**; closure Pellet penuh termasuk kategori
   penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1). Dipakai
   Fuseki, reasoning-api, dan Node sebagai satu sumber runtime.
-- `ontology_md.ttl`: **22.192 triple**; hasil enrichment + SWRL untuk
+- `ontology_md.ttl`: **23.715 triple**; hasil enrichment + SWRL untuk
   Protégé/verifikasi dan fallback offline.
 - **192 pengamatan gejala kanonik**; **0** pengamatan belum dipetakan.
 - **277 tautan `dikendalikanDengan`**; kontrol eksternal UbiKayu tersimpan dengan bukti.
-- **79 tautan varietas**, **27 tautan fase**, **17 baris metadata terkurasi**.
+- **79 tautan varietas**, **118 tautan fase**, **50 baris metadata terkurasi**.
 - **117 observasi lingkungan** dan **115 tautan klasifikasi kondisi**.
 - **1.334 fakta enrichment** dan **561 deskripsi `rdfs:comment`**.
-- Audit terbaru: **severity 39**, **fase 42**, **varietas tahan 45**, dan
+- Audit terbaru: **severity 39**, **fase lengkap 53/53 penyakit**, **varietas tahan 45**, dan
   **nama Inggris 43** masih kosong. Angka ini best-effort, bukan target yang
   dipaksakan.
 
@@ -139,15 +139,15 @@ Detail konfigurasi, kontrak, dan troubleshooting ada di `06_backend/README.md`.
 
 ## Status backend (M5–M7)
 
-- **M5 - Reasoning diagnosis:** engine exact/kanonik + certainty factor,
-  `confidence`/`evidence`/`explanation`, input varietas + fase pertumbuhan +
-  kondisi lingkungan opsional, harness validasi. Lihat
-  `08_documentation/reasoning.md` dan `08_documentation/cf-derivation.md`.
+- **M5 - Reasoning diagnosis:** engine exact/kanonik + skor kecocokan aturan,
+  `evidence`/`explanation`, input varietas + fase pertumbuhan, harness validasi.
+  Lihat `08_documentation/reasoning.md` dan
+  `08_documentation/rule-scoring.md`.
 - **M6 — Integrasi Node ↔ Java:** kontrak, client HTTP + retry/timeout, health
   checksum/fingerprint, request id, dan integration test.
   Lihat `08_documentation/node-java-contract.md` dan
   `08_documentation/node-java-runbook.md`.
-- **M7 - Pengujian dan evaluasi:** 64 test Node, 21 test frontend, 4 test Java,
+- **M7 - Pengujian dan evaluasi:** 65 test Node, 27 test frontend, 4 test Java,
   115 test `03_knowledge_tables` (8 skip), 101 test `04_ontology`,
   smoke/integration test (termasuk fase pertumbuhan), 75 kasus evaluasi, dan
   uji ketahanan.

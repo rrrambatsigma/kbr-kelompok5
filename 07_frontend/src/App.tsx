@@ -7,15 +7,23 @@ import {
   useLocation,
 } from "react-router-dom";
 
+import { AuthProvider } from "./auth/AuthContext";
+import { ImageLightboxProvider } from "./components/common/ImageLightbox";
 import { AppShell } from "./layouts/AppShell";
 import { PublicLayout } from "./layouts/PublicLayout";
 import { DiagnosisProvider } from "./modules/m1-diagnosis/DiagnosisContext";
 import { DiagnosisPage } from "./modules/m1-diagnosis/DiagnosisPage";
 import { DiagnosisResultPage } from "./modules/m1-diagnosis/DiagnosisResultPage";
 import { IdentifikasiPatogenPage } from "./modules/m2-identifikasi-patogen/IdentifikasiPatogenPage";
+import { IdentifikasiPatogenResultPage } from "./modules/m2-identifikasi-patogen/IdentifikasiPatogenResultPage";
 import { RekomendasiVarietasPage } from "./modules/m3-rekomendasi-varietas/RekomendasiVarietasPage";
+import { RekomendasiVarietasResultPage } from "./modules/m3-rekomendasi-varietas/RekomendasiVarietasResultPage";
 import { KerentananFasePage } from "./modules/m4-kerentanan-fase/KerentananFasePage";
+import { KerentananFaseResultPage } from "./modules/m4-kerentanan-fase/KerentananFaseResultPage";
 import { RekomendasiPengendalianPage } from "./modules/m5-rekomendasi-pengendalian/RekomendasiPengendalianPage";
+import { RekomendasiPengendalianResultPage } from "./modules/m5-rekomendasi-pengendalian/RekomendasiPengendalianResultPage";
+import { AccountPage } from "./pages/AccountPage";
+import { LoginPage, RegisterPage } from "./pages/AuthPages";
 import { DiseaseDetailPage } from "./pages/DiseaseDetailPage";
 import { HomePage } from "./pages/HomePage";
 import { KnowledgeBasePage } from "./pages/KnowledgeBasePage";
@@ -52,10 +60,15 @@ export default function App() {
     <BrowserRouter
       future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
     >
-      <ScrollToTop />
-      <Routes>
+      <AuthProvider>
+        <ImageLightboxProvider>
+          <ScrollToTop />
+          <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<HomePage />} />
+          <Route path="masuk" element={<LoginPage />} />
+          <Route path="daftar" element={<RegisterPage />} />
+          <Route path="akun" element={<AccountPage />} />
           <Route path="knowledge-base" element={<KnowledgeBasePage />} />
           <Route path="knowledge-base/:id" element={<DiseaseDetailPage />} />
           <Route path="*" element={<NotFoundPage />} />
@@ -67,23 +80,41 @@ export default function App() {
             element={<IdentifikasiPatogenPage />}
           />
           <Route
+            path="identifikasi-patogen/result"
+            element={<IdentifikasiPatogenResultPage />}
+          />
+          <Route
             path="rekomendasi-varietas"
             element={<RekomendasiVarietasPage />}
+          />
+          <Route
+            path="rekomendasi-varietas/result"
+            element={<RekomendasiVarietasResultPage />}
           />
           <Route
             path="kerentanan-fase"
             element={<KerentananFasePage />}
           />
           <Route
+            path="kerentanan-fase/result"
+            element={<KerentananFaseResultPage />}
+          />
+          <Route
             path="rekomendasi-pengendalian"
             element={<RekomendasiPengendalianPage />}
+          />
+          <Route
+            path="rekomendasi-pengendalian/result"
+            element={<RekomendasiPengendalianResultPage />}
           />
           <Route element={<M1Layout />}>
             <Route path="diagnosis" element={<DiagnosisPage />} />
             <Route path="diagnosis/result" element={<DiagnosisResultPage />} />
           </Route>
         </Route>
-      </Routes>
+        </Routes>
+        </ImageLightboxProvider>
+      </AuthProvider>
     </BrowserRouter>
   );
 }

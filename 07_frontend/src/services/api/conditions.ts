@@ -1,7 +1,7 @@
-import type { ConditionGroup } from "../../types/api";
 import { apiRequest } from "./client";
+import type { ConditionGroup } from "../../types/api";
 
-interface ListResponse {
+interface ConditionListResponse {
   count: number;
   items: ConditionGroup[];
 }
@@ -9,8 +9,8 @@ interface ListResponse {
 export async function listConditions(
   plantId: string
 ): Promise<ConditionGroup[]> {
-  const data = await apiRequest<ListResponse>(
+  const response = await apiRequest<ConditionListResponse>(
     `/api/conditions?plantId=${encodeURIComponent(plantId)}`
   );
-  return data.items;
+  return response.items;
 }

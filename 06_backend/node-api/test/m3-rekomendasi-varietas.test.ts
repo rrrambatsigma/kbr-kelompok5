@@ -75,18 +75,33 @@ test("M3 menolak request tanpa plantId", async () => {
   });
 });
 
-test("M3 menolak request tanpa diseaseId", async () => {
+test("M3 menolak conditionIds yang bukan array", async () => {
   await withServer(async (baseUrl) => {
     const result = await postJson(
       `${baseUrl}/api/modules/rekomendasi-varietas`,
-      { plantId: "Padi" }
+      { plantId: "Padi", conditionIds: "Suhu hangat" }
     );
 
     assert.equal(result.status, 400);
     const body = result.body as {
       error: { details: Array<{ field: string }> | null };
     };
-    assert.equal(body.error.details?.[0]?.field, "diseaseId");
+    assert.equal(body.error.details?.[0]?.field, "conditionIds");
+  });
+});
+
+test("M3 menolak practiceIds yang bukan array", async () => {
+  await withServer(async (baseUrl) => {
+    const result = await postJson(
+      `${baseUrl}/api/modules/rekomendasi-varietas`,
+      { plantId: "Padi", practiceIds: 1 }
+    );
+
+    assert.equal(result.status, 400);
+    const body = result.body as {
+      error: { details: Array<{ field: string }> | null };
+    };
+    assert.equal(body.error.details?.[0]?.field, "practiceIds");
   });
 });
 

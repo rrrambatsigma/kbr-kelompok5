@@ -1,4 +1,4 @@
-import type { NamedEntity } from "../../types/api";
+import type { EntityImage, NamedEntity } from "../../types/api";
 
 export interface M2Plant extends NamedEntity {
   scientificName: string | null;
@@ -28,6 +28,8 @@ export interface M2Symptom extends NamedEntity {
   partId: string | null;
   partLabel: string | null;
   code: string | null;
+  definition: string | null;
+  image?: EntityImage | null;
   canonicalId: string | null;
   canonicalLabel: string | null;
 }

@@ -145,8 +145,9 @@
     @apply border-primary-container bg-primary-container text-white shadow-sm;
   }
 
-  .symptom-option[data-selected="true"] .symptom-part {
-    @apply text-white/70;
+  .symptom-option[data-selected="true"] .symptom-part,
+  .symptom-option[data-selected="true"] .symptom-definition {
+    @apply text-white/75;
   }
 
   .prose-tanicare {

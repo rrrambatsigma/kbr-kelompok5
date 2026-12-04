@@ -1,7 +1,6 @@
 import {
   Bug,
   CalendarRange,
-  Microscope,
   ShieldCheck,
   Sprout,
   Stethoscope,
@@ -19,7 +18,6 @@ export interface AppModule {
   icon: LucideIcon;
   description: string;
   status: ModuleStatus;
-  statusNote?: string;
   available: boolean;
 }
 
@@ -32,7 +30,7 @@ export const APP_MODULES: AppModule[] = [
     path: "/diagnosis",
     icon: Stethoscope,
     description:
-      "Identifikasi kemungkinan penyakit dari tanaman, varietas, fase, kondisi lingkungan, dan gejala.",
+      "Identifikasi kemungkinan penyakit dari tanaman, varietas, fase tumbuh, dan gejala.",
     status: "ready",
     available: true,
   },
@@ -45,7 +43,6 @@ export const APP_MODULES: AppModule[] = [
     icon: Bug,
     description: "Pilih penyakit untuk melihat patogen penyebabnya.",
     status: "ready",
-    statusNote: "53/53 penyakit memiliki patogen",
     available: true,
   },
   {
@@ -56,9 +53,8 @@ export const APP_MODULES: AppModule[] = [
     path: "/rekomendasi-varietas",
     icon: Sprout,
     description:
-      "Cari varietas yang tahan atau rentan terhadap penyakit pada tanaman terpilih.",
+      "Rekomendasi varietas beserta karakteristik berdasarkan tanaman, lingkungan, dan teknik budidaya.",
     status: "partial",
-    statusNote: "Hanya ketahanan penyakit; karakteristik belum tersedia",
     available: true,
   },
   {
@@ -71,7 +67,6 @@ export const APP_MODULES: AppModule[] = [
     description:
       "Lihat penyakit yang berpotensi menyerang pada fase pertumbuhan tertentu.",
     status: "partial",
-    statusNote: "Data fase baru sebagian (11/53 penyakit)",
     available: true,
   },
   {
@@ -83,21 +78,7 @@ export const APP_MODULES: AppModule[] = [
     icon: ShieldCheck,
     description: "Pilih penyakit untuk melihat metode pengendalian yang tercatat.",
     status: "ready",
-    statusNote: "52/53 penyakit punya pengendalian; 13 aksi tanpa deskripsi",
     available: true,
-  },
-  {
-    id: "m6-eksplorasi-patogen",
-    taskNo: 6,
-    label: "Eksplorasi Patogen",
-    shortLabel: "Eksplorasi",
-    path: "/eksplorasi-patogen",
-    icon: Microscope,
-    description:
-      "Telusuri profil patogen, penyakit terkait, tanaman inang, dan gejalanya.",
-    status: "ready",
-    statusNote: "Modul segera hadir",
-    available: false,
   },
 ];
 

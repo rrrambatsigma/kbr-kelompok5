@@ -1,33 +1,3 @@
-import type { Confidence } from "../types/api";
-
-export function scorePercent(score: number): number {
-  return Math.max(0, Math.min(100, Math.round(score * 100)));
-}
-
-export function confidenceLabel(confidence: Confidence): string {
-  switch (confidence) {
-    case "TINGGI":
-      return "Keyakinan tinggi";
-    case "SEDANG":
-      return "Keyakinan sedang";
-    default:
-      return "Keyakinan rendah";
-  }
-}
-
-export function confidenceTone(
-  confidence: Confidence
-): "success" | "warning" | "danger" {
-  switch (confidence) {
-    case "TINGGI":
-      return "success";
-    case "SEDANG":
-      return "warning";
-    default:
-      return "danger";
-  }
-}
-
 const CATEGORY_LABELS: Record<string, string> = {
   PenyakitJamur: "Jamur",
   PenyakitBakteri: "Bakteri",

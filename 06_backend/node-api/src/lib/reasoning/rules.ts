@@ -74,6 +74,8 @@ export function prepareDataset(dataset: DiagnosisDataset): PreparedDataset {
           id: canonical.id,
           iri: canonical.iri,
           label: canonical.label,
+          definition: canonical.definition,
+          image: canonical.image,
           canonical,
         };
         if (!symptomById.has(canonical.id)) {

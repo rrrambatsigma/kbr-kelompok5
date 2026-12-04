@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -7,6 +7,7 @@ import { listPlants } from "../../services/api/plants";
 import { listVarieties } from "../../services/api/varieties";
 import { getPathogenIdentification } from "./api";
 import { IdentifikasiPatogenPage } from "./IdentifikasiPatogenPage";
+import { IdentifikasiPatogenResultPage } from "./IdentifikasiPatogenResultPage";
 import type { PathogenIdentification } from "./types";
 
 vi.mock("../../services/api/plants", () => ({
@@ -89,6 +90,7 @@ const result: PathogenIdentification = {
       partId: "Daun",
       partLabel: "Daun",
       code: "BercakDaun",
+      definition: "Bercak atau noda berwarna berbeda pada daun.",
       canonicalId: "BercakDaun",
       canonicalLabel: "Bercak daun",
     },
@@ -120,17 +122,43 @@ describe("IdentifikasiPatogenPage", () => {
     vi.mocked(getPathogenIdentification).mockResolvedValue(result);
   });
 
-  it("menampilkan patogen dari deep link dan tidak memakai input teks data", async () => {
+  it("halaman input tidak memanggil endpoint hasil dan tombol menunggu penyakit", async () => {
+    render(
+      <MemoryRouter initialEntries={["/identifikasi-patogen"]}>
+        <IdentifikasiPatogenPage />
+      </MemoryRouter>
+    );
+
+    const toDisease = await screen.findByRole("button", {
+      name: /Lanjut ke penyakit/i,
+    });
+    expect(toDisease).not.toBeDisabled();
+    expect(screen.getAllByText(/Wajib/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Opsional/i).length).toBeGreaterThan(0);
+
+    fireEvent.click(toDisease);
+    expect(
+      await screen.findByRole("button", { name: /Lanjut ke konfirmasi/i })
+    ).toBeDisabled();
+    expect(vi.mocked(getPathogenIdentification)).not.toHaveBeenCalled();
+  });
+
+  it("menampilkan patogen di halaman hasil dari deep link", async () => {
     render(
       <MemoryRouter
-        initialEntries={["/identifikasi-patogen?diseaseId=PenyakitBlasPadi"]}
+        initialEntries={[
+          "/identifikasi-patogen/result?diseaseId=PenyakitBlasPadi",
+        ]}
       >
-        <IdentifikasiPatogenPage />
+        <IdentifikasiPatogenResultPage />
       </MemoryRouter>
     );
 
     expect(await screen.findByText("Magnaporthe grisea")).toBeTruthy();
     expect(screen.getByText("3 patogen")).toBeTruthy();
+    expect(
+      screen.getByText("Bercak atau noda berwarna berbeda pada daun.")
+    ).toBeTruthy();
     expect(document.querySelectorAll('input[type="text"], textarea')).toHaveLength(
       0
     );

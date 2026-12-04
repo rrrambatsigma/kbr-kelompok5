@@ -13,7 +13,7 @@ describe("friendlyApiError", () => {
   it("memberi pesan untuk Fuseki yang tidak tersedia", () => {
     expect(
       friendlyApiError(new ApiError("FUSEKI_UNAVAILABLE", "down"))
-    ).toMatch(/basis pengetahuan/i);
+    ).toMatch(/data tanaman/i);
   });
 
   it("meneruskan pesan validasi backend", () => {

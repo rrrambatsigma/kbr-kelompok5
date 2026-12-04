@@ -1,16 +1,19 @@
-# Derivasi Certainty Factor (CF) Diagnosis
+# Skor Kecocokan Aturan Diagnosis
 
-Dokumen ini menjawab pertanyaan: **angka skor diagnosis berasal dari mana?**
-Semua parameter yang memengaruhi skor dikumpulkan di
-`06_backend/node-api/src/lib/reasoning/config.ts` dan dapat diuji ulang.
+Dokumen ini menjelaskan dari mana angka peringkat diagnosis berasal. Semua
+parameter berada di `06_backend/node-api/src/lib/reasoning/config.ts` dan dapat
+diuji ulang.
+
+Sistem memakai skor kecocokan aturan berbasis bukti gejala yang transparan
+dan deterministik.
 
 ## 1. Alur perhitungan
 
 ```text
 gejala terpilih
   → bobot bukti (w)        = bobot dasar × specificitas × bobot bagian
-  → CF gabungan            = 1 - Π(1 - w)              (noisy-OR / MYCIN)
-  → skor kandidat          = CF × faktor kelengkapan × faktor cakupan × faktor fase
+  → kekuatan bukti         = rata-rata(w)
+  → skor kandidat          = kekuatan bukti × faktor kelengkapan × faktor cakupan × faktor fase
 ```
 
 ### 1.1 Specificitas gejala
@@ -25,8 +28,8 @@ spec(df, N) = 0.5 + 0.5 × log((N + 1) / (df + 1)) / log(N + 1)
 - `N` = jumlah penyakit bergejala pada tanaman itu.
 - `df = 1` → `spec = 1.0` (gejala khas).
 - `df = N` → `spec = 0.5` (gejala umum).
-- Rumus ini adalah varian IDF: semakin langka sebuah gejala, semakin tinggi
-  daya bedanya. Batas bawah 0.5 mencegah gejala umum bernilai nol.
+- Rumus ini varian IDF: semakin langka sebuah gejala, semakin tinggi daya
+  bedanya. Batas bawah 0.5 mencegah gejala umum bernilai nol.
 
 ### 1.2 Bobot bukti
 
@@ -39,24 +42,23 @@ w = min(0.9, bobot_dasar × spec × bobot_bagian)
 | `bobot_dasar` exact match | 1.0 | observasi sama persis |
 | `bobot_dasar` pilihan konsep kanonik | 1.0 | user memilih konsep langsung |
 | `bobot_dasar` kanonik dari observasi penyakit lain | 0.6 | pencocokan lebih lemah |
-| `maxEvidenceWeight` | 0.9 | mencegah satu bukti langsung mentok |
+| `maxEvidenceWeight` | 0.9 | mencegah satu bukti mendominasi |
 | `bobot_bagian` | 1.0 | **provisional**, menunggu expert |
 
-### 1.3 CF gabungan
+### 1.3 Kekuatan bukti
 
 ```text
-CF = 1 - Π(1 - wᵢ)
+evidenceStrength = 0.5 × max(w) + 0.5 × rata-rata(w)
 ```
 
-Ini adalah noisy-OR, ekuivalen dengan kombinasi Certainty Factor MYCIN
-`CF = CF + w × (1 − CF)`. Urutan bukti tidak mengubah hasil. Contoh:
-
-| Bukti | CF |
-|---|---:|
-| 1 × 0.9 | 0.900 |
-| 2 × 0.9 | 0.990 |
-| 1 × 0.7 + 1 × 0.5 | 0.850 |
-| 3 × 0.5 | 0.875 |
+- Bukan probabilitas; setiap bukti diberi bobot aturan yang sama-pentingnya
+  dengan specificitas gejalanya.
+- Setiap bukti dihitung sekali.
+- Komponen `max(w)` menjaga kandidat yang punya satu aturan sangat khas tetap
+  kompetitif; komponen rata-rata mencegah banyak bukti lemah menaikkan skor
+  berlebihan.
+- Contoh: tiga bukti `0.9` → `0.9`; bukti `0.3` dan `0.9` → `0.75`. Pembeda
+  antar-kandidat tetap datang dari completeness, coverage, dan faktor fase.
 
 ### 1.4 Skor akhir
 
@@ -64,7 +66,10 @@ Ini adalah noisy-OR, ekuivalen dengan kombinasi Certainty Factor MYCIN
 completeness = jumlah gejala cocok / jumlah gejala dipilih
 coverage     = jumlah gejala cocok / max(jumlah gejala penyakit, 4)
 faktor_fase  = 1.05 jika fase cocok, selain itu 1.0
-skor         = CF × (0.7 + 0.3 × completeness) × (0.5 + 0.5 × coverage) × faktor_fase
+skor         = evidenceStrength
+             × (0.7 + 0.3 × completeness)
+             × (0.5 + 0.5 × coverage)
+             × faktor_fase
 ```
 
 - `completeness` menghukum kandidat yang hanya menjelaskan sebagian gejala user.
@@ -73,14 +78,8 @@ skor         = CF × (0.7 + 0.3 × completeness) × (0.5 + 0.5 × coverage) × f
   mendapat coverage 1.0 karena datanya miskin.
 - `faktor_fase` hanya ranking lembut; tidak pernah menghukum kandidat tanpa
   data fase.
-
-### 1.5 Ambang keyakinan
-
-| Label | Syarat |
-|---|---|
-| `TINGGI` | skor ≥ 0.7 dan bukti ≥ 2 |
-| `SEDANG` | skor ≥ 0.4 dan bukti ≥ 2 |
-| `RENDAH` | selain itu, termasuk semua kasus 1 bukti |
+- Skor hanya untuk mengurutkan kandidat. UI menampilkan hitungan gejala, bukan
+  persentase atau label keyakinan.
 
 ## 2. Bobot per bagian tanaman
 
@@ -107,16 +106,15 @@ tanpa mencatat hasilnya di dokumen ini.
 
 ## 3. Kalibrasi
 
-Parameter ambang (0.7 / 0.4) dan faktor 0.7/0.5 dipilih dari evaluasi 75 kasus
-(`05_reasoning_tests/`), bukan angka bulat sembarang:
+Parameter (0.7/0.5) dan faktor fase dipilih dari evaluasi kasus di
+`05_reasoning_tests/`, bukan angka bulat sembarang:
 
-| Metrik | Baseline 0.7/0.3 | Model sekarang |
+| Metrik | Baseline | Model sekarang |
 |---|---:|---:|
-| Top-1 fokus | 0.636 | **0.909** |
-| Top-3 fokus | 0.909 | **1.000** |
-| MRR fokus | 0.742 | **0.955** |
-| Top-1 ambiguous | 0.000 | **0.750** |
-| Negative | — | **5/5** |
+| Top-1 fokus | 0.636 | lihat `results.md` |
+| Top-3 fokus | 0.909 | lihat `results.md` |
+| MRR fokus | 0.742 | lihat `results.md` |
+| Negative | — | 5/5 |
 
 Setelah bobot bagian diisi expert, kalibrasi ulang dan simpan hasil baru di
 `05_reasoning_tests/results.md`.
@@ -135,6 +133,6 @@ Setelah bobot bagian diisi expert, kalibrasi ulang dan simpan hasil baru di
 |---|---|
 | Parameter | `06_backend/node-api/src/lib/reasoning/config.ts` |
 | Specificitas & bobot bukti | `06_backend/node-api/src/lib/reasoning/specificity.ts` |
-| Kombinasi CF & skor | `06_backend/node-api/src/lib/reasoning/certainty.ts` |
+| Kekuatan bukti & skor | `06_backend/node-api/src/lib/reasoning/rule-score.ts` |
 | Pencocokan gejala | `06_backend/node-api/src/lib/reasoning/engine.ts` |
 | Evaluasi | `05_reasoning_tests/run.mjs` |

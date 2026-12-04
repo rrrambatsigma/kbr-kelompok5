@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   BookOpen,
-  Database,
   Filter,
   Leaf,
   SearchX,
@@ -105,25 +104,25 @@ export function KnowledgeBasePage() {
   return (
     <div className="mx-auto max-w-7xl space-y-7">
       <Breadcrumb
-        items={[{ label: "Beranda", to: "/" }, { label: "Knowledge Base" }]}
+        items={[{ label: "Beranda", to: "/" }, { label: "Eksplorasi Penyakit" }]}
       />
 
       <PageHeader
-        eyebrow="Basis Pengetahuan"
+        eyebrow="Eksplorasi Penyakit"
         title="Ensiklopedia Penyakit & Gangguan Tanaman Pangan"
-        description="Katalog penyakit dari knowledge base TaniCare. Cari entri, filter berdasarkan komoditas, lalu buka detail patologi."
+        description="Katalog penyakit TaniCare. Cari penyakit, filter berdasarkan komoditas, lalu buka detail penyakit dan patogennya."
       />
 
-      <section className="grid gap-3 sm:grid-cols-3">
+      <section className="grid gap-3 sm:grid-cols-2">
         <div className="stat-card">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-low text-primary">
             <BookOpen className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
             <p className="font-mono text-xl font-bold text-primary">
-              {error ? "—" : loading ? "…" : diseases.length}
+              {loading ? "Memuat" : error ? "Gagal" : diseases.length}
             </p>
-            <p className="text-xs text-muted">entri penyakit</p>
+            <p className="text-xs text-muted">penyakit</p>
           </div>
         </div>
         <div className="stat-card">
@@ -132,20 +131,9 @@ export function KnowledgeBasePage() {
           </span>
           <div>
             <p className="font-mono text-xl font-bold text-primary">
-              {error ? "—" : loading ? "…" : plants.length}
+              {loading ? "Memuat" : error ? "Gagal" : plants.length}
             </p>
             <p className="text-xs text-muted">komoditas</p>
-          </div>
-        </div>
-        <div className="stat-card">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-surface-low text-primary">
-            <Database className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <div>
-            <p className="font-heading text-sm font-bold text-primary">
-              Dari backend
-            </p>
-            <p className="text-xs text-muted">bukan statistik statis</p>
           </div>
         </div>
       </section>
@@ -207,7 +195,7 @@ export function KnowledgeBasePage() {
         </div>
       </section>
 
-      {loading && <Spinner label="Memuat knowledge base" />}
+      {loading && <Spinner label="Memuat data penyakit" />}
       {error && <ErrorState message={error} onRetry={() => void load()} />}
 
       {!loading && !error && visible.length === 0 && (
@@ -251,7 +239,7 @@ export function KnowledgeBasePage() {
             Menemukan gejala serupa di lahan?
           </h2>
           <p className="mt-1 text-sm text-white/75">
-            Gunakan diagnosis untuk mencocokkan gejala dengan knowledge base.
+            Gunakan diagnosis untuk mencocokkan gejala dengan data penyakit.
           </p>
         </div>
         <Link

@@ -9,11 +9,13 @@ import {
   termValue,
   type SparqlBinding,
 } from "./fuseki.service.js";
+import { imageFor, type EntityImage } from "./media.service.js";
 
 const PREFIXES = `
 PREFIX ptp: <${ptpNamespace}>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 `;
 
 const SAFE_IRI = /^https?:\/\/[^\s<>"{}|\\^`]+$/;
@@ -45,6 +47,7 @@ export interface PlantSummary extends NamedEntity {
   scientificName: string | null;
   diseaseCount: number;
   growthConditions: NamedEntity[];
+  image: EntityImage | null;
 }
 
 export interface DiseaseSummary extends NamedEntity {
@@ -53,6 +56,7 @@ export interface DiseaseSummary extends NamedEntity {
   symptomCount: number;
   description: string | null;
   severity: string | null;
+  image: EntityImage | null;
 }
 
 export interface SymptomSummary extends NamedEntity {
@@ -61,6 +65,8 @@ export interface SymptomSummary extends NamedEntity {
   canonicalId: string | null;
   canonicalLabel: string | null;
   code: string | null;
+  definition: string | null;
+  image: EntityImage | null;
   isGeneric: boolean;
   observationCount?: number;
   diseaseCount?: number;
@@ -99,12 +105,16 @@ export interface CanonicalSymptom {
   id: string;
   iri: string;
   label: string;
+  definition: string | null;
+  image: EntityImage | null;
 }
 
 export interface DiagnosisSymptom {
   id: string;
   iri: string;
   label: string;
+  definition: string | null;
+  image: EntityImage | null;
   part?: string | null;
   canonical: CanonicalSymptom | null;
 }
@@ -287,6 +297,7 @@ export async function listPlants(): Promise<PlantSummary[]> {
       scientificName: termValue(binding, "scientificName") ?? null,
       diseaseCount: requireIntegerTerm(binding, "diseaseCount"),
       growthConditions: growthByPlant.get(iri) ?? [],
+      image: imageFor("plant", localName(iri)),
     };
   });
 }
@@ -301,12 +312,33 @@ export async function listPhases(plantId?: string): Promise<PhaseSummary[]> {
   const plantFilter =
     plantIri === null ? "" : `FILTER(?plant = <${plantIri}>)`;
 
+  const phaseScope =
+    plantIri === null
+      ? `?phase a owl:Class ;
+              rdfs:subClassOf+ ptp:FasePertumbuhan .`
+      : `{
+          ?phase a owl:Class ;
+                 rdfs:subClassOf+ ptp:FasePertumbuhan .
+          FILTER EXISTS {
+            ?disease ptp:menyerangTanaman <${plantIri}> ;
+                     ptp:menyerangFase ?scopePhase .
+            ?scopePhase a ?scopeType .
+            ?scopeType rdfs:subClassOf* ?phase .
+          }
+        }
+        UNION
+        {
+          <${plantIri}> ptp:memilikiFasePertumbuhan ?scopePhase .
+          ?scopePhase a ?phase .
+          ?phase rdfs:subClassOf* ptp:FasePertumbuhan .
+          FILTER(?phase != ptp:FasePertumbuhan)
+        }`;
+
   const result = await select(`
     ${PREFIXES}
     SELECT ?phase ?label (COUNT(DISTINCT ?disease) AS ?diseaseCount)
     WHERE {
-      ?phase a owl:Class ;
-             rdfs:subClassOf+ ptp:FasePertumbuhan .
+      ${phaseScope}
       OPTIONAL { ?phase rdfs:label ?label }
       OPTIONAL {
         ?disease ptp:menyerangTanaman ?plant ;
@@ -594,26 +626,54 @@ export async function listDiseases(plantId?: string): Promise<DiseaseSummary[]> 
   const plantFilter =
     plantIri === null ? "" : `FILTER(?plant = <${plantIri}>)`;
 
-  const result = await select(`
-    ${PREFIXES}
-    SELECT ?disease ?label ?plant ?plantLabel ?description
-           (SAMPLE(?severity) AS ?severity)
-           (COUNT(DISTINCT ?symptom) AS ?symptomCount)
-    WHERE {
-      ?disease a ptp:Penyakit .
-      OPTIONAL { ?disease rdfs:label ?label }
-      OPTIONAL { ?disease ptp:deskripsiPenyakit ?description }
-      OPTIONAL { ?disease ptp:tingkatKeparahan ?severity }
-      OPTIONAL {
-        ?disease ptp:menyerangTanaman ?plant .
-        OPTIONAL { ?plant rdfs:label ?plantLabel }
+  const [result, symptomRows] = await Promise.all([
+    select(`
+      ${PREFIXES}
+      SELECT ?disease ?label ?plant ?plantLabel ?description
+             (SAMPLE(?severity) AS ?severity)
+             (COUNT(DISTINCT ?symptom) AS ?symptomCount)
+      WHERE {
+        ?disease a ptp:Penyakit .
+        OPTIONAL { ?disease rdfs:label ?label }
+        OPTIONAL { ?disease ptp:deskripsiPenyakit ?description }
+        OPTIONAL { ?disease ptp:tingkatKeparahan ?severity }
+        OPTIONAL {
+          ?disease ptp:menyerangTanaman ?plant .
+          OPTIONAL { ?plant rdfs:label ?plantLabel }
+        }
+        OPTIONAL { ?disease ptp:memilikiGejala ?symptom }
+        ${plantFilter}
       }
-      OPTIONAL { ?disease ptp:memilikiGejala ?symptom }
-      ${plantFilter}
+      GROUP BY ?disease ?label ?plant ?plantLabel ?description
+      ORDER BY ?label
+    `),
+    rows(`
+      ${PREFIXES}
+      SELECT DISTINCT ?disease ?symptom
+      WHERE {
+        ?disease a ptp:Penyakit ;
+                 ptp:memilikiGejala ?observation .
+        ?observation ptp:memilikiGejalaKanonik ?symptom .
+      }
+    `),
+  ]);
+
+  const imagesByDisease = new Map<string, EntityImage>();
+  for (const row of symptomRows) {
+    const diseaseIri = termValue(row, "disease");
+    const symptomIri = termValue(row, "symptom");
+    if (
+      diseaseIri === undefined ||
+      symptomIri === undefined ||
+      imagesByDisease.has(diseaseIri)
+    ) {
+      continue;
     }
-    GROUP BY ?disease ?label ?plant ?plantLabel ?description
-    ORDER BY ?label
-  `);
+    const image = imageFor("symptom", localName(symptomIri));
+    if (image !== null) {
+      imagesByDisease.set(diseaseIri, image);
+    }
+  }
 
   return result.results.bindings.map((binding) => {
     const iri = termValue(binding, "disease");
@@ -631,6 +691,7 @@ export async function listDiseases(plantId?: string): Promise<DiseaseSummary[]> 
       symptomCount: requireIntegerTerm(binding, "symptomCount"),
       description: termValue(binding, "description") ?? null,
       severity: termValue(binding, "severity") ?? null,
+      image: imagesByDisease.get(iri) ?? null,
     };
   });
 }
@@ -682,6 +743,7 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
                (SAMPLE(?code) AS ?code)
                (SAMPLE(?canonical) AS ?canonical)
                (SAMPLE(?canonicalLabel) AS ?canonicalLabel)
+               (SAMPLE(?definition) AS ?definition)
         WHERE {
           VALUES ?disease { <${iri}> }
           ?disease ptp:memilikiGejala ?symptom .
@@ -694,6 +756,7 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
             ?symptom ptp:memilikiGejalaKanonik ?canonical .
             OPTIONAL { ?canonical rdfs:label ?canonicalLabel }
             OPTIONAL { ?canonical ptp:kodeGejala ?code }
+            OPTIONAL { ?canonical skos:definition ?definition }
           }
         }
         GROUP BY ?symptom ?label
@@ -774,6 +837,17 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
     ]);
 
   const plantIri = termValue(info, "plant");
+  const detailImage =
+    symptomRows
+      .map((binding) => {
+        const symptomIri = requireTerm(binding, "symptom", "gejala");
+        return imageFor(
+          "symptom",
+          optionalLocalName(termValue(binding, "canonical")) ??
+            localName(symptomIri)
+        );
+      })
+      .find((image) => image !== null) ?? null;
 
   return {
     id: localName(iri),
@@ -783,6 +857,7 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
     plantLabel: termValue(info, "plantLabel") ?? null,
     description: termValue(info, "description") ?? null,
     severity: termValue(info, "severity") ?? null,
+    image: detailImage,
     symptomCount: symptomRows.length,
     symptoms: symptomRows.map((binding) => {
       const symptomIri = requireTerm(binding, "symptom", "gejala");
@@ -796,6 +871,12 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
         canonicalId: optionalLocalName(termValue(binding, "canonical")),
         canonicalLabel: termValue(binding, "canonicalLabel") ?? null,
         code: termValue(binding, "code") ?? null,
+        definition: termValue(binding, "definition") ?? null,
+        image: imageFor(
+          "symptom",
+          optionalLocalName(termValue(binding, "canonical")) ??
+            localName(symptomIri)
+        ),
         isGeneric: partId === "TidakSpesifik",
       };
     }),
@@ -873,6 +954,7 @@ export async function listSymptoms(plantId?: string): Promise<SymptomSummary[]> 
                (SAMPLE(?part) AS ?part)
                (SAMPLE(?partLabel) AS ?partLabel)
                (SAMPLE(?code) AS ?code)
+               (SAMPLE(?definition) AS ?definition)
                (COUNT(DISTINCT ?disease) AS ?diseaseCount)
                (COUNT(DISTINCT ?observation) AS ?observationCount)
         WHERE {
@@ -880,6 +962,7 @@ export async function listSymptoms(plantId?: string): Promise<SymptomSummary[]> 
           ?observation ptp:memilikiGejalaKanonik ?symptom .
           OPTIONAL { ?symptom rdfs:label ?label }
           OPTIONAL { ?symptom ptp:kodeGejala ?code }
+          OPTIONAL { ?symptom skos:definition ?definition }
           OPTIONAL {
             ?observation ptp:terdapatPada ?part .
             OPTIONAL { ?part rdfs:label ?partLabel }
@@ -894,6 +977,7 @@ export async function listSymptoms(plantId?: string): Promise<SymptomSummary[]> 
                (SAMPLE(?part) AS ?part)
                (SAMPLE(?partLabel) AS ?partLabel)
                (SAMPLE(?code) AS ?code)
+               (SAMPLE(?definition) AS ?definition)
                (COUNT(DISTINCT ?disease) AS ?diseaseCount)
                (COUNT(DISTINCT ?observation) AS ?observationCount)
         WHERE {
@@ -902,6 +986,7 @@ export async function listSymptoms(plantId?: string): Promise<SymptomSummary[]> 
           ?observation ptp:memilikiGejalaKanonik ?symptom .
           OPTIONAL { ?symptom rdfs:label ?label }
           OPTIONAL { ?symptom ptp:kodeGejala ?code }
+          OPTIONAL { ?symptom skos:definition ?definition }
           OPTIONAL {
             ?observation ptp:terdapatPada ?part .
             OPTIONAL { ?part rdfs:label ?partLabel }
@@ -927,6 +1012,8 @@ export async function listSymptoms(plantId?: string): Promise<SymptomSummary[]> 
       canonicalId: id,
       canonicalLabel: label,
       code: termValue(binding, "code") ?? null,
+      definition: termValue(binding, "definition") ?? null,
+      image: imageFor("symptom", id),
       isGeneric: partId === "TidakSpesifik",
       observationCount: requireIntegerTerm(binding, "observationCount"),
       diseaseCount: requireIntegerTerm(binding, "diseaseCount"),
@@ -956,7 +1043,8 @@ export async function getDiagnosisDataset(
       `),
       rows(`
         ${PREFIXES}
-        SELECT ?disease ?symptom ?symptomLabel ?canonical ?canonicalLabel ?part
+        SELECT ?disease ?symptom ?symptomLabel ?canonical ?canonicalLabel
+               ?canonicalDefinition ?part
         WHERE {
           ?disease ptp:menyerangTanaman <${plantIri}> ;
                    ptp:memilikiGejala ?symptom .
@@ -965,6 +1053,7 @@ export async function getDiagnosisDataset(
           OPTIONAL {
             ?symptom ptp:memilikiGejalaKanonik ?canonical .
             OPTIONAL { ?canonical rdfs:label ?canonicalLabel }
+            OPTIONAL { ?canonical skos:definition ?canonicalDefinition }
           }
         }
       `),
@@ -1044,11 +1133,18 @@ export async function getDiagnosisDataset(
     }
 
     const canonicalIri = termValue(row, "canonical");
+    const definition = termValue(row, "canonicalDefinition") ?? null;
+    const symptomLocal = localName(symptomIri);
+    const canonicalLocal =
+      canonicalIri === undefined ? null : localName(canonicalIri);
+    const image = imageFor("symptom", canonicalLocal ?? symptomLocal);
 
     disease.symptoms.push({
-      id: localName(symptomIri),
+      id: symptomLocal,
       iri: symptomIri,
       label: termValue(row, "symptomLabel") ?? localName(symptomIri),
+      definition,
+      image,
       part: optionalLocalName(termValue(row, "part")),
       canonical:
         canonicalIri === undefined
@@ -1058,6 +1154,8 @@ export async function getDiagnosisDataset(
               iri: canonicalIri,
               label:
                 termValue(row, "canonicalLabel") ?? localName(canonicalIri),
+              definition,
+              image,
             },
     });
   }

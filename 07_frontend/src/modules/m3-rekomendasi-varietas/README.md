@@ -1,12 +1,13 @@
 # Modul M3 — Rekomendasi Varietas
 
-Modul mandiri untuk melihat varietas yang tahan, rentan, atau belum tercatat
-terhadap penyakit pada tanaman terpilih.
+Modul mandiri untuk merekomendasikan varietas tanaman pangan beserta
+karakteristiknya, dengan konteks kondisi lingkungan dan teknik budidaya.
 
 ## Route
 
-- `/rekomendasi-varietas`
-- Deep link: `/rekomendasi-varietas?plantId=Padi&diseaseId=PenyakitTungroPadi`
+- `/rekomendasi-varietas` — input
+- `/rekomendasi-varietas/result` — hasil
+- Deep link: `/rekomendasi-varietas/result?plantId=Padi&varietyId=VarietasBondoyudo`
 
 ## API
 
@@ -15,47 +16,56 @@ terhadap penyakit pada tanaman terpilih.
 ```json
 {
   "plantId": "Padi",
-  "diseaseId": "PenyakitTungroPadi",
-  "varietyId": "VarietasBondoyudo"
+  "varietyId": "VarietasBondoyudo",
+  "conditionIds": ["Curah hujan tinggi"],
+  "practiceIds": ["PemupukanBerimbang"]
 }
 ```
 
+`diseaseId` masih diterima untuk kompatibilitas, tetapi tidak lagi wajib dan
+tidak dipakai UI baru.
+
 ## Input
 
-Selection-only:
+- tanaman dari `GET /api/plants` — **wajib**;
+- varietas dari `GET /api/varieties?plantId=` — **opsional** (pembanding);
+- kondisi lingkungan dari `GET /api/conditions?plantId=` — **opsional**
+  (hanya grup `kind: growth`);
+- teknik budidaya dari `GET /api/practices` — **opsional**.
 
-- tanaman dari `GET /api/plants`;
-- penyakit dari `GET /api/diseases?plantId=`;
-- varietas dari `GET /api/varieties?plantId=` (opsional, konteks).
-
-Tidak ada input kondisi lingkungan atau teknik budidaya pada MVP karena
-ontology belum memiliki relasinya.
+Status wajib/opsional tampil sebagai badge di samping label input.
 
 ## Output
 
-- tanaman + penyakit;
-- kondisi tumbuh tanaman (konteks read-only);
-- varietas dikelompokkan: tahan, tidak tercatat, rentan;
-- penyakit yang ditahan/dirintangi;
-- komentar dan bukti sumber;
-- ringkasan jumlah dan catatan gap.
+- daftar rekomendasi varietas, diurutkan dari kelengkapan data, bukti, dan
+  varietas pembanding;
+- karakteristik per varietas:
+  - umur panen,
+  - potensi hasil,
+  - tinggi tanaman,
+  - ketahanan penyakit,
+  - kesesuaian lingkungan,
+  - teknik budidaya;
+- status `recorded` / `not_recorded` untuk setiap karakteristik;
+- bukti sumber;
+- catatan gap data.
 
 ## Batasan data
 
 - 79 varietas, 76 punya `tahanTerhadap`, 4 punya `rentanTerhadap`.
-- Hanya 12/53 penyakit punya ≥1 varietas tahan tercatat.
-- 41/53 penyakit tidak punya varietas tahan tercatat.
-- 65/79 varietas punya bukti sumber.
-- Tidak ada karakteristik varietas terstruktur, relasi kondisi lingkungan,
-  atau teknik budidaya.
+- Karakteristik agronomis baru sedikit yang tercatat eksplisit di sumber.
+  Contoh: Vima 2 tercatat “hasil tinggi, umur genjah, masak serempak”.
+- Belum ada relasi varietas × kondisi lingkungan atau varietas × teknik
+  budidaya. Kesesuaian lingkungan/budidaya masih level tanaman.
+- Nilai yang tidak ada di sumber ditampilkan “Belum tercatat”; tidak dikarang.
 
 ## File
 
-- `RekomendasiVarietasPage.tsx`
+- `RekomendasiVarietasPage.tsx` (input)
+- `RekomendasiVarietasResultPage.tsx` (hasil)
+- `components/VarietyProfileCard.tsx`
 - `api.ts`
 - `types.ts`
-- `components/VarietyCard.tsx`
-- `components/VarietySummary.tsx`
 
 ## Test
 

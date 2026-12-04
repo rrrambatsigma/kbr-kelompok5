@@ -74,11 +74,51 @@ REASONING_API_URL=http://localhost:8082
 REASONING_TIMEOUT_MS=15000
 ONTOLOGY_FILE_PATH=E:/kbr-kelompok5/04_ontology/ontology_md_inferred.ttl
 FRONTEND_URL=http://localhost:5173
+
+# Akun pengguna (opsional; kosongkan bila belum dipakai)
+DATABASE_URL=postgresql://tanicare:tanicare@127.0.0.1:5436/tanicare
+DATABASE_SSL=false
+SESSION_COOKIE_NAME=tanicare_session
+SESSION_COOKIE_DOMAIN=
+SESSION_COOKIE_SECURE=false
+SESSION_TTL_DAYS=7
 ```
 
 `ONTOLOGY_FILE_PATH` di Node opsional; dipakai `/api/health/ontology` untuk
 membandingkan SHA-256 file dengan checksum yang dimuat Java. Jika kosong,
 statusnya `UNKNOWN` dan readiness tidak diblokir.
+
+### Akun dan PostgreSQL
+
+Login memakai session cookie `httpOnly`, bukan token di `localStorage`.
+Fitur akun bersifat opsional: bila `DATABASE_URL` kosong, seluruh endpoint
+publik tetap berjalan dan endpoint `/api/auth/*` mengembalikan `503`.
+
+Untuk pengembangan lokal, jalankan PostgreSQL dari folder `06_backend`:
+
+```powershell
+Copy-Item .env.example .env   # lalu isi POSTGRES_PASSWORD
+docker compose up -d auth-db
+cd node-api
+npm run db:migrate
+```
+
+Migrasi membuat tabel `users` dan `sessions`. Endpoint auth:
+
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| `POST` | `/api/auth/register` | Daftar akun baru |
+| `POST` | `/api/auth/login` | Masuk dan membuat session |
+| `POST` | `/api/auth/logout` | Menghapus session |
+| `GET` | `/api/auth/me` | Profil pengguna aktif |
+
+Saat deploy, isi `DATABASE_URL` dari PostgreSQL terkelola, set
+`DATABASE_SSL=true`, dan set `SESSION_COOKIE_SECURE=true`. Frontend dan API
+sebaiknya berada di domain yang sama atau subdomain dari site yang sama agar
+cookie session tidak diblokir browser. Jika benar-benar lintas domain, set
+`SESSION_COOKIE_SAME_SITE=none`, tetapi browser modern dapat memblokir
+third-party cookie; reverse proxy satu domain tetap lebih aman. Set
+`TRUST_PROXY=true` hanya jika API berada di belakang reverse proxy tepercaya.
 
 ### Java reasoning API
 
@@ -168,30 +208,32 @@ Error:
 
 | Method | Path | Keterangan |
 |---|---|---|
-| GET | `/api/plants` | Daftar tanaman + jumlah penyakit + `growthConditions` |
+| GET | `/api/plants` | Daftar tanaman + jumlah penyakit + `growthConditions` + `image` |
 | GET | `/api/plants/:id` | Detail tanaman + daftar penyakit + fase tumbuh |
 | GET | `/api/diseases` | Daftar penyakit + `severity`; filter `?plantId=Padi` |
 | GET | `/api/diseases/:id` | Detail penyakit, gejala, pengendalian, patogen, kondisi tumbuh |
 | GET | `/api/diseases/:id/reasoning` | Fakta inferred dari Fuseki: kategori + bagian terdampak |
 | GET | `/api/diseases/:id/recommendations` | Rekomendasi turunan SWRL (varietas, penyakit terkait, pengendalian umum) |
 | GET | `/api/modules/identifikasi-patogen` | Patogen penyebab + inang + gejala + referensi; query `?diseaseId=` |
-| POST | `/api/modules/rekomendasi-varietas` | Rekomendasi varietas tahan/rentan/tidak tercatat untuk penyakit terpilih |
+| POST | `/api/modules/rekomendasi-varietas` | Rekomendasi varietas + karakteristik berdasarkan tanaman/lingkungan/budidaya |
 | GET | `/api/modules/kerentanan-fase` | Penyakit per fase pertumbuhan; query `?plantId=&phaseId=` |
 | GET | `/api/modules/rekomendasi-pengendalian` | Pengendalian per penyakit + fallback pengendalian umum; query `?diseaseId=` |
-| GET | `/api/symptoms` | Daftar konsep gejala kanonik + `code`/`isGeneric`; filter `?plantId=Padi` |
+| GET | `/api/symptoms` | Daftar konsep gejala kanonik + `code`/`definition`/`image`/`isGeneric`; filter `?plantId=Padi` |
 | GET | `/api/phases` | Daftar fase pertumbuhan; filter `?plantId=Padi` |
 | GET | `/api/varieties` | Daftar varietas + catatan tahan/rentan; filter `?plantId=Padi` |
-| GET | `/api/conditions?plantId=Padi` | Grup kondisi lingkungan yang bisa dipilih untuk diagnosis |
+| GET | `/api/conditions?plantId=Padi` | Grup kondisi lingkungan untuk diagnosis dan rekomendasi varietas |
+| GET | `/api/practices` | Daftar teknik budidaya untuk konteks rekomendasi varietas |
 | GET | `/api/knowledge/stats` | Statistik global ontology (tanaman, penyakit, gejala, varietas, triple) |
 
 `:id` menerima local name (`Padi`, `PenyakitBlasPadi`) atau IRI penuh.
 
-`GET /api/phases?plantId=Padi` mengembalikan **6 kelas fase** dari ontology
-(`FasePembibitan`, `FaseVegetatif`, `FaseAnakan`, `FaseGeneratif`,
-`FasePemasakan`, `FasePanen`) lengkap dengan `diseaseCount` per tanaman. Kelas
-yang belum punya tautan penyakit tetap dikembalikan dengan `diseaseCount: 0`;
-ini bukan error. ID fase yang dipakai di request adalah ID kelas, bukan ID
-individu fase.
+`GET /api/phases?plantId=Padi` mengembalikan fase yang relevan untuk tanaman
+itu: fase yang punya tautan penyakit atau fase yang tercatat di
+`plant_growth_phases.csv`. Fase yang tidak berlaku untuk tanaman (misalnya
+`FaseAnakan` pada Jagung) tidak dikembalikan. Kelas fase yang belum punya
+tautan penyakit tetap bisa muncul jika terdaftar sebagai fase tanaman dengan
+`diseaseCount: 0`; ini bukan error. ID fase yang dipakai di request adalah ID
+kelas, bukan ID individu fase.
 
 `GET /api/symptoms?plantId=Padi` mengembalikan **konsep gejala kanonik**
 (`GejalaKanonik`) yang dipakai penyakit tanaman itu, bukan observasi mentah.
@@ -245,17 +287,17 @@ Aturan validasi:
   `400`. Duplikat menghasilkan warning `DUPLICATE_CONDITION_IDS_IGNORED`.
 - `topN` integer 1â€“10, default 5.
 
-Algoritma reasoning (`forward-chaining-cf-v1`):
+Algoritma reasoning (`rule-match-v2`):
 
 ```text
 spec = 0.5 + 0.5 * log((N+1)/(df+1)) / log(N+1)
 w    = min(0.9, bobot_dasar * spec)
-CF   = 1 - produk(1 - w)
+evidenceStrength = 0.5 * max(w) + 0.5 * rata-rata(w)
 
 completeness = matched / jumlah gejala terpilih
 coverage     = matched / max(jumlah gejala penyakit, 4)
 faktor_fase  = 1.05 jika fase cocok, selain itu 1.0
-score        = CF * (0.7 + 0.3*completeness) * (0.5 + 0.5*coverage) * faktor_fase
+score        = evidenceStrength * (0.7 + 0.3*completeness) * (0.5 + 0.5*coverage) * faktor_fase
 ```
 
 - `bobot_dasar` = 1 untuk exact match, 0.6 untuk match konsep kanonik.
@@ -266,19 +308,15 @@ score        = CF * (0.7 + 0.3*completeness) * (0.5 + 0.5*coverage) * faktor_fas
 - Penyebut coverage minimal 4: penyakit dengan 1-2 gejala tercatat tidak
   otomatis mendapat coverage 1.0 (penalti kelengkapan data).
 - Satu observasi penyakit tidak dihitung dua kali.
-- Kondisi lingkungan yang cocok menambah bukti `condition` dengan bobot 0.15
-  (digabung dengan CF). Kondisi hanya memperkuat kandidat yang sudah punya
-  bukti gejala; tanpa `conditionIds` skor tidak berubah.
-- `confidence`: `TINGGI` jika `score >= 0.7` dan bukti >= 2; `SEDANG` jika
-  `score >= 0.4` dan bukti >= 2; selain itu `RENDAH`. Satu bukti selalu
-  `RENDAH`.
+- `conditionIds` masih diterima untuk kompatibilitas endpoint, tetapi kondisi
+  tidak menambah skor atau bukti.
 
 Kandidat diurutkan berdasarkan `score` desc, jumlah bukti desc, lalu label.
 Response berisi `matchedSymptoms`, `unmatchedSelectedSymptoms`, `category`,
-`controls`, `riskFactors`, `confidence`, `phaseMatch`, `evidence`,
-`explanation`, `conditionMatchCount`, dan `scoreComponents` (termasuk
-`condition` dan `phase`). `riskFactors` berasal dari relasi `dipengaruhiOleh`
-dan menjadi sumber pilihan kondisi lingkungan. `input` memuat `phaseId`,
+`controls`, `riskFactors`, `phaseMatch`, `evidence`, `explanation`,
+`conditionMatchCount`, dan `scoreComponents` (`evidenceStrength`,
+`completeness`, `coverage`, `phase`). `riskFactors` berasal dari relasi
+`dipengaruhiOleh` dan hanya menjadi konteks. `input` memuat `phaseId`,
 `phaseIri`, `phaseLabel`, serta `conditionIds`/`conditions` bila kondisi
 dikirim.
 `matchedSymptoms` berisi gejala yang dipilih user; `evidence.matchedObservationId`
@@ -293,10 +331,35 @@ Jika reasoning API mati/timeout, diagnosis tetap `200` dengan
 Node membaca kategori dari **triple inferred di Fuseki** dan menandainya
 `reasoning.categorySource = "FUSEKI"`; jika query Fuseki gagal, Node memakai
 kategori dari Java (`"JAVA"`). Detail derivasi skor dan bobot per bagian:
-`../08_documentation/cf-derivation.md`.
+`../08_documentation/rule-scoring.md`.
 
 Detail metode, rumus, dan validasi M5: `../08_documentation/reasoning.md`.
 Skenario demo: `../08_documentation/demo-m5.md`.
+
+### Rekomendasi Varietas
+
+`POST /api/modules/rekomendasi-varietas` menerima:
+
+```json
+{
+  "plantId": "Padi",
+  "varietyId": "VarietasBondoyudo",
+  "conditionIds": ["Curah hujan tinggi"],
+  "practiceIds": ["PemupukanBerimbang"]
+}
+```
+
+- `plantId` wajib.
+- `diseaseId` opsional; dipertahankan untuk kompatibilitas.
+- `varietyId` opsional sebagai varietas pembanding.
+- `conditionIds` opsional; divalidasi terhadap `memilikiKondisiTumbuh` tanaman.
+- `practiceIds` opsional; divalidasi terhadap daftar `/api/practices`.
+
+Response memuat `characteristics[]` per varietas (`umurPanen`, `potensiHasil`,
+`pemasakan`, `tinggiTanaman`, `ketahananPenyakit`, `lingkungan`,
+`teknikBudidaya`) dengan status `recorded`/`not_recorded`, `environment[]`,
+`practices[]`, `recommendationScore`, dan bukti sumber. Karakteristik
+agronomis yang belum ada di sumber ditandai `not_recorded`, bukan dikarang.
 
 ### Reasoning (Java)
 

@@ -891,6 +891,33 @@ kbr:PublikasiSRCEXT054 a kbr:PublikasiInstansi,
     rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
     skos:prefLabel "38 Varietas Unggul: Ubi Jalar"@id .
 
+kbr:PublikasiSRCEXT057 a kbr:PublikasiInstansi,
+        owl:NamedIndividual ;
+    rdfs:label "Weather and Rice"@id ;
+    kbr:identifierSumber "SRC_EXT_057" ;
+    kbr:judulReferensi "Weather and Rice"@id ;
+    kbr:urlReferensi "http://books.irri.org/9711041782_content.pdf"^^xsd:anyURI ;
+    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    skos:prefLabel "Weather and Rice"@id .
+
+kbr:PublikasiSRCEXT058 a kbr:PublikasiInstansi,
+        owl:NamedIndividual ;
+    rdfs:label "Karakteristik Tanaman Kedelai"@id ;
+    kbr:identifierSumber "SRC_EXT_058" ;
+    kbr:judulReferensi "Karakteristik Tanaman Kedelai"@id ;
+    kbr:urlReferensi "http://repository.umy.ac.id/bitstream/handle/123456789/30357/6.%20BAB%20II.pdf?sequence=6"^^xsd:anyURI ;
+    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    skos:prefLabel "Karakteristik Tanaman Kedelai"@id .
+
+kbr:PublikasiSRCEXT059 a kbr:PublikasiInstansi,
+        owl:NamedIndividual ;
+    rdfs:label "Karakteristik Tanaman Ubi Kayu"@id ;
+    kbr:identifierSumber "SRC_EXT_059" ;
+    kbr:judulReferensi "Karakteristik Tanaman Ubi Kayu"@id ;
+    kbr:urlReferensi "http://repository.umy.ac.id/bitstream/handle/123456789/30385/6.%20Bab%20II.pdf?sequence=6&isAllowed=y"^^xsd:anyURI ;
+    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    skos:prefLabel "Karakteristik Tanaman Ubi Kayu"@id .
+
 kbr:bagianDari a owl:ObjectProperty,
         owl:TransitiveProperty ;
     rdfs:label "bagian dari"@id ;
@@ -1326,6 +1353,589 @@ kbr:BuktiDaunBasahPadaPenyakitHawarDaunJagung a kbr:BuktiSumber,
     rdfs:comment "Bukti sumber: Daun basah pada Penyakit Hawar Daun; SRC_EXT_003."@id ;
     prov:wasDerivedFrom kbr:PublikasiSRCEXT003 .
 
+kbr:BuktiFaseAntraknosaUbiKayuBatangFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Antraknosa (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: antraknosa batang menyerang batang muda dan tanaman dewasa."@id ;
+    kbr:kutipanSumber "Kurasi pakar: antraknosa batang menyerang batang muda dan tanaman dewasa."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Antraknosa (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseAntraknosaUbiKayuBatangFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Antraknosa (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: antraknosa batang menyerang batang muda dan tanaman dewasa."@id ;
+    kbr:kutipanSumber "Kurasi pakar: antraknosa batang menyerang batang muda dan tanaman dewasa."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Antraknosa (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseAntraknosaUbiKayuDaunFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Antraknosa (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: antraknosa daun menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: antraknosa daun menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Antraknosa (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseAntraknosaUbiKayuDaunFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Antraknosa (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: antraknosa daun menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: antraknosa daun menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Antraknosa (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBercakDaunBaurUbiKayuFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Bercak daun baur (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak daun baur menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak daun baur menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Bercak daun baur (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBercakDaunBaurUbiKayuFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Bercak daun baur (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak daun baur menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak daun baur menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Bercak daun baur (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBercakDaunCoklatUbiKayuFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Bercak daun Coklat (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak daun menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak daun menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Bercak daun Coklat (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBercakDaunCoklatUbiKayuFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Bercak daun Coklat (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak daun menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak daun menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Bercak daun Coklat (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBercakDaunPutihUbiKayuFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Bercak daun putih (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak daun putih menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak daun putih menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Bercak daun putih (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBercakDaunPutihUbiKayuFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Bercak daun putih (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak daun putih menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak daun putih menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Bercak daun putih (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBusukAkarDanUmbiUbiKayuFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Busuk akar dan umbi (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk akar dan umbi dapat terjadi sejak pembibitan hingga generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk akar dan umbi dapat terjadi sejak pembibitan hingga generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Busuk akar dan umbi (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBusukAkarDanUmbiUbiKayuFasePembibitanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Busuk akar dan umbi (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk akar dan umbi dapat terjadi sejak pembibitan hingga generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk akar dan umbi dapat terjadi sejak pembibitan hingga generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Busuk akar dan umbi (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBusukAkarDanUmbiUbiKayuFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Busuk akar dan umbi (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk akar dan umbi dapat terjadi sejak pembibitan hingga generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk akar dan umbi dapat terjadi sejak pembibitan hingga generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Busuk akar dan umbi (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBusukAkarUbiKayuFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Busuk akar (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk akar dapat terjadi sejak pembibitan hingga generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk akar dapat terjadi sejak pembibitan hingga generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Busuk akar (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBusukAkarUbiKayuFasePembibitanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Busuk akar (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk akar dapat terjadi sejak pembibitan hingga generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk akar dapat terjadi sejak pembibitan hingga generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Busuk akar (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBusukAkarUbiKayuFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Busuk akar (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk akar dapat terjadi sejak pembibitan hingga generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk akar dapat terjadi sejak pembibitan hingga generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Busuk akar (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBusukPangkalBatangUbiKayuFasePembibitanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Busuk pangkal batang (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk pangkal batang menyerang bibit dan tanaman muda."@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk pangkal batang menyerang bibit dan tanaman muda."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Busuk pangkal batang (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBusukPangkalBatangUbiKayuFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Busuk pangkal batang (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk pangkal batang menyerang bibit dan tanaman muda."@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk pangkal batang menyerang bibit dan tanaman muda."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Busuk pangkal batang (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBusukUmbiUbiKayuFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Busuk Umbi (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk umbi berkembang pada fase generatif dan pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk umbi berkembang pada fase generatif dan pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Busuk Umbi (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseBusukUmbiUbiKayuFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Busuk Umbi (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk umbi berkembang pada fase generatif dan pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk umbi berkembang pada fase generatif dan pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Busuk Umbi (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseCassavaBrownStreakDiseaseCBSDUbiKayuFaseGeneratifUm a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Cassava Brown Streak Disease (CBSD) (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: CBSD dapat menginfeksi pada fase vegetatif dan gejala berkembang hingga pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: CBSD dapat menginfeksi pada fase vegetatif dan gejala berkembang hingga pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Cassava Brown Streak Disease (CBSD) (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseCassavaBrownStreakDiseaseCBSDUbiKayuFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Cassava Brown Streak Disease (CBSD) (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: CBSD dapat menginfeksi pada fase vegetatif dan gejala berkembang hingga pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: CBSD dapat menginfeksi pada fase vegetatif dan gejala berkembang hingga pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Cassava Brown Streak Disease (CBSD) (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseCassavaBrownStreakDiseaseCBSDUbiKayuFaseVegetatifUm a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Cassava Brown Streak Disease (CBSD) (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: CBSD dapat menginfeksi pada fase vegetatif dan gejala berkembang hingga pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: CBSD dapat menginfeksi pada fase vegetatif dan gejala berkembang hingga pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Cassava Brown Streak Disease (CBSD) (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseCassavaMosaicBegomovirusCMBsUbiKayuFaseGeneratifUmu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Cassava Mosaic Begomovirus (CMBs) (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: CMBs menyerang tanaman muda pada fase vegetatif dan berlanjut ke generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: CMBs menyerang tanaman muda pada fase vegetatif dan berlanjut ke generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Cassava Mosaic Begomovirus (CMBs) (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseCassavaMosaicBegomovirusCMBsUbiKayuFaseVegetatifUmu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Cassava Mosaic Begomovirus (CMBs) (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: CMBs menyerang tanaman muda pada fase vegetatif dan berlanjut ke generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: CMBs menyerang tanaman muda pada fase vegetatif dan berlanjut ke generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Cassava Mosaic Begomovirus (CMBs) (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseHawarBakteriUbiKayuFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Hawar bakteri (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: hawar bakteri menyerang daun dan batang pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: hawar bakteri menyerang daun dan batang pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Hawar bakteri (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseHawarBakteriUbiKayuFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Hawar bakteri (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: hawar bakteri menyerang daun dan batang pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: hawar bakteri menyerang daun dan batang pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Hawar bakteri (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseHawarDaunBakteriUbiKayuFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Hawar daun bakteri (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: hawar daun bakteri menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: hawar daun bakteri menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Hawar daun bakteri (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseHawarDaunBakteriUbiKayuFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Hawar daun bakteri (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: hawar daun bakteri menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: hawar daun bakteri menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Hawar daun bakteri (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseLayuFusariumUbiJalarFasePembibitanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase layu fusarium (Ubi jalar)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: layu fusarium menyerang pembibitan dan fase vegetatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: layu fusarium menyerang pembibitan dan fase vegetatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase layu fusarium (Ubi jalar)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseLayuFusariumUbiJalarFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase layu fusarium (Ubi jalar)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: layu fusarium menyerang pembibitan dan fase vegetatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: layu fusarium menyerang pembibitan dan fase vegetatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase layu fusarium (Ubi jalar)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseNekrosisPadaTitikTunasCassavaBudNecrosisUbiKayuFas2 a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Nekrosis pada titik tunas (Cassava bud necrosis) (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: nekrosis titik tunas menyerang bibit dan tanaman muda."@id ;
+    kbr:kutipanSumber "Kurasi pakar: nekrosis titik tunas menyerang bibit dan tanaman muda."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Nekrosis pada titik tunas (Cassava bud necrosis) (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseNekrosisPadaTitikTunasCassavaBudNecrosisUbiKayuFase a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Nekrosis pada titik tunas (Cassava bud necrosis) (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: nekrosis titik tunas menyerang bibit dan tanaman muda."@id ;
+    kbr:kutipanSumber "Kurasi pakar: nekrosis titik tunas menyerang bibit dan tanaman muda."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Nekrosis pada titik tunas (Cassava bud necrosis) (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitAntraknosaKedelaiFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Antraknosa (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: antraknosa dapat menyerang fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: antraknosa dapat menyerang fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Antraknosa (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitAntraknosaKedelaiFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Antraknosa (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: antraknosa dapat menyerang fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: antraknosa dapat menyerang fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Antraknosa (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBakteriPustulKedelaiFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bakteri Pustul (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bakteri pustul menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bakteri pustul menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bakteri Pustul (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBakteriPustulKedelaiFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bakteri Pustul (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bakteri pustul menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bakteri pustul menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bakteri Pustul (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBelangMottleKacangTanahFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Belang (Mottle) (Kacang tanah)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: gejala mosaik/belang terlihat pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: gejala mosaik/belang terlihat pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Belang (Mottle) (Kacang tanah)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBelangMottleKacangTanahFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Belang (Mottle) (Kacang tanah)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: infeksi virus belang terjadi pada fase vegetatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: infeksi virus belang terjadi pada fase vegetatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Belang (Mottle) (Kacang tanah)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBercakBijiUnguKedelaiFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bercak Biji Ungu (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak biji ungu muncul pada fase generatif dan pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak biji ungu muncul pada fase generatif dan pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bercak Biji Ungu (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBercakBijiUnguKedelaiFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bercak Biji Ungu (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak biji ungu muncul pada fase generatif dan pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak biji ungu muncul pada fase generatif dan pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bercak Biji Ungu (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBercakDaunKacangHijauFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bercak Daun (Kacang hijau)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak daun meningkat sejak pembungaan hingga pengisian polong."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak daun meningkat sejak pembungaan hingga pengisian polong."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bercak Daun (Kacang hijau)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBercakDaunKacangHijauFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bercak Daun (Kacang hijau)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak daun berlanjut hingga pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak daun berlanjut hingga pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bercak Daun (Kacang hijau)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBercakDaunKacangTanahFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bercak Daun (Kacang tanah)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak daun umumnya terjadi pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak daun umumnya terjadi pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bercak Daun (Kacang tanah)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBercakDaunKacangTanahFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bercak Daun (Kacang tanah)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak daun berlanjut hingga pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak daun berlanjut hingga pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bercak Daun (Kacang tanah)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelaiF2 a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak mata katak menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak mata katak menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelaiFa a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak mata katak menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak mata katak menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBercakKuningUbiJalarFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit bercak kuning (Ubi jalar)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak kuning menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak kuning menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit bercak kuning (Ubi jalar)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBercakKuningUbiJalarFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit bercak kuning (Ubi jalar)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak kuning menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak kuning menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit bercak kuning (Ubi jalar)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBercakTargetKedelaiFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bercak Target (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak target menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak target menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bercak Target (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBercakTargetKedelaiFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bercak Target (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bercak target menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bercak target menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bercak Target (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBlasPadiFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Blas (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: blas daun muncul pada fase vegetatif dan berkembang ke leher malai pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: blas daun muncul pada fase vegetatif dan berkembang ke leher malai pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Blas (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBlasPadiFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Blas (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: blas daun muncul pada fase vegetatif dan berkembang ke leher malai pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: blas daun muncul pada fase vegetatif dan berkembang ke leher malai pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Blas (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
 kbr:BuktiFasePenyakitBulaiJagung a kbr:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Bulai (Jagung)"@id ;
@@ -1339,6 +1949,307 @@ kbr:BuktiFasePenyakitBulaiJagung a kbr:BuktiSumber,
     skos:prefLabel "Bukti fase Penyakit Bulai (Jagung)"@id ;
     prov:wasDerivedFrom kbr:BukuDOC002 .
 
+kbr:BuktiFasePenyakitBulaiJagungFasePembibitanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bulai (Jagung)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bulai menyerang tanaman muda sejak perkecambahan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bulai menyerang tanaman muda sejak perkecambahan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bulai (Jagung)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBulaiJagungFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Bulai (Jagung)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: bulai menyerang tanaman muda sejak perkecambahan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: bulai menyerang tanaman muda sejak perkecambahan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Bulai (Jagung)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBusukHitamBlackRotUbiJalarFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit busuk hitam (black rot) (Ubi jalar)"@id ;
+    kbr:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk hitam dapat menyerang pembibitan"@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk hitam dapat menyerang pembibitan"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit busuk hitam (black rot) (Ubi jalar)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBusukHitamBlackRotUbiJalarFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit busuk hitam (black rot) (Ubi jalar)"@id ;
+    kbr:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk hitam dapat menyerang pembibitan"@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk hitam dapat menyerang pembibitan"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit busuk hitam (black rot) (Ubi jalar)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBusukHitamBlackRotUbiJalarFasePembibitanTan a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit busuk hitam (black rot) (Ubi jalar)"@id ;
+    kbr:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk hitam dapat menyerang pembibitan"@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk hitam dapat menyerang pembibitan"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit busuk hitam (black rot) (Ubi jalar)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBusukHitamBlackRotUbiJalarFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit busuk hitam (black rot) (Ubi jalar)"@id ;
+    kbr:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk hitam dapat menyerang pembibitan"@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk hitam dapat menyerang pembibitan"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit busuk hitam (black rot) (Ubi jalar)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBusukPelepahJagungFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Busuk Pelepah (Jagung)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk pelepah berkembang pada fase generatif hingga pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk pelepah berkembang pada fase generatif hingga pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Busuk Pelepah (Jagung)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitBusukPelepahJagungFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Busuk Pelepah (Jagung)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: busuk pelepah berkembang pada fase generatif hingga pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: busuk pelepah berkembang pada fase generatif hingga pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Busuk Pelepah (Jagung)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitEmbunPalsuDownyMildewKedelaiFaseGeneratifUm a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Embun Palsu (Downy mildew) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: embun palsu dapat menyerang sejak pembibitan hingga generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: embun palsu dapat menyerang sejak pembibitan hingga generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Embun Palsu (Downy mildew) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitEmbunPalsuDownyMildewKedelaiFasePembibitanT a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Embun Palsu (Downy mildew) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: embun palsu dapat menyerang sejak pembibitan hingga generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: embun palsu dapat menyerang sejak pembibitan hingga generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Embun Palsu (Downy mildew) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitEmbunPalsuDownyMildewKedelaiFaseVegetatifUm a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Embun Palsu (Downy mildew) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: embun palsu dapat menyerang sejak pembibitan hingga generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: embun palsu dapat menyerang sejak pembibitan hingga generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Embun Palsu (Downy mildew) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitEmbunTepungKacangHijauFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Embun Tepung (Kacang hijau)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: embun tepung menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: embun tepung menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Embun Tepung (Kacang hijau)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitEmbunTepungKacangHijauFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Embun Tepung (Kacang hijau)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: embun tepung menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: embun tepung menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Embun Tepung (Kacang hijau)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitEmbunTepungPowderyMildewKedelaiFaseGenerati a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Embun Tepung (Powdery Mildew) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: embun tepung menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: embun tepung menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Embun Tepung (Powdery Mildew) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitEmbunTepungPowderyMildewKedelaiFaseVegetati a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Embun Tepung (Powdery Mildew) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: embun tepung menyerang daun pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: embun tepung menyerang daun pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Embun Tepung (Powdery Mildew) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitHawarBakteriBacterialBlightKedelaiFaseGener a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: hawar bakteri dapat menginfeksi sejak pembibitan hingga panen."@id ;
+    kbr:kutipanSumber "Kurasi pakar: hawar bakteri dapat menginfeksi sejak pembibitan hingga panen."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitHawarBakteriBacterialBlightKedelaiFaseMatan a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: hawar bakteri dapat menginfeksi sejak pembibitan hingga panen."@id ;
+    kbr:kutipanSumber "Kurasi pakar: hawar bakteri dapat menginfeksi sejak pembibitan hingga panen."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitHawarBakteriBacterialBlightKedelaiFasePembi a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: hawar bakteri dapat menginfeksi sejak pembibitan hingga panen."@id ;
+    kbr:kutipanSumber "Kurasi pakar: hawar bakteri dapat menginfeksi sejak pembibitan hingga panen."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitHawarBakteriBacterialBlightKedelaiFaseVeget a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: hawar bakteri dapat menginfeksi sejak pembibitan hingga panen."@id ;
+    kbr:kutipanSumber "Kurasi pakar: hawar bakteri dapat menginfeksi sejak pembibitan hingga panen."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitHawarDaunBakteriPadiFaseAnakanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: HDB dapat menginfeksi padi sejak persemaian hingga menjelang panen."@id ;
+    kbr:kutipanSumber "Kurasi pakar: HDB dapat menginfeksi padi sejak persemaian hingga menjelang panen."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitHawarDaunBakteriPadiFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: HDB dapat menginfeksi padi sejak persemaian hingga menjelang panen."@id ;
+    kbr:kutipanSumber "Kurasi pakar: HDB dapat menginfeksi padi sejak persemaian hingga menjelang panen."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitHawarDaunBakteriPadiFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: HDB dapat menginfeksi padi sejak persemaian hingga menjelang panen."@id ;
+    kbr:kutipanSumber "Kurasi pakar: HDB dapat menginfeksi padi sejak persemaian hingga menjelang panen."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitHawarDaunBakteriPadiFasePembibitanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: HDB dapat menginfeksi padi sejak persemaian hingga menjelang panen."@id ;
+    kbr:kutipanSumber "Kurasi pakar: HDB dapat menginfeksi padi sejak persemaian hingga menjelang panen."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitHawarDaunBakteriPadiFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: HDB dapat menginfeksi padi sejak persemaian hingga menjelang panen."@id ;
+    kbr:kutipanSumber "Kurasi pakar: HDB dapat menginfeksi padi sejak persemaian hingga menjelang panen."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitHawarDaunJagungFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Hawar Daun (Jagung)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: hawar daun berkembang pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: hawar daun berkembang pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Hawar Daun (Jagung)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitHawarPelepahDaunPadiFaseAnakanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Hawar Pelepah Daun (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: hawar pelepah umumnya menyerang fase anakan hingga pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: hawar pelepah umumnya menyerang fase anakan hingga pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Hawar Pelepah Daun (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitHawarPelepahDaunPadiFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Hawar Pelepah Daun (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: hawar pelepah umumnya menyerang fase anakan hingga pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: hawar pelepah umumnya menyerang fase anakan hingga pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Hawar Pelepah Daun (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
 kbr:BuktiFasePenyakitKaratDaunJagung a kbr:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Karat Daun (Jagung)"@id ;
@@ -1351,6 +2262,402 @@ kbr:BuktiFasePenyakitKaratDaunJagung a kbr:BuktiSumber,
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Karat Daun (Jagung)"@id ;
     prov:wasDerivedFrom kbr:BukuDOC002 .
+
+kbr:BuktiFasePenyakitKaratDaunJagungFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Karat Daun (Jagung)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: karat daun muncul dan berkembang pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: karat daun muncul dan berkembang pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Karat Daun (Jagung)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitKaratDaunKacangTanahFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Karat Daun (Kacang tanah)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: karat daun berkembang pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: karat daun berkembang pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Karat Daun (Kacang tanah)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitKaratDaunKacangTanahFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Karat Daun (Kacang tanah)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: karat daun berlanjut hingga pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: karat daun berlanjut hingga pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Karat Daun (Kacang tanah)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitKaratDaunKedelaiFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Karat Daun (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: karat daun berkembang pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: karat daun berkembang pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Karat Daun (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitKerdilKedelaiSoybeanStuntVirusKedelaiFaseGe a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Kerdil Kedelai (Soybean Stunt Virus) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: gejala kerdil terlihat pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: gejala kerdil terlihat pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Kerdil Kedelai (Soybean Stunt Virus) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitKerdilKedelaiSoybeanStuntVirusKedelaiFaseVe a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Kerdil Kedelai (Soybean Stunt Virus) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: infeksi virus kerdil terjadi pada fase vegetatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: infeksi virus kerdil terjadi pada fase vegetatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Kerdil Kedelai (Soybean Stunt Virus) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitKerdilRumputDanKerdilHampaPadiFaseGeneratif a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Kerdil Rumput dan Kerdil Hampa (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: gejala kerdil dan malai hampa terlihat pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: gejala kerdil dan malai hampa terlihat pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Kerdil Rumput dan Kerdil Hampa (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitKerdilRumputDanKerdilHampaPadiFaseVegetatif a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Kerdil Rumput dan Kerdil Hampa (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: infeksi virus kerdil terjadi pada fase vegetatif awal."@id ;
+    kbr:kutipanSumber "Kurasi pakar: infeksi virus kerdil terjadi pada fase vegetatif awal."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Kerdil Rumput dan Kerdil Hampa (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitKudisUbiJalarFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit kudis (Ubi jalar)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: kudis terutama menyerang umbi pada fase generatif dan pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: kudis terutama menyerang umbi pada fase generatif dan pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit kudis (Ubi jalar)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitKudisUbiJalarFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit kudis (Ubi jalar)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: kudis terutama menyerang umbi pada fase generatif dan pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: kudis terutama menyerang umbi pada fase generatif dan pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit kudis (Ubi jalar)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitLayuBakteriKacangTanahFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Layu Bakteri (Kacang tanah)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: layu bakteri dapat menyerang fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: layu bakteri dapat menyerang fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Layu Bakteri (Kacang tanah)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitLayuBakteriKacangTanahFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Layu Bakteri (Kacang tanah)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: layu bakteri dapat berlanjut hingga pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: layu bakteri dapat berlanjut hingga pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Layu Bakteri (Kacang tanah)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitLayuBakteriKacangTanahFasePembibitanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Layu Bakteri (Kacang tanah)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: layu bakteri dapat menyerang tanaman muda."@id ;
+    kbr:kutipanSumber "Kurasi pakar: layu bakteri dapat menyerang tanaman muda."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Layu Bakteri (Kacang tanah)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitLayuBakteriKacangTanahFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Layu Bakteri (Kacang tanah)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: layu bakteri dapat menyerang fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: layu bakteri dapat menyerang fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Layu Bakteri (Kacang tanah)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitLayuFusariumKedelaiFasePembibitanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Layu Fusarium (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: layu fusarium dapat menyerang pembibitan dan vegetatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: layu fusarium dapat menyerang pembibitan dan vegetatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Layu Fusarium (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitLayuFusariumKedelaiFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Layu Fusarium (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: layu fusarium dapat menyerang pembibitan dan vegetatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: layu fusarium dapat menyerang pembibitan dan vegetatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Layu Fusarium (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitLayuKacangHijauFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Layu (Kacang hijau)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: layu muncul pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: layu muncul pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Layu (Kacang hijau)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitLayuKacangHijauFaseMatangSusu a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Layu (Kacang hijau)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: layu dapat berlanjut hingga pemasakan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: layu dapat berlanjut hingga pemasakan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Layu (Kacang hijau)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitLayuKacangHijauFasePembibitanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Layu (Kacang hijau)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: layu dapat menyerang tanaman muda."@id ;
+    kbr:kutipanSumber "Kurasi pakar: layu dapat menyerang tanaman muda."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Layu (Kacang hijau)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitLayuStewartJagungFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Layu Stewart (Jagung)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: gejala kerdil dan layu dapat terlihat pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: gejala kerdil dan layu dapat terlihat pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Layu Stewart (Jagung)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitLayuStewartJagungFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Layu Stewart (Jagung)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: layu Stewart menyerang tanaman muda dan dapat berlanjut ke fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: layu Stewart menyerang tanaman muda dan dapat berlanjut ke fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Layu Stewart (Jagung)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitMosaikKedelaiSoybeanMosaicVirusKedelaiFaseG a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Mosaik Kedelai (Soybean Mosaic Virus) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: gejala mosaik terlihat pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: gejala mosaik terlihat pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Mosaik Kedelai (Soybean Mosaic Virus) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitMosaikKedelaiSoybeanMosaicVirusKedelaiFaseV a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Mosaik Kedelai (Soybean Mosaic Virus) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: mosaik kedelai menyerang fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: mosaik kedelai menyerang fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Mosaik Kedelai (Soybean Mosaic Virus) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitRebahKecambahKedelaiFasePembibitanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Rebah Kecambah (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: rebah kecambah menyerang pembibitan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: rebah kecambah menyerang pembibitan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Rebah Kecambah (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitRebahSemaiKedelaiFasePembibitanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Rebah Semai (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: rebah semai menyerang pembibitan."@id ;
+    kbr:kutipanSumber "Kurasi pakar: rebah semai menyerang pembibitan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Rebah Semai (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitSamarKacangTunggakCowpeaMildMottleVirusKed2 a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: gejala samar terlihat pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: gejala samar terlihat pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitSamarKacangTunggakCowpeaMildMottleVirusKede a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus) (Kedelai)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: infeksi virus samar terjadi pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: infeksi virus samar terjadi pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitTungroPadiFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Tungro (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: gejala tungro dapat terlihat hingga fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: gejala tungro dapat terlihat hingga fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Tungro (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFasePenyakitTungroPadiFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Penyakit Tungro (Padi)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: tungro terutama menginfeksi pada fase vegetatif melalui vektor wereng hijau."@id ;
+    kbr:kutipanSumber "Kurasi pakar: tungro terutama menginfeksi pada fase vegetatif melalui vektor wereng hijau."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Penyakit Tungro (Padi)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseSapuSetanWitchesBroomUbiKayuFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Sapu setan (Witches broom) (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: sapu setan menyerang tunas pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: sapu setan menyerang tunas pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Sapu setan (Witches broom) (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseSapuSetanWitchesBroomUbiKayuFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Sapu setan (Witches broom) (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: sapu setan menyerang tunas pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: sapu setan menyerang tunas pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Sapu setan (Witches broom) (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseSuperelongasiUbiKayuFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Superelongasi (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: superelongasi menyerang daun dan batang pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: superelongasi menyerang daun dan batang pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Superelongasi (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseSuperelongasiUbiKayuFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Superelongasi (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: superelongasi menyerang daun dan batang pada fase vegetatif dan generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: superelongasi menyerang daun dan batang pada fase vegetatif dan generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Superelongasi (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseTanamanKerdilStuntUbiKayuFaseGeneratifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Tanaman kerdil (stunt) (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: gejala kerdil terlihat pada fase generatif."@id ;
+    kbr:kutipanSumber "Kurasi pakar: gejala kerdil terlihat pada fase generatif."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Tanaman kerdil (stunt) (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseTanamanKerdilStuntUbiKayuFasePembibitanTanaman a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Tanaman kerdil (stunt) (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: tanaman kerdil menyerang bibit dan tanaman muda."@id ;
+    kbr:kutipanSumber "Kurasi pakar: tanaman kerdil menyerang bibit dan tanaman muda."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Tanaman kerdil (stunt) (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
+
+kbr:BuktiFaseTanamanKerdilStuntUbiKayuFaseVegetatifUmum a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti fase Tanaman kerdil (stunt) (Ubi kayu)"@id ;
+    kbr:dokumenSumber "KURASI_PAKAR" ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:kutipanNormalisasi "Kurasi pakar: tanaman kerdil menyerang bibit dan tanaman muda."@id ;
+    kbr:kutipanSumber "Kurasi pakar: tanaman kerdil menyerang bibit dan tanaman muda."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti fase Tanaman kerdil (stunt) (Ubi kayu)"@id ;
+    prov:wasDerivedFrom kbr:ReferensiKurasiPakar .
 
 kbr:BuktiGejalaLayuFusariumUbiJalar3 a kbr:BuktiGejala,
         owl:NamedIndividual ;
@@ -3225,6 +4532,18 @@ kbr:BuktiMetadataSeverityPenyakitBulaiJagung a kbr:BuktiSumber,
     kbr:kutipanSumber "Kejadian penyakit yang disebabkan penyakit bulai bervariasi antara 19.33% sampai 28.37% dan bergantung pada kondisi lingkungan tiap wilayah (Kurniawan et al., 2017)."@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti metadata severity Penyakit Bulai (Jagung)"@id ;
+    prov:wasDerivedFrom kbr:BukuDOC002 .
+
+kbr:BuktiMetadataSeverityPenyakitHawarBakteriBacterialBlightKede a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti metadata severity Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
+    kbr:dokumenSumber "DOC002" ;
+    kbr:halamanSumber "55" ;
+    kbr:identifierSumber "DOC002_P055_B004" ;
+    kbr:kutipanNormalisasi "Patogen dapat menginfeksi dari fase pembibitan hingga panen dan menyebabkan kehilangan hasil mencapai 50-70% (Majid, 2016)."@id ;
+    kbr:kutipanSumber "Patogen dapat menginfeksi dari fase pembibitan hingga panen dan menyebabkan kehilangan hasil mencapai 50-70% (Majid, 2016)."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti metadata severity Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
     prov:wasDerivedFrom kbr:BukuDOC002 .
 
 kbr:BuktiMetadataSeverityPenyakitHawarDaunJagung a kbr:BuktiSumber,
@@ -5347,19 +6666,6 @@ kbr:ErysiphePolygoni a kbr:Jamur,
     skos:definition "Jamur Erysiphe polygoni yang menyebabkan penyakit Penyakit Embun Tepung pada tanaman Kacang hijau."@id ;
     skos:prefLabel "Erysiphe polygoni"@id .
 
-kbr:FaseAnakanTanaman a kbr:FaseAnakan,
-        owl:NamedIndividual ;
-    rdfs:label "Fase anakan"@id ;
-    kbr:didukungOleh kbr:BuktiFasePenyakitHawarPelepahDaunPadi ;
-    kbr:urutanFase 3 ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Fase pertumbuhan yang disebut pada sumber."@id ;
-    skos:altLabel "anakan"@id,
-        "pembentukan anakan"@id ;
-    skos:definition "Tahap pembentukan tunas atau anakan, terutama pada tanaman seperti padi."@id ;
-    skos:prefLabel "tillering stage"@en,
-        "Fase anakan"@id .
-
 kbr:FaseAwalPertumbuhanUbiJalar a kbr:FaseVegetatif,
         owl:NamedIndividual ;
     rdfs:label "Fase awal pertumbuhan ubi jalar"@id ;
@@ -5387,6 +6693,18 @@ kbr:FaseGeneratifJagung a kbr:FaseGeneratif,
         "generatif"@id ;
     skos:definition "Tahap pembentukan bunga, buah, biji, polong, atau umbi yang menentukan hasil panen."@id ;
     skos:prefLabel "generative stage"@en .
+
+kbr:FasePanenTanaman a kbr:FasePanen,
+        owl:NamedIndividual ;
+    rdfs:label "Fase panen"@id ;
+    kbr:didahuluiOleh kbr:FaseMatangSusu ;
+    kbr:urutanFase 6 ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Fase pertumbuhan yang disebut pada sumber."@id ;
+    skos:altLabel "panen"@id ;
+    skos:definition "Tahap tanaman siap dipanen."@id ;
+    skos:prefLabel "harvest stage"@en,
+        "Fase panen"@id .
 
 kbr:FasePanenUbiKayuDalam a kbr:FasePanen,
         owl:NamedIndividual ;
@@ -6135,12 +7453,6 @@ kbr:KondisiCurahHujanRendah a kbr:CurahHujan,
     skos:definition "Curah hujan rendah yang mengurangi percikan air dan penyebaran patogen."@id ;
     skos:prefLabel "Curah hujan rendah"@id .
 
-kbr:KondisiCurahHujanSedang a kbr:CurahHujan,
-        owl:NamedIndividual ;
-    rdfs:label "Curah hujan sedang"@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    skos:definition "Kondisi lingkungan curah hujan sedang yang memengaruhi penyakit tanaman."@id .
-
 kbr:KondisiKelembapanTanahSedang a kbr:KelembapanTanah,
         owl:NamedIndividual ;
     rdfs:label "Kelembapan tanah sedang"@id ;
@@ -6167,12 +7479,6 @@ kbr:KondisiKelembapanUdaraSedang a kbr:KelembapanUdara,
     rdfs:label "Kelembapan udara sedang"@id ;
     dcterms:source "Kurasi pakar"@id ;
     skos:definition "Kondisi lingkungan kelembapan udara sedang yang memengaruhi penyakit tanaman."@id .
-
-kbr:KondisiTanahGembur a kbr:KondisiTanah,
-        owl:NamedIndividual ;
-    rdfs:label "Tanah gembur"@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    skos:definition "Kondisi lingkungan tanah gembur yang memengaruhi penyakit tanaman."@id .
 
 kbr:KondisiTanahSubur a kbr:KondisiTanah,
         owl:NamedIndividual ;
@@ -8951,6 +10257,72 @@ kbr:BuktiCTLEXT032 a kbr:BuktiPengendalian,
     rdfs:comment "Bukti sumber untuk tindakan pengendalian eksternal."@id ;
     prov:wasDerivedFrom kbr:PublikasiSRCEXT029 .
 
+kbr:BuktiCTLEXT033 a kbr:BuktiPengendalian,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti pengendalian Superelongasi - Seleksi bahan tanam"@id ;
+    kbr:catatanKualitas "confidence=high; review_status=verified; relation_type=relation_type=direct; plant=UbiKayu"@id ;
+    kbr:dokumenSumber "SRC_EXT_056" ;
+    kbr:identifierSumber "Disease management" ;
+    kbr:kutipanNormalisasi "The most effective means of preventing infection and the spread of SED in cassava is by the planting of disease-free stakes in areas where weeds are scarce." ;
+    kbr:kutipanSumber "The most effective means of preventing infection and the spread of SED in cassava is by the planting of disease-free stakes in areas where weeds are scarce." ;
+    rdfs:comment "Bukti sumber untuk tindakan pengendalian eksternal."@id ;
+    prov:wasDerivedFrom kbr:BukuSRCEXT056 .
+
+kbr:BuktiCTLEXT034 a kbr:BuktiPengendalian,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti pengendalian Superelongasi - Penggunaan varietas tahan"@id ;
+    kbr:catatanKualitas "confidence=high; review_status=verified; relation_type=relation_type=direct; plant=UbiKayu"@id ;
+    kbr:dokumenSumber "SRC_EXT_056" ;
+    kbr:identifierSumber "Disease management" ;
+    kbr:kutipanNormalisasi "Over 20 cassava varieties have been shown to express a level of resistance to Superelongation." ;
+    kbr:kutipanSumber "Over 20 cassava varieties have been shown to express a level of resistance to Superelongation." ;
+    rdfs:comment "Bukti sumber untuk tindakan pengendalian eksternal."@id ;
+    prov:wasDerivedFrom kbr:BukuSRCEXT056 .
+
+kbr:BuktiCTLEXT035 a kbr:BuktiPengendalian,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti pengendalian Superelongasi - Pengelolaan gulma"@id ;
+    kbr:catatanKualitas "confidence=high; review_status=verified; relation_type=relation_type=direct; plant=UbiKayu"@id ;
+    kbr:dokumenSumber "SRC_EXT_056" ;
+    kbr:identifierSumber "Disease management" ;
+    kbr:kutipanNormalisasi "Chandler [20] described weed control as being critical during the first few months before the lead canopy closed over." ;
+    kbr:kutipanSumber "Chandler [20] described weed control as being critical during the first few months before the lead canopy closed over." ;
+    rdfs:comment "Bukti sumber untuk tindakan pengendalian eksternal."@id ;
+    prov:wasDerivedFrom kbr:BukuSRCEXT056 .
+
+kbr:BuktiCTLEXT036 a kbr:BuktiPengendalian,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti pengendalian Superelongasi - Rotasi tanaman"@id ;
+    kbr:catatanKualitas "confidence=high; review_status=verified; relation_type=relation_type=direct; plant=UbiKayu"@id ;
+    kbr:dokumenSumber "SRC_EXT_056" ;
+    kbr:identifierSumber "Disease management" ;
+    kbr:kutipanNormalisasi "Disease mitigation strategies are use of clean stakes as planting material, use of SED or tolerant resistant varieties, weed control, crop rotation, and fungicide treatments." ;
+    kbr:kutipanSumber "Disease mitigation strategies are use of clean stakes as planting material, use of SED or tolerant resistant varieties, weed control, crop rotation, and fungicide treatments." ;
+    rdfs:comment "Bukti sumber untuk tindakan pengendalian eksternal."@id ;
+    prov:wasDerivedFrom kbr:BukuSRCEXT056 .
+
+kbr:BuktiCTLEXT037 a kbr:BuktiPengendalian,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti pengendalian Superelongasi - Pencabutan tanaman"@id ;
+    kbr:catatanKualitas "confidence=high; review_status=verified; relation_type=relation_type=direct; plant=UbiKayu"@id ;
+    kbr:dokumenSumber "SRC_EXT_056" ;
+    kbr:identifierSumber "Disease management" ;
+    kbr:kutipanNormalisasi "In areas where SED is endemic, plants affected by the disease should be removed from the field and burnt." ;
+    kbr:kutipanSumber "In areas where SED is endemic, plants affected by the disease should be removed from the field and burnt." ;
+    rdfs:comment "Bukti sumber untuk tindakan pengendalian eksternal."@id ;
+    prov:wasDerivedFrom kbr:BukuSRCEXT056 .
+
+kbr:BuktiCTLEXT038 a kbr:BuktiPengendalian,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti pengendalian Superelongasi - Penggunaan fungisida"@id ;
+    kbr:catatanKualitas "confidence=high; review_status=verified; relation_type=relation_type=direct; plant=UbiKayu"@id ;
+    kbr:dokumenSumber "SRC_EXT_056" ;
+    kbr:identifierSumber "Disease management" ;
+    kbr:kutipanNormalisasi "As a precautionary measure, stakes can be treated with a broad spectrum fungicide." ;
+    kbr:kutipanSumber "As a precautionary measure, stakes can be treated with a broad spectrum fungicide." ;
+    rdfs:comment "Bukti sumber untuk tindakan pengendalian eksternal."@id ;
+    prov:wasDerivedFrom kbr:BukuSRCEXT056 .
+
 kbr:BuktiFasePenyakitHawarPelepahDaunPadi a kbr:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Hawar Pelepah Daun (Padi)"@id ;
@@ -9850,6 +11222,18 @@ kbr:BuktiMetadataPhasePenyakitBercakDaunKacangHijau2 a kbr:BuktiSumber,
     skos:prefLabel "Bukti metadata phase Penyakit Bercak Daun (Kacang hijau)"@id ;
     prov:wasDerivedFrom kbr:BukuDOC005 .
 
+kbr:BuktiMetadataPhasePenyakitHawarBakteriBacterialBlightKedelai a kbr:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti metadata phase Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
+    kbr:dokumenSumber "DOC002" ;
+    kbr:halamanSumber "55" ;
+    kbr:identifierSumber "DOC002_P055_B004" ;
+    kbr:kutipanNormalisasi "Patogen dapat menginfeksi dari fase pembibitan hingga panen dan menyebabkan kehilangan hasil mencapai 50-70% (Majid, 2016)."@id ;
+    kbr:kutipanSumber "Patogen dapat menginfeksi dari fase pembibitan hingga panen dan menyebabkan kehilangan hasil mencapai 50-70% (Majid, 2016)."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti metadata phase Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
+    prov:wasDerivedFrom kbr:BukuDOC002 .
+
 kbr:BuktiMetadataPhasePenyakitHawarDaunJagung a kbr:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti metadata phase Penyakit Hawar Daun (Jagung)"@id ;
@@ -9909,18 +11293,6 @@ kbr:BuktiMetadataPhasePenyakitRebahSemaiKedelai a kbr:BuktiSumber,
     kbr:kutipanSumber "Adanya patogen tular tanah yang menginfeksi tanaman pada fase pembibitan menjadi permasalahan utama."@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti metadata phase Penyakit Rebah Semai (Kedelai)"@id ;
-    prov:wasDerivedFrom kbr:BukuDOC002 .
-
-kbr:BuktiMetadataSeverityPenyakitHawarBakteriBacterialBlightKede a kbr:BuktiSumber,
-        owl:NamedIndividual ;
-    rdfs:label "Bukti metadata severity Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
-    kbr:dokumenSumber "DOC002" ;
-    kbr:halamanSumber "55" ;
-    kbr:identifierSumber "DOC002_P055_B004" ;
-    kbr:kutipanNormalisasi "Patogen dapat menginfeksi dari fase pembibitan hingga panen dan menyebabkan kehilangan hasil mencapai 50-70% (Majid, 2016)."@id ;
-    kbr:kutipanSumber "Patogen dapat menginfeksi dari fase pembibitan hingga panen dan menyebabkan kehilangan hasil mencapai 50-70% (Majid, 2016)."@id ;
-    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
-    skos:prefLabel "Bukti metadata severity Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
     prov:wasDerivedFrom kbr:BukuDOC002 .
 
 kbr:BuktiMetadataVarietyPenyakitEmbunTepungPowderyMildewKedelai a kbr:BuktiSumber,
@@ -13243,7 +14615,7 @@ kbr:BusukBuah a kbr:GejalaKanonik,
     rdfs:comment "Konsep kanonik untuk pembusukan pada buah."@id ;
     skos:altLabel "busuk buah"@id ;
     skos:broader kbr:KategoriPembusukan ;
-    skos:definition "Jaringan buah membusuk, biasanya berair, berwarna coklat, dan dapat disertai miselium atau bau."@id ;
+    skos:definition "Buah membusuk, biasanya berair dan berwarna coklat, kadang berbau."@id ;
     skos:prefLabel "fruit rot"@en,
         "Busuk buah"@id .
 
@@ -13300,19 +14672,20 @@ kbr:FaseAnakan a owl:Class ;
     skos:prefLabel "tillering stage"@en,
         "Fase Anakan"@id .
 
-kbr:FasePanenTanaman a kbr:FasePanen,
+kbr:FaseAnakanTanaman a kbr:FaseAnakan,
         owl:NamedIndividual ;
-    rdfs:label "Fase panen"@id ;
-    kbr:didahuluiOleh kbr:FaseMatangSusu ;
-    kbr:didukungOleh kbr:BuktiMetadataPhasePenyakitHawarBakteriBacterialBlightKedelai,
-        kbr:BuktiMetadataSeverityPenyakitHawarBakteriBacterialBlightKede ;
-    kbr:urutanFase 6 ;
+    rdfs:label "Fase anakan"@id ;
+    kbr:didukungOleh kbr:BuktiFasePenyakitHawarDaunBakteriPadiFaseAnakanTanaman,
+        kbr:BuktiFasePenyakitHawarPelepahDaunPadi,
+        kbr:BuktiFasePenyakitHawarPelepahDaunPadiFaseAnakanTanaman ;
+    kbr:urutanFase 3 ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Fase pertumbuhan yang disebut pada sumber."@id ;
-    skos:altLabel "panen"@id ;
-    skos:definition "Tahap tanaman siap dipanen."@id ;
-    skos:prefLabel "harvest stage"@en,
-        "Fase panen"@id .
+    skos:altLabel "anakan"@id,
+        "pembentukan anakan"@id ;
+    skos:definition "Tahap pembentukan tunas atau anakan, terutama pada tanaman seperti padi."@id ;
+    skos:prefLabel "tillering stage"@en,
+        "Fase anakan"@id .
 
 kbr:FasePengisianPolong a kbr:FaseGeneratif,
         owl:NamedIndividual ;
@@ -14649,6 +16022,12 @@ kbr:KondisiDrainase a owl:Class ;
     skos:definition "Faktor kondisi drainase lahan."@id ;
     skos:prefLabel "Kondisi Drainase"@id .
 
+kbr:KondisiTanahGembur a kbr:KondisiTanah,
+        owl:NamedIndividual ;
+    rdfs:label "Tanah gembur"@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    skos:definition "Kondisi lingkungan tanah gembur yang memengaruhi penyakit tanaman."@id .
+
 kbr:Kresek a kbr:GejalaKanonik,
         owl:NamedIndividual,
         skos:Concept ;
@@ -15168,18 +16547,6 @@ kbr:BuktiMetadataPhasePenyakitBercakDaunKacangTanah a kbr:BuktiSumber,
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti metadata phase Penyakit Bercak Daun (Kacang tanah)"@id ;
     prov:wasDerivedFrom kbr:BukuDOC005 .
-
-kbr:BuktiMetadataPhasePenyakitHawarBakteriBacterialBlightKedelai a kbr:BuktiSumber,
-        owl:NamedIndividual ;
-    rdfs:label "Bukti metadata phase Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
-    kbr:dokumenSumber "DOC002" ;
-    kbr:halamanSumber "55" ;
-    kbr:identifierSumber "DOC002_P055_B004" ;
-    kbr:kutipanNormalisasi "Patogen dapat menginfeksi dari fase pembibitan hingga panen dan menyebabkan kehilangan hasil mencapai 50-70% (Majid, 2016)."@id ;
-    kbr:kutipanSumber "Patogen dapat menginfeksi dari fase pembibitan hingga panen dan menyebabkan kehilangan hasil mencapai 50-70% (Majid, 2016)."@id ;
-    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
-    skos:prefLabel "Bukti metadata phase Penyakit Hawar Bakteri (Bacterial Blight) (Kedelai)"@id ;
-    prov:wasDerivedFrom kbr:BukuDOC002 .
 
 kbr:BuktiMetadataVarietyPenyakitEmbunTepungKacangHijau a kbr:BuktiSumber,
         owl:NamedIndividual ;
@@ -16138,38 +17505,6 @@ kbr:DaunKering a kbr:GejalaKanonik,
     skos:definition "Daun mengering, rapuh, dan berwarna coklat akibat kehilangan air atau kerusakan jaringan."@id ;
     skos:prefLabel "leaf drying"@en,
         "Daun kering"@id .
-
-kbr:FaseMatangSusu a kbr:FasePemasakan,
-        owl:NamedIndividual ;
-    rdfs:label "Fase matang susu"@id ;
-    kbr:didahuluiOleh kbr:FaseGeneratifUmum ;
-    kbr:didukungOleh kbr:BuktiFasePenyakitHawarPelepahDaunPadi ;
-    kbr:diikutiOleh kbr:FasePanenTanaman ;
-    kbr:urutanFase 5 ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Fase pertumbuhan yang disebut pada sumber."@id ;
-    skos:altLabel "matang susu"@id,
-        "pemasakan"@id,
-        "pematangan"@id ;
-    skos:definition "Tahap biji mengeras dan berisi cairan seperti susu, menandakan menjelang pemasakan."@id ;
-    skos:prefLabel "milk stage"@en,
-        "ripening stage"@en,
-        "Fase matang susu"@id .
-
-kbr:FasePembibitanTanaman a kbr:FasePembibitan,
-        owl:NamedIndividual ;
-    rdfs:label "Fase pembibitan"@id ;
-    kbr:didukungOleh kbr:BuktiMetadataPhasePenyakitHawarBakteriBacterialBlightKedelai,
-        kbr:BuktiMetadataPhasePenyakitRebahSemaiKedelai ;
-    kbr:diikutiOleh kbr:FaseVegetatifUmum ;
-    kbr:urutanFase 1 ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Fase pertumbuhan yang disebut pada sumber."@id ;
-    skos:altLabel "pembibitan"@id,
-        "pesemaian"@id ;
-    skos:definition "Tahap awal pertumbuhan sejak benih disemai atau ditanam hingga bibit siap dipindah ke lahan; fokus pada perkecambahan dan pembentukan akar, batang, serta daun muda."@id ;
-    skos:prefLabel "nursery stage"@en,
-        "Fase pembibitan"@id .
 
 kbr:Fitoplasma a owl:Class ;
     rdfs:label "Fitoplasma"@id ;
@@ -17619,7 +18954,7 @@ kbr:BelangTanaman a kbr:GejalaKanonik,
         "belang pada tanaman"@id,
         "mottle"@id ;
     skos:broader kbr:KategoriPerubahanWarna ;
-    skos:definition "Pola belang atau mottle pada jaringan tanaman tanpa bagian tanaman yang spesifik."@id ;
+    skos:definition "Pola belang atau bercak tidak beraturan pada jaringan tanaman."@id ;
     skos:prefLabel "mottling"@en,
         "Belang pada tanaman"@id .
 
@@ -17927,18 +19262,6 @@ kbr:BuktiVarietasPadi a kbr:BuktiSumber,
     skos:prefLabel "Bukti varietas Penyakit Tungro (Padi)"@id ;
     prov:wasDerivedFrom kbr:BukuDOC002 .
 
-kbr:Buku a owl:Class ;
-    rdfs:label "Buku"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Referensi berbentuk buku."@id ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:cardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onDatatype xsd:integer ;
-            owl:onProperty kbr:tahunTerbit ],
-        kbr:Referensi ;
-    skos:definition "Referensi berbentuk buku."@id ;
-    skos:prefLabel "Buku"@id .
-
 kbr:CurahHujan a owl:Class ;
     rdfs:label "Curah Hujan"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -17979,22 +19302,6 @@ kbr:FasePembibitan a owl:Class ;
         "Tahap awal pertumbuhan sejak benih disemai atau ditanam hingga bibit siap dipindah ke lahan; fokus pada perkecambahan dan pembentukan akar, batang, serta daun muda."@id ;
     skos:prefLabel "nursery stage"@en,
         "Fase Pembibitan"@id .
-
-kbr:FaseVegetatifUmum a kbr:FaseVegetatif,
-        owl:NamedIndividual ;
-    rdfs:label "Fase vegetatif"@id ;
-    kbr:didahuluiOleh kbr:FasePembibitanTanaman ;
-    kbr:didukungOleh kbr:BuktiFasePenyakitBulaiJagung,
-        kbr:BuktiMetadataPhasePenyakitAntraknosaKedelai ;
-    kbr:diikutiOleh kbr:FaseGeneratifUmum ;
-    kbr:urutanFase 2 ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Fase pertumbuhan yang disebut pada sumber."@id ;
-    skos:altLabel "pertumbuhan vegetatif"@id,
-        "vegetatif"@id ;
-    skos:definition "Tahap pertumbuhan akar, batang, dan daun sebelum tanaman memasuki pembungaan atau pembuahan."@id ;
-    skos:prefLabel "vegetative stage"@en,
-        "Fase vegetatif"@id .
 
 kbr:GejalaBiji a owl:Class ;
     rdfs:label "Gejala Biji"@id ;
@@ -18063,20 +19370,6 @@ kbr:Oomycete a owl:Class ;
     rdfs:subClassOf kbr:Patogen ;
     skos:definition "Patogen kelompok oomycete."@id ;
     skos:prefLabel "Oomycete"@id .
-
-kbr:PencabutanTanaman a kbr:PengendalianMekanis,
-        owl:NamedIndividual ;
-    rdfs:label "Pencabutan tanaman"@id ;
-    kbr:didukungOleh kbr:BuktiCTLEXT020,
-        kbr:BuktiCTLEXT022,
-        kbr:BuktiPengendalianPenyakitHawarDaunBakteriPadi ;
-    kbr:mengendalikanPenyakit kbr:PenyakitHawarDaunBakteriPadi ;
-    kbr:namaPengendalian "Pencabutan tanaman"@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Tindakan kanonik pencabutan tanaman terserang."@id ;
-    skos:altLabel "pencabutan tanaman"@id ;
-    skos:definition "Mencabut dan membuang tanaman yang terserang agar tidak menjadi sumber infeksi."@id ;
-    skos:prefLabel "Pencabutan tanaman"@id .
 
 kbr:PenerapanPengendalianKimiawi a kbr:PengendalianKimiawi,
         owl:NamedIndividual ;
@@ -18385,9 +19678,24 @@ kbr:MiseliumPadaTanaman a kbr:GejalaKanonik,
         "miselium"@id,
         "miselium pada tanaman"@id ;
     skos:broader kbr:KategoriLainnya ;
-    skos:definition "Tanda miselium jamur berupa lapisan atau benang putih pada jaringan tanaman."@id ;
+    skos:definition "Benang atau lapisan putih halus dari jamur pada tanaman."@id ;
     skos:prefLabel "mycelium"@en,
         "Miselium pada tanaman"@id .
+
+kbr:PencabutanTanaman a kbr:PengendalianMekanis,
+        owl:NamedIndividual ;
+    rdfs:label "Pencabutan tanaman"@id ;
+    kbr:didukungOleh kbr:BuktiCTLEXT020,
+        kbr:BuktiCTLEXT022,
+        kbr:BuktiCTLEXT037,
+        kbr:BuktiPengendalianPenyakitHawarDaunBakteriPadi ;
+    kbr:mengendalikanPenyakit kbr:PenyakitHawarDaunBakteriPadi ;
+    kbr:namaPengendalian "Pencabutan tanaman"@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Tindakan kanonik pencabutan tanaman terserang."@id ;
+    skos:altLabel "pencabutan tanaman"@id ;
+    skos:definition "Mencabut dan membuang tanaman yang terserang agar tidak menjadi sumber infeksi."@id ;
+    skos:prefLabel "Pencabutan tanaman"@id .
 
 kbr:PengendalianMekanis a owl:Class ;
     rdfs:label "Pengendalian Mekanis"@id ;
@@ -18423,7 +19731,7 @@ kbr:TepungDaun a kbr:GejalaKanonik,
         "lapisan tepung"@id,
         "tepung pada daun"@id ;
     skos:broader kbr:KategoriLainnya ;
-    skos:definition "Lapisan tepung berwarna putih pada permukaan daun atau bagian hijau, terdiri dari miselium dan konidia jamur."@id ;
+    skos:definition "Lapisan putih seperti tepung di permukaan daun."@id ;
     skos:prefLabel "powdery mildew"@en,
         "Tepung pada daun"@id ;
     prov:wasDerivedFrom kbr:BukuDOC006 .
@@ -18464,6 +19772,8 @@ kbr:AntraknosaUbiKayuBatang a kbr:Penyakit,
         kbr:GejalaAntraknosaUbiKayuBatangPucukMati ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Batang ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -18489,6 +19799,8 @@ kbr:BercakDaunBaurUbiKayu a kbr:Penyakit,
         kbr:GejalaBercakDaunBaurUbiKayuNekrosisDaun ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -18615,6 +19927,29 @@ kbr:BuktiVarietasUbiJalar a kbr:BuktiSumber,
     skos:prefLabel "Bukti varietas Penyakit kudis (Ubi jalar)"@id ;
     prov:wasDerivedFrom kbr:BukuDOC002 .
 
+kbr:Buku a owl:Class ;
+    rdfs:label "Buku"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Referensi berbentuk buku."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDatatype xsd:integer ;
+            owl:onProperty kbr:tahunTerbit ],
+        kbr:Referensi ;
+    skos:definition "Referensi berbentuk buku."@id ;
+    skos:prefLabel "Buku"@id .
+
+kbr:BukuSRCEXT056 a kbr:Buku,
+        owl:NamedIndividual ;
+    rdfs:label "Cassava Superelongation Disease in the Caribbean"@id ;
+    kbr:identifierSumber "SRC_EXT_056" ;
+    kbr:judulReferensi "Cassava Superelongation Disease in the Caribbean"@id ;
+    kbr:namaPenulis "Angela T. Alleyne" ;
+    kbr:tahunTerbit 2017 ;
+    kbr:urlReferensi "https://www.intechopen.com/chapters/57611"^^xsd:anyURI ;
+    rdfs:comment "Referensi eksternal buku dari registry sumber."@id ;
+    skos:prefLabel "Cassava Superelongation Disease in the Caribbean"@id .
+
 kbr:BusukAkar a kbr:GejalaKanonik,
         owl:NamedIndividual,
         skos:Concept ;
@@ -18671,6 +20006,8 @@ kbr:CassavaMosaicBegomovirusCMBsUbiKayu a kbr:Penyakit,
         kbr:GejalaCassavaMosaicBegomovirusCMBsUbiKayuMosaikDaun ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -18733,6 +20070,12 @@ kbr:KematianTanaman a kbr:GejalaKanonik,
     skos:prefLabel "plant death"@en,
         "Kematian tanaman"@id .
 
+kbr:KondisiCurahHujanSedang a kbr:CurahHujan,
+        owl:NamedIndividual ;
+    rdfs:label "Curah hujan sedang"@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    skos:definition "Kondisi lingkungan curah hujan sedang yang memengaruhi penyakit tanaman."@id .
+
 kbr:KondisiKelembapanTanahTinggi a kbr:KelembapanTanah,
         owl:NamedIndividual ;
     rdfs:label "Kelembapan tanah tinggi"@id ;
@@ -18781,7 +20124,7 @@ kbr:MosaikDaun a kbr:GejalaKanonik,
         "mosaik daun"@id,
         "mottle"@id ;
     skos:broader kbr:KategoriPerubahanWarna ;
-    skos:definition "Pola belang hijau tua dan hijau muda pada daun akibat terganggunya pembentukan klorofil; bentuk daun dapat sedikit berubah."@id ;
+    skos:definition "Pola belang hijau tua dan hijau muda pada daun; bentuk daun bisa berubah."@id ;
     skos:prefLabel "mosaic"@en,
         "Mosaik daun"@id ;
     prov:wasDerivedFrom kbr:BukuDOC006 .
@@ -18858,6 +20201,8 @@ kbr:SapuSetanWitchesBroomUbiKayu a kbr:Penyakit,
         kbr:GejalaSapuSetanWitchesBroomUbiKayuPertumbuhanAbnormal ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Batang ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     kbr:namaInggrisPenyakit "Witches broom" ;
     dcterms:source "Kurasi pakar"@id ;
@@ -18888,8 +20233,20 @@ kbr:SuperelongasiUbiKayu a kbr:Penyakit,
         owl:NamedIndividual ;
     rdfs:label "Superelongasi"@id ;
     kbr:deskripsiPenyakit "Pemanjangan ruas batang yang berlebihan, sehingga batang terbentuk tipis dan lemah dibandingkan tanaman sehat. Gejala pada daun dan tangkai daun di batang muda, deformasi berkembang berasosisi dengan gejala kanker."@id ;
-    kbr:didukungOleh kbr:BuktiPatogenSuperelongasiUbiKayu,
+    kbr:didukungOleh kbr:BuktiCTLEXT033,
+        kbr:BuktiCTLEXT034,
+        kbr:BuktiCTLEXT035,
+        kbr:BuktiCTLEXT036,
+        kbr:BuktiCTLEXT037,
+        kbr:BuktiCTLEXT038,
+        kbr:BuktiPatogenSuperelongasiUbiKayu,
         kbr:BuktiPenyakitSuperelongasiUbiKayu ;
+    kbr:dikendalikanDengan kbr:PencabutanTanaman,
+        kbr:PengelolaanGulma,
+        kbr:PenggunaanFungisida,
+        kbr:PenggunaanVarietasTahan,
+        kbr:RotasiTanaman,
+        kbr:SeleksiBahanTanam ;
     kbr:dipengaruhiOleh kbr:MusimHujanPadaSuperelongasiUbiKayu ;
     kbr:disebabkanOleh kbr:ElsinoeBrasiliensis ;
     kbr:identifierSumber "DIS_037" ;
@@ -18898,6 +20255,8 @@ kbr:SuperelongasiUbiKayu a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Batang,
         kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -18923,6 +20282,9 @@ kbr:TanamanKerdilStuntUbiKayu a kbr:Penyakit,
         kbr:GejalaTanamanKerdilStuntUbiKayuPertumbuhanTerhambat ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Batang ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -18959,6 +20321,8 @@ kbr:AntraknosaUbiKayuDaun a kbr:Penyakit,
         kbr:GejalaAntraknosaUbiKayuDaunNekrosisTanaman ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -18985,6 +20349,8 @@ kbr:BercakDaunPutihUbiKayu a kbr:Penyakit,
         kbr:GejalaBercakDaunPutihUbiKayuBercakTanaman ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -19054,6 +20420,8 @@ kbr:BusukUmbiUbiKayu a kbr:Penyakit,
         kbr:GejalaBusukUmbiUbiKayuLayuDaun ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Umbi ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -19080,6 +20448,9 @@ kbr:CassavaBrownStreakDiseaseCBSDUbiKayu a kbr:Penyakit,
         kbr:GejalaCassavaBrownStreakDiseaseCBSDUbiKayuKlorosisDaun ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -19119,6 +20490,8 @@ kbr:NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu a kbr:Penyakit,
         kbr:GejalaNekrosisPadaTitikTunasCassavaBudNecrosisUbiKayuNekrosi ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Pucuk ;
+    kbr:menyerangFase kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -19181,6 +20554,9 @@ kbr:BusukAkarUbiKayu a kbr:Penyakit,
         kbr:GejalaBusukAkarUbiKayuKlorosisTanaman ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Akar ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -19188,27 +20564,6 @@ kbr:BusukAkarUbiKayu a kbr:Penyakit,
     skos:definition "Penyakit Busuk akar pada tanaman Ubi kayu, disebabkan oleh Polyporus sulphureus, dengan gejala antara lain Busuk akar, Busuk batang, Busuk buah, Klorosis pada tanaman."@id ;
     skos:prefLabel "Cassava root rot"@en,
         "Busuk akar"@id .
-
-kbr:FaseGeneratifUmum a kbr:FaseGeneratif,
-        owl:NamedIndividual ;
-    rdfs:label "Fase generatif"@id ;
-    kbr:didahuluiOleh kbr:FaseVegetatifUmum ;
-    kbr:didukungOleh kbr:BuktiFasePenyakitKaratDaunJagung,
-        kbr:BuktiMetadataPhasePenyakitBercakDaunKacangHijau,
-        kbr:BuktiMetadataPhasePenyakitBercakDaunKacangTanah,
-        kbr:BuktiMetadataPhasePenyakitHawarDaunJagung,
-        kbr:BuktiMetadataPhasePenyakitKaratDaunJagung,
-        kbr:BuktiMetadataPhasePenyakitLayuKacangHijau,
-        kbr:BuktiMetadataPhasePenyakitLayuStewartJagung ;
-    kbr:diikutiOleh kbr:FaseMatangSusu ;
-    kbr:urutanFase 4 ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Fase pertumbuhan yang disebut pada sumber."@id ;
-    skos:altLabel "fase reproduktif"@id,
-        "generatif"@id ;
-    skos:definition "Tahap pembentukan bunga, buah, biji, polong, atau umbi yang menentukan hasil panen."@id ;
-    skos:prefLabel "generative stage"@en,
-        "Fase generatif"@id .
 
 kbr:HawarBakteriUbiKayu a kbr:Penyakit,
         owl:NamedIndividual ;
@@ -19230,6 +20585,8 @@ kbr:HawarBakteriUbiKayu a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Batang,
         kbr:Pucuk ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -19319,6 +20676,8 @@ kbr:PenyakitBusukPelepahJagung a kbr:Penyakit,
     kbr:menyerangBagian kbr:Batang,
         kbr:Buah,
         kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu ;
     kbr:menyerangTanaman kbr:Jagung ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -19365,6 +20724,8 @@ kbr:BercakDaunCoklatUbiKayu a kbr:Penyakit,
         kbr:GejalaBercakDaunCoklatUbiKayuNekrosisDaun ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -19397,6 +20758,9 @@ kbr:BusukAkarDanUmbiUbiKayu a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Akar,
         kbr:Umbi ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -19519,7 +20883,7 @@ kbr:PertumbuhanAbnormal a kbr:GejalaKanonik,
         "pertumbuhan abnormal"@id,
         "pertumbuhan tidak normal"@id ;
     skos:broader kbr:KategoriPertumbuhan ;
-    skos:definition "Bentuk atau pola pertumbuhan tanaman tidak normal, misalnya malformasi, deformasi, atau penggulungan."@id ;
+    skos:definition "Bentuk atau pola pertumbuhan tanaman tidak normal, misalnya daun menggulung atau tumbuh tidak beraturan."@id ;
     skos:prefLabel "abnormal growth"@en,
         "Pertumbuhan abnormal"@id .
 
@@ -19557,27 +20921,6 @@ kbr:Pucuk a kbr:BagianTanaman,
     skos:definition "Tunas atau bagian ujung tanaman yang sedang tumbuh; tempat munculnya gejala mati pucuk atau klorosis."@id ;
     skos:prefLabel "shoot"@en,
         "Pucuk"@id .
-
-kbr:SeleksiBahanTanam a kbr:PengendalianKulturTeknis,
-        owl:NamedIndividual ;
-    rdfs:label "Seleksi bahan tanam"@id ;
-    kbr:deskripsiPengendalian "Pengendalian yang dapat dilakukan dengan cara menggunakan varietas tahan, menggunakan bibit, setek atau bahan tanam yang bebas virus, rotasi tanaman, sanitasi dan eradikasi tanaman, serta mengendalikan serangga vektor (Saleh et al., 2015)."@id ;
-    kbr:didukungOleh kbr:BuktiCTLEXT024,
-        kbr:BuktiCTLEXT026,
-        kbr:BuktiCTLEXT028,
-        kbr:BuktiCTLEXT030,
-        kbr:BuktiCTLEXT031,
-        kbr:BuktiPengendalianPenyakitBercakKuningUbiJalar,
-        kbr:BuktiPengendalianPenyakitBercakKuningUbiJalar2,
-        kbr:BuktiPengendalianUmumUbiKayu,
-        kbr:BuktiPengendalianUmumUbiKayu3 ;
-    kbr:mengendalikanPenyakit kbr:PenyakitBercakKuningUbiJalar ;
-    kbr:namaPengendalian "Seleksi bahan tanam"@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Tindakan kanonik seleksi bahan tanam atau bahan perbanyakan."@id ;
-    skos:altLabel "seleksi bahan tanam"@id ;
-    skos:definition "Menyeleksi bahan tanam atau bahan perbanyakan yang sehat dan bebas patogen."@id ;
-    skos:prefLabel "Seleksi bahan tanam"@id .
 
 kbr:FaktorLingkungan a owl:Class ;
     rdfs:label "Faktor Lingkungan"@id ;
@@ -19653,6 +20996,8 @@ kbr:PenyakitBercakBijiUnguKedelai a kbr:Penyakit,
         kbr:GejalaPenyakitBercakBijiUnguKedelaiNekrosisDaun ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Biji ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu ;
     kbr:menyerangTanaman kbr:Kedelai ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -19687,6 +21032,8 @@ kbr:PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai a kbr:Penyakit,
         kbr:GejalaPenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelaiBerca ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Kedelai ;
     kbr:namaInggrisPenyakit "Frogeye Leaf Spot" ;
     dcterms:source "Kurasi pakar"@id ;
@@ -19721,6 +21068,10 @@ kbr:PenyakitBusukHitamBlackRotUbiJalar a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Akar,
         kbr:Umbi ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu,
+        kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiJalar ;
     kbr:namaInggrisPenyakit "black rot" ;
     dcterms:source "Kurasi pakar"@id ;
@@ -19730,6 +21081,28 @@ kbr:PenyakitBusukHitamBlackRotUbiJalar a kbr:Penyakit,
     skos:definition "Penyakit busuk hitam (black rot) pada tanaman Ubi jalar, disebabkan oleh Ceratocystis fimbriata, dengan gejala antara lain Bercak pada tanaman, Busuk akar, Busuk pada tanaman."@id ;
     skos:prefLabel "black rot"@en,
         "Penyakit busuk hitam (black rot)"@id .
+
+kbr:SeleksiBahanTanam a kbr:PengendalianKulturTeknis,
+        owl:NamedIndividual ;
+    rdfs:label "Seleksi bahan tanam"@id ;
+    kbr:deskripsiPengendalian "Pengendalian yang dapat dilakukan dengan cara menggunakan varietas tahan, menggunakan bibit, setek atau bahan tanam yang bebas virus, rotasi tanaman, sanitasi dan eradikasi tanaman, serta mengendalikan serangga vektor (Saleh et al., 2015)."@id ;
+    kbr:didukungOleh kbr:BuktiCTLEXT024,
+        kbr:BuktiCTLEXT026,
+        kbr:BuktiCTLEXT028,
+        kbr:BuktiCTLEXT030,
+        kbr:BuktiCTLEXT031,
+        kbr:BuktiCTLEXT033,
+        kbr:BuktiPengendalianPenyakitBercakKuningUbiJalar,
+        kbr:BuktiPengendalianPenyakitBercakKuningUbiJalar2,
+        kbr:BuktiPengendalianUmumUbiKayu,
+        kbr:BuktiPengendalianUmumUbiKayu3 ;
+    kbr:mengendalikanPenyakit kbr:PenyakitBercakKuningUbiJalar ;
+    kbr:namaPengendalian "Seleksi bahan tanam"@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Tindakan kanonik seleksi bahan tanam atau bahan perbanyakan."@id ;
+    skos:altLabel "seleksi bahan tanam"@id ;
+    skos:definition "Menyeleksi bahan tanam atau bahan perbanyakan yang sehat dan bebas patogen."@id ;
+    skos:prefLabel "Seleksi bahan tanam"@id .
 
 kbr:Umbi a kbr:BagianTanaman,
         owl:NamedIndividual ;
@@ -19770,6 +21143,8 @@ kbr:BusukPangkalBatangUbiKayu a kbr:Penyakit,
         kbr:GejalaBusukPangkalBatangUbiKayuLayuDaun ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Batang ;
+    kbr:menyerangFase kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -19866,6 +21241,8 @@ kbr:PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Batang,
         kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Kedelai ;
     kbr:namaInggrisPenyakit "Soybean Mosaic Virus" ;
     dcterms:source "Kurasi pakar"@id ;
@@ -19931,6 +21308,8 @@ kbr:PenyakitBercakTargetKedelai a kbr:Penyakit,
         kbr:GejalaPenyakitBercakTargetKedelaiKlorosisTanaman ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Kedelai ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -19965,6 +21344,8 @@ kbr:PenyakitKerdilKedelaiSoybeanStuntVirusKedelai a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Batang,
         kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Kedelai ;
     kbr:namaInggrisPenyakit "Soybean Stunt Virus" ;
     dcterms:source "Kurasi pakar"@id ;
@@ -19998,7 +21379,7 @@ kbr:LayuDaun a kbr:GejalaKanonik,
         "layu"@id,
         "layu daun"@id ;
     skos:broader kbr:KategoriPertumbuhan ;
-    skos:definition "Daun atau tanaman kehilangan turgor sehingga menggantung atau lemas, sering akibat gangguan pada akar atau pembuluh."@id ;
+    skos:definition "Daun lemas dan menggantung karena tanaman kekurangan air atau pembuluh rusak."@id ;
     skos:prefLabel "wilting"@en,
         "Layu daun"@id .
 
@@ -20058,6 +21439,8 @@ kbr:HawarDaunBakteriUbiKayu a kbr:Penyakit,
         kbr:GejalaHawarDaunBakteriUbiKayuLayuDaun ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiKayu ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -20079,7 +21462,8 @@ kbr:KacangHijau a kbr:Legum,
         kbr:FasePembungaanKacangHijau,
         kbr:FasePengisianPolongKacangHijau,
         kbr:FaseVegetatifKacangHijau ;
-    kbr:memilikiKondisiTumbuh kbr:KondisiSuhuHangat ;
+    kbr:memilikiKondisiTumbuh kbr:KondisiCurahHujanSedang,
+        kbr:KondisiSuhuHangat ;
     kbr:memilikiVarietas kbr:VarietasCamar,
         kbr:VarietasKutilang,
         kbr:VarietasMerpati,
@@ -20121,7 +21505,7 @@ kbr:KlorosisTanaman a kbr:GejalaKanonik,
         "klorotik"@id,
         "menguning"@id ;
     skos:broader kbr:KategoriPerubahanWarna ;
-    skos:definition "Klorosis pada jaringan tanaman tanpa bagian tanaman yang spesifik."@id ;
+    skos:definition "Bagian tanaman berubah menjadi hijau muda, kuning, atau putih."@id ;
     skos:prefLabel "chlorosis"@en,
         "Klorosis pada tanaman"@id ;
     prov:wasDerivedFrom kbr:BukuDOC006 .
@@ -20292,6 +21676,8 @@ kbr:PenyakitBakteriPustulKedelai a kbr:Penyakit,
         kbr:GejalaPenyakitBakteriPustulKedelaiKlorosisTanaman ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Kedelai ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -20333,6 +21719,7 @@ kbr:PenyakitBercakDaunKacangHijau a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC005 ;
     kbr:menyerangBagian kbr:Daun ;
     kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu,
         kbr:FasePengisianPolong ;
     kbr:menyerangTanaman kbr:KacangHijau ;
     kbr:tingkatKeparahan "Infeksi C. canescens pada kacang hijau menyebabkan kehilangan hasil 46-61% di lahan (Iqbal et al. 1995; Kapadi dan Dhuruj 1999, Sompong et al. 2011)."@id ;
@@ -20373,6 +21760,8 @@ kbr:PenyakitEmbunTepungPowderyMildewKedelai a kbr:Penyakit,
         kbr:GejalaPenyakitEmbunTepungPowderyMildewKedelaiTepungDaun ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Kedelai ;
     kbr:namaInggrisPenyakit "Powdery Mildew" ;
     dcterms:source "Kurasi pakar"@id ;
@@ -20462,6 +21851,8 @@ kbr:PenyakitKerdilRumputDanKerdilHampaPadi a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Batang,
         kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Padi ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -20494,7 +21885,8 @@ kbr:Padi a kbr:Serealia,
     kbr:memilikiFasePertumbuhan kbr:FasePematanganPadi,
         kbr:FaseReproduktifPadi,
         kbr:FaseVegetatifPadi ;
-    kbr:memilikiKondisiTumbuh kbr:KondisiCurahHujanTinggi ;
+    kbr:memilikiKondisiTumbuh kbr:KondisiCurahHujanTinggi,
+        kbr:KondisiSuhuHangat ;
     kbr:memilikiVarietas kbr:VarietasBondoyudo,
         kbr:VarietasKalimas,
         kbr:VarietasTukadBalian,
@@ -20588,6 +21980,8 @@ kbr:PenyakitLayuFusariumKedelai a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Akar,
         kbr:Daun ;
+    kbr:menyerangFase kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Kedelai ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -20627,7 +22021,9 @@ kbr:PenyakitLayuKacangHijau a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC005 ;
     kbr:menyerangBagian kbr:Akar,
         kbr:Daun ;
-    kbr:menyerangFase kbr:FaseGeneratifUmum ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu,
+        kbr:FasePembibitanTanaman ;
     kbr:menyerangTanaman kbr:KacangHijau ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -20649,7 +22045,8 @@ kbr:UbiJalar a kbr:TanamanPangan,
     kbr:identifierSumber "PLANT_004" ;
     kbr:memilikiFasePertumbuhan kbr:FaseAwalPertumbuhanUbiJalar,
         kbr:FasePembentukanUmbiUbiJalar ;
-    kbr:memilikiKondisiTumbuh kbr:KondisiTanahGembur ;
+    kbr:memilikiKondisiTumbuh kbr:KondisiSuhuHangat,
+        kbr:KondisiTanahGembur ;
     kbr:memilikiVarietas kbr:VarietasAbomourow,
         kbr:VarietasAntin1,
         kbr:VarietasBonsasarai,
@@ -20671,11 +22068,36 @@ kbr:UbiJalar a kbr:TanamanPangan,
     skos:definition "Tanaman pangan umbi-umbian penghasil umbi akar yang kaya karbohidrat."@id ;
     skos:prefLabel "Ubi jalar"@id .
 
-kbr:KondisiSuhuHangat a kbr:Suhu,
+kbr:FaseMatangSusu a kbr:FasePemasakan,
         owl:NamedIndividual ;
-    rdfs:label "Suhu hangat"@id ;
+    rdfs:label "Fase matang susu"@id ;
+    kbr:didahuluiOleh kbr:FaseGeneratifUmum ;
+    kbr:didukungOleh kbr:BuktiFaseBusukUmbiUbiKayuFaseMatangSusu,
+        kbr:BuktiFaseCassavaBrownStreakDiseaseCBSDUbiKayuFaseMatangSusu,
+        kbr:BuktiFasePenyakitBercakBijiUnguKedelaiFaseMatangSusu,
+        kbr:BuktiFasePenyakitBercakDaunKacangHijauFaseMatangSusu,
+        kbr:BuktiFasePenyakitBercakDaunKacangTanahFaseMatangSusu,
+        kbr:BuktiFasePenyakitBusukHitamBlackRotUbiJalarFaseMatangSusu,
+        kbr:BuktiFasePenyakitBusukPelepahJagungFaseMatangSusu,
+        kbr:BuktiFasePenyakitHawarBakteriBacterialBlightKedelaiFaseMatan,
+        kbr:BuktiFasePenyakitHawarDaunBakteriPadiFaseMatangSusu,
+        kbr:BuktiFasePenyakitHawarPelepahDaunPadi,
+        kbr:BuktiFasePenyakitHawarPelepahDaunPadiFaseMatangSusu,
+        kbr:BuktiFasePenyakitKaratDaunKacangTanahFaseMatangSusu,
+        kbr:BuktiFasePenyakitKudisUbiJalarFaseMatangSusu,
+        kbr:BuktiFasePenyakitLayuBakteriKacangTanahFaseMatangSusu,
+        kbr:BuktiFasePenyakitLayuKacangHijauFaseMatangSusu ;
+    kbr:diikutiOleh kbr:FasePanenTanaman ;
+    kbr:urutanFase 5 ;
     dcterms:source "Kurasi pakar"@id ;
-    skos:definition "Kondisi lingkungan suhu hangat yang memengaruhi penyakit tanaman."@id .
+    rdfs:comment "Fase pertumbuhan yang disebut pada sumber."@id ;
+    skos:altLabel "matang susu"@id,
+        "pemasakan"@id,
+        "pematangan"@id ;
+    skos:definition "Tahap biji mengeras dan berisi cairan seperti susu, menandakan menjelang pemasakan."@id ;
+    skos:prefLabel "milk stage"@en,
+        "ripening stage"@en,
+        "Fase matang susu"@id .
 
 kbr:PenggunaanPestisidaNabati a kbr:PengendalianKimiawi,
         owl:NamedIndividual ;
@@ -20761,6 +22183,9 @@ kbr:PenyakitEmbunPalsuDownyMildewKedelai a kbr:Penyakit,
         kbr:BukuDOC005 ;
     kbr:menyerangBagian kbr:Buah,
         kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Kedelai ;
     kbr:namaInggrisPenyakit "Downy mildew" ;
     kbr:tingkatKeparahan "Kehilangan hasil akibat penyakit ini mencapai 6–18%."@id ;
@@ -20812,8 +22237,10 @@ kbr:PenyakitHawarBakteriBacterialBlightKedelai a kbr:Penyakit,
     kbr:menyerangBagian kbr:Batang,
         kbr:Daun,
         kbr:Polong ;
-    kbr:menyerangFase kbr:FasePanenTanaman,
-        kbr:FasePembibitanTanaman ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu,
+        kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Kedelai ;
     kbr:namaInggrisPenyakit "Bacterial Blight" ;
     kbr:tingkatKeparahan "Patogen dapat menginfeksi dari fase pembibitan hingga panen dan menyebabkan kehilangan hasil mencapai 50-70% (Majid, 2016)."@id ;
@@ -20853,6 +22280,8 @@ kbr:PenyakitKaratDaunKacangTanah a kbr:Penyakit,
         kbr:GejalaPenyakitKaratDaunKacangTanahTepungDaun ;
     kbr:memilikiReferensi kbr:BukuDOC005 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu ;
     kbr:menyerangTanaman kbr:KacangTanah ;
     kbr:tingkatKeparahan "Kehilangan hasil mencapai 57% (Semangun 1991)."@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -20900,6 +22329,8 @@ kbr:PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Batang,
         kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Kedelai ;
     kbr:namaInggrisPenyakit "Cowpea Mild Mottle Virus" ;
     dcterms:source "Kurasi pakar"@id ;
@@ -20918,6 +22349,37 @@ kbr:Virus a owl:Class ;
     owl:equivalentClass <https://gwsp.cs.ksu.edu/disease-management/pathogen/Viral_Pathogen> ;
     skos:definition "Patogen kelompok virus."@id ;
     skos:prefLabel "Virus"@id .
+
+kbr:FasePembibitanTanaman a kbr:FasePembibitan,
+        owl:NamedIndividual ;
+    rdfs:label "Fase pembibitan"@id ;
+    kbr:didukungOleh kbr:BuktiFaseBusukAkarDanUmbiUbiKayuFasePembibitanTanaman,
+        kbr:BuktiFaseBusukAkarUbiKayuFasePembibitanTanaman,
+        kbr:BuktiFaseBusukPangkalBatangUbiKayuFasePembibitanTanaman,
+        kbr:BuktiFaseLayuFusariumUbiJalarFasePembibitanTanaman,
+        kbr:BuktiFaseNekrosisPadaTitikTunasCassavaBudNecrosisUbiKayuFase,
+        kbr:BuktiFasePenyakitBulaiJagungFasePembibitanTanaman,
+        kbr:BuktiFasePenyakitBusukHitamBlackRotUbiJalarFasePembibitanTan,
+        kbr:BuktiFasePenyakitEmbunPalsuDownyMildewKedelaiFasePembibitanT,
+        kbr:BuktiFasePenyakitHawarBakteriBacterialBlightKedelaiFasePembi,
+        kbr:BuktiFasePenyakitHawarDaunBakteriPadiFasePembibitanTanaman,
+        kbr:BuktiFasePenyakitLayuBakteriKacangTanahFasePembibitanTanaman,
+        kbr:BuktiFasePenyakitLayuFusariumKedelaiFasePembibitanTanaman,
+        kbr:BuktiFasePenyakitLayuKacangHijauFasePembibitanTanaman,
+        kbr:BuktiFasePenyakitRebahKecambahKedelaiFasePembibitanTanaman,
+        kbr:BuktiFasePenyakitRebahSemaiKedelaiFasePembibitanTanaman,
+        kbr:BuktiFaseTanamanKerdilStuntUbiKayuFasePembibitanTanaman,
+        kbr:BuktiMetadataPhasePenyakitHawarBakteriBacterialBlightKedelai,
+        kbr:BuktiMetadataPhasePenyakitRebahSemaiKedelai ;
+    kbr:diikutiOleh kbr:FaseVegetatifUmum ;
+    kbr:urutanFase 1 ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Fase pertumbuhan yang disebut pada sumber."@id ;
+    skos:altLabel "pembibitan"@id,
+        "pesemaian"@id ;
+    skos:definition "Tahap awal pertumbuhan sejak benih disemai atau ditanam hingga bibit siap dipindah ke lahan; fokus pada perkecambahan dan pembentukan akar, batang, serta daun muda."@id ;
+    skos:prefLabel "nursery stage"@en,
+        "Fase pembibitan"@id .
 
 kbr:KacangTanah a kbr:Legum,
         kbr:TanamanPangan,
@@ -20985,7 +22447,8 @@ kbr:KacangTanah a kbr:Legum,
         kbr:FasePembungaanKacangTanah,
         kbr:FasePengisianPolongKacangTanah,
         kbr:FaseVegetatifKacangTanah ;
-    kbr:memilikiKondisiTumbuh kbr:KondisiSuhuHangat ;
+    kbr:memilikiKondisiTumbuh kbr:KondisiCurahHujanSedang,
+        kbr:KondisiSuhuHangat ;
     kbr:memilikiVarietas kbr:VarietasBadak,
         kbr:VarietasBison,
         kbr:VarietasDomba,
@@ -21051,6 +22514,8 @@ kbr:LayuFusariumUbiJalar a kbr:Penyakit,
     kbr:menyerangBagian kbr:Batang,
         kbr:Daun,
         kbr:Umbi ;
+    kbr:menyerangFase kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiJalar ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -21086,6 +22551,8 @@ kbr:PenyakitEmbunTepungKacangHijau a kbr:Penyakit,
         kbr:GejalaPenyakitEmbunTepungKacangHijauTepungDaun ;
     kbr:memilikiReferensi kbr:BukuDOC005 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:KacangHijau ;
     kbr:tingkatKeparahan "Penurunan hasil kacang hijau akibat penyakit embun tepung di Thailand mencapai 26,2% (Tantanapornkul et al. 2005)."@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -21142,7 +22609,8 @@ kbr:PenyakitLayuStewartJagung a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Batang,
         kbr:Daun ;
-    kbr:menyerangFase kbr:FaseGeneratifUmum ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Jagung ;
     kbr:tingkatKeparahan "Pertama kali dilaporkan ada di Bogor, Indonesia oleh (Rahma et al., 2014) dengan kejadian penyakit antara 23.67% hingga 31.45%."@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -21274,7 +22742,8 @@ kbr:PenyakitBulaiJagung a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Batang,
         kbr:Daun ;
-    kbr:menyerangFase kbr:FaseVegetatifUmum ;
+    kbr:menyerangFase kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Jagung ;
     kbr:tingkatKeparahan "Kejadian penyakit yang disebabkan penyakit bulai bervariasi antara 19.33% sampai 28.37% dan bergantung pada kondisi lingkungan tiap wilayah (Kurniawan et al., 2017)."@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -21335,6 +22804,10 @@ kbr:PenyakitLayuBakteriKacangTanah a kbr:Penyakit,
         kbr:GejalaPenyakitLayuBakteriKacangTanahLayuDaun ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu,
+        kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:KacangTanah ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -21372,42 +22845,10 @@ kbr:KlorosisDaun a kbr:GejalaKanonik,
         "klorosis daun"@id,
         "klorotik"@id ;
     skos:broader kbr:KategoriPerubahanWarna ;
-    skos:definition "Kurang berkembangnya klorofil pada daun; bagian yang semula hijau tua berubah menjadi hijau muda, kuning, atau putih."@id ;
+    skos:definition "Daun berubah menjadi hijau muda, kuning, atau putih."@id ;
     skos:prefLabel "chlorosis"@en,
         "Klorosis daun"@id ;
     prov:wasDerivedFrom kbr:BukuDOC006 .
-
-kbr:PengelolaanGulma a kbr:PengendalianKulturTeknis,
-        owl:NamedIndividual ;
-    rdfs:label "Pengelolaan gulma"@id ;
-    kbr:deskripsiPengendalian "Kemudian sanitasi dari keberadaan gulma, singgang, dan ceceran gabah yang dapat menjadi inang alternatif bagi patogen maupun vektor, penanaman sistem jajar legowo yang dapat memanipulasi kondisi mikro iklim di bawah kanopi tidak sesuai untuk patogen, pengeringan sawah untuk menekan populasi nimfa wereng hijau."@id ;
-    kbr:didukungOleh kbr:BuktiCTLEXT005,
-        kbr:BuktiCTLEXT007,
-        kbr:BuktiCTLEXT009,
-        kbr:BuktiPengendalianPenyakitBercakDaunKacangHijau3,
-        kbr:BuktiPengendalianPenyakitHawarDaunBakteriPadi,
-        kbr:BuktiPengendalianPenyakitHawarDaunJagung,
-        kbr:BuktiPengendalianPenyakitHawarDaunJagung2,
-        kbr:BuktiPengendalianPenyakitKaratDaunJagung,
-        kbr:BuktiPengendalianPenyakitKaratDaunJagung2,
-        kbr:BuktiPengendalianPenyakitKaratDaunKacangTanah2,
-        kbr:BuktiPengendalianPenyakitKerdilRumputDanKerdilHampaPadi5,
-        kbr:BuktiPengendalianPenyakitLayuStewartJagung8,
-        kbr:BuktiPengendalianPenyakitTungroPadi2 ;
-    kbr:mengendalikanPenyakit kbr:PenyakitBercakDaunKacangHijau,
-        kbr:PenyakitHawarDaunBakteriPadi,
-        kbr:PenyakitHawarDaunJagung,
-        kbr:PenyakitKaratDaunJagung,
-        kbr:PenyakitKaratDaunKacangTanah,
-        kbr:PenyakitKerdilRumputDanKerdilHampaPadi,
-        kbr:PenyakitLayuStewartJagung,
-        kbr:PenyakitTungroPadi ;
-    kbr:namaPengendalian "Pengelolaan gulma"@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Tindakan kanonik pengelolaan gulma."@id ;
-    skos:altLabel "pengelolaan gulma"@id ;
-    skos:definition "Mengendalikan gulma yang dapat menjadi inang alternatif atau pesaing tanaman."@id ;
-    skos:prefLabel "Pengelolaan gulma"@id .
 
 kbr:PenyakitBelangMottleKacangTanah a kbr:Penyakit,
         owl:NamedIndividual ;
@@ -21473,6 +22914,8 @@ kbr:PenyakitBelangMottleKacangTanah a kbr:Penyakit,
         kbr:GejalaPenyakitBelangMottleKacangTanahMosaikDaun ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:KacangTanah ;
     kbr:namaInggrisPenyakit "Mottle" ;
     dcterms:source "Kurasi pakar"@id ;
@@ -21520,6 +22963,8 @@ kbr:PenyakitBercakKuningUbiJalar a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun,
         kbr:Pucuk ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:UbiJalar ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -21570,6 +23015,7 @@ kbr:PenyakitRebahKecambahKedelai a kbr:Penyakit,
     kbr:menyerangBagian kbr:Akar,
         kbr:Batang,
         kbr:Daun ;
+    kbr:menyerangFase kbr:FasePembibitanTanaman ;
     kbr:menyerangTanaman kbr:Kedelai ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -21585,6 +23031,45 @@ kbr:JurnalIlmiah a owl:Class ;
     rdfs:subClassOf kbr:Referensi ;
     skos:definition "Referensi berbentuk artikel jurnal."@id ;
     skos:prefLabel "Jurnal Ilmiah"@id .
+
+kbr:KondisiSuhuHangat a kbr:Suhu,
+        owl:NamedIndividual ;
+    rdfs:label "Suhu hangat"@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    skos:definition "Kondisi lingkungan suhu hangat yang memengaruhi penyakit tanaman."@id .
+
+kbr:PengelolaanGulma a kbr:PengendalianKulturTeknis,
+        owl:NamedIndividual ;
+    rdfs:label "Pengelolaan gulma"@id ;
+    kbr:deskripsiPengendalian "Kemudian sanitasi dari keberadaan gulma, singgang, dan ceceran gabah yang dapat menjadi inang alternatif bagi patogen maupun vektor, penanaman sistem jajar legowo yang dapat memanipulasi kondisi mikro iklim di bawah kanopi tidak sesuai untuk patogen, pengeringan sawah untuk menekan populasi nimfa wereng hijau."@id ;
+    kbr:didukungOleh kbr:BuktiCTLEXT005,
+        kbr:BuktiCTLEXT007,
+        kbr:BuktiCTLEXT009,
+        kbr:BuktiCTLEXT035,
+        kbr:BuktiPengendalianPenyakitBercakDaunKacangHijau3,
+        kbr:BuktiPengendalianPenyakitHawarDaunBakteriPadi,
+        kbr:BuktiPengendalianPenyakitHawarDaunJagung,
+        kbr:BuktiPengendalianPenyakitHawarDaunJagung2,
+        kbr:BuktiPengendalianPenyakitKaratDaunJagung,
+        kbr:BuktiPengendalianPenyakitKaratDaunJagung2,
+        kbr:BuktiPengendalianPenyakitKaratDaunKacangTanah2,
+        kbr:BuktiPengendalianPenyakitKerdilRumputDanKerdilHampaPadi5,
+        kbr:BuktiPengendalianPenyakitLayuStewartJagung8,
+        kbr:BuktiPengendalianPenyakitTungroPadi2 ;
+    kbr:mengendalikanPenyakit kbr:PenyakitBercakDaunKacangHijau,
+        kbr:PenyakitHawarDaunBakteriPadi,
+        kbr:PenyakitHawarDaunJagung,
+        kbr:PenyakitKaratDaunJagung,
+        kbr:PenyakitKaratDaunKacangTanah,
+        kbr:PenyakitKerdilRumputDanKerdilHampaPadi,
+        kbr:PenyakitLayuStewartJagung,
+        kbr:PenyakitTungroPadi ;
+    kbr:namaPengendalian "Pengelolaan gulma"@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Tindakan kanonik pengelolaan gulma."@id ;
+    skos:altLabel "pengelolaan gulma"@id ;
+    skos:definition "Mengendalikan gulma yang dapat menjadi inang alternatif atau pesaing tanaman."@id ;
+    skos:prefLabel "Pengelolaan gulma"@id .
 
 kbr:PenggunaanBenihSehat a kbr:PengendalianKulturTeknis,
         owl:NamedIndividual ;
@@ -21656,6 +23141,8 @@ kbr:PenyakitTungroPadi a kbr:Penyakit,
     kbr:menyerangBagian kbr:Batang,
         kbr:Daun,
         kbr:Malai ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Padi ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -21726,7 +23213,8 @@ kbr:PenyakitAntraknosaKedelai a kbr:Penyakit,
         kbr:BukuDOC005 ;
     kbr:menyerangBagian kbr:Daun,
         kbr:Polong ;
-    kbr:menyerangFase kbr:FaseVegetatifUmum ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Kedelai ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -21949,6 +23437,8 @@ kbr:PenyakitBlasPadi a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun,
         kbr:Malai ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Padi ;
     kbr:tingkatKeparahan "Serangan berat dapat menyebabkan kehilangan hasil padi mencapai 100%( Suganda et al. 2016)."@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -22052,7 +23542,7 @@ kbr:BercakDaun a kbr:GejalaKanonik,
         "noda daun"@id ;
     skos:broader kbr:KategoriNekrosis ;
     skos:closeMatch <http://www.ait.ac.th/riceman/RiceDO/v1.2#LesionOnLeaf> ;
-    skos:definition "Bercak atau noda berwarna berbeda dari jaringan sehat pada daun; dapat berupa lesi kecil, bulat, atau tidak beraturan."@id ;
+    skos:definition "Bercak atau noda berwarna berbeda pada daun, bisa kecil, bulat, atau tidak beraturan."@id ;
     skos:prefLabel "leaf spot"@en,
         "Bercak daun"@id .
 
@@ -22092,7 +23582,7 @@ kbr:BercakTanaman a kbr:GejalaKanonik,
         "lesi"@id,
         "noda"@id ;
     skos:broader kbr:KategoriNekrosis ;
-    skos:definition "Bercak, noda, lesi, atau bintik pada jaringan tanaman tanpa bagian tanaman yang spesifik."@id ;
+    skos:definition "Bercak, noda, atau bintik pada jaringan tanaman tanpa bagian yang spesifik."@id ;
     skos:prefLabel "spotting"@en,
         "Bercak pada tanaman"@id .
 
@@ -22161,6 +23651,7 @@ kbr:PenyakitKaratDaunKedelai a kbr:Penyakit,
     kbr:memilikiReferensi kbr:BukuDOC002,
         kbr:BukuDOC005 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum ;
     kbr:menyerangTanaman kbr:Kedelai ;
     kbr:tingkatKeparahan "Di Indonesia, infeksi cendawan ini pada kedelai dan mengakibatkan kehilangan hasil mencapai 90% (Sudjono et al. 1985), di Thailand 10–40% pada varietas lokal, di Taiwan 23–50% (Sinclair dan Shurtleff 1980), di Brasil 75% (Yorinori et al. 2005) dan di Argentina 28% (Formento 2008)."@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -22276,6 +23767,11 @@ kbr:PenyakitHawarDaunBakteriPadi a kbr:Penyakit,
         kbr:GejalaPenyakitHawarDaunBakteriPadiPertumbuhanAbnormal ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseAnakanTanaman,
+        kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu,
+        kbr:FasePembibitanTanaman,
+        kbr:FaseVegetatifUmum ;
     kbr:menyerangTanaman kbr:Padi ;
     kbr:tingkatKeparahan "Kehilangan hasil yang disebabkan oleh penyakit ini dapat beragam dari 15-80% tergantung kondisi tanaman maupun lingkungannya (BBPOPT 2007; Lalitha et al. 2010)."@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -22352,6 +23848,8 @@ kbr:PenyakitKudisUbiJalar a kbr:Penyakit,
         kbr:GejalaPenyakitKudisUbiJalarKlorosisTanaman ;
     kbr:memilikiReferensi kbr:BukuDOC002 ;
     kbr:menyerangBagian kbr:Daun ;
+    kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu ;
     kbr:menyerangTanaman kbr:UbiJalar ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -22364,7 +23862,8 @@ kbr:PenggunaanFungisida a kbr:PengendalianKimiawi,
         owl:NamedIndividual ;
     rdfs:label "Penggunaan fungisida"@id ;
     kbr:deskripsiPengendalian "Penggunaan benih sehat yang bebas penyakit, dapat pula dilakukan perlakuan benih dengan larutan amonium sulfat maupun larutan garam untuk memisahkan benih yang cukup matang kemudian dilanjutkan dengan desinfeksi benih dengan fungisida Praktik budidaya diperhatikan untuk mencegah padi terinfeksi blas seperti pengaturan pengairan supaya tidak terjadi kekeringan karena padi rentan blas saat kekeringan."@id ;
-    kbr:didukungOleh kbr:BuktiPengendalianLayuFusariumUbiJalar,
+    kbr:didukungOleh kbr:BuktiCTLEXT038,
+        kbr:BuktiPengendalianLayuFusariumUbiJalar,
         kbr:BuktiPengendalianPenyakitAntraknosaKedelai,
         kbr:BuktiPengendalianPenyakitAntraknosaKedelai2,
         kbr:BuktiPengendalianPenyakitAntraknosaKedelai3,
@@ -22422,7 +23921,8 @@ kbr:RotasiTanaman a kbr:PengendalianKulturTeknis,
         owl:NamedIndividual ;
     rdfs:label "Rotasi tanaman"@id ;
     kbr:deskripsiPengendalian "Pengendalian penyakit dapat dilakukan dengan melakukan rotasi tanaman dengan mengganti tanaman dengan tanaman yang bukan inang patogen E."@id ;
-    kbr:didukungOleh kbr:BuktiPengendalianPenyakitAntraknosaKedelai9,
+    kbr:didukungOleh kbr:BuktiCTLEXT036,
+        kbr:BuktiPengendalianPenyakitAntraknosaKedelai9,
         kbr:BuktiPengendalianPenyakitBelangMottleKacangTanah17,
         kbr:BuktiPengendalianPenyakitBercakDaunKacangTanah37,
         kbr:BuktiPengendalianPenyakitBercakDaunKacangTanah41,
@@ -22559,6 +24059,7 @@ kbr:PenyakitBercakDaunKacangTanah a kbr:Penyakit,
         kbr:BukuDOC005 ;
     kbr:menyerangBagian kbr:Daun ;
     kbr:menyerangFase kbr:FaseGeneratifUmum,
+        kbr:FaseMatangSusu,
         kbr:FasePengisianPolong ;
     kbr:menyerangTanaman kbr:KacangTanah ;
     kbr:tingkatKeparahan "Serangan penyakit berdampak pada pengurangan jumlah polong dan berat biji per tanaman sehingga dapat mengakibatkan penurunan hasil dan produksi sebesar 50%."@id ;
@@ -22569,14 +24070,6 @@ kbr:PenyakitBercakDaunKacangTanah a kbr:Penyakit,
     skos:definition "Penyakit Bercak Daun pada tanaman Kacang tanah, disebabkan oleh Cercospora arachidicola, Cercospora personata, Puccinia arachidis, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Daun berlubang, Daun kering."@id ;
     skos:prefLabel "Leaf spot"@en,
         "Penyakit Bercak Daun"@id .
-
-kbr:PublikasiInstansi a owl:Class ;
-    rdfs:label "Publikasi Instansi"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Referensi terbitan instansi."@id ;
-    rdfs:subClassOf kbr:Referensi ;
-    skos:definition "Referensi terbitan instansi."@id ;
-    skos:prefLabel "Publikasi Instansi"@id .
 
 kbr:TanamanPangan a owl:Class ;
     rdfs:label "Tanaman Pangan"@id ;
@@ -22640,7 +24133,10 @@ kbr:UbiKayu a kbr:TanamanPangan,
         kbr:FasePanenUbiKayuGenjah,
         kbr:FasePengisianUmbiUbiKayu,
         kbr:FaseVegetatifUbiKayu ;
-    kbr:memilikiKondisiTumbuh kbr:KondisiTanahSubur ;
+    kbr:memilikiKondisiTumbuh kbr:KondisiCurahHujanSedang,
+        kbr:KondisiSuhuHangat,
+        kbr:KondisiTanahGembur,
+        kbr:KondisiTanahSubur ;
     kbr:memilikiVarietas kbr:VarietasAdira1,
         kbr:VarietasAdira4,
         kbr:VarietasDarulHidayah,
@@ -22715,6 +24211,14 @@ kbr:PenyakitKaratDaunJagung a kbr:Penyakit,
     skos:definition "Penyakit Karat Daun pada tanaman Jagung, disebabkan oleh Puccinia polysora, dengan gejala antara lain Bercak pada tanaman, Klorosis daun."@id ;
     skos:prefLabel "Rust"@en,
         "Penyakit Karat Daun"@id .
+
+kbr:PublikasiInstansi a owl:Class ;
+    rdfs:label "Publikasi Instansi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Referensi terbitan instansi."@id ;
+    rdfs:subClassOf kbr:Referensi ;
+    skos:definition "Referensi terbitan instansi."@id ;
+    skos:prefLabel "Publikasi Instansi"@id .
 
 kbr:PublikasiSRCEXT029 a kbr:PublikasiInstansi,
         owl:NamedIndividual ;
@@ -22838,7 +24342,8 @@ kbr:Jagung a kbr:Serealia,
         kbr:FasePemasakanJagung,
         kbr:FasePerkecambahanJagung,
         kbr:FaseVegetatifJagung ;
-    kbr:memilikiKondisiTumbuh kbr:KondisiSuhuSedang ;
+    kbr:memilikiKondisiTumbuh kbr:KondisiCurahHujanSedang,
+        kbr:KondisiSuhuSedang ;
     kbr:memilikiVarietas kbr:VarietasAsianHoney,
         kbr:VarietasBima1,
         kbr:VarietasBima10,
@@ -22877,6 +24382,61 @@ kbr:Jagung a kbr:Serealia,
     skos:definition "Tanaman pangan serealia penghasil tongkol jagung yang digunakan sebagai bahan pangan dan pakan."@id ;
     skos:prefLabel "Jagung"@id .
 
+kbr:FaseVegetatifUmum a kbr:FaseVegetatif,
+        owl:NamedIndividual ;
+    rdfs:label "Fase vegetatif"@id ;
+    kbr:didahuluiOleh kbr:FasePembibitanTanaman ;
+    kbr:didukungOleh kbr:BuktiFaseAntraknosaUbiKayuBatangFaseVegetatifUmum,
+        kbr:BuktiFaseAntraknosaUbiKayuDaunFaseVegetatifUmum,
+        kbr:BuktiFaseBercakDaunBaurUbiKayuFaseVegetatifUmum,
+        kbr:BuktiFaseBercakDaunCoklatUbiKayuFaseVegetatifUmum,
+        kbr:BuktiFaseBercakDaunPutihUbiKayuFaseVegetatifUmum,
+        kbr:BuktiFaseBusukAkarDanUmbiUbiKayuFaseVegetatifUmum,
+        kbr:BuktiFaseBusukAkarUbiKayuFaseVegetatifUmum,
+        kbr:BuktiFaseBusukPangkalBatangUbiKayuFaseVegetatifUmum,
+        kbr:BuktiFaseCassavaBrownStreakDiseaseCBSDUbiKayuFaseVegetatifUm,
+        kbr:BuktiFaseCassavaMosaicBegomovirusCMBsUbiKayuFaseVegetatifUmu,
+        kbr:BuktiFaseHawarBakteriUbiKayuFaseVegetatifUmum,
+        kbr:BuktiFaseHawarDaunBakteriUbiKayuFaseVegetatifUmum,
+        kbr:BuktiFaseLayuFusariumUbiJalarFaseVegetatifUmum,
+        kbr:BuktiFaseNekrosisPadaTitikTunasCassavaBudNecrosisUbiKayuFas2,
+        kbr:BuktiFasePenyakitAntraknosaKedelaiFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitBakteriPustulKedelaiFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitBelangMottleKacangTanahFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelaiFa,
+        kbr:BuktiFasePenyakitBercakKuningUbiJalarFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitBercakTargetKedelaiFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitBlasPadiFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitBulaiJagung,
+        kbr:BuktiFasePenyakitBulaiJagungFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitBusukHitamBlackRotUbiJalarFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitEmbunPalsuDownyMildewKedelaiFaseVegetatifUm,
+        kbr:BuktiFasePenyakitEmbunTepungKacangHijauFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitEmbunTepungPowderyMildewKedelaiFaseVegetati,
+        kbr:BuktiFasePenyakitHawarBakteriBacterialBlightKedelaiFaseVeget,
+        kbr:BuktiFasePenyakitHawarDaunBakteriPadiFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitKerdilKedelaiSoybeanStuntVirusKedelaiFaseVe,
+        kbr:BuktiFasePenyakitKerdilRumputDanKerdilHampaPadiFaseVegetatif,
+        kbr:BuktiFasePenyakitLayuBakteriKacangTanahFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitLayuFusariumKedelaiFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitLayuStewartJagungFaseVegetatifUmum,
+        kbr:BuktiFasePenyakitMosaikKedelaiSoybeanMosaicVirusKedelaiFaseV,
+        kbr:BuktiFasePenyakitSamarKacangTunggakCowpeaMildMottleVirusKede,
+        kbr:BuktiFasePenyakitTungroPadiFaseVegetatifUmum,
+        kbr:BuktiFaseSapuSetanWitchesBroomUbiKayuFaseVegetatifUmum,
+        kbr:BuktiFaseSuperelongasiUbiKayuFaseVegetatifUmum,
+        kbr:BuktiFaseTanamanKerdilStuntUbiKayuFaseVegetatifUmum,
+        kbr:BuktiMetadataPhasePenyakitAntraknosaKedelai ;
+    kbr:diikutiOleh kbr:FaseGeneratifUmum ;
+    kbr:urutanFase 2 ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Fase pertumbuhan yang disebut pada sumber."@id ;
+    skos:altLabel "pertumbuhan vegetatif"@id,
+        "vegetatif"@id ;
+    skos:definition "Tahap pertumbuhan akar, batang, dan daun sebelum tanaman memasuki pembungaan atau pembuahan."@id ;
+    skos:prefLabel "vegetative stage"@en,
+        "Fase vegetatif"@id .
+
 kbr:Jamur a owl:Class ;
     rdfs:label "Jamur"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -22914,7 +24474,9 @@ kbr:Kedelai a kbr:Legum,
         kbr:FasePerkecambahanKedelai,
         kbr:FaseVegetatifKedelai ;
     kbr:memilikiKondisiTumbuh kbr:KondisiCahayaSedang,
+        kbr:KondisiCurahHujanSedang,
         kbr:KondisiSuhuDingin,
+        kbr:KondisiSuhuHangat,
         kbr:KondisiSuhuSedang ;
     kbr:memilikiVarietas kbr:VarietasAnjasmoro,
         kbr:VarietasDega1,
@@ -22955,6 +24517,72 @@ kbr:GejalaKanonik a owl:Class ;
         kbr:Varietas ;
     skos:definition "Konsep gejala yang dipakai untuk normalisasi pengamatan gejala dari sumber."@id ;
     skos:prefLabel "Gejala Kanonik"@id .
+
+kbr:FaseGeneratifUmum a kbr:FaseGeneratif,
+        owl:NamedIndividual ;
+    rdfs:label "Fase generatif"@id ;
+    kbr:didahuluiOleh kbr:FaseVegetatifUmum ;
+    kbr:didukungOleh kbr:BuktiFaseAntraknosaUbiKayuBatangFaseGeneratifUmum,
+        kbr:BuktiFaseAntraknosaUbiKayuDaunFaseGeneratifUmum,
+        kbr:BuktiFaseBercakDaunBaurUbiKayuFaseGeneratifUmum,
+        kbr:BuktiFaseBercakDaunCoklatUbiKayuFaseGeneratifUmum,
+        kbr:BuktiFaseBercakDaunPutihUbiKayuFaseGeneratifUmum,
+        kbr:BuktiFaseBusukAkarDanUmbiUbiKayuFaseGeneratifUmum,
+        kbr:BuktiFaseBusukAkarUbiKayuFaseGeneratifUmum,
+        kbr:BuktiFaseBusukUmbiUbiKayuFaseGeneratifUmum,
+        kbr:BuktiFaseCassavaBrownStreakDiseaseCBSDUbiKayuFaseGeneratifUm,
+        kbr:BuktiFaseCassavaMosaicBegomovirusCMBsUbiKayuFaseGeneratifUmu,
+        kbr:BuktiFaseHawarBakteriUbiKayuFaseGeneratifUmum,
+        kbr:BuktiFaseHawarDaunBakteriUbiKayuFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitAntraknosaKedelaiFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitBakteriPustulKedelaiFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitBelangMottleKacangTanahFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitBercakBijiUnguKedelaiFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitBercakDaunKacangHijauFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitBercakDaunKacangTanahFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelaiF2,
+        kbr:BuktiFasePenyakitBercakKuningUbiJalarFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitBercakTargetKedelaiFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitBlasPadiFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitBusukHitamBlackRotUbiJalarFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitBusukPelepahJagungFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitEmbunPalsuDownyMildewKedelaiFaseGeneratifUm,
+        kbr:BuktiFasePenyakitEmbunTepungKacangHijauFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitEmbunTepungPowderyMildewKedelaiFaseGenerati,
+        kbr:BuktiFasePenyakitHawarBakteriBacterialBlightKedelaiFaseGener,
+        kbr:BuktiFasePenyakitHawarDaunBakteriPadiFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitHawarDaunJagungFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitKaratDaunJagung,
+        kbr:BuktiFasePenyakitKaratDaunJagungFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitKaratDaunKacangTanahFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitKaratDaunKedelaiFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitKerdilKedelaiSoybeanStuntVirusKedelaiFaseGe,
+        kbr:BuktiFasePenyakitKerdilRumputDanKerdilHampaPadiFaseGeneratif,
+        kbr:BuktiFasePenyakitKudisUbiJalarFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitLayuBakteriKacangTanahFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitLayuKacangHijauFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitLayuStewartJagungFaseGeneratifUmum,
+        kbr:BuktiFasePenyakitMosaikKedelaiSoybeanMosaicVirusKedelaiFaseG,
+        kbr:BuktiFasePenyakitSamarKacangTunggakCowpeaMildMottleVirusKed2,
+        kbr:BuktiFasePenyakitTungroPadiFaseGeneratifUmum,
+        kbr:BuktiFaseSapuSetanWitchesBroomUbiKayuFaseGeneratifUmum,
+        kbr:BuktiFaseSuperelongasiUbiKayuFaseGeneratifUmum,
+        kbr:BuktiFaseTanamanKerdilStuntUbiKayuFaseGeneratifUmum,
+        kbr:BuktiMetadataPhasePenyakitBercakDaunKacangHijau,
+        kbr:BuktiMetadataPhasePenyakitBercakDaunKacangTanah,
+        kbr:BuktiMetadataPhasePenyakitHawarDaunJagung,
+        kbr:BuktiMetadataPhasePenyakitKaratDaunJagung,
+        kbr:BuktiMetadataPhasePenyakitLayuKacangHijau,
+        kbr:BuktiMetadataPhasePenyakitLayuStewartJagung ;
+    kbr:diikutiOleh kbr:FaseMatangSusu ;
+    kbr:urutanFase 4 ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Fase pertumbuhan yang disebut pada sumber."@id ;
+    skos:altLabel "fase reproduktif"@id,
+        "generatif"@id ;
+    skos:definition "Tahap pembentukan bunga, buah, biji, polong, atau umbi yang menentukan hasil panen."@id ;
+    skos:prefLabel "generative stage"@en,
+        "Fase generatif"@id .
 
 kbr:SanitasiLahan a kbr:PengendalianKulturTeknis,
         owl:NamedIndividual ;
@@ -23052,6 +24680,7 @@ kbr:PenggunaanVarietasTahan a kbr:PengendalianKulturTeknis,
         kbr:BuktiCTLEXT025,
         kbr:BuktiCTLEXT027,
         kbr:BuktiCTLEXT029,
+        kbr:BuktiCTLEXT034,
         kbr:BuktiPengendalianLayuFusariumUbiJalar2,
         kbr:BuktiPengendalianPenyakitBelangMottleKacangTanah,
         kbr:BuktiPengendalianPenyakitBelangMottleKacangTanah11,
@@ -23187,11 +24816,11 @@ kbr:Penyakit a owl:Class ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Penyakit tanaman pangan yang dicatat dalam sumber."@id ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty kbr:memilikiGejala ;
-            owl:someValuesFrom kbr:Gejala ],
-        [ a owl:Restriction ;
             owl:onProperty kbr:menyerangTanaman ;
             owl:someValuesFrom kbr:TanamanPangan ],
+        [ a owl:Restriction ;
+            owl:onProperty kbr:memilikiGejala ;
+            owl:someValuesFrom kbr:Gejala ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass kbr:Referensi ;
@@ -23237,6 +24866,16 @@ kbr:Varietas a owl:Class ;
     skos:definition "Varietas tanaman yang disebut sumber, termasuk status tahan atau rentan."@id ;
     skos:prefLabel "Varietas"@id .
 
+kbr:ReferensiKurasiPakar a kbr:Buku,
+        owl:NamedIndividual ;
+    rdfs:label "Kurasi pakar tim TaniCare"@id ;
+    kbr:identifierSumber "KURASI_PAKAR" ;
+    kbr:judulReferensi "Kurasi pakar tim TaniCare"@id ;
+    kbr:namaPenulis "Tim TaniCare Kelompok 5" ;
+    kbr:tahunTerbit 2026 ;
+    rdfs:comment "Rujukan kurasi pakar untuk pemetaan fase penyakit."@id ;
+    skos:prefLabel "Kurasi pakar tim TaniCare"@id .
+
 kbr:GejalaDaun a owl:Class ;
     rdfs:label "Gejala Daun"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -23252,6 +24891,25 @@ kbr:ObservasiLingkungan a owl:Class ;
     rdfs:subClassOf kbr:FaktorLingkungan ;
     skos:definition "Individu observasi kuantitatif atau kualitatif faktor lingkungan."@id ;
     skos:prefLabel "Observasi Lingkungan"@id .
+
+kbr:Daun a kbr:BagianTanaman,
+        owl:NamedIndividual ;
+    rdfs:label "Daun"@id ;
+    kbr:bagianDari kbr:Pucuk ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Bagian tanaman yang dapat menjadi lokasi gejala."@id ;
+    skos:altLabel "daun"@id ;
+    skos:definition "Organ fotosintesis tanaman; tempat munculnya gejala seperti klorosis, bercak, hawar, atau lapisan tepung."@id ;
+    skos:prefLabel "leaf"@en,
+        "Daun"@id .
+
+kbr:BuktiGejala a owl:Class ;
+    rdfs:label "Bukti Gejala"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Bukti untuk pengamatan gejala."@id ;
+    rdfs:subClassOf kbr:BuktiSumber ;
+    skos:definition "Bukti untuk pengamatan gejala."@id ;
+    skos:prefLabel "Bukti Gejala"@id .
 
 kbr:BuktiSumber a owl:Class ;
     rdfs:label "Bukti Sumber"@id ;
@@ -23275,25 +24933,6 @@ kbr:BuktiSumber a owl:Class ;
         kbr:Varietas ;
     skos:definition "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti Sumber"@id .
-
-kbr:Daun a kbr:BagianTanaman,
-        owl:NamedIndividual ;
-    rdfs:label "Daun"@id ;
-    kbr:bagianDari kbr:Pucuk ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Bagian tanaman yang dapat menjadi lokasi gejala."@id ;
-    skos:altLabel "daun"@id ;
-    skos:definition "Organ fotosintesis tanaman; tempat munculnya gejala seperti klorosis, bercak, hawar, atau lapisan tepung."@id ;
-    skos:prefLabel "leaf"@en,
-        "Daun"@id .
-
-kbr:BuktiGejala a owl:Class ;
-    rdfs:label "Bukti Gejala"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Bukti untuk pengamatan gejala."@id ;
-    rdfs:subClassOf kbr:BuktiSumber ;
-    skos:definition "Bukti untuk pengamatan gejala."@id ;
-    skos:prefLabel "Bukti Gejala"@id .
 
 kbr:BuktiPengendalian a owl:Class ;
     rdfs:label "Bukti Pengendalian"@id ;
@@ -23361,86 +25000,6 @@ kbr:BukuDOC002 a kbr:Buku,
     kbr:tahunTerbit 2021 ;
     rdfs:comment "Referensi buku yang menjadi sumber data."@id ;
     skos:prefLabel "Penyakit Tanaman dan Pengendaliannya"@id .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleKandidatKuat" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Kandidat kuat dari dua gejala kanonik berbeda"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:classPredicate kbr:Diagnosis ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                            ns1:argument1 kbr:d ;
-                            ns1:argument2 kbr:t ;
-                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                    ns1:argument1 kbr:p ;
-                                    ns1:argument2 kbr:t ;
-                                    ns1:propertyPredicate kbr:menyerangTanaman ] ;
-                            rdf:rest [ a ns1:AtomList ;
-                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                            ns1:argument1 kbr:d ;
-                                            ns1:argument2 kbr:o ;
-                                            ns1:propertyPredicate kbr:memilikiObservasi ] ;
-                                    rdf:rest [ a ns1:AtomList ;
-                                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                    ns1:argument1 kbr:o ;
-                                                    ns1:argument2 kbr:g ;
-                                                    ns1:propertyPredicate kbr:memilikiGejalaKanonik ] ;
-                                            rdf:rest [ a ns1:AtomList ;
-                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                            ns1:argument1 kbr:d ;
-                                                            ns1:argument2 kbr:o2 ;
-                                                            ns1:propertyPredicate kbr:memilikiObservasi ] ;
-                                                    rdf:rest [ a ns1:AtomList ;
-                                                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                                    ns1:argument1 kbr:o2 ;
-                                                                    ns1:argument2 kbr:g2 ;
-                                                                    ns1:propertyPredicate kbr:memilikiGejalaKanonik ] ;
-                                                            rdf:rest [ a ns1:AtomList ;
-                                                                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                                                                            ns1:argument1 kbr:g ;
-                                                                            ns1:argument2 kbr:gn ;
-                                                                            ns1:propertyPredicate kbr:kodeGejala ] ;
-                                                                    rdf:rest [ a ns1:AtomList ;
-                                                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                                                                                    ns1:argument1 kbr:g2 ;
-                                                                                    ns1:argument2 kbr:gn2 ;
-                                                                                    ns1:propertyPredicate kbr:kodeGejala ] ;
-                                                                            rdf:rest [ a ns1:AtomList ;
-                                                                                    rdf:first [ a ns1:BuiltinAtom ;
-                                                                                            ns1:arguments ( kbr:gn kbr:gn2 ) ;
-                                                                                            ns1:builtin <http://www.w3.org/2003/11/swrlb#notEqual> ] ;
-                                                                                    rdf:rest [ a ns1:AtomList ;
-                                                                                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                                                                    ns1:argument1 kbr:p ;
-                                                                                                    ns1:argument2 kbr:gp ;
-                                                                                                    ns1:propertyPredicate kbr:memilikiGejala ] ;
-                                                                                            rdf:rest [ a ns1:AtomList ;
-                                                                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                                                                            ns1:argument1 kbr:gp ;
-                                                                                                            ns1:argument2 kbr:g ;
-                                                                                                            ns1:propertyPredicate kbr:memilikiGejalaKanonik ] ;
-                                                                                                    rdf:rest [ a ns1:AtomList ;
-                                                                                                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                                                                                    ns1:argument1 kbr:p ;
-                                                                                                                    ns1:argument2 kbr:gp2 ;
-                                                                                                                    ns1:propertyPredicate kbr:memilikiGejala ] ;
-                                                                                                            rdf:rest [ a ns1:AtomList ;
-                                                                                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                                                                                            ns1:argument1 kbr:gp2 ;
-                                                                                                                            ns1:argument2 kbr:g2 ;
-                                                                                                                            ns1:propertyPredicate kbr:memilikiGejalaKanonik ] ;
-                                                                                                                    rdf:rest () ] ] ] ] ] ] ] ] ] ] ] ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:IndividualPropertyAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:argument2 kbr:p ;
-                    ns1:propertyPredicate kbr:kandidatKuat ] ;
-            rdf:rest () ] .
 
 [] a ns1:Imp ;
     rdfs:label "RuleRekomendasiUmum" ;
@@ -23560,9 +25119,9 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest () ] .
 
 [] a ns1:Imp ;
-    rdfs:label "RuleRekomendasiSpesifik" ;
+    rdfs:label "RuleKandidatKuat" ;
     ns2:isRuleEnabled true ;
-    rdfs:comment "Rekomendasi pengendalian spesifik penyakit"@id ;
+    rdfs:comment "Kandidat kuat dari dua gejala kanonik berbeda"@id ;
     ns1:body [ a ns1:AtomList ;
             rdf:first [ a ns1:ClassAtom ;
                     ns1:argument1 kbr:d ;
@@ -23570,19 +25129,73 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest [ a ns1:AtomList ;
                     rdf:first [ a ns1:IndividualPropertyAtom ;
                             ns1:argument1 kbr:d ;
-                            ns1:argument2 kbr:p ;
-                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+                            ns1:argument2 kbr:t ;
+                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
                     rdf:rest [ a ns1:AtomList ;
                             rdf:first [ a ns1:IndividualPropertyAtom ;
                                     ns1:argument1 kbr:p ;
-                                    ns1:argument2 kbr:c ;
-                                    ns1:propertyPredicate kbr:dikendalikanDengan ] ;
-                            rdf:rest () ] ] ] ;
+                                    ns1:argument2 kbr:t ;
+                                    ns1:propertyPredicate kbr:menyerangTanaman ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 kbr:d ;
+                                            ns1:argument2 kbr:o ;
+                                            ns1:propertyPredicate kbr:memilikiObservasi ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 kbr:o ;
+                                                    ns1:argument2 kbr:g ;
+                                                    ns1:propertyPredicate kbr:memilikiGejalaKanonik ] ;
+                                            rdf:rest [ a ns1:AtomList ;
+                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                            ns1:argument1 kbr:d ;
+                                                            ns1:argument2 kbr:o2 ;
+                                                            ns1:propertyPredicate kbr:memilikiObservasi ] ;
+                                                    rdf:rest [ a ns1:AtomList ;
+                                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                                    ns1:argument1 kbr:o2 ;
+                                                                    ns1:argument2 kbr:g2 ;
+                                                                    ns1:propertyPredicate kbr:memilikiGejalaKanonik ] ;
+                                                            rdf:rest [ a ns1:AtomList ;
+                                                                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                                                                            ns1:argument1 kbr:g ;
+                                                                            ns1:argument2 kbr:gn ;
+                                                                            ns1:propertyPredicate kbr:kodeGejala ] ;
+                                                                    rdf:rest [ a ns1:AtomList ;
+                                                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                                                                                    ns1:argument1 kbr:g2 ;
+                                                                                    ns1:argument2 kbr:gn2 ;
+                                                                                    ns1:propertyPredicate kbr:kodeGejala ] ;
+                                                                            rdf:rest [ a ns1:AtomList ;
+                                                                                    rdf:first [ a ns1:BuiltinAtom ;
+                                                                                            ns1:arguments ( kbr:gn kbr:gn2 ) ;
+                                                                                            ns1:builtin <http://www.w3.org/2003/11/swrlb#notEqual> ] ;
+                                                                                    rdf:rest [ a ns1:AtomList ;
+                                                                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                                                                    ns1:argument1 kbr:p ;
+                                                                                                    ns1:argument2 kbr:gp ;
+                                                                                                    ns1:propertyPredicate kbr:memilikiGejala ] ;
+                                                                                            rdf:rest [ a ns1:AtomList ;
+                                                                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                                                                            ns1:argument1 kbr:gp ;
+                                                                                                            ns1:argument2 kbr:g ;
+                                                                                                            ns1:propertyPredicate kbr:memilikiGejalaKanonik ] ;
+                                                                                                    rdf:rest [ a ns1:AtomList ;
+                                                                                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                                                                                    ns1:argument1 kbr:p ;
+                                                                                                                    ns1:argument2 kbr:gp2 ;
+                                                                                                                    ns1:propertyPredicate kbr:memilikiGejala ] ;
+                                                                                                            rdf:rest [ a ns1:AtomList ;
+                                                                                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                                                                                            ns1:argument1 kbr:gp2 ;
+                                                                                                                            ns1:argument2 kbr:g2 ;
+                                                                                                                            ns1:propertyPredicate kbr:memilikiGejalaKanonik ] ;
+                                                                                                                    rdf:rest () ] ] ] ] ] ] ] ] ] ] ] ] ] ] ;
     ns1:head [ a ns1:AtomList ;
             rdf:first [ a ns1:IndividualPropertyAtom ;
                     ns1:argument1 kbr:d ;
-                    ns1:argument2 kbr:c ;
-                    ns1:propertyPredicate kbr:merekomendasikanPengendalian ] ;
+                    ns1:argument2 kbr:p ;
+                    ns1:propertyPredicate kbr:kandidatKuat ] ;
             rdf:rest () ] .
 
 [] a ns1:Imp ;
@@ -23685,21 +25298,47 @@ kbr:BukuDOC002 a kbr:Buku,
                     ns1:propertyPredicate kbr:menandaiRisikoLingkungan ] ;
             rdf:rest () ] .
 
-[] a owl:AllDisjointClasses ;
-    owl:members ( kbr:FaktorLingkungan kbr:FaktorLahan ) .
+[] a ns1:Imp ;
+    rdfs:label "RuleRekomendasiSpesifik" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Rekomendasi pengendalian spesifik penyakit"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:classPredicate kbr:Diagnosis ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:d ;
+                            ns1:argument2 kbr:p ;
+                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 kbr:p ;
+                                    ns1:argument2 kbr:c ;
+                                    ns1:propertyPredicate kbr:dikendalikanDengan ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:argument2 kbr:c ;
+                    ns1:propertyPredicate kbr:merekomendasikanPengendalian ] ;
+            rdf:rest () ] .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( kbr:Buku kbr:JurnalIlmiah kbr:PublikasiInstansi ) .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( kbr:FaseVegetatif kbr:FaseGeneratif kbr:FasePembibitan kbr:FaseAnakan kbr:FasePemasakan kbr:FasePanen ) .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( kbr:Serealia kbr:Legum kbr:UmbiUmbian ) .
+    owl:members ( kbr:Jamur kbr:Bakteri kbr:Virus kbr:Oomycete kbr:Fitoplasma ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( kbr:PengendalianKulturTeknis kbr:PengendalianMekanis kbr:PengendalianBiologis kbr:PengendalianKimiawi kbr:PengendalianFisik kbr:PengendalianTerpadu ) .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( kbr:Jamur kbr:Bakteri kbr:Virus kbr:Oomycete kbr:Fitoplasma ) .
+    owl:members ( kbr:Buku kbr:JurnalIlmiah kbr:PublikasiInstansi ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( kbr:Serealia kbr:Legum kbr:UmbiUmbian ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( kbr:FaseVegetatif kbr:FaseGeneratif kbr:FasePembibitan kbr:FaseAnakan kbr:FasePemasakan kbr:FasePanen ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( kbr:FaktorLingkungan kbr:FaktorLahan ) .
 

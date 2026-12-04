@@ -38,6 +38,24 @@ export class NotFoundError extends AppError {
   }
 }
 
+export class UnauthorizedError extends AppError {
+  constructor(message = "Silakan masuk terlebih dahulu.") {
+    super("UNAUTHORIZED", 401, message);
+  }
+}
+
+export class ConflictError extends AppError {
+  constructor(message: string) {
+    super("CONFLICT", 409, message);
+  }
+}
+
+export class AuthUnavailableError extends AppError {
+  constructor(message = "Fitur akun belum tersedia.") {
+    super("AUTH_UNAVAILABLE", 503, message);
+  }
+}
+
 export class FusekiUnavailableError extends AppError {
   constructor(message: string) {
     super("FUSEKI_UNAVAILABLE", 503, message);

@@ -16,17 +16,14 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { Badge } from "../../components/common/Badge";
 import { Button } from "../../components/common/Button";
-import { ConfidenceMeter } from "../../components/common/ConfidenceMeter";
 import { EmptyState } from "../../components/common/EmptyState";
+import { EntityPhoto } from "../../components/common/EntityPhoto";
 import { PageHeader } from "../../components/common/PageHeader";
 import { getDisease } from "../../services/api/diseases";
-import type { Control, DiseaseDetail } from "../../types/api";
+import type { Control, DiseaseDetail, EntityImage } from "../../types/api";
 import {
   categoryLabel,
-  confidenceLabel,
-  confidenceTone,
   formatRiskFactorLabel,
-  scorePercent,
 } from "../../utils/format";
 import { ModuleLink } from "../shared/ModuleLink";
 import { ModulePage } from "../shared/ModulePage";
@@ -34,9 +31,6 @@ import { useDiagnosis } from "./DiagnosisContext";
 import type { DiagnosisCandidate, ReasoningEvidence } from "./types";
 
 function evidenceLabel(evidence: ReasoningEvidence): string {
-  if (evidence.type === "condition") {
-    return evidence.conditionLabel;
-  }
   if (evidence.type === "canonical") {
     return `Cocok melalui konsep ${evidence.canonicalSymptomLabel ?? "kanonik"}`;
   }
@@ -55,9 +49,24 @@ function phaseMatchLabel(
   return "Fase belum tercatat";
 }
 
-function EvidenceRow({ evidence }: { evidence: ReasoningEvidence }) {
+function EvidenceRow({
+  evidence,
+  definition,
+  image,
+}: {
+  evidence: ReasoningEvidence;
+  definition: string | null;
+  image: EntityImage | null;
+}) {
   return (
     <li className="flex items-start gap-2 rounded-xl border border-border bg-white p-3">
+      <EntityPhoto
+        image={image}
+        alt={`Gejala ${evidence.symptomLabel}`}
+        className="h-11 w-11 shrink-0"
+        rounded="rounded-lg"
+        fallback={<Leaf className="h-4 w-4" aria-hidden="true" />}
+      />
       {evidence.type === "exact" ? (
         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
       ) : (
@@ -65,15 +74,15 @@ function EvidenceRow({ evidence }: { evidence: ReasoningEvidence }) {
       )}
       <div className="min-w-0">
         <p className="text-sm font-medium text-foreground">
-          {evidence.type === "condition"
-            ? evidence.conditionLabel
-            : evidence.symptomLabel}
+          {evidence.symptomLabel}
         </p>
+        {definition && (
+          <p className="mt-0.5 text-[11px] leading-5 text-muted">
+            {definition}
+          </p>
+        )}
         <p className="mt-0.5 text-[11px] text-muted">{evidenceLabel(evidence)}</p>
       </div>
-      <span className="ml-auto shrink-0 font-mono text-[11px] text-muted">
-        {Math.round(evidence.weight * 100)}%
-      </span>
     </li>
   );
 }
@@ -106,35 +115,12 @@ function CandidateCard({
                 {phaseMatchLabel(candidate.phaseMatch)}
               </p>
             )}
-            {candidate.varietyMatch !== "unknown" && (
-              <p
-                className={`mt-1 text-[11px] font-semibold ${
-                  candidate.varietyMatch === "resistant"
-                    ? "text-secondary"
-                    : "text-warning"
-                }`}
-              >
-                {candidate.varietyMatch === "resistant"
-                  ? "Varietas tercatat tahan"
-                  : "Varietas tercatat rentan"}
-              </p>
-            )}
+
           </div>
         </div>
-        <Badge tone={confidenceTone(candidate.confidence)}>
-          {confidenceLabel(candidate.confidence)}
+        <Badge tone={candidate.matchedCount === candidate.selectedCount ? "success" : "neutral"}>
+          {candidate.matchedCount}/{candidate.selectedCount} gejala
         </Badge>
-      </div>
-      <div className="flex items-center gap-3">
-        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-border">
-          <div
-            className="h-full rounded-full bg-secondary"
-            style={{ width: `${scorePercent(candidate.score)}%` }}
-          />
-        </div>
-        <span className="font-mono text-xs font-bold text-primary">
-          {scorePercent(candidate.score)}%
-        </span>
       </div>
       <p className="line-clamp-2 text-xs leading-5 text-muted">
         {candidate.explanation}
@@ -216,12 +202,23 @@ export function DiagnosisResultPage() {
     });
   }, [detail, topCandidate]);
 
+  const symptomsById = useMemo(() => {
+    const symptoms = new Map<
+      string,
+      NonNullable<typeof result>["input"]["symptoms"][number]
+    >();
+    for (const symptom of result?.input.symptoms ?? []) {
+      symptoms.set(symptom.id, symptom);
+    }
+    return symptoms;
+  }, [result]);
+
   if (result === null || topCandidate === null) {
     return (
       <ModulePage taskNo={1} label="Diagnosis" status="ready">
         <EmptyState
           title="Belum ada hasil diagnosis"
-          description="Lakukan diagnosis terlebih dahulu. Halaman ini hanya menampilkan hasil yang benar-benar dikirim oleh backend."
+          description="Lakukan diagnosis terlebih dahulu. Halaman ini menampilkan hasil diagnosis yang tersedia."
           icon={<Stethoscope className="h-6 w-6" aria-hidden="true" />}
           action={
             <Link to="/diagnosis" className="btn-primary">
@@ -241,9 +238,9 @@ export function DiagnosisResultPage() {
   return (
     <ModulePage taskNo={1} label="Diagnosis" status="ready">
       <PageHeader
-        eyebrow="Hasil Reasoning"
+        eyebrow="Hasil Diagnosis"
         title="Hasil Diagnosis & Rekomendasi Penanganan"
-        description="Berdasarkan tanaman dan gejala yang Anda kirim, berikut kandidat penyakit dari mesin reasoning TaniCare."
+        description="Berdasarkan tanaman dan gejala yang dipilih, berikut kemungkinan penyakit beserta bukti dan pengendaliannya."
         actions={
           <Button variant="secondary" onClick={() => window.print()}>
             <Download className="h-4 w-4" aria-hidden="true" />
@@ -256,8 +253,8 @@ export function DiagnosisResultPage() {
         <div className="flex items-start gap-3 rounded-xl border border-warning/25 bg-warning/5 p-4 text-sm text-warning">
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <p>
-            Layanan penalaran sedang terbatas. Kandidat tetap ditampilkan, tetapi
-            kategori penyakit mungkin belum tersedia.
+            Sebagian informasi mungkin belum lengkap. Hasil diagnosis tetap
+            ditampilkan untuk membantu pemeriksaan awal.
           </p>
         </div>
       )}
@@ -265,8 +262,17 @@ export function DiagnosisResultPage() {
       <section className="card p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-            Data yang dikirim
+            Data diagnosis
           </span>
+          {draft.plant?.image && (
+            <EntityPhoto
+              image={draft.plant.image}
+              alt={`Tanaman ${draft.plant.label}`}
+              className="h-11 w-11"
+              rounded="rounded-lg"
+              fallback={<Leaf className="h-4 w-4" aria-hidden="true" />}
+            />
+          )}
           <Badge tone="neutral">
             <Leaf className="h-3 w-3" aria-hidden="true" />
             {draft.plant?.label ?? result.input.plantLabel ?? result.input.plantId}
@@ -284,54 +290,42 @@ export function DiagnosisResultPage() {
             </Badge>
           )}
           <Badge tone="neutral">{result.input.symptoms.length} gejala</Badge>
-          {result.input.conditions.length > 0 && (
-            <Badge tone="warning">
-              {result.input.conditions.length} kondisi lingkungan
-            </Badge>
-          )}
-          <Badge tone="neutral">{result.input.topN} kandidat diminta</Badge>
+          <Badge tone="neutral">
+            {result.input.topN} kemungkinan ditampilkan
+          </Badge>
         </div>
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {result.input.symptoms.map((symptom) => (
-            <span
+            <div
               key={symptom.id}
-              className="rounded-lg bg-surface-low px-2.5 py-1 text-[11px] text-foreground"
+              className="flex items-start gap-2 rounded-xl bg-surface-low px-3 py-2 text-[11px] text-foreground"
             >
-              {symptom.label}
-            </span>
+              <EntityPhoto
+                image={symptom.image}
+                alt={`Gejala ${symptom.label}`}
+                className="h-11 w-11 shrink-0"
+                rounded="rounded-lg"
+                fallback={<Leaf className="h-3.5 w-3.5" aria-hidden="true" />}
+              />
+              <span className="min-w-0">
+                <span className="block font-medium">{symptom.label}</span>
+                {symptom.definition && (
+                  <span className="mt-0.5 block leading-5 text-muted">
+                    {symptom.definition}
+                  </span>
+                )}
+              </span>
+            </div>
           ))}
         </div>
-        {result.input.conditions.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {result.input.conditions.map((condition) => (
-              <span
-                key={condition.id}
-                className="rounded-lg bg-warning/10 px-2.5 py-1 text-[11px] text-warning"
-              >
-                {condition.label}
-              </span>
-            ))}
-          </div>
-        )}
       </section>
 
       <section className="card p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <span className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-            Hasil inferensi ontology
+            Sebaran kategori penyakit
           </span>
-          <Badge tone={degraded ? "warning" : "success"}>
-            {degraded ? "Terbatas" : "Aktif"}
-          </Badge>
         </div>
-        <p className="mt-2 text-sm text-muted">
-          {result.reasoning.categorySource === "FUSEKI"
-            ? "Kategori penyakit dibaca dari triple inferred di Fuseki."
-            : "Kategori penyakit dihitung oleh reasoner OWL (Openllet) di backend."}
-          {result.reasoning.ontologyVersion !== null
-            ? ` Versi ontology ${result.reasoning.ontologyVersion}.`
-            : ""}
-        </p>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {Object.entries(result.reasoning.categoryCounts ?? {})
             .filter(([, count]) => count > 0)
@@ -352,14 +346,26 @@ export function DiagnosisResultPage() {
           <div className="flex items-center justify-between gap-2">
             <Badge tone="danger">
               <Stethoscope className="h-3 w-3" aria-hidden="true" />
-              Kandidat terkuat
+              Kemungkinan terkuat
             </Badge>
             <span className="font-mono text-[11px] text-muted">
-              Peringkat 1 / {result.candidates.length}
+              1 dari {result.candidates.length}
             </span>
           </div>
 
           <div className="rounded-2xl bg-gradient-to-br from-[#174b35] via-[#1d5f43] to-[#2f7a52] p-5 text-white">
+            <div className="mb-4 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+              <EntityPhoto
+                image={detail?.image}
+                alt={`Ilustrasi gejala ${topCandidate.label}`}
+                className="h-40 w-full"
+                rounded="rounded-2xl"
+                fallback={<Microscope className="h-7 w-7" aria-hidden="true" />}
+              />
+              <p className="px-3 py-2 text-[10px] text-white/55">
+                Foto gejala representatif
+              </p>
+            </div>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-white/70">
               Kemungkinan penyakit
             </p>
@@ -378,76 +384,26 @@ export function DiagnosisResultPage() {
                 {categoryLabel(topCandidate.category)}
               </span>
               <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold">
-                {confidenceLabel(topCandidate.confidence)}
+                {topCandidate.matchedCount}/{topCandidate.selectedCount} gejala
+                terpilih
               </span>
               {result.input.phaseLabel !== null && (
                 <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold">
                   {phaseMatchLabel(topCandidate.phaseMatch)}
                 </span>
               )}
-              {topCandidate.varietyMatch !== "unknown" && (
-                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold">
-                  {topCandidate.varietyMatch === "resistant"
-                    ? "Varietas tahan"
-                    : "Varietas rentan"}
-                </span>
-              )}
+
             </div>
           </div>
 
-          <ConfidenceMeter
-            score={topCandidate.score}
-            confidence={topCandidate.confidence}
-          />
-
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wide text-muted">
-              Penjelasan reasoning
+              Alasan kecocokan
             </h3>
             <p className="mt-2 text-sm leading-7 text-muted">
               {topCandidate.explanation}
             </p>
           </div>
-
-          <div
-            className={`grid gap-2 text-center ${
-              result.input.conditions.length > 0 ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"
-            }`}
-          >
-            <div className="rounded-xl bg-surface-low p-3">
-              <p className="font-mono text-lg font-bold text-primary">
-                {topCandidate.matchedCount}
-              </p>
-              <p className="text-[10px] text-muted">bukti cocok</p>
-            </div>
-            <div className="rounded-xl bg-surface-low p-3">
-              <p className="font-mono text-lg font-bold text-primary">
-                {scorePercent(topCandidate.matchRatio)}
-              </p>
-              <p className="text-[10px] text-muted">
-                kelengkapan
-              </p>
-            </div>
-            <div className="rounded-xl bg-surface-low p-3">
-              <p className="font-mono text-lg font-bold text-primary">
-                {scorePercent(topCandidate.coverage)}
-              </p>
-              <p className="text-[10px] text-muted">cakupan</p>
-            </div>
-            {result.input.conditions.length > 0 && (
-              <div className="rounded-xl bg-surface-low p-3">
-                <p className="font-mono text-lg font-bold text-primary">
-                  {topCandidate.conditionMatchCount}/
-                  {result.input.conditions.length}
-                </p>
-                <p className="text-[10px] text-muted">kondisi cocok</p>
-              </div>
-            )}
-          </div>
-          <p className="text-[10px] leading-4 text-muted">
-            Kelengkapan = proporsi gejala terpilih yang dijelaskan kandidat.
-            Cakupan = proporsi gejala penyakit yang terjelaskan.
-          </p>
 
           <div className="space-y-2">
             <p className="text-xs font-semibold uppercase tracking-wide text-muted">
@@ -456,21 +412,21 @@ export function DiagnosisResultPage() {
             <div className="flex flex-wrap gap-2">
               <ModuleLink
                 moduleId="m2-identifikasi-patogen"
-                to={`/identifikasi-patogen?diseaseId=${encodeURIComponent(topCandidate.diseaseId)}`}
+                to={`/identifikasi-patogen/result?diseaseId=${encodeURIComponent(topCandidate.diseaseId)}`}
                 className="btn-secondary min-h-10 px-3 text-xs"
               >
                 Identifikasi patogen
               </ModuleLink>
               <ModuleLink
                 moduleId="m3-rekomendasi-varietas"
-                to={`/rekomendasi-varietas?plantId=${encodeURIComponent(result.input.plantId)}&diseaseId=${encodeURIComponent(topCandidate.diseaseId)}`}
+                to={`/rekomendasi-varietas/result?plantId=${encodeURIComponent(result.input.plantId)}`}
                 className="btn-secondary min-h-10 px-3 text-xs"
               >
                 Rekomendasi varietas
               </ModuleLink>
               <ModuleLink
                 moduleId="m5-rekomendasi-pengendalian"
-                to={`/rekomendasi-pengendalian?diseaseId=${encodeURIComponent(topCandidate.diseaseId)}`}
+                to={`/rekomendasi-pengendalian/result?diseaseId=${encodeURIComponent(topCandidate.diseaseId)}`}
                 className="btn-secondary min-h-10 px-3 text-xs"
               >
                 Rekomendasi pengendalian
@@ -496,6 +452,10 @@ export function DiagnosisResultPage() {
                 {topCandidate.evidence.map((evidence, index) => (
                   <EvidenceRow
                     evidence={evidence}
+                    definition={
+                      symptomsById.get(evidence.symptomId)?.definition ?? null
+                    }
+                    image={symptomsById.get(evidence.symptomId)?.image ?? null}
                     key={`${evidence.ruleId}-${index}`}
                   />
                 ))}
@@ -516,11 +476,25 @@ export function DiagnosisResultPage() {
                       key={symptom.id}
                       className="flex items-start gap-2 text-xs text-muted"
                     >
+                      <EntityPhoto
+                        image={symptom.image}
+                        alt={`Gejala ${symptom.label}`}
+                        className="h-11 w-11 shrink-0"
+                        rounded="rounded-lg"
+                        fallback={<Leaf className="h-3.5 w-3.5" aria-hidden="true" />}
+                      />
                       <XCircle
                         className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning"
                         aria-hidden="true"
                       />
-                      {symptom.label}
+                      <span className="min-w-0">
+                        <span className="block">{symptom.label}</span>
+                        {symptom.definition && (
+                          <span className="mt-0.5 block text-[11px] leading-5 text-muted">
+                            {symptom.definition}
+                          </span>
+                        )}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -543,8 +517,7 @@ export function DiagnosisResultPage() {
 
             {riskFactors.length === 0 ? (
               <p className="text-sm leading-6 text-muted">
-                Belum ada faktor risiko yang tercatat untuk penyakit ini di
-                knowledge base.
+                Belum ada faktor risiko yang tercatat untuk penyakit ini.
               </p>
             ) : (
               <ul className="space-y-2">
@@ -566,20 +539,18 @@ export function DiagnosisResultPage() {
             )}
 
             <p className="text-[10px] leading-4 text-muted">
-              Berdasarkan relasi <code>dipengaruhiOleh</code> pada knowledge
-              base. Faktor risiko membantu menjelaskan kondisi yang meningkatkan
+              Faktor risiko membantu menjelaskan kondisi yang meningkatkan
               peluang penyakit, bukan diagnosis pasti.
             </p>
           </section>
 
           <section
             className="card space-y-4 p-5 sm:p-6"
-            aria-label="Pengendalian dari knowledge base"
+            aria-label="Pengendalian"
           >
             {controls.length === 0 ? (
               <p className="text-sm leading-6 text-muted">
-                Belum ada data pengendalian yang tercatat untuk penyakit ini di
-                knowledge base.
+                Belum ada data pengendalian yang tercatat untuk penyakit ini.
               </p>
             ) : (
               <ul className="space-y-2">
@@ -609,7 +580,7 @@ export function DiagnosisResultPage() {
           <section className="card space-y-3 p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-heading text-base font-bold text-foreground">
-                Kandidat lain
+                Kemungkinan lain
               </h2>
               <Link
                 to="/knowledge-base"
@@ -620,7 +591,7 @@ export function DiagnosisResultPage() {
             </div>
             {remaining.length === 0 ? (
               <p className="text-sm text-muted">
-                Tidak ada kandidat lain pada daftar yang diminta.
+                Tidak ada kemungkinan lain pada daftar yang diminta.
               </p>
             ) : (
               <div className="grid gap-3 sm:grid-cols-2">
@@ -655,19 +626,12 @@ export function DiagnosisResultPage() {
             Diagnosis tanaman lain
           </Button>
         </div>
-        <div className="flex items-center gap-2 text-[11px] text-muted">
-          <Microscope className="h-3.5 w-3.5" aria-hidden="true" />
-          {result.reasoning.modelVersion}
-          {result.reasoning.ontologyVersion
-            ? ` · ontology ${result.reasoning.ontologyVersion}`
-            : ""}
-        </div>
       </section>
 
       <div className="print-only text-xs text-muted">
         <p>
-          TaniCare — hasil identifikasi berbasis knowledge base. Bukan pengganti
-          pemeriksaan ahli agronomi.
+          TaniCare — hasil identifikasi ini bersifat pendukung keputusan dan
+          bukan pengganti pemeriksaan ahli agronomi.
         </p>
       </div>
     </ModulePage>

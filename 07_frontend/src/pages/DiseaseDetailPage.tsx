@@ -16,21 +16,21 @@ import { Link, useParams } from "react-router-dom";
 
 import { Badge } from "../components/common/Badge";
 import { Breadcrumb } from "../components/common/Breadcrumb";
+import { EntityPhoto } from "../components/common/EntityPhoto";
 import { EmptyState } from "../components/common/EmptyState";
 import { ErrorState } from "../components/common/ErrorState";
 import { PageHeader } from "../components/common/PageHeader";
 import { Spinner } from "../components/common/Spinner";
-import {
-  getDisease,
-  getDiseaseReasoning,
-  getDiseaseRecommendations,
-} from "../services/api/diseases";
+import { getDisease, getDiseaseReasoning } from "../services/api/diseases";
+import { getDiseasePathogenInfo } from "../services/api/pathogens";
 import type {
   DiseaseReasoningFacts,
-  DiseaseRecommendations,
   DiseaseSymptom,
   DiseaseDetail,
 } from "../types/api";
+import type { PathogenIdentification } from "../modules/m2-identifikasi-patogen/types";
+import { PathogenCard } from "../modules/shared/PathogenCard";
+import { ReferenceList } from "../modules/shared/ReferenceList";
 import { friendlyApiError } from "../utils/apiError";
 
 function groupSymptoms(
@@ -61,8 +61,8 @@ export function DiseaseDetailPage() {
   const { id } = useParams<{ id: string }>();
   const [detail, setDetail] = useState<DiseaseDetail | null>(null);
   const [facts, setFacts] = useState<DiseaseReasoningFacts | null>(null);
-  const [recommendations, setRecommendations] =
-    useState<DiseaseRecommendations | null>(null);
+  const [pathogenInfo, setPathogenInfo] =
+    useState<PathogenIdentification | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -76,19 +76,19 @@ export function DiseaseDetailPage() {
     setLoading(true);
     setError(null);
     try {
-      const [disease, reasoning, swrl] = await Promise.all([
+      const [disease, reasoning, pathogens] = await Promise.all([
         getDisease(id),
         getDiseaseReasoning(id).catch(() => null),
-        getDiseaseRecommendations(id).catch(() => null),
+        getDiseasePathogenInfo(id).catch(() => null),
       ]);
       setDetail(disease);
       setFacts(reasoning);
-      setRecommendations(swrl);
+      setPathogenInfo(pathogens);
     } catch (cause) {
       setError(friendlyApiError(cause));
       setDetail(null);
       setFacts(null);
-      setRecommendations(null);
+      setPathogenInfo(null);
     } finally {
       setLoading(false);
     }
@@ -132,7 +132,7 @@ export function DiseaseDetailPage() {
       <Breadcrumb
         items={[
           { label: "Beranda", to: "/" },
-          { label: "Knowledge Base", to: "/knowledge-base" },
+          { label: "Eksplorasi Penyakit", to: "/knowledge-base" },
           { label: detail?.label ?? "Detail penyakit" },
         ]}
       />
@@ -152,7 +152,7 @@ export function DiseaseDetailPage() {
       {!loading && !error && detail === null && (
         <EmptyState
           title="Detail penyakit tidak ditemukan"
-          description="Entri yang Anda cari tidak tersedia di knowledge base."
+          description="Penyakit yang Anda cari tidak tersedia di katalog."
           action={
             <Link to="/knowledge-base" className="btn-primary">
               Kembali ke katalog
@@ -166,7 +166,7 @@ export function DiseaseDetailPage() {
           <PageHeader
             eyebrow={detail.plantLabel ?? detail.plantId ?? "Tanaman"}
             title={detail.label}
-            description="Detail patologi dari knowledge base TaniCare. Seluruh isi berasal dari data backend."
+            description="Detail penyakit TaniCare, termasuk patogen, gejala, pengendalian, dan referensi."
             actions={
               <Link to="/diagnosis" className="btn-primary">
                 <Stethoscope className="h-4 w-4" aria-hidden="true" />
@@ -198,10 +198,9 @@ export function DiseaseDetailPage() {
                 <div className="flex items-center gap-2">
                   <Microscope className="h-5 w-5 text-secondary" aria-hidden="true" />
                   <h2 className="font-heading text-lg font-bold text-foreground">
-                    Fakta hasil reasoner
+                    Ringkasan penyakit
                   </h2>
                 </div>
-                <Badge tone="success">inferred · Fuseki</Badge>
               </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <div>
@@ -210,7 +209,7 @@ export function DiseaseDetailPage() {
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {facts.categories.length === 0 ? (
-                      <span className="text-xs text-muted">Belum terklasifikasi</span>
+                      <span className="text-xs text-muted">Belum ada kategori</span>
                     ) : (
                       facts.categories.map((category) => (
                         <span
@@ -225,7 +224,7 @@ export function DiseaseDetailPage() {
                 </div>
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-                    Bagian terdampak (inferred)
+                    Bagian terdampak
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">
                     {facts.parts.length === 0 ? (
@@ -248,19 +247,36 @@ export function DiseaseDetailPage() {
 
           <div className="grid gap-5 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-8">
-              <section className="card p-5 sm:p-6">
-                <div className="flex items-center gap-2">
-                  <Microscope className="h-5 w-5 text-secondary" aria-hidden="true" />
-                  <h2 className="font-heading text-lg font-bold text-foreground">
-                    Patogen penyebab
-                  </h2>
+              <section className="card space-y-4 p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <Microscope
+                      className="h-5 w-5 text-secondary"
+                      aria-hidden="true"
+                    />
+                    <h2 className="font-heading text-lg font-bold text-foreground">
+                      Patogen penyebab
+                    </h2>
+                  </div>
+                  <Badge tone="neutral">
+                    {pathogenInfo?.meta.pathogenCount ??
+                      uniquePathogens.length}{" "}
+                    patogen
+                  </Badge>
                 </div>
-                {uniquePathogens.length === 0 ? (
-                  <p className="mt-3 text-sm text-muted">
+
+                {pathogenInfo !== null && pathogenInfo.pathogens.length > 0 ? (
+                  <div className="grid gap-3 md:grid-cols-2">
+                    {pathogenInfo.pathogens.map((pathogen) => (
+                      <PathogenCard key={pathogen.iri} pathogen={pathogen} />
+                    ))}
+                  </div>
+                ) : uniquePathogens.length === 0 ? (
+                  <p className="text-sm text-muted">
                     Relasi patogen belum tercatat untuk penyakit ini.
                   </p>
                 ) : (
-                  <ul className="mt-3 space-y-2">
+                  <ul className="space-y-2">
                     {uniquePathogens.map((pathogen) => (
                       <li
                         key={pathogen.id}
@@ -279,6 +295,25 @@ export function DiseaseDetailPage() {
                     ))}
                   </ul>
                 )}
+
+                {pathogenInfo !== null &&
+                  pathogenInfo.hostPlants.length > 0 && (
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+                        Tanaman inang
+                      </p>
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        {pathogenInfo.hostPlants.map((host) => (
+                          <Badge key={host.id} tone="success">
+                            {host.label}
+                            {host.scientificName !== null
+                              ? ` · ${host.scientificName}`
+                              : ""}
+                          </Badge>
+                        ))}
+                      </div>
+                    </div>
+                  )}
               </section>
 
               <section className="card p-5 sm:p-6">
@@ -306,14 +341,27 @@ export function DiseaseDetailPage() {
                           {symptoms.map((symptom) => (
                             <li
                               key={symptom.id}
-                              className="flex items-start gap-2 text-sm leading-6 text-muted"
+                              className="flex items-start gap-2.5 text-sm leading-6 text-muted"
                             >
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" />
-                              <span>
-                                {symptom.label}
-                                {symptom.code && (
-                                  <span className="ml-2 rounded bg-surface-low px-1.5 py-0.5 font-mono text-[10px] text-muted">
-                                    {symptom.code}
+                              <EntityPhoto
+                                image={symptom.image}
+                                alt={`Gejala ${symptom.label}`}
+                                className="h-11 w-11 shrink-0"
+                                rounded="rounded-lg"
+                                fallback={<span className="mt-2 h-1.5 w-1.5 rounded-full bg-secondary" />}
+                              />
+                              <span className="min-w-0">
+                                <span className="block">
+                                  {symptom.label}
+                                  {symptom.code && (
+                                    <span className="ml-2 rounded bg-surface-low px-1.5 py-0.5 font-mono text-[10px] text-muted">
+                                      {symptom.code}
+                                    </span>
+                                  )}
+                                </span>
+                                {symptom.definition && (
+                                  <span className="mt-0.5 block text-[11px] leading-5 text-muted">
+                                    {symptom.definition}
                                   </span>
                                 )}
                               </span>
@@ -335,8 +383,8 @@ export function DiseaseDetailPage() {
                 </div>
                 {uniqueControls.length === 0 ? (
                   <p className="mt-3 text-sm text-muted">
-                    Belum ada tindakan pengendalian yang tercatat di knowledge
-                    base untuk penyakit ini.
+                    Belum ada tindakan pengendalian yang tercatat untuk penyakit
+                    ini.
                   </p>
                 ) : (
                   <ul className="mt-3 space-y-2">
@@ -363,107 +411,25 @@ export function DiseaseDetailPage() {
                 )}
               </section>
 
-              {recommendations?.available &&
-                (recommendations.varieties.length > 0 ||
-                  recommendations.relatedDiseases.length > 0 ||
-                  recommendations.controls.length > 0) && (
-                  <section className="card space-y-4 p-5 sm:p-6">
+              {pathogenInfo !== null &&
+                pathogenInfo.references.length > 0 && (
+                  <section className="card space-y-3 p-5 sm:p-6">
                     <div className="flex items-center gap-2">
-                      <Microscope
+                      <BookOpen
                         className="h-5 w-5 text-secondary"
                         aria-hidden="true"
                       />
                       <h2 className="font-heading text-lg font-bold text-foreground">
-                        Rekomendasi turunan aturan (SWRL)
+                        Referensi
                       </h2>
                     </div>
-                    <p className="text-xs leading-5 text-muted">
-                      Diturunkan dari kasus demo ontology
-                      {recommendations.diagnosisLabel !== null
-                        ? ` (${recommendations.diagnosisLabel})`
-                        : ""}
-                      . Bukan rekomendasi personal.
-                    </p>
-
-                    {recommendations.varieties.length > 0 && (
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-                          Varietas direkomendasikan
-                        </p>
-                        <div className="mt-2 flex flex-wrap gap-1.5">
-                          {recommendations.varieties.map((variety) => (
-                            <Badge key={variety.id} tone="success">
-                              {variety.label}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {recommendations.relatedDiseases.length > 0 && (
-                      <div>
-                        <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
-                          Penyakit terkait / diferensial
-                        </p>
-                        <div className="mt-2 flex flex-wrap gap-1.5">
-                          {recommendations.relatedDiseases.map((disease) => (
-                            <Badge key={disease.id} tone="neutral">
-                              {disease.label}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {recommendations.controls.length > 0 && (
-                      <details className="rounded-xl border border-border bg-surface-low p-3">
-                        <summary className="cursor-pointer text-sm font-semibold text-foreground">
-                          Pengendalian umum ({recommendations.controls.length})
-                        </summary>
-                        <ul className="mt-2 space-y-1.5">
-                          {recommendations.controls.map((control) => (
-                            <li
-                              key={control.id}
-                              className="flex items-start gap-2 text-xs leading-5 text-muted"
-                            >
-                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" />
-                              {control.label}
-                            </li>
-                          ))}
-                        </ul>
-                      </details>
-                    )}
+                    <ReferenceList references={pathogenInfo.references} />
                   </section>
                 )}
+
             </div>
 
             <aside className="space-y-5 lg:col-span-4">
-              <section className="card p-5">
-                <h2 className="font-heading text-sm font-bold text-foreground">
-                  Ringkasan entri
-                </h2>
-                <dl className="mt-3 space-y-3 text-sm">
-                  <div className="flex items-start justify-between gap-3">
-                    <dt className="text-muted">Tanaman</dt>
-                    <dd className="text-right font-semibold text-foreground">
-                      {detail.plantLabel ?? detail.plantId ?? "-"}
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-3">
-                    <dt className="text-muted">Jumlah gejala</dt>
-                    <dd className="font-mono font-bold text-primary">
-                      {detail.symptomCount}
-                    </dd>
-                  </div>
-                  <div className="flex items-start justify-between gap-3">
-                    <dt className="text-muted">Patogen</dt>
-                    <dd className="text-right font-semibold text-foreground">
-                      {uniquePathogens.length}
-                    </dd>
-                  </div>
-                </dl>
-              </section>
-
               <section className="card space-y-4 p-5">
                 <div>
                   <h2 className="flex items-center gap-2 font-heading text-sm font-bold text-foreground">
@@ -515,23 +481,6 @@ export function DiseaseDetailPage() {
                     ))}
                   </div>
                 </div>
-
-                <div>
-                  <h2 className="flex items-center gap-2 font-heading text-sm font-bold text-foreground">
-                    <Leaf className="h-4 w-4 text-secondary" aria-hidden="true" />
-                    Kondisi tumbuh
-                  </h2>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
-                    {detail.plantGrowthConditions.length === 0 && (
-                      <span className="text-xs text-muted">Belum tercatat</span>
-                    )}
-                    {detail.plantGrowthConditions.map((condition) => (
-                      <Badge key={condition.id} tone="success">
-                        {condition.label}
-                      </Badge>
-                    ))}
-                  </div>
-                </div>
               </section>
 
               <section className="card space-y-3 bg-primary-container p-5 text-white">
@@ -541,7 +490,7 @@ export function DiseaseDetailPage() {
                 </h2>
                 <p className="text-xs leading-5 text-white/75">
                   Pilih tanaman dan gejala di halaman diagnosis untuk memperoleh
-                  kandidat dari mesin reasoning.
+                  kemungkinan penyakit dari TaniCare.
                 </p>
                 <Link
                   to="/diagnosis"
@@ -556,7 +505,7 @@ export function DiseaseDetailPage() {
 
           <Link to="/knowledge-base" className="btn-ghost w-fit">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Kembali ke knowledge base
+            Kembali ke eksplorasi penyakit
           </Link>
         </>
       )}

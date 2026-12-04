@@ -24,7 +24,7 @@ kbr:BelangTanaman kbr:knowledgeType "symptom" ;
     skos:altLabel "belang"@id,
         "mottle"@id ;
     skos:broader kbr:KategoriPerubahanWarna ;
-    skos:definition "Pola belang atau mottle pada jaringan tanaman tanpa bagian tanaman yang spesifik."@id ;
+    skos:definition "Pola belang atau bercak tidak beraturan pada jaringan tanaman."@id ;
     skos:prefLabel "mottling"@en .
 
 kbr:BercakDaun kbr:knowledgeType "symptom" ;
@@ -33,7 +33,7 @@ kbr:BercakDaun kbr:knowledgeType "symptom" ;
         "lesi daun"@id,
         "noda daun"@id ;
     skos:broader kbr:KategoriNekrosis ;
-    skos:definition "Bercak atau noda berwarna berbeda dari jaringan sehat pada daun; dapat berupa lesi kecil, bulat, atau tidak beraturan."@id ;
+    skos:definition "Bercak atau noda berwarna berbeda pada daun, bisa kecil, bulat, atau tidak beraturan."@id ;
     skos:prefLabel "leaf spot"@en .
 
 kbr:BercakDaunBaurUbiKayu kbr:knowledgeType "disease",
@@ -94,7 +94,7 @@ kbr:BusukBuah kbr:knowledgeType "symptom" ;
     dcterms:source "Kurasi pakar"@id ;
     skos:altLabel "busuk buah"@id ;
     skos:broader kbr:KategoriPembusukan ;
-    skos:definition "Jaringan buah membusuk, biasanya berair, berwarna coklat, dan dapat disertai miselium atau bau."@id ;
+    skos:definition "Buah membusuk, biasanya berair dan berwarna coklat, kadang berbau."@id ;
     skos:prefLabel "fruit rot"@en .
 
 kbr:BusukPangkalBatangUbiKayu kbr:knowledgeType "disease",
@@ -275,7 +275,7 @@ kbr:KlorosisDaun kbr:knowledgeType "symptom" ;
     skos:altLabel "daun menguning"@id,
         "klorotik"@id ;
     skos:broader kbr:KategoriPerubahanWarna ;
-    skos:definition "Kurang berkembangnya klorofil pada daun; bagian yang semula hijau tua berubah menjadi hijau muda, kuning, atau putih."@id ;
+    skos:definition "Daun berubah menjadi hijau muda, kuning, atau putih."@id ;
     skos:prefLabel "chlorosis"@en .
 
 kbr:KlorosisTanaman kbr:knowledgeType "symptom" ;
@@ -283,7 +283,7 @@ kbr:KlorosisTanaman kbr:knowledgeType "symptom" ;
     skos:altLabel "klorotik"@id,
         "menguning"@id ;
     skos:broader kbr:KategoriPerubahanWarna ;
-    skos:definition "Klorosis pada jaringan tanaman tanpa bagian tanaman yang spesifik."@id ;
+    skos:definition "Bagian tanaman berubah menjadi hijau muda, kuning, atau putih."@id ;
     skos:prefLabel "chlorosis"@en .
 
 kbr:KondisiCurahHujanRendah kbr:knowledgeType "environment" ;
@@ -326,7 +326,7 @@ kbr:LayuDaun kbr:knowledgeType "symptom" ;
     skos:altLabel "kelayuan"@id,
         "layu"@id ;
     skos:broader kbr:KategoriPertumbuhan ;
-    skos:definition "Daun atau tanaman kehilangan turgor sehingga menggantung atau lemas, sering akibat gangguan pada akar atau pembuluh."@id ;
+    skos:definition "Daun lemas dan menggantung karena tanaman kekurangan air atau pembuluh rusak."@id ;
     skos:prefLabel "wilting"@en .
 
 kbr:LayuFusariumUbiJalar kbr:knowledgeType "disease",
@@ -362,7 +362,7 @@ kbr:MiseliumPadaTanaman kbr:knowledgeType "symptom" ;
     skos:altLabel "miselia"@id,
         "miselium"@id ;
     skos:broader kbr:KategoriLainnya ;
-    skos:definition "Tanda miselium jamur berupa lapisan atau benang putih pada jaringan tanaman."@id ;
+    skos:definition "Benang atau lapisan putih halus dari jamur pada tanaman."@id ;
     skos:prefLabel "mycelium"@en .
 
 kbr:MosaikDaun kbr:knowledgeType "symptom" ;
@@ -371,7 +371,7 @@ kbr:MosaikDaun kbr:knowledgeType "symptom" ;
         "mosaik"@id,
         "mottle"@id ;
     skos:broader kbr:KategoriPerubahanWarna ;
-    skos:definition "Pola belang hijau tua dan hijau muda pada daun akibat terganggunya pembentukan klorofil; bentuk daun dapat sedikit berubah."@id ;
+    skos:definition "Pola belang hijau tua dan hijau muda pada daun; bentuk daun bisa berubah."@id ;
     skos:prefLabel "mosaic"@en .
 
 kbr:NekrosisDaun kbr:knowledgeType "symptom" ;
@@ -1022,7 +1022,7 @@ kbr:TepungDaun kbr:knowledgeType "symptom" ;
     skos:altLabel "embun tepung"@id,
         "lapisan tepung"@id ;
     skos:broader kbr:KategoriLainnya ;
-    skos:definition "Lapisan tepung berwarna putih pada permukaan daun atau bagian hijau, terdiri dari miselium dan konidia jamur."@id ;
+    skos:definition "Lapisan putih seperti tepung di permukaan daun."@id ;
     skos:prefLabel "powdery mildew"@en .
 
 kbr:TidakSpesifik kbr:knowledgeType "part" ;
@@ -1100,7 +1100,7 @@ kbr:BercakTanaman kbr:knowledgeType "symptom" ;
         "lesi"@id,
         "noda"@id ;
     skos:broader kbr:KategoriNekrosis ;
-    skos:definition "Bercak, noda, lesi, atau bintik pada jaringan tanaman tanpa bagian tanaman yang spesifik."@id ;
+    skos:definition "Bercak, noda, atau bintik pada jaringan tanaman tanpa bagian yang spesifik."@id ;
     skos:prefLabel "spotting"@en .
 
 kbr:Buah kbr:knowledgeType "part" ;
@@ -1168,7 +1168,7 @@ kbr:PertumbuhanAbnormal kbr:knowledgeType "symptom" ;
         "malformasi"@id,
         "pertumbuhan tidak normal"@id ;
     skos:broader kbr:KategoriPertumbuhan ;
-    skos:definition "Bentuk atau pola pertumbuhan tanaman tidak normal, misalnya malformasi, deformasi, atau penggulungan."@id ;
+    skos:definition "Bentuk atau pola pertumbuhan tanaman tidak normal, misalnya daun menggulung atau tumbuh tidak beraturan."@id ;
     skos:prefLabel "abnormal growth"@en .
 
 kbr:PertumbuhanTerhambat kbr:knowledgeType "symptom" ;

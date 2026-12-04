@@ -3,7 +3,6 @@ import { reason } from "../../lib/reasoning/engine.js";
 import { explainCandidate } from "../../lib/reasoning/explain.js";
 import {
   REASONING_MODEL_VERSION,
-  type Confidence,
   type PhaseMatch,
   type ReasoningEvidence,
   type ScoreComponents,
@@ -24,6 +23,7 @@ import {
   getReasoningStatus,
   type ReasoningStatus,
 } from "../../services/reasoning.service.js";
+import type { EntityImage } from "../../services/media.service.js";
 
 export interface DiagnosisInput {
   plantId: string;
@@ -43,6 +43,8 @@ export interface DiagnosisSymptomView {
   id: string;
   iri: string;
   label: string;
+  definition: string | null;
+  image: EntityImage | null;
 }
 
 export interface DiagnosisCandidate {
@@ -62,7 +64,6 @@ export interface DiagnosisCandidate {
   controls: NamedEntity[];
   riskFactors: NamedEntity[];
   conditionMatchCount: number;
-  confidence: Confidence;
   phaseMatch: PhaseMatch;
   evidence: ReasoningEvidence[];
   explanation: string;
@@ -258,6 +259,8 @@ function symptomIndex(
           id: symptom.id,
           iri: symptom.iri,
           label: symptom.label,
+          definition: symptom.definition,
+          image: symptom.image,
         });
       }
 
@@ -267,6 +270,8 @@ function symptomIndex(
           id: symptom.canonical.id,
           iri: symptom.canonical.iri,
           label: symptom.canonical.label,
+          definition: symptom.canonical.definition,
+          image: symptom.canonical.image,
         });
       }
     }
@@ -571,7 +576,6 @@ export async function diagnose(
         label: factor.label,
       })),
       conditionMatchCount: candidate.conditionMatchCount,
-      confidence: candidate.confidence,
       phaseMatch: candidate.phaseMatch,
       evidence: candidate.evidence,
       explanation: explainWithPhase(
@@ -637,6 +641,8 @@ function toSymptomView(symptom: DiagnosisSymptom): DiagnosisSymptomView {
     id: symptom.id,
     iri: symptom.iri,
     label: symptom.label,
+    definition: symptom.definition,
+    image: symptom.image,
   };
 }
 

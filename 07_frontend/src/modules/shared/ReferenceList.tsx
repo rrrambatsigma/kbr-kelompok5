@@ -1,8 +1,16 @@
 import { ExternalLink } from "lucide-react";
 
-import type { M2Reference } from "../types";
+export interface ReferenceItem {
+  id: string;
+  iri: string;
+  label: string;
+  title: string | null;
+  year: string | null;
+  url: string | null;
+  author: string | null;
+}
 
-export function ReferenceList({ references }: { references: M2Reference[] }) {
+export function ReferenceList({ references }: { references: ReferenceItem[] }) {
   if (references.length === 0) {
     return <p className="text-sm text-muted">Referensi belum tercatat.</p>;
   }

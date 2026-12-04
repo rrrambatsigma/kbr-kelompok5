@@ -3,10 +3,10 @@ import type {
   DiagnosisSymptom,
 } from "../../services/knowledge.service.js";
 import {
-  classifyConfidence,
+  evidenceStrength as computeEvidenceStrength,
   round4,
   scoreCandidate,
-} from "./certainty.js";
+} from "./rule-score.js";
 import { REASONING_CONFIG, partWeight } from "./config.js";
 import {
   canonicalRuleId,
@@ -24,13 +24,6 @@ import {
   type ReasoningOptions,
   type ReasoningResult,
 } from "./types.js";
-
-function conditionRuleId(diseaseId: string, group: string): string {
-  const slug = group
-    .replace(/[^A-Za-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
-  return `R-COND-${diseaseId}-${slug}`;
-}
 
 function dfForSymptom(
   symptom: DiagnosisSymptom,
@@ -133,7 +126,7 @@ export function reason(
     const unexplainedSymptoms: DiagnosisSymptom[] = [];
     const usedObservations = new Set<string>();
 
-    let cf = 0;
+    const evidenceWeights: number[] = [];
 
     for (const selectedSymptom of selected) {
       let matchedObservation: DiagnosisSymptom | null = null;
@@ -181,7 +174,7 @@ export function reason(
         spec
       );
 
-      cf = cf + weight * (1 - cf);
+      evidenceWeights.push(weight);
 
       const canonical = selectedSymptom.canonical;
 
@@ -197,7 +190,6 @@ export function reason(
         canonicalSymptomId: canonical?.id ?? null,
         canonicalSymptomLabel: canonical?.label ?? null,
         weight: round4(weight),
-        cfAfter: round4(cf),
       });
       matchedSymptoms.push(selectedSymptom);
     }
@@ -209,20 +201,9 @@ export function reason(
     let conditionMatchCount = 0;
 
     for (const group of opts.conditionGroups) {
-      if (!disease.conditionGroups.includes(group)) {
-        continue;
+      if (disease.conditionGroups.includes(group)) {
+        conditionMatchCount++;
       }
-
-      conditionMatchCount++;
-      cf = cf + REASONING_CONFIG.conditionMatchWeight * (1 - cf);
-      evidence.push({
-        type: "condition",
-        ruleId: conditionRuleId(disease.id, group),
-        conditionId: group,
-        conditionLabel: group,
-        weight: round4(REASONING_CONFIG.conditionMatchWeight),
-        cfAfter: round4(cf),
-      });
     }
 
     const completeness = matchedSymptoms.length / selected.length;
@@ -234,7 +215,13 @@ export function reason(
             disease.symptoms.length,
             REASONING_CONFIG.minCoverageDenominator
           );
-    const score = scoreCandidate(cf, completeness, coverage, phaseFactor);
+    const evidenceStrength = computeEvidenceStrength(evidenceWeights);
+    const score = scoreCandidate(
+      evidenceStrength,
+      completeness,
+      coverage,
+      phaseFactor
+    );
 
     if (score < opts.evidenceFloor) {
       continue;
@@ -243,21 +230,15 @@ export function reason(
     candidates.push({
       disease,
       score,
-      confidence: classifyConfidence(score, evidence.length),
       phaseMatch,
       evidence,
       matchedSymptoms,
       unexplainedSymptoms,
       conditionMatchCount,
       scoreComponents: {
-        evidence: round4(cf),
+        evidenceStrength: round4(evidenceStrength),
         completeness: round4(completeness),
         coverage: round4(coverage),
-        condition: round4(
-          opts.conditionGroups.length === 0
-            ? 0
-            : conditionMatchCount / opts.conditionGroups.length
-        ),
         phase: round4(phaseFactor),
       },
     });

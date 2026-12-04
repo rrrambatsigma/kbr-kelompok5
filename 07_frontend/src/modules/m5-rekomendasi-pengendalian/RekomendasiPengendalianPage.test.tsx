@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -6,6 +6,7 @@ import { listDiseases } from "../../services/api/diseases";
 import { listPlants } from "../../services/api/plants";
 import { getControlRecommendation } from "./api";
 import { RekomendasiPengendalianPage } from "./RekomendasiPengendalianPage";
+import { RekomendasiPengendalianResultPage } from "./RekomendasiPengendalianResultPage";
 import type { RekomendasiPengendalianResult } from "./types";
 
 vi.mock("../../services/api/plants", () => ({ listPlants: vi.fn() }));
@@ -136,10 +137,35 @@ describe("RekomendasiPengendalianPage", () => {
     vi.mocked(getControlRecommendation).mockResolvedValue(result);
   });
 
-  it("menampilkan pengendalian dari deep link", async () => {
+  it("halaman input tidak memanggil endpoint hasil dan tombol menunggu penyakit", async () => {
     render(
-      <MemoryRouter initialEntries={["/rekomendasi-pengendalian?diseaseId=PenyakitBlasPadi"]}>
+      <MemoryRouter initialEntries={["/rekomendasi-pengendalian"]}>
         <RekomendasiPengendalianPage />
+      </MemoryRouter>
+    );
+
+    const toDisease = await screen.findByRole("button", {
+      name: /Lanjut ke penyakit/i,
+    });
+    expect(toDisease).not.toBeDisabled();
+    expect(screen.getAllByText(/Wajib/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Opsional/i).length).toBeGreaterThan(0);
+
+    fireEvent.click(toDisease);
+    expect(
+      await screen.findByRole("button", { name: /Lanjut ke konfirmasi/i })
+    ).toBeDisabled();
+    expect(vi.mocked(getControlRecommendation)).not.toHaveBeenCalled();
+  });
+
+  it("menampilkan pengendalian di halaman hasil dari deep link", async () => {
+    render(
+      <MemoryRouter
+        initialEntries={[
+          "/rekomendasi-pengendalian/result?diseaseId=PenyakitBlasPadi",
+        ]}
+      >
+        <RekomendasiPengendalianResultPage />
       </MemoryRouter>
     );
 
@@ -157,9 +183,11 @@ describe("RekomendasiPengendalianPage", () => {
 
     render(
       <MemoryRouter
-        initialEntries={["/rekomendasi-pengendalian?diseaseId=SuperelongasiUbiKayu"]}
+        initialEntries={[
+          "/rekomendasi-pengendalian/result?diseaseId=SuperelongasiUbiKayu",
+        ]}
       >
-        <RekomendasiPengendalianPage />
+        <RekomendasiPengendalianResultPage />
       </MemoryRouter>
     );
 

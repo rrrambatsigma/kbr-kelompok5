@@ -23,6 +23,7 @@ import type {
 const PREFIXES = `
 PREFIX ptp: <${ptpNamespace}>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 `;
 
 const PENGENDALIAN = `${ptpNamespace}Pengendalian`;
@@ -68,7 +69,10 @@ function buildControls(
       entry = {
         iri: controlIri,
         label: termValue(row, "label"),
-        description: termValue(row, "description") ?? null,
+        description:
+          termValue(row, "description") ??
+          termValue(row, "definition") ??
+          null,
         types: new Map<string, M5ControlType>(),
         evidence: new Map<string, M5Evidence>(),
       };
@@ -186,12 +190,14 @@ export async function recommendControls(
   const [specificResult, generalResult] = await Promise.all([
     select(`
       ${PREFIXES}
-      SELECT ?control ?label ?description ?type ?evidence ?quote ?document ?page
+      SELECT ?control ?label ?description ?definition ?type ?evidence ?quote ?document ?page
       WHERE {
         VALUES ?disease { <${diseaseIri}> }
         ?disease ptp:dikendalikanDengan ?control .
+        FILTER(STRSTARTS(STR(?control), "${ptpNamespace}"))
         OPTIONAL { ?control rdfs:label ?label }
         OPTIONAL { ?control ptp:deskripsiPengendalian ?description }
+        OPTIONAL { ?control skos:definition ?definition }
         OPTIONAL {
           ?control a ?type .
           ?type rdfs:subClassOf* <${PENGENDALIAN}> .
@@ -212,12 +218,14 @@ export async function recommendControls(
       ? Promise.resolve({ results: { bindings: [] as SparqlBinding[] } })
       : select(`
           ${PREFIXES}
-          SELECT ?control ?label ?description ?type ?evidence ?quote ?document ?page
+          SELECT ?control ?label ?description ?definition ?type ?evidence ?quote ?document ?page
           WHERE {
             VALUES ?plant { <${diseasePlantIri}> }
             ?plant ptp:pengendalianUmum ?control .
+            FILTER(STRSTARTS(STR(?control), "${ptpNamespace}"))
             OPTIONAL { ?control rdfs:label ?label }
             OPTIONAL { ?control ptp:deskripsiPengendalian ?description }
+            OPTIONAL { ?control skos:definition ?definition }
             OPTIONAL {
               ?control a ?type .
               ?type rdfs:subClassOf* <${PENGENDALIAN}> .

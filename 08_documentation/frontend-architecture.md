@@ -42,13 +42,43 @@ Fuseki `:3030` adalah internal backend.
 | Path | Layout | Halaman |
 |---|---|---|
 | `/` | PublicLayout | Home |
-| `/diagnosis` | AppShell | Wizard diagnosis |
+| `/diagnosis` | AppShell | Wizard diagnosis (input) |
 | `/diagnosis/result` | AppShell | Hasil diagnosis |
+| `/identifikasi-patogen` | AppShell | Input identifikasi patogen |
+| `/identifikasi-patogen/result` | AppShell | Hasil identifikasi patogen |
+| `/rekomendasi-varietas` | AppShell | Input rekomendasi varietas |
+| `/rekomendasi-varietas/result` | AppShell | Hasil rekomendasi varietas |
+| `/kerentanan-fase` | AppShell | Input kerentanan fase |
+| `/kerentanan-fase/result` | AppShell | Hasil kerentanan fase |
+| `/rekomendasi-pengendalian` | AppShell | Input rekomendasi pengendalian |
+| `/rekomendasi-pengendalian/result` | AppShell | Hasil rekomendasi pengendalian |
 | `/knowledge-base` | PublicLayout | Katalog penyakit |
 | `/knowledge-base/:id` | PublicLayout | Detail penyakit |
 | `*` | PublicLayout | NotFound |
 
 `ScrollToTop` menangani scroll dan hash (`/#tentang`).
+
+## Pola input → hasil
+
+Semua modul memakai urutan yang sama seperti M1:
+
+1. Halaman input hanya berisi form pemilihan dan tombol **Lihat hasil**.
+2. Halaman result memanggil endpoint hasil, menampilkan output, dan punya
+   tombol **Ubah input**.
+3. Input dibawa lewat query string, sehingga refresh/deep link tetap bekerja
+   dan pilihan sebelumnya bisa dipulihkan saat kembali ke form.
+4. Setiap input memakai `FieldLabel` dengan badge **Wajib** atau **Opsional**,
+   dan form menampilkan `FormLegend` di atasnya.
+
+Status input yang berlaku:
+
+| Modul | Wajib | Opsional |
+|---|---|---|
+| M1 | tanaman, gejala (min. 1) | varietas, fase, jumlah kandidat |
+| M2 | penyakit | tanaman (filter) |
+| M3 | tanaman | varietas pembanding, kondisi lingkungan, teknik budidaya |
+| M4 | tanaman, fase | — |
+| M5 | penyakit | tanaman (filter) |
 
 ## Alur data
 
@@ -111,8 +141,9 @@ Token utama mengikuti DESIGN.md:
 - Target sentuh minimum 48px
 
 Komponen memakai radius 1rem/1.5rem, border tipis, dan shadow minimal.
-Confidence ditampilkan sebagai “skor kecocokan” (persentase) + label
-`TINGGI/SEDANG/RENDAH`, bukan certainty factor statistik.
+Hasil diagnosis menampilkan hitungan bukti aturan (gejala terpilih yang
+dijelaskan, gejala penyakit yang cocok, aturan yang menyala), bukan persentase
+atau label keyakinan.
 
 Halaman hasil juga menampilkan card **“Faktor risiko & pemicu”** dari field
 `riskFactors` pada kandidat diagnosis. Faktor risiko hanya untuk konteks dan
@@ -120,9 +151,11 @@ tidak mengubah ranking.
 
 ## Batasan yang disengaja
 
-- Wizard 4 tahap: tanaman, fase tumbuh opsional, gejala, lalu konfirmasi.
-- Fase pertumbuhan didukung lewat `phaseId`; varietas dan kondisi lingkungan
-  belum menjadi input.
+- Wizard diagnosis: tanaman, varietas opsional, fase tumbuh opsional, gejala,
+  lalu konfirmasi.
+- Fase pertumbuhan didukung lewat `phaseId`; M3 memakai varietas, kondisi
+  lingkungan, dan teknik budidaya sebagai input rekomendasi.
+- M1 tidak memakai kondisi lingkungan; kondisi lingkungan hanya ada di M3.
 - Tidak ada filter tipe patogen di katalog karena list endpoint tidak membawa
   field tersebut.
 - Tidak ada foto penyakit; UI memakai ilustrasi/gradient dan data tekstual.

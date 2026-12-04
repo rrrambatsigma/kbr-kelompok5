@@ -10,6 +10,7 @@
     "prestart": "npm run clean && npm run build",
     "start": "node dist/server.js",
     "dev": "tsx watch src/server.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
     "dataset:inspect": "tsx scripts/inspect-dataset.ts",
     "test": "tsx --test test/*.test.ts"
   },
@@ -18,14 +19,18 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
-    "express": "^5.3.0"
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   },
