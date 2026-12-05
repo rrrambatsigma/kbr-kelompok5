@@ -230,7 +230,26 @@ Health publik:
 Invoke-RestMethod "https://kbr-node-api.wittyhill-7f7bc515.eastasia.azurecontainerapps.io/api/health/ready"
 ```
 
-## 12. Restart dan rollback
+## 12. Deploy, restart, dan rollback
+
+### Deploy otomatis
+
+Deploy production Node API dilakukan oleh workflow GitHub Actions
+`.github/workflows/deploy-node-api.yml` dari tag `v*`. Workflow membangun image,
+push ke ACR dengan tag commit SHA, memperbarui revision Container App, lalu
+menunggu revision sehat dan `/api/health/ready` mengembalikan `200`. Detail
+pipeline ada di [`ci-cd.md`](ci-cd.md).
+
+Deploy manual masih bisa dipakai sebagai fallback:
+
+```powershell
+az containerapp update `
+  -n kbr-node-api `
+  -g rg-kbr `
+  --image kbrregistry.azurecr.io/node-api:<commit-sha>
+```
+
+### Restart revision
 
 Restart revision:
 

@@ -134,7 +134,12 @@ Efek:
 
 ## 5. Deployment
 
-Static Web App dibuat tanpa integrasi GitHub, sehingga deployment dilakukan manual dari artifact `dist`.
+Deployment production dilakukan oleh workflow GitHub Actions
+`.github/workflows/deploy-frontend.yml` dari tag `v*`. Workflow membangun
+`dist`, memverifikasi artifact, mengunggah artifact, lalu deploy ke Static Web
+App. Detail pipeline ada di [`ci-cd.md`](ci-cd.md).
+
+Deployment manual berikut tetap disimpan sebagai fallback:
 
 ```powershell
 $token = az staticwebapp secrets list `
