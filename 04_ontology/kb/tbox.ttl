@@ -1,0 +1,1701 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan> a owl:Ontology ;
+    rdfs:label "Ontologi Penyakit Tanaman Pangan Indonesia"@id ;
+    rdfs:comment "Knowledge base penyakit tanaman pangan Indonesia untuk tujuh tanaman: padi, jagung, kedelai, kacang hijau, kacang tanah, ubi kayu, dan ubi jalar."@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Angin> a owl:Class ;
+    rdfs:label "Angin"@id ;
+    rdfs:comment "Faktor angin."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> ;
+    skos:prefLabel "Angin"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#BahanOrganikRendah> a owl:Class ;
+    rdfs:label "Bahan Organik Rendah"@id ;
+    rdfs:comment "Kandungan bahan organik rendah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BahanOrganik> ;
+    skos:prefLabel "Bahan Organik Rendah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#BahanOrganikTinggi> a owl:Class ;
+    rdfs:label "Bahan Organik Tinggi"@id ;
+    rdfs:comment "Kandungan bahan organik tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BahanOrganik> ;
+    skos:prefLabel "Bahan Organik Tinggi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiGejala> a owl:Class ;
+    rdfs:label "Bukti Gejala"@id ;
+    rdfs:comment "Bukti untuk pengamatan gejala."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    skos:prefLabel "Bukti Gejala"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiPatogen> a owl:Class ;
+    rdfs:label "Bukti Patogen"@id ;
+    rdfs:comment "Bukti untuk hubungan penyakit-patogen."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    skos:prefLabel "Bukti Patogen"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiPengendalian> a owl:Class ;
+    rdfs:label "Bukti Pengendalian"@id ;
+    rdfs:comment "Bukti untuk tindakan pengendalian."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    skos:prefLabel "Bukti Pengendalian"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiPenyakit> a owl:Class ;
+    rdfs:label "Bukti Penyakit"@id ;
+    rdfs:comment "Bukti untuk pernyataan penyakit."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    skos:prefLabel "Bukti Penyakit"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#CurahHujanRendah> a owl:Class ;
+    rdfs:label "Curah Hujan Rendah"@id ;
+    rdfs:comment "Curah hujan rendah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#CurahHujan> ;
+    skos:prefLabel "Curah Hujan Rendah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#CurahHujanSedang> a owl:Class ;
+    rdfs:label "Curah Hujan Sedang"@id ;
+    rdfs:comment "Curah hujan sedang."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#CurahHujan> ;
+    skos:prefLabel "Curah Hujan Sedang"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#CurahHujanTinggi> a owl:Class ;
+    rdfs:label "Curah Hujan Tinggi"@id ;
+    rdfs:comment "Curah hujan tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#CurahHujan> ;
+    skos:prefLabel "Curah Hujan Tinggi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#DrainaseBaik> a owl:Class ;
+    rdfs:label "Drainase Baik"@id ;
+    rdfs:comment "Drainase tanah baik."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KondisiDrainase> ;
+    skos:prefLabel "Drainase Baik"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#DrainaseBuruk> a owl:Class ;
+    rdfs:label "Drainase Buruk"@id ;
+    rdfs:comment "Drainase tanah buruk."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KondisiDrainase> ;
+    skos:prefLabel "Drainase Buruk"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaAkar> a owl:Class ;
+    rdfs:label "Gejala Akar"@id ;
+    rdfs:comment "Gejala yang diamati pada akar."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    skos:prefLabel "Gejala Akar"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaBatang> a owl:Class ;
+    rdfs:label "Gejala Batang"@id ;
+    rdfs:comment "Gejala yang diamati pada batang."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    skos:prefLabel "Gejala Batang"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaBiji> a owl:Class ;
+    rdfs:label "Gejala Biji"@id ;
+    rdfs:comment "Gejala yang diamati pada biji."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    skos:prefLabel "Gejala Biji"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaBuah> a owl:Class ;
+    rdfs:label "Gejala Buah"@id ;
+    rdfs:comment "Gejala yang diamati pada buah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    skos:prefLabel "Gejala Buah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaDaun> a owl:Class ;
+    rdfs:label "Gejala Daun"@id ;
+    rdfs:comment "Gejala yang diamati pada daun."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    skos:prefLabel "Gejala Daun"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaMalai> a owl:Class ;
+    rdfs:label "Gejala Malai"@id ;
+    rdfs:comment "Gejala yang diamati pada malai."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    skos:prefLabel "Gejala Malai"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPolong> a owl:Class ;
+    rdfs:label "Gejala Polong"@id ;
+    rdfs:comment "Gejala yang diamati pada polong."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    skos:prefLabel "Gejala Polong"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaPucuk> a owl:Class ;
+    rdfs:label "Gejala Pucuk"@id ;
+    rdfs:comment "Gejala yang diamati pada pucuk atau tunas."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    skos:prefLabel "Gejala Pucuk"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaUmbi> a owl:Class ;
+    rdfs:label "Gejala Umbi"@id ;
+    rdfs:comment "Gejala yang diamati pada umbi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    skos:prefLabel "Gejala Umbi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#HaraKRendah> a owl:Class ;
+    rdfs:label "Hara K Rendah"@id ;
+    rdfs:comment "Ketersediaan kalium rendah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#StatusHara> ;
+    skos:prefLabel "Hara K Rendah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#HaraKSedang> a owl:Class ;
+    rdfs:label "Hara K Sedang"@id ;
+    rdfs:comment "Ketersediaan kalium sedang."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#StatusHara> ;
+    skos:prefLabel "Hara K Sedang"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#HaraKTinggi> a owl:Class ;
+    rdfs:label "Hara K Tinggi"@id ;
+    rdfs:comment "Ketersediaan kalium tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#StatusHara> ;
+    skos:prefLabel "Hara K Tinggi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#HaraNRendah> a owl:Class ;
+    rdfs:label "Hara N Rendah"@id ;
+    rdfs:comment "Ketersediaan nitrogen rendah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#StatusHara> ;
+    skos:prefLabel "Hara N Rendah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#HaraNSedang> a owl:Class ;
+    rdfs:label "Hara N Sedang"@id ;
+    rdfs:comment "Ketersediaan nitrogen sedang."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#StatusHara> ;
+    skos:prefLabel "Hara N Sedang"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#HaraNTinggi> a owl:Class ;
+    rdfs:label "Hara N Tinggi"@id ;
+    rdfs:comment "Ketersediaan nitrogen tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#StatusHara> ;
+    skos:prefLabel "Hara N Tinggi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#HaraPRendah> a owl:Class ;
+    rdfs:label "Hara P Rendah"@id ;
+    rdfs:comment "Ketersediaan fosfor rendah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#StatusHara> ;
+    skos:prefLabel "Hara P Rendah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#HaraPSedang> a owl:Class ;
+    rdfs:label "Hara P Sedang"@id ;
+    rdfs:comment "Ketersediaan fosfor sedang."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#StatusHara> ;
+    skos:prefLabel "Hara P Sedang"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#HaraPTinggi> a owl:Class ;
+    rdfs:label "Hara P Tinggi"@id ;
+    rdfs:comment "Ketersediaan fosfor tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#StatusHara> ;
+    skos:prefLabel "Hara P Tinggi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Iklim> a owl:Class ;
+    rdfs:label "Iklim"@id ;
+    rdfs:comment "Faktor iklim umum."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> ;
+    skos:prefLabel "Iklim"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#IntensitasCahaya> a owl:Class ;
+    rdfs:label "Intensitas Cahaya"@id ;
+    rdfs:comment "Faktor intensitas cahaya."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> ;
+    skos:prefLabel "Intensitas Cahaya"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#JarakTanam> a owl:Class ;
+    rdfs:label "Jarak Tanam"@id ;
+    rdfs:comment "Pengaturan jarak tanam."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Jarak Tanam"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanahRendah> a owl:Class ;
+    rdfs:label "Kelembapan Tanah Rendah"@id ;
+    rdfs:comment "Kelembapan tanah rendah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanah> ;
+    skos:prefLabel "Kelembapan Tanah Rendah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanahSedang> a owl:Class ;
+    rdfs:label "Kelembapan Tanah Sedang"@id ;
+    rdfs:comment "Kelembapan tanah sedang."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanah> ;
+    skos:prefLabel "Kelembapan Tanah Sedang"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanahTinggi> a owl:Class ;
+    rdfs:label "Kelembapan Tanah Tinggi"@id ;
+    rdfs:comment "Kelembapan tanah tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanah> ;
+    skos:prefLabel "Kelembapan Tanah Tinggi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanUdaraRendah> a owl:Class ;
+    rdfs:label "Kelembapan Udara Rendah"@id ;
+    rdfs:comment "Kelembapan udara rendah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanUdara> ;
+    skos:prefLabel "Kelembapan Udara Rendah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanUdaraSedang> a owl:Class ;
+    rdfs:label "Kelembapan Udara Sedang"@id ;
+    rdfs:comment "Kelembapan udara sedang."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanUdara> ;
+    skos:prefLabel "Kelembapan Udara Sedang"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanUdaraTinggi> a owl:Class ;
+    rdfs:label "Kelembapan Udara Tinggi"@id ;
+    rdfs:comment "Kelembapan udara tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanUdara> ;
+    skos:prefLabel "Kelembapan Udara Tinggi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#KetinggianTempat> a owl:Class ;
+    rdfs:label "Ketinggian Tempat"@id ;
+    rdfs:comment "Faktor ketinggian tempat."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> ;
+    skos:prefLabel "Ketinggian Tempat"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Kompos> a owl:Class ;
+    rdfs:label "Kompos"@id ;
+    rdfs:comment "Pupuk organik dari bahan terkompos."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> ;
+    skos:prefLabel "Kompos"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#KondisiTanah> a owl:Class ;
+    rdfs:label "Kondisi Tanah"@id ;
+    rdfs:comment "Faktor kondisi tanah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLahan> ;
+    skos:prefLabel "Kondisi Tanah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Mulsa> a owl:Class ;
+    rdfs:label "Mulsa"@id ;
+    rdfs:comment "Penggunaan mulsa."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Mulsa"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Musim> a owl:Class ;
+    rdfs:label "Musim"@id ;
+    rdfs:comment "Faktor musim."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> ;
+    skos:prefLabel "Musim"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PemupukanNitrogenBerlebih> a owl:Class ;
+    rdfs:label "Pemupukan Nitrogen Berlebih"@id ;
+    rdfs:comment "Aplikasi nitrogen melebihi kebutuhan tanaman."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Pemupukan Nitrogen Berlebih"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PemupukanOrganik> a owl:Class ;
+    rdfs:label "Pemupukan Organik"@id ;
+    rdfs:comment "Penggunaan pupuk organik/kompos."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Pemupukan Organik"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PemupukanPresisi> a owl:Class ;
+    rdfs:label "Pemupukan Presisi"@id ;
+    rdfs:comment "Pemupukan presisi berdasarkan kebutuhan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Pemupukan Presisi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengairan> a owl:Class ;
+    rdfs:label "Pengairan"@id ;
+    rdfs:comment "Pengaturan pengairan/irigasi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Pengairan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengolahanTanah> a owl:Class ;
+    rdfs:label "Pengolahan Tanah"@id ;
+    rdfs:comment "Pengolahan/persiapan tanah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Pengolahan Tanah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitBakteri> a owl:Class ;
+    rdfs:label "Penyakit Bakteri"@id ;
+    rdfs:comment "Penyakit yang disebabkan oleh patogen kelompok bakteri."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> [ a owl:Restriction ;
+                        owl:onProperty <http://kbr.kelompok5.org/penyakit-tanaman-pangan#disebabkanOleh> ;
+                        owl:someValuesFrom <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Bakteri> ] ) ] ;
+    skos:prefLabel "Penyakit Bakteri"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitFitoplasma> a owl:Class ;
+    rdfs:label "Penyakit Fitoplasma"@id ;
+    rdfs:comment "Penyakit yang disebabkan oleh patogen kelompok fitoplasma."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> [ a owl:Restriction ;
+                        owl:onProperty <http://kbr.kelompok5.org/penyakit-tanaman-pangan#disebabkanOleh> ;
+                        owl:someValuesFrom <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Fitoplasma> ] ) ] ;
+    skos:prefLabel "Penyakit Fitoplasma"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitJamur> a owl:Class ;
+    rdfs:label "Penyakit Jamur"@id ;
+    rdfs:comment "Penyakit yang disebabkan oleh patogen kelompok jamur."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> [ a owl:Restriction ;
+                        owl:onProperty <http://kbr.kelompok5.org/penyakit-tanaman-pangan#disebabkanOleh> ;
+                        owl:someValuesFrom <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Jamur> ] ) ] ;
+    skos:prefLabel "Penyakit Jamur"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitOomycete> a owl:Class ;
+    rdfs:label "Penyakit Oomycete"@id ;
+    rdfs:comment "Penyakit yang disebabkan oleh patogen kelompok oomycete."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> [ a owl:Restriction ;
+                        owl:onProperty <http://kbr.kelompok5.org/penyakit-tanaman-pangan#disebabkanOleh> ;
+                        owl:someValuesFrom <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Oomycete> ] ) ] ;
+    skos:prefLabel "Penyakit Oomycete"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoCurahHujanTinggi> a owl:Class ;
+    rdfs:label "Penyakit Risiko Curah Hujan Tinggi"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi curah hujan tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisiko> ;
+    skos:prefLabel "Penyakit Risiko Curah Hujan Tinggi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoDrainaseBuruk> a owl:Class ;
+    rdfs:label "Penyakit Risiko Drainase Buruk"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi drainase buruk."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisiko> ;
+    skos:prefLabel "Penyakit Risiko Drainase Buruk"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoKelembapanTinggi> a owl:Class ;
+    rdfs:label "Penyakit Risiko Kelembapan Tinggi"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi kelembapan tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisiko> ;
+    skos:prefLabel "Penyakit Risiko Kelembapan Tinggi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoMusimHujan> a owl:Class ;
+    rdfs:label "Penyakit Risiko Musim Hujan"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi musim hujan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisiko> ;
+    skos:prefLabel "Penyakit Risiko Musim Hujan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoPemupukanNBerlebih> a owl:Class ;
+    rdfs:label "Penyakit Risiko Pemupukan N Berlebih"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi pemupukan nitrogen berlebih."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisiko> ;
+    skos:prefLabel "Penyakit Risiko Pemupukan N Berlebih"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoSuhuTinggi> a owl:Class ;
+    rdfs:label "Penyakit Risiko Suhu Tinggi"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi suhu tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisiko> ;
+    skos:prefLabel "Penyakit Risiko Suhu Tinggi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoTanahLembap> a owl:Class ;
+    rdfs:label "Penyakit Risiko Tanah Lembap"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi tanah lembap."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisiko> ;
+    skos:prefLabel "Penyakit Risiko Tanah Lembap"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoTanahMasam> a owl:Class ;
+    rdfs:label "Penyakit Risiko Tanah Masam"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi tanah masam."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisiko> ;
+    skos:prefLabel "Penyakit Risiko Tanah Masam"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitVirus> a owl:Class ;
+    rdfs:label "Penyakit Virus"@id ;
+    rdfs:comment "Penyakit yang disebabkan oleh patogen kelompok virus."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> [ a owl:Restriction ;
+                        owl:onProperty <http://kbr.kelompok5.org/penyakit-tanaman-pangan#disebabkanOleh> ;
+                        owl:someValuesFrom <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Virus> ] ) ] ;
+    skos:prefLabel "Penyakit Virus"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PraktikPemupukanBerimbang> a owl:Class ;
+    rdfs:label "Pemupukan Berimbang"@id ;
+    rdfs:comment "Pemupukan tepat jenis, dosis, waktu, dan cara."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Pemupukan Berimbang"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PraktikPenggunaanBenihSehat> a owl:Class ;
+    rdfs:label "Penggunaan Benih Sehat"@id ;
+    rdfs:comment "Penggunaan benih sehat."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Penggunaan Benih Sehat"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PraktikRotasiTanaman> a owl:Class ;
+    rdfs:label "Praktik Rotasi Tanaman"@id ;
+    rdfs:comment "Pergiliran tanaman."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Praktik Rotasi Tanaman"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PupukHayati> a owl:Class ;
+    rdfs:label "Pupuk Hayati"@id ;
+    rdfs:comment "Penggunaan pupuk hayati/mikroba."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Pupuk Hayati"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PupukKCl> a owl:Class ;
+    rdfs:label "Pupuk KCl"@id ;
+    rdfs:comment "Pupuk sumber kalium."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> ;
+    skos:prefLabel "Pupuk KCl"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PupukKandang> a owl:Class ;
+    rdfs:label "Pupuk Kandang"@id ;
+    rdfs:comment "Pupuk organik dari kotoran hewan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> ;
+    skos:prefLabel "Pupuk Kandang"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PupukNPK> a owl:Class ;
+    rdfs:label "Pupuk NPK"@id ;
+    rdfs:comment "Pupuk majemuk nitrogen-fosfor-kalium."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> ;
+    skos:prefLabel "Pupuk NPK"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PupukOrganikCair> a owl:Class ;
+    rdfs:label "Pupuk Organik Cair"@id ;
+    rdfs:comment "Pupuk organik cair/POC."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> ;
+    skos:prefLabel "Pupuk Organik Cair"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PupukSP36> a owl:Class ;
+    rdfs:label "Pupuk SP-36"@id ;
+    rdfs:comment "Pupuk sumber fosfor."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> ;
+    skos:prefLabel "Pupuk SP-36"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PupukUrea> a owl:Class ;
+    rdfs:label "Pupuk Urea"@id ;
+    rdfs:comment "Pupuk sumber nitrogen urea."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> ;
+    skos:prefLabel "Pupuk Urea"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Sanitasi> a owl:Class ;
+    rdfs:label "Sanitasi"@id ;
+    rdfs:comment "Sanitasi lahan dan sisa tanaman."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Sanitasi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#SuhuRendah> a owl:Class ;
+    rdfs:label "Suhu Rendah"@id ;
+    rdfs:comment "Suhu tergolong rendah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Suhu> ;
+    skos:prefLabel "Suhu Rendah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#SuhuSedang> a owl:Class ;
+    rdfs:label "Suhu Sedang"@id ;
+    rdfs:comment "Suhu tergolong sedang."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Suhu> ;
+    skos:prefLabel "Suhu Sedang"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#SuhuTinggi> a owl:Class ;
+    rdfs:label "Suhu Tinggi"@id ;
+    rdfs:comment "Suhu tergolong tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Suhu> ;
+    skos:prefLabel "Suhu Tinggi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanahBerpasir> a owl:Class ;
+    rdfs:label "Tanah Berpasir"@id ;
+    rdfs:comment "Tanah dengan fraksi pasir tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#JenisTanah> ;
+    skos:prefLabel "Tanah Berpasir"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanahGembur> a owl:Class ;
+    rdfs:label "Tanah Gembur"@id ;
+    rdfs:comment "Tanah gembur dan mudah diolah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#JenisTanah> ;
+    skos:prefLabel "Tanah Gembur"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanahHumus> a owl:Class ;
+    rdfs:label "Tanah Humus"@id ;
+    rdfs:comment "Tanah kaya bahan organik."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#JenisTanah> ;
+    skos:prefLabel "Tanah Humus"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanahJenuhAir> a owl:Class ;
+    rdfs:label "Tanah Jenuh Air"@id ;
+    rdfs:comment "Kondisi tanah jenuh air."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanah> ;
+    skos:prefLabel "Tanah Jenuh Air"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanahKering> a owl:Class ;
+    rdfs:label "Tanah Kering"@id ;
+    rdfs:comment "Kondisi tanah kering."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanah> ;
+    skos:prefLabel "Tanah Kering"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanahLembap> a owl:Class ;
+    rdfs:label "Tanah Lembap"@id ;
+    rdfs:comment "Kondisi tanah lembap."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanah> ;
+    skos:prefLabel "Tanah Lembap"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanahLempung> a owl:Class ;
+    rdfs:label "Tanah Lempung"@id ;
+    rdfs:comment "Tanah lempung/loam."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#JenisTanah> ;
+    skos:prefLabel "Tanah Lempung"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanahLiat> a owl:Class ;
+    rdfs:label "Tanah Liat"@id ;
+    rdfs:comment "Tanah dengan fraksi liat tinggi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#JenisTanah> ;
+    skos:prefLabel "Tanah Liat"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#TeksturTanah> a owl:Class ;
+    rdfs:label "Tekstur Tanah"@id ;
+    rdfs:comment "Faktor tekstur tanah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLahan> ;
+    skos:prefLabel "Tekstur Tanah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#VarietasUnggul> a owl:Class ;
+    rdfs:label "Varietas Unggul"@id ;
+    rdfs:comment "Kategori varietas unggul."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Varietas Unggul"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#bagianDari> a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "bagian dari"@id ;
+    rdfs:comment "Bagian tanaman merupakan bagian dari bagian tanaman lain."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman> ;
+    skos:prefLabel "bagian dari"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#caraAplikasi> a owl:DatatypeProperty ;
+    rdfs:label "cara aplikasi"@id ;
+    rdfs:comment "Cara/metode aplikasi praktik budidaya."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "cara aplikasi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#catatanKualitas> a owl:DatatypeProperty ;
+    rdfs:label "catatan kualitas"@id ;
+    rdfs:comment "Catatan kualitas atau keterbatasan kutipan sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "catatan kualitas"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#deskripsiGejala> a owl:DatatypeProperty ;
+    rdfs:label "deskripsi gejala"@id ;
+    rdfs:comment "Deskripsi pengamatan gejala menurut sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "deskripsi gejala"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#deskripsiPengendalian> a owl:DatatypeProperty ;
+    rdfs:label "deskripsi pengendalian"@id ;
+    rdfs:comment "Deskripsi tindakan pengendalian menurut sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "deskripsi pengendalian"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#deskripsiPenyakit> a owl:DatatypeProperty ;
+    rdfs:label "deskripsi penyakit"@id ;
+    rdfs:comment "Penjelasan penyakit menurut sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "deskripsi penyakit"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#deskripsiTanaman> a owl:DatatypeProperty ;
+    rdfs:label "deskripsi tanaman"@id ;
+    rdfs:comment "Deskripsi tanaman pangan menurut sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "deskripsi tanaman"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#didukungOleh> a owl:ObjectProperty ;
+    rdfs:label "didukung oleh"@id ;
+    rdfs:comment "Entitas didukung oleh node bukti sumber."@id ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    skos:prefLabel "didukung oleh"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#dokumenSumber> a owl:DatatypeProperty ;
+    rdfs:label "dokumen sumber"@id ;
+    rdfs:comment "Kode dokumen sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "dokumen sumber"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#dosis> a owl:DatatypeProperty ;
+    rdfs:label "dosis"@id ;
+    rdfs:comment "Dosis aplikasi praktik budidaya/pupuk."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "dosis"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#frekuensi> a owl:DatatypeProperty ;
+    rdfs:label "frekuensi"@id ;
+    rdfs:comment "Frekuensi aplikasi praktik budidaya."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "frekuensi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#halamanSumber> a owl:DatatypeProperty ;
+    rdfs:label "halaman sumber"@id ;
+    rdfs:comment "Halaman sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "halaman sumber"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#idBlokSumber> a owl:DatatypeProperty ;
+    rdfs:label "id blok sumber"@id ;
+    rdfs:comment "Identifier blok sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "id blok sumber"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#idChunkSumber> a owl:DatatypeProperty ;
+    rdfs:label "id chunk sumber"@id ;
+    rdfs:comment "Identifier chunk sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "id chunk sumber"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#identifierSumber> a owl:DatatypeProperty ;
+    rdfs:label "identifier sumber"@id ;
+    rdfs:comment "Identifier baris atau entitas pada sumber."@id ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "identifier sumber"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#judulReferensi> a owl:DatatypeProperty ;
+    rdfs:label "judul referensi"@id ;
+    rdfs:comment "Judul sumber referensi."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "judul referensi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#kandidatKuat> a owl:ObjectProperty ;
+    rdfs:label "kandidat kuat"@id ;
+    rdfs:comment "Diagnosis memiliki kandidat penyakit yang didukung minimal dua gejala kanonik berbeda."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    skos:prefLabel "kandidat kuat"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#kandunganHara> a owl:DatatypeProperty ;
+    rdfs:label "kandungan hara"@id ;
+    rdfs:comment "Kandungan unsur hara pada pupuk."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "kandungan hara"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#keterangan> a owl:DatatypeProperty ;
+    rdfs:label "keterangan"@id ;
+    rdfs:comment "Keterangan tambahan entitas/praktik."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "keterangan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#klasifikasiTurunan> a owl:DatatypeProperty ;
+    rdfs:label "klasifikasi turunan"@id ;
+    rdfs:comment "Klasifikasi turunan eksplisit, bukan fakta tambahan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObservasiLingkungan> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "klasifikasi turunan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#kodeGejala> a owl:DatatypeProperty ;
+    rdfs:label "kode gejala"@id ;
+    rdfs:comment "Kode stabil konsep gejala kanonik untuk pembeda pada SWRL."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "kode gejala"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#kondisi> a owl:DatatypeProperty ;
+    rdfs:label "kondisi"@id ;
+    rdfs:comment "Kondisi lingkungan kualitatif yang dinyatakan sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObservasiLingkungan> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "kondisi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#kutipanNormalisasi> a owl:DatatypeProperty ;
+    rdfs:label "kutipan normalisasi"@id ;
+    rdfs:comment "Kutipan sumber setelah normalisasi ringan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "kutipan normalisasi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#kutipanSumber> a owl:DatatypeProperty ;
+    rdfs:label "kutipan sumber"@id ;
+    rdfs:comment "Kutipan verbatim dari sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "kutipan sumber"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiFase> a owl:ObjectProperty ;
+    rdfs:label "memiliki fase"@id ;
+    rdfs:comment "Diagnosis memiliki fase pertumbuhan yang dipilih pengguna."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    skos:prefLabel "memiliki fase"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiKebutuhanLingkungan> a owl:ObjectProperty ;
+    rdfs:label "memiliki kebutuhan lingkungan"@id ;
+    rdfs:comment "Tanaman pangan memiliki kebutuhan/kesesuaian faktor lingkungan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> ;
+    skos:prefLabel "memiliki kebutuhan lingkungan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiKebutuhanTanah> a owl:ObjectProperty ;
+    rdfs:label "memiliki kebutuhan tanah"@id ;
+    rdfs:comment "Tanaman pangan memiliki kebutuhan/kesesuaian faktor tanah."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLahan> ;
+    skos:prefLabel "memiliki kebutuhan tanah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiObservasi> a owl:ObjectProperty ;
+    rdfs:label "memiliki observasi"@id ;
+    rdfs:comment "Diagnosis memiliki observasi gejala atau faktor lingkungan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    skos:prefLabel "memiliki observasi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiPraktikAnjuran> a owl:ObjectProperty ;
+    rdfs:label "memiliki praktik anjuran"@id ;
+    rdfs:comment "Tanaman pangan memiliki praktik budidaya anjuran."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "memiliki praktik anjuran"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiPupuk> a owl:ObjectProperty ;
+    rdfs:label "memiliki pupuk"@id ;
+    rdfs:comment "Praktik pemupukan menggunakan jenis pupuk tertentu."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> ;
+    skos:prefLabel "memiliki pupuk"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiTanaman> a owl:ObjectProperty ;
+    rdfs:label "memiliki tanaman"@id ;
+    rdfs:comment "Diagnosis memiliki tanaman yang diamati."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    skos:prefLabel "memiliki tanaman"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#menandaiRisikoLingkungan> a owl:ObjectProperty ;
+    rdfs:label "menandai risiko lingkungan"@id ;
+    rdfs:comment "Diagnosis menandai penyakit yang risikonya meningkat oleh kondisi lingkungan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    skos:prefLabel "menandai risiko lingkungan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#menandaiVarietasRentan> a owl:ObjectProperty ;
+    rdfs:label "menandai varietas rentan"@id ;
+    rdfs:comment "Diagnosis menandai varietas yang rentan terhadap penyakit kandidat."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "menandai varietas rentan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#menghasilkanPenyakit> a owl:ObjectProperty ;
+    rdfs:label "menghasilkan penyakit"@id ;
+    rdfs:comment "Diagnosis atau kandidat diagnosis menghasilkan penyakit."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    skos:prefLabel "menghasilkan penyakit"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#mengidentifikasiPatogen> a owl:ObjectProperty ;
+    rdfs:label "mengidentifikasi patogen"@id ;
+    rdfs:comment "Diagnosis mengidentifikasi patogen penyebab penyakit kandidat."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    skos:prefLabel "mengidentifikasi patogen"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#menyerangBagian> a owl:ObjectProperty ;
+    rdfs:label "menyerang bagian"@id ;
+    rdfs:comment "Bagian tanaman yang terserang penyakit."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman> ;
+    owl:propertyChainAxiom ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiGejala> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#terdapatPada> ) ;
+    skos:prefLabel "menyerang bagian"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#menyerangFase> a owl:ObjectProperty ;
+    rdfs:label "menyerang fase"@id ;
+    rdfs:comment "Fase pertumbuhan tanaman yang diserang penyakit."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    skos:prefLabel "menyerang fase"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#merekomendasikanPengendalian> a owl:ObjectProperty ;
+    rdfs:label "merekomendasikan pengendalian"@id ;
+    rdfs:comment "Diagnosis merekomendasikan tindakan pengendalian."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    rdfs:subPropertyOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#berkaitanPengendalian> ;
+    skos:prefLabel "merekomendasikan pengendalian"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#merekomendasikanVarietas> a owl:ObjectProperty ;
+    rdfs:label "merekomendasikan varietas"@id ;
+    rdfs:comment "Diagnosis merekomendasikan varietas yang tahan terhadap penyakit kandidat."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "merekomendasikan varietas"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#mulaiFase> a owl:DatatypeProperty ;
+    rdfs:label "mulai fase"@id ;
+    rdfs:comment "Nilai awal fase pertumbuhan pada satuan sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    rdfs:range xsd:decimal ;
+    skos:prefLabel "mulai fase"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#namaIlmiah> a owl:DatatypeProperty ;
+    rdfs:label "nama ilmiah"@id ;
+    rdfs:comment "Nama ilmiah tanaman pangan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "nama ilmiah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#namaIlmiahPatogen> a owl:DatatypeProperty ;
+    rdfs:label "nama ilmiah patogen"@id ;
+    rdfs:comment "Nama ilmiah patogen penyebab penyakit."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "nama ilmiah patogen"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#namaInggrisPenyakit> a owl:DatatypeProperty ;
+    rdfs:label "nama Inggris penyakit"@id ;
+    rdfs:comment "Nama Inggris penyakit bila tersedia di sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "nama Inggris penyakit"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#namaPengendalian> a owl:DatatypeProperty ;
+    rdfs:label "nama pengendalian"@id ;
+    rdfs:comment "Nama tindakan pengendalian kanonik."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "nama pengendalian"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#namaPenulis> a owl:DatatypeProperty ;
+    rdfs:label "nama penulis"@id ;
+    rdfs:comment "Nama penulis referensi."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "nama penulis"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#nilaiMaks> a owl:DatatypeProperty ;
+    rdfs:label "nilai maksimum"@id ;
+    rdfs:comment "Batas atas nilai observasi lingkungan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObservasiLingkungan> ;
+    rdfs:range xsd:decimal ;
+    skos:prefLabel "nilai maksimum"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#nilaiMin> a owl:DatatypeProperty ;
+    rdfs:label "nilai minimum"@id ;
+    rdfs:comment "Batas bawah nilai observasi lingkungan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObservasiLingkungan> ;
+    rdfs:range xsd:decimal ;
+    skos:prefLabel "nilai minimum"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#nilaiTunggal> a owl:DatatypeProperty ;
+    rdfs:label "nilai tunggal"@id ;
+    rdfs:comment "Nilai tunggal observasi lingkungan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObservasiLingkungan> ;
+    rdfs:range xsd:decimal ;
+    skos:prefLabel "nilai tunggal"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#operatorNilai> a owl:DatatypeProperty ;
+    rdfs:label "operator nilai"@id ;
+    rdfs:comment "Operator pembanding pada observasi lingkungan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObservasiLingkungan> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "operator nilai"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#pHBasa> a owl:Class ;
+    rdfs:label "pH Basa"@id ;
+    rdfs:comment "Tanah bereaksi basa."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#DerajatKeasamanTanah> ;
+    skos:prefLabel "pH Basa"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#pHMasam> a owl:Class ;
+    rdfs:label "pH Masam"@id ;
+    rdfs:comment "Tanah bereaksi masam."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#DerajatKeasamanTanah> ;
+    skos:prefLabel "pH Masam"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#pHNetral> a owl:Class ;
+    rdfs:label "pH Netral"@id ;
+    rdfs:comment "Tanah bereaksi netral."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#DerajatKeasamanTanah> ;
+    skos:prefLabel "pH Netral"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#pengendalianUmum> a owl:ObjectProperty ;
+    rdfs:label "pengendalian umum"@id ;
+    rdfs:comment "Pengendalian umum pada tingkat tanaman."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    rdfs:subPropertyOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#berkaitanPengendalian> ;
+    skos:prefLabel "pengendalian umum"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#penyakitPadaFase> a owl:ObjectProperty ;
+    rdfs:label "penyakit pada fase"@id ;
+    rdfs:comment "Diagnosis menandai penyakit yang menyerang tanaman pada fase pertumbuhan terpilih."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    skos:prefLabel "penyakit pada fase"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#rentanPadaFase> a owl:ObjectProperty ;
+    rdfs:label "rentan pada fase"@id ;
+    rdfs:comment "Diagnosis menandai penyakit kandidat yang menyerang fase terpilih."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    skos:prefLabel "rentan pada fase"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#rentanTerhadap> a owl:ObjectProperty ;
+    rdfs:label "rentan terhadap"@id ;
+    rdfs:comment "Varietas dinyatakan rentan atau peka terhadap penyakit."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    skos:prefLabel "rentan terhadap"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#satuan> a owl:DatatypeProperty ;
+    rdfs:label "satuan"@id ;
+    rdfs:comment "Satuan nilai observasi lingkungan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObservasiLingkungan> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "satuan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#satuanDosis> a owl:DatatypeProperty ;
+    rdfs:label "satuan dosis"@id ;
+    rdfs:comment "Satuan dosis praktik budidaya."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "satuan dosis"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#satuanFase> a owl:DatatypeProperty ;
+    rdfs:label "satuan fase"@id ;
+    rdfs:comment "Satuan nilai awal dan akhir fase pertumbuhan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "satuan fase"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#selesaiFase> a owl:DatatypeProperty ;
+    rdfs:label "selesai fase"@id ;
+    rdfs:comment "Nilai akhir fase pertumbuhan pada satuan sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    rdfs:range xsd:decimal ;
+    skos:prefLabel "selesai fase"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#sesuaiBudidaya> a owl:ObjectProperty ;
+    rdfs:label "sesuai budidaya"@id ;
+    rdfs:comment "Varietas sesuai untuk praktik budidaya tertentu."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "sesuai budidaya"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#sesuaiLingkungan> a owl:ObjectProperty ;
+    rdfs:label "sesuai lingkungan"@id ;
+    rdfs:comment "Varietas sesuai untuk faktor lingkungan tertentu."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> ;
+    skos:prefLabel "sesuai lingkungan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#tahanTerhadap> a owl:ObjectProperty ;
+    rdfs:label "tahan terhadap"@id ;
+    rdfs:comment "Varietas dinyatakan tahan atau toleran terhadap penyakit."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    skos:prefLabel "tahan terhadap"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#tingkatKeparahan> a owl:DatatypeProperty ;
+    rdfs:label "tingkat keparahan"@id ;
+    rdfs:comment "Kategori keparahan penyakit bila tersedia di sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "tingkat keparahan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#urlReferensi> a owl:DatatypeProperty ;
+    rdfs:label "url referensi"@id ;
+    rdfs:comment "Tautan sumber referensi bila tersedia."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    rdfs:range xsd:anyURI ;
+    skos:prefLabel "url referensi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#urutanFase> a owl:DatatypeProperty ;
+    rdfs:label "urutan fase"@id ;
+    rdfs:comment "Urutan fase pertumbuhan dalam siklus tanaman."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "urutan fase"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#waktuAplikasi> a owl:DatatypeProperty ;
+    rdfs:label "waktu aplikasi"@id ;
+    rdfs:comment "Waktu aplikasi praktik budidaya."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "waktu aplikasi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Buku> a owl:Class ;
+    rdfs:label "Buku"@id ;
+    rdfs:comment "Referensi berbentuk buku."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDatatype xsd:integer ;
+            owl:onProperty <http://kbr.kelompok5.org/penyakit-tanaman-pangan#tahunTerbit> ],
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    skos:prefLabel "Buku"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaseAnakan> a owl:Class ;
+    rdfs:label "Fase Anakan"@id ;
+    rdfs:comment "Fase anakan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    skos:prefLabel "Fase Anakan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaseGeneratif> a owl:Class ;
+    rdfs:label "Fase Generatif"@id ;
+    rdfs:comment "Fase pertumbuhan generatif."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    skos:prefLabel "Fase Generatif"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePanen> a owl:Class ;
+    rdfs:label "Fase Panen"@id ;
+    rdfs:comment "Fase menjelang atau saat panen."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    skos:prefLabel "Fase Panen"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePemasakan> a owl:Class ;
+    rdfs:label "Fase Pemasakan"@id ;
+    rdfs:comment "Fase pemasakan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    skos:prefLabel "Fase Pemasakan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePembibitan> a owl:Class ;
+    rdfs:label "Fase Pembibitan"@id ;
+    rdfs:comment "Fase pembibitan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    skos:prefLabel "Fase Pembibitan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaseVegetatif> a owl:Class ;
+    rdfs:label "Fase Vegetatif"@id ;
+    rdfs:comment "Fase pertumbuhan vegetatif."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    skos:prefLabel "Fase Vegetatif"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#JurnalIlmiah> a owl:Class ;
+    rdfs:label "Jurnal Ilmiah"@id ;
+    rdfs:comment "Referensi berbentuk artikel jurnal."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    skos:prefLabel "Jurnal Ilmiah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Legum> a owl:Class ;
+    rdfs:label "Legum"@id ;
+    rdfs:comment "Kelompok tanaman pangan legum dalam ruang lingkup."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Kedelai> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KacangTanah> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KacangHijau> ) ] ;
+    skos:prefLabel "Legum"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianBiologis> a owl:Class ;
+    rdfs:label "Pengendalian Biologis"@id ;
+    rdfs:comment "Pengendalian dengan agens hayati atau biopestisida."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    skos:prefLabel "Pengendalian Biologis"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianFisik> a owl:Class ;
+    rdfs:label "Pengendalian Fisik"@id ;
+    rdfs:comment "Pengendalian dengan perlakuan fisik seperti panas atau radiasi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    skos:prefLabel "Pengendalian Fisik"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianKimiawi> a owl:Class ;
+    rdfs:label "Pengendalian Kimiawi"@id ;
+    rdfs:comment "Pengendalian dengan bahan kimia atau pestisida."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    skos:prefLabel "Pengendalian Kimiawi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianKulturTeknis> a owl:Class ;
+    rdfs:label "Pengendalian Kultur Teknis"@id ;
+    rdfs:comment "Pengendalian melalui praktik budidaya."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    skos:prefLabel "Pengendalian Kultur Teknis"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianMekanis> a owl:Class ;
+    rdfs:label "Pengendalian Mekanis"@id ;
+    rdfs:comment "Pengendalian melalui tindakan fisik-mekanis."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    skos:prefLabel "Pengendalian Mekanis"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianTerpadu> a owl:Class ;
+    rdfs:label "Pengendalian Terpadu"@id ;
+    rdfs:comment "Pengendalian terpadu yang menggabungkan beberapa pendekatan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    skos:prefLabel "Pengendalian Terpadu"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PublikasiInstansi> a owl:Class ;
+    rdfs:label "Publikasi Instansi"@id ;
+    rdfs:comment "Referensi terbitan instansi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    skos:prefLabel "Publikasi Instansi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Serealia> a owl:Class ;
+    rdfs:label "Serealia"@id ;
+    rdfs:comment "Kelompok tanaman pangan serealia dalam ruang lingkup."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Padi> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Jagung> ) ] ;
+    skos:prefLabel "Serealia"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#UmbiUmbian> a owl:Class ;
+    rdfs:label "Umbi-Umbian"@id ;
+    rdfs:comment "Kelompok tanaman pangan umbi-umbian dalam ruang lingkup."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:oneOf ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#UbiKayu> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#UbiJalar> ) ] ;
+    skos:prefLabel "Umbi-Umbian"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#didahuluiOleh> a owl:ObjectProperty ;
+    rdfs:label "didahului oleh"@id ;
+    rdfs:comment "Kebalikan dari diikutiOleh."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#diikutiOleh> ;
+    skos:prefLabel "didahului oleh"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#diikutiOleh> a owl:ObjectProperty ;
+    rdfs:label "diikuti oleh"@id ;
+    rdfs:comment "Fase pertumbuhan diikuti oleh fase pertumbuhan berikutnya."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#didahuluiOleh> ;
+    skos:prefLabel "diikuti oleh"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#dijelaskanDalam> a owl:ObjectProperty ;
+    rdfs:label "dijelaskan dalam"@id ;
+    rdfs:comment "Kebalikan dari memilikiReferensi."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiReferensi> ;
+    skos:prefLabel "dijelaskan dalam"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#dikendalikanDengan> a owl:ObjectProperty ;
+    rdfs:label "dikendalikan dengan"@id ;
+    rdfs:comment "Tindakan pengendalian yang direkomendasikan untuk penyakit."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    rdfs:subPropertyOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#berkaitanPengendalian> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#mengendalikanPenyakit> ;
+    skos:prefLabel "dikendalikan dengan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#dipengaruhiOleh> a owl:ObjectProperty ;
+    rdfs:label "dipengaruhi oleh"@id ;
+    rdfs:comment "Penyakit dipengaruhi oleh faktor risiko atau observasi lingkungan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#memengaruhiPenyakit> ;
+    skos:prefLabel "dipengaruhi oleh"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#diserangPenyakit> a owl:ObjectProperty ;
+    rdfs:label "diserang penyakit"@id ;
+    rdfs:comment "Kebalikan dari menyerangTanaman."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#menyerangTanaman> ;
+    skos:prefLabel "diserang penyakit"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memengaruhiPenyakit> a owl:ObjectProperty ;
+    rdfs:label "memengaruhi penyakit"@id ;
+    rdfs:comment "Kebalikan dari dipengaruhiOleh."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#dipengaruhiOleh> ;
+    skos:prefLabel "memengaruhi penyakit"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiGejalaKanonik> a owl:ObjectProperty ;
+    rdfs:label "memiliki gejala kanonik"@id ;
+    rdfs:comment "Pengamatan gejala dipetakan ke konsep gejala kanonik."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#merupakanKanonikDari> ;
+    skos:prefLabel "memiliki gejala kanonik"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiVarietas> a owl:ObjectProperty ;
+    rdfs:label "memiliki varietas"@id ;
+    rdfs:comment "Tanaman pangan memiliki varietas tertentu."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#merupakanVarietasDari> ;
+    skos:prefLabel "memiliki varietas"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#mengendalikanPenyakit> a owl:ObjectProperty ;
+    rdfs:label "mengendalikan penyakit"@id ;
+    rdfs:comment "Kebalikan dari dikendalikanDengan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#dikendalikanDengan> ;
+    skos:prefLabel "mengendalikan penyakit"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#menyebabkanPenyakit> a owl:ObjectProperty ;
+    rdfs:label "menyebabkan penyakit"@id ;
+    rdfs:comment "Kebalikan dari disebabkanOleh."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#disebabkanOleh> ;
+    skos:prefLabel "menyebabkan penyakit"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#merupakanGejalaDari> a owl:ObjectProperty ;
+    rdfs:label "merupakan gejala dari"@id ;
+    rdfs:comment "Kebalikan dari memilikiGejala."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiGejala> ;
+    skos:prefLabel "merupakan gejala dari"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#merupakanKanonikDari> a owl:ObjectProperty ;
+    rdfs:label "merupakan kanonik dari"@id ;
+    rdfs:comment "Kebalikan dari memilikiGejalaKanonik."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiGejalaKanonik> ;
+    skos:prefLabel "merupakan kanonik dari"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#merupakanVarietasDari> a owl:ObjectProperty ;
+    rdfs:label "merupakan varietas dari"@id ;
+    rdfs:comment "Kebalikan dari memilikiVarietas."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiVarietas> ;
+    skos:prefLabel "merupakan varietas dari"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#tahunTerbit> a owl:DatatypeProperty ;
+    rdfs:label "tahun terbit"@id ;
+    rdfs:comment "Tahun publikasi referensi."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "tahun terbit"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#terdapatPada> a owl:ObjectProperty ;
+    rdfs:label "terdapat pada"@id ;
+    rdfs:comment "Gejala diamati pada bagian tanaman tertentu."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman> ;
+    skos:prefLabel "terdapat pada"@id .
+
+prov:wasDerivedFrom a owl:ObjectProperty ;
+    rdfs:label "was derived from"@id ;
+    rdfs:comment "Entitas diturunkan dari sumber atau entitas lain."@id ;
+    skos:prefLabel "was derived from"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#BahanOrganik> a owl:Class ;
+    rdfs:label "Bahan Organik"@id ;
+    rdfs:comment "Kandungan bahan organik tanah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLahan> ;
+    skos:prefLabel "Bahan Organik"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Bakteri> a owl:Class ;
+    rdfs:label "Bakteri"@id ;
+    rdfs:comment "Patogen kelompok bakteri."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    skos:prefLabel "Bakteri"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Fitoplasma> a owl:Class ;
+    rdfs:label "Fitoplasma"@id ;
+    rdfs:comment "Patogen kelompok fitoplasma."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    skos:prefLabel "Fitoplasma"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Jamur> a owl:Class ;
+    rdfs:label "Jamur"@id ;
+    rdfs:comment "Patogen kelompok jamur."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    skos:prefLabel "Jamur"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#KondisiDrainase> a owl:Class ;
+    rdfs:label "Kondisi Drainase"@id ;
+    rdfs:comment "Faktor kondisi drainase lahan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLahan> ;
+    skos:prefLabel "Kondisi Drainase"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Oomycete> a owl:Class ;
+    rdfs:label "Oomycete"@id ;
+    rdfs:comment "Patogen kelompok oomycete."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    skos:prefLabel "Oomycete"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Virus> a owl:Class ;
+    rdfs:label "Virus"@id ;
+    rdfs:comment "Patogen kelompok virus."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    skos:prefLabel "Virus"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiReferensi> a owl:ObjectProperty ;
+    rdfs:label "memiliki referensi"@id ;
+    rdfs:comment "Penyakit didukung oleh referensi sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#dijelaskanDalam> ;
+    skos:prefLabel "memiliki referensi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#menyerangTanaman> a owl:ObjectProperty ;
+    rdfs:label "menyerang tanaman"@id ;
+    rdfs:comment "Penyakit menyerang tanaman pangan inang."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#diserangPenyakit> ;
+    skos:prefLabel "menyerang tanaman"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#CurahHujan> a owl:Class ;
+    rdfs:label "Curah Hujan"@id ;
+    rdfs:comment "Faktor curah hujan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> ;
+    skos:prefLabel "Curah Hujan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#DerajatKeasamanTanah> a owl:Class ;
+    rdfs:label "Derajat Keasaman Tanah"@id ;
+    rdfs:comment "Tingkat keasaman (pH) tanah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLahan> ;
+    skos:prefLabel "Derajat Keasaman Tanah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanUdara> a owl:Class ;
+    rdfs:label "Kelembapan Udara"@id ;
+    rdfs:comment "Faktor kelembapan udara."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> ;
+    skos:prefLabel "Kelembapan Udara"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Suhu> a owl:Class ;
+    rdfs:label "Suhu"@id ;
+    rdfs:comment "Faktor suhu lingkungan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> ;
+    skos:prefLabel "Suhu"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#berkaitanPengendalian> a owl:ObjectProperty ;
+    rdfs:label "berkaitan pengendalian"@id ;
+    rdfs:comment "Superproperti yang menghubungkan entitas dengan tindakan pengendalian."@id ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> ;
+    skos:prefLabel "berkaitan pengendalian"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiGejala> a owl:ObjectProperty ;
+    rdfs:label "memiliki gejala"@id ;
+    rdfs:comment "Penyakit memiliki pengamatan gejala tertentu."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#merupakanGejalaDari> ;
+    skos:prefLabel "memiliki gejala"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#JenisTanah> a owl:Class ;
+    rdfs:label "Jenis Tanah"@id ;
+    rdfs:comment "Jenis/tekstur tanah tempat tanaman tumbuh."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLahan> ;
+    skos:prefLabel "Jenis Tanah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanah> a owl:Class ;
+    rdfs:label "Kelembapan Tanah"@id ;
+    rdfs:comment "Faktor kelembapan tanah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> ;
+    skos:prefLabel "Kelembapan Tanah"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObservasiLingkungan> a owl:Class ;
+    rdfs:label "Observasi Lingkungan"@id ;
+    rdfs:comment "Individu observasi kuantitatif atau kualitatif faktor lingkungan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> ;
+    skos:prefLabel "Observasi Lingkungan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#disebabkanOleh> a owl:ObjectProperty ;
+    rdfs:label "disebabkan oleh"@id ;
+    rdfs:comment "Penyakit disebabkan oleh patogen."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#menyebabkanPenyakit> ;
+    skos:prefLabel "disebabkan oleh"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisiko> a owl:Class ;
+    rdfs:label "Penyakit Risiko"@id ;
+    rdfs:comment "Kelas turunan penyakit berdasarkan faktor risiko detail (inferensi SWRL)."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> ;
+    skos:prefLabel "Penyakit Risiko"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> a owl:Class ;
+    rdfs:label "Pupuk"@id ;
+    rdfs:comment "Jenis pupuk yang diaplikasikan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:prefLabel "Pupuk"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLahan> a owl:Class ;
+    rdfs:label "Faktor Lahan"@id ;
+    rdfs:comment "Faktor kondisi lahan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko> ;
+    skos:prefLabel "Faktor Lahan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#StatusHara> a owl:Class ;
+    rdfs:label "Status Hara"@id ;
+    rdfs:comment "Status ketersediaan unsur hara tanah."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLahan> ;
+    skos:prefLabel "Status Hara"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> a owl:Class ;
+    rdfs:label "Faktor Lingkungan"@id ;
+    rdfs:comment "Faktor lingkungan abiotik atau iklim."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko> ;
+    skos:prefLabel "Faktor Lingkungan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi> a owl:Class ;
+    rdfs:label "Observasi"@id ;
+    rdfs:comment "Observasi yang menjadi masukan proses diagnosis."@id ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Observasi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> a owl:Class ;
+    rdfs:label "Faktor Budidaya"@id ;
+    rdfs:comment "Praktik budidaya yang memengaruhi penyakit dan produksi."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko> ;
+    skos:prefLabel "Faktor Budidaya"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik> a owl:Class ;
+    rdfs:label "Gejala Kanonik"@id ;
+    rdfs:comment "Konsep gejala kanonik yang dipakai untuk normalisasi pengamatan."@id ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Gejala Kanonik"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman> a owl:Class ;
+    rdfs:label "Bagian Tanaman"@id ;
+    rdfs:comment "Bagian tanaman yang dapat menjadi lokasi gejala atau serangan."@id ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Bagian Tanaman"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko> a owl:Class ;
+    rdfs:label "Faktor Risiko"@id ;
+    rdfs:comment "Faktor lingkungan, budidaya, atau lahan yang memengaruhi penyakit."@id ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Faktor Risiko"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> a owl:Class ;
+    rdfs:label "Varietas"@id ;
+    rdfs:comment "Varietas tanaman pangan yang disebut sumber."@id ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    skos:prefLabel "Varietas"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> a owl:Class ;
+    rdfs:label "Patogen"@id ;
+    rdfs:comment "Organisme penyebab penyakit tanaman."@id ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Patogen"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> a owl:Class ;
+    rdfs:label "Referensi"@id ;
+    rdfs:comment "Sumber bibliografis yang mendukung data."@id ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Referensi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> a owl:Class ;
+    rdfs:label "Bukti Sumber"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty prov:wasDerivedFrom ;
+            owl:someValuesFrom <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ] ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Bukti Sumber"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> a owl:Class ;
+    rdfs:label "Diagnosis"@id ;
+    rdfs:comment "Catatan proses diagnosis tanaman."@id ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Diagnosis"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian> a owl:Class ;
+    rdfs:label "Pengendalian"@id ;
+    rdfs:comment "Tindakan pengendalian penyakit tanaman."@id ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Pengendalian"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> a owl:Class ;
+    rdfs:label "Tanaman Pangan"@id ;
+    rdfs:comment "Tanaman pangan dalam ruang lingkup knowledge base."@id ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Tanaman Pangan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> a owl:Class ;
+    rdfs:label "Fase Pertumbuhan"@id ;
+    rdfs:comment "Fase pertumbuhan tanaman."@id ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Fase Pertumbuhan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> a owl:Class ;
+    rdfs:label "Gejala"@id ;
+    rdfs:comment "Pengamatan gejala pada tanaman atau bagian tanaman."@id ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Gejala"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#Penyakit> a owl:Class ;
+    rdfs:label "Penyakit"@id ;
+    rdfs:comment "Penyakit tanaman pangan yang dicatat dalam sumber."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty <http://kbr.kelompok5.org/penyakit-tanaman-pangan#menyerangTanaman> ;
+            owl:someValuesFrom <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+            owl:onProperty <http://kbr.kelompok5.org/penyakit-tanaman-pangan#disebabkanOleh> ],
+        [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+            owl:onProperty <http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiReferensi> ],
+        [ a owl:Restriction ;
+            owl:onProperty <http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiGejala> ;
+            owl:someValuesFrom <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala> ] ;
+    owl:disjointWith <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#GejalaKanonik>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Observasi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pengendalian>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan>,
+        <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
+    skos:prefLabel "Penyakit"@id .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Buku> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#JurnalIlmiah> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PublikasiInstansi> ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Jamur> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Bakteri> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Virus> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Oomycete> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Fitoplasma> ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLingkungan> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorLahan> ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianKulturTeknis> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianMekanis> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianBiologis> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianKimiawi> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianFisik> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PengendalianTerpadu> ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Serealia> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Legum> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#UmbiUmbian> ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaseVegetatif> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaseGeneratif> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePembibitan> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaseAnakan> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePemasakan> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePanen> ) .
+

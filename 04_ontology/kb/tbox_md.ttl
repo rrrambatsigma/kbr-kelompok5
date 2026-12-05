@@ -1,0 +1,25 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiFasePertumbuhan> a owl:ObjectProperty ;
+    rdfs:label "memiliki fase pertumbuhan"@id ;
+    rdfs:comment "Tanaman pangan memiliki tahapan fase pertumbuhan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
+    skos:prefLabel "memiliki fase pertumbuhan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiKondisiTumbuh> a owl:ObjectProperty ;
+    rdfs:label "memiliki kondisi tumbuh"@id ;
+    rdfs:comment "Tanaman pangan memiliki kondisi lingkungan tumbuh yang terkontrol."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko> ;
+    skos:prefLabel "memiliki kondisi tumbuh"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#menggambarkanKondisi> a owl:ObjectProperty ;
+    rdfs:label "menggambarkan kondisi"@id ;
+    rdfs:comment "Observasi lingkungan menggambarkan kondisi lingkungan yang terkontrol."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObservasiLingkungan> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorRisiko> ;
+    skos:prefLabel "menggambarkan kondisi"@id .
+
