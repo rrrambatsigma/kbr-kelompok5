@@ -23,8 +23,10 @@ Pipeline memakai OIDC, bukan password service principal.
 - Nama app registration: `gh-kbr-deploy`
 - Federated credential:
   - issuer: `https://token.actions.githubusercontent.com`
-  - subject: `repo:rrrambatsigma/kbr-kelompok5:environment:production`
+  - subject: `repo:rrrambatsigma@210817053/kbr-kelompok5@1435731135:environment:production`
   - audience: `api://AzureADTokenExchange`
+- GitHub mengirim subject dengan owner/repository ID. Subject tanpa ID akan gagal
+  dengan `AADSTS700213`. Ambil nilai yang benar dari log `Azure login` jika ID berubah.
 
 Jika perlu dibuat ulang:
 
@@ -40,7 +42,7 @@ File `federated-credential.json`:
 {
   "name": "github-production",
   "issuer": "https://token.actions.githubusercontent.com",
-  "subject": "repo:rrrambatsigma/kbr-kelompok5:environment:production",
+  "subject": "repo:rrrambatsigma@210817053/kbr-kelompok5@1435731135:environment:production",
   "audiences": ["api://AzureADTokenExchange"]
 }
 ```
@@ -251,8 +253,10 @@ Pipeline CI/CD tidak boleh menambahkan `DATABASE_URL` atau mengubah env auth. Ak
 ### Azure login gagal
 
 - Pastikan environment job `production`.
-- Pastikan subject federated credential cocok:
-  `repo:rrrambatsigma/kbr-kelompok5:environment:production`.
+- Pastikan subject federated credential cocok dengan subject di log:
+  `repo:rrrambatsigma@210817053/kbr-kelompok5@1435731135:environment:production`.
+- Error `AADSTS700213` berarti subject di Azure masih memakai format tanpa ID
+  owner/repository. Perbarui federated credential, lalu jalankan ulang workflow.
 - Pastikan `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, dan `AZURE_SUBSCRIPTION_ID` benar.
 - Tunggu 1–2 menit setelah role assignment.
 
