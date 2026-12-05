@@ -1000,6 +1000,15 @@ ptp:kutipanSumber a owl:DatatypeProperty ;
     skos:definition "Kutipan verbatim dari sumber."@id ;
     skos:prefLabel "kutipan sumber"@id .
 
+ptp:memilikiFase a owl:ObjectProperty ;
+    rdfs:label "memiliki fase"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis memiliki fase pertumbuhan yang dipilih pengguna."@id ;
+    rdfs:domain ptp:Diagnosis ;
+    rdfs:range ptp:FasePertumbuhan ;
+    skos:definition "Diagnosis memiliki fase pertumbuhan yang dipilih pengguna."@id ;
+    skos:prefLabel "memiliki fase"@id .
+
 ptp:memilikiObservasi a owl:ObjectProperty ;
     rdfs:label "memiliki observasi"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1026,6 +1035,15 @@ ptp:menandaiRisikoLingkungan a owl:ObjectProperty ;
     skos:definition "Diagnosis menandai penyakit yang risikonya meningkat oleh kondisi lingkungan."@id ;
     skos:prefLabel "menandai risiko lingkungan"@id .
 
+ptp:menandaiVarietasRentan a owl:ObjectProperty ;
+    rdfs:label "menandai varietas rentan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis menandai varietas yang rentan terhadap penyakit kandidat."@id ;
+    rdfs:domain ptp:Diagnosis ;
+    rdfs:range ptp:Varietas ;
+    skos:definition "Diagnosis menandai varietas yang rentan terhadap penyakit kandidat."@id ;
+    skos:prefLabel "menandai varietas rentan"@id .
+
 ptp:menghasilkanPenyakit a owl:ObjectProperty ;
     rdfs:label "menghasilkan penyakit"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1034,6 +1052,15 @@ ptp:menghasilkanPenyakit a owl:ObjectProperty ;
     rdfs:range ptp:Penyakit ;
     skos:definition "Diagnosis atau kandidat diagnosis menghasilkan penyakit."@id ;
     skos:prefLabel "menghasilkan penyakit"@id .
+
+ptp:mengidentifikasiPatogen a owl:ObjectProperty ;
+    rdfs:label "mengidentifikasi patogen"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis mengidentifikasi patogen penyebab penyakit kandidat."@id ;
+    rdfs:domain ptp:Diagnosis ;
+    rdfs:range ptp:Patogen ;
+    skos:definition "Diagnosis mengidentifikasi patogen penyebab penyakit kandidat."@id ;
+    skos:prefLabel "mengidentifikasi patogen"@id .
 
 ptp:menyerangBagian a owl:ObjectProperty ;
     rdfs:label "menyerang bagian"@id ;
@@ -1172,6 +1199,24 @@ ptp:pengendalianUmum a owl:ObjectProperty ;
     rdfs:subPropertyOf ptp:berkaitanPengendalian ;
     skos:definition "Pengendalian umum pada tingkat tanaman."@id ;
     skos:prefLabel "pengendalian umum"@id .
+
+ptp:penyakitPadaFase a owl:ObjectProperty ;
+    rdfs:label "penyakit pada fase"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis menandai penyakit yang menyerang tanaman pada fase pertumbuhan terpilih."@id ;
+    rdfs:domain ptp:Diagnosis ;
+    rdfs:range ptp:Penyakit ;
+    skos:definition "Diagnosis menandai penyakit yang menyerang tanaman pada fase pertumbuhan terpilih."@id ;
+    skos:prefLabel "penyakit pada fase"@id .
+
+ptp:rentanPadaFase a owl:ObjectProperty ;
+    rdfs:label "rentan pada fase"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis menandai penyakit kandidat yang menyerang fase terpilih."@id ;
+    rdfs:domain ptp:Diagnosis ;
+    rdfs:range ptp:Penyakit ;
+    skos:definition "Diagnosis menandai penyakit kandidat yang menyerang fase terpilih."@id ;
+    skos:prefLabel "rentan pada fase"@id .
 
 ptp:rentanTerhadap a owl:ObjectProperty ;
     rdfs:label "rentan terhadap"@id ;
@@ -19162,26 +19207,6 @@ ptp:PenyakitTungroPadi a ptp:Penyakit,
     skos:prefLabel "Tungro"@en,
         "Penyakit Tungro"@id .
 
-ptp:Diagnosis a owl:Class ;
-    rdfs:label "Diagnosis"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Catatan proses diagnosis tanaman."@id ;
-    owl:disjointWith ptp:BagianTanaman,
-        ptp:BuktiSumber,
-        ptp:FaktorRisiko,
-        ptp:FasePertumbuhan,
-        ptp:Gejala,
-        ptp:GejalaKanonik,
-        ptp:Observasi,
-        ptp:Patogen,
-        ptp:Pengendalian,
-        ptp:Penyakit,
-        ptp:Referensi,
-        ptp:TanamanPangan,
-        ptp:Varietas ;
-    skos:definition "Catatan proses diagnosis tanaman."@id ;
-    skos:prefLabel "Diagnosis"@id .
-
 ptp:JurnalIlmiah a owl:Class ;
     rdfs:label "Jurnal Ilmiah"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -19362,26 +19387,6 @@ ptp:Akar a ptp:BagianTanaman,
     skos:prefLabel "root"@en,
         "Akar"@id .
 
-ptp:Patogen a owl:Class ;
-    rdfs:label "Patogen"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Organisme penyebab penyakit tanaman."@id ;
-    owl:disjointWith ptp:BagianTanaman,
-        ptp:BuktiSumber,
-        ptp:Diagnosis,
-        ptp:FaktorRisiko,
-        ptp:FasePertumbuhan,
-        ptp:Gejala,
-        ptp:GejalaKanonik,
-        ptp:Observasi,
-        ptp:Pengendalian,
-        ptp:Penyakit,
-        ptp:Referensi,
-        ptp:TanamanPangan,
-        ptp:Varietas ;
-    skos:definition "Organisme penyebab penyakit tanaman, seperti jamur, bakteri, virus, atau oomycete."@id ;
-    skos:prefLabel "Patogen"@id .
-
 ptp:PenggunaanBacillus a ptp:PengendalianBiologis,
         owl:NamedIndividual ;
     rdfs:label "Penggunaan Bacillus"@id ;
@@ -19516,6 +19521,26 @@ ptp:PerlakuanBenih a ptp:PengendalianKulturTeknis,
     skos:altLabel "perlakuan benih"@id ;
     skos:definition "Memperlakukan benih sebelum tanam, misalnya dengan fungisida atau air panas, untuk mencegah infeksi awal."@id ;
     skos:prefLabel "Perlakuan benih"@id .
+
+ptp:Patogen a owl:Class ;
+    rdfs:label "Patogen"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Organisme penyebab penyakit tanaman."@id ;
+    owl:disjointWith ptp:BagianTanaman,
+        ptp:BuktiSumber,
+        ptp:Diagnosis,
+        ptp:FaktorRisiko,
+        ptp:FasePertumbuhan,
+        ptp:Gejala,
+        ptp:GejalaKanonik,
+        ptp:Observasi,
+        ptp:Pengendalian,
+        ptp:Penyakit,
+        ptp:Referensi,
+        ptp:TanamanPangan,
+        ptp:Varietas ;
+    skos:definition "Organisme penyebab penyakit tanaman, seperti jamur, bakteri, virus, atau oomycete."@id ;
+    skos:prefLabel "Patogen"@id .
 
 ptp:PenyakitKudisUbiJalar a ptp:Penyakit,
         owl:NamedIndividual ;
@@ -19742,6 +19767,26 @@ ptp:BuktiMetadataVarietyPenyakitKaratDaunJagung a ptp:BuktiSumber,
     skos:prefLabel "Bukti metadata variety Penyakit Karat Daun (Jagung)"@id ;
     prov:wasDerivedFrom ptp:BukuDOC002 .
 
+ptp:Diagnosis a owl:Class ;
+    rdfs:label "Diagnosis"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Catatan proses diagnosis tanaman."@id ;
+    owl:disjointWith ptp:BagianTanaman,
+        ptp:BuktiSumber,
+        ptp:FaktorRisiko,
+        ptp:FasePertumbuhan,
+        ptp:Gejala,
+        ptp:GejalaKanonik,
+        ptp:Observasi,
+        ptp:Patogen,
+        ptp:Pengendalian,
+        ptp:Penyakit,
+        ptp:Referensi,
+        ptp:TanamanPangan,
+        ptp:Varietas ;
+    skos:definition "Catatan proses diagnosis tanaman."@id ;
+    skos:prefLabel "Diagnosis"@id .
+
 ptp:PenyakitKaratDaunKedelai a ptp:Penyakit,
         owl:NamedIndividual ;
     rdfs:label "Penyakit Karat Daun"@id ;
@@ -19862,26 +19907,6 @@ ptp:BagianTanaman a owl:Class ;
     skos:definition "Bagian tanaman yang dapat menjadi lokasi gejala atau serangan penyakit."@id ;
     skos:prefLabel "Bagian Tanaman"@id .
 
-ptp:FasePertumbuhan a owl:Class ;
-    rdfs:label "Fase Pertumbuhan"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Fase pertumbuhan tanaman."@id ;
-    owl:disjointWith ptp:BagianTanaman,
-        ptp:BuktiSumber,
-        ptp:Diagnosis,
-        ptp:FaktorRisiko,
-        ptp:Gejala,
-        ptp:GejalaKanonik,
-        ptp:Observasi,
-        ptp:Patogen,
-        ptp:Pengendalian,
-        ptp:Penyakit,
-        ptp:Referensi,
-        ptp:TanamanPangan,
-        ptp:Varietas ;
-    skos:definition "Tahap perkembangan tanaman yang dapat menjadi periode rentan penyakit."@id ;
-    skos:prefLabel "Fase Pertumbuhan"@id .
-
 ptp:Kedelai a ptp:Legum,
         owl:NamedIndividual ;
     rdfs:label "Kedelai"@id ;
@@ -19920,6 +19945,26 @@ ptp:Kedelai a ptp:Legum,
         "kedelai"@id ;
     skos:definition "Tanaman pangan legum penghasil biji kedelai yang kaya protein, dibudidayakan sebagai tanaman pangan dan bahan baku olahan."@id ;
     skos:prefLabel "Kedelai"@id .
+
+ptp:FasePertumbuhan a owl:Class ;
+    rdfs:label "Fase Pertumbuhan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Fase pertumbuhan tanaman."@id ;
+    owl:disjointWith ptp:BagianTanaman,
+        ptp:BuktiSumber,
+        ptp:Diagnosis,
+        ptp:FaktorRisiko,
+        ptp:Gejala,
+        ptp:GejalaKanonik,
+        ptp:Observasi,
+        ptp:Patogen,
+        ptp:Pengendalian,
+        ptp:Penyakit,
+        ptp:Referensi,
+        ptp:TanamanPangan,
+        ptp:Varietas ;
+    skos:definition "Tahap perkembangan tanaman yang dapat menjadi periode rentan penyakit."@id ;
+    skos:prefLabel "Fase Pertumbuhan"@id .
 
 ptp:PenggunaanFungisida a ptp:PengendalianKimiawi,
         owl:NamedIndividual ;
@@ -20688,18 +20733,18 @@ ptp:Penyakit a owl:Class ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Penyakit tanaman pangan yang dicatat dalam sumber."@id ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty ptp:menyerangTanaman ;
-            owl:someValuesFrom ptp:TanamanPangan ],
-        [ a owl:Restriction ;
-            owl:onProperty ptp:memilikiGejala ;
-            owl:someValuesFrom ptp:Gejala ],
-        [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass ptp:Referensi ;
             owl:onProperty ptp:memilikiReferensi ],
         [ a owl:Restriction ;
             owl:allValuesFrom ptp:Patogen ;
-            owl:onProperty ptp:disebabkanOleh ] ;
+            owl:onProperty ptp:disebabkanOleh ],
+        [ a owl:Restriction ;
+            owl:onProperty ptp:menyerangTanaman ;
+            owl:someValuesFrom ptp:TanamanPangan ],
+        [ a owl:Restriction ;
+            owl:onProperty ptp:memilikiGejala ;
+            owl:someValuesFrom ptp:Gejala ] ;
     owl:disjointWith ptp:BagianTanaman,
         ptp:BuktiSumber,
         ptp:Diagnosis,
@@ -20850,14 +20895,14 @@ ptp:BukuDOC002 a ptp:Buku,
     owl:members ( ptp:PengendalianKulturTeknis ptp:PengendalianMekanis ptp:PengendalianBiologis ptp:PengendalianKimiawi ptp:PengendalianFisik ptp:PengendalianTerpadu ) .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( ptp:Buku ptp:JurnalIlmiah ptp:PublikasiInstansi ) .
+    owl:members ( ptp:FaktorLingkungan ptp:FaktorLahan ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( ptp:Serealia ptp:Legum ptp:UmbiUmbian ) .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( ptp:FaseVegetatif ptp:FaseGeneratif ptp:FasePembibitan ptp:FaseAnakan ptp:FasePemasakan ptp:FasePanen ) .
+    owl:members ( ptp:Buku ptp:JurnalIlmiah ptp:PublikasiInstansi ) .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( ptp:FaktorLingkungan ptp:FaktorLahan ) .
+    owl:members ( ptp:FaseVegetatif ptp:FaseGeneratif ptp:FasePembibitan ptp:FaseAnakan ptp:FasePemasakan ptp:FasePanen ) .
 

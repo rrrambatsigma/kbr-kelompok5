@@ -16,6 +16,7 @@
 kbr:DiagnosisAntraknosaUbiKayuBatang a kbr:Diagnosis,
         owl:NamedIndividual ;
     rdfs:label "Kasus demo: Ubi kayu - Antraknosa"@id ;
+    kbr:memilikiFase kbr:FaseGeneratifUmum ;
     kbr:memilikiObservasi kbr:GejalaAntraknosaUbiKayuBatangPucukMati,
         kbr:ObservasiLingkunganAntraknosaUbiKayuBatang ;
     kbr:memilikiTanaman kbr:UbiKayu ;
@@ -32,6 +33,7 @@ kbr:DiagnosisAntraknosaUbiKayuDaun a kbr:Diagnosis,
 kbr:DiagnosisBercakDaunBaurUbiKayu a kbr:Diagnosis,
         owl:NamedIndividual ;
     rdfs:label "Kasus demo: Ubi kayu - Bercak daun baur"@id ;
+    kbr:memilikiFase kbr:FaseGeneratifUmum ;
     kbr:memilikiObservasi kbr:GejalaBercakDaunBaurUbiKayuBercakDaun,
         kbr:ObservasiLingkunganBercakDaunBaurUbiKayu ;
     kbr:memilikiTanaman kbr:UbiKayu ;
@@ -40,6 +42,7 @@ kbr:DiagnosisBercakDaunBaurUbiKayu a kbr:Diagnosis,
 kbr:DiagnosisBercakDaunCoklatUbiKayu a kbr:Diagnosis,
         owl:NamedIndividual ;
     rdfs:label "Kasus demo: Ubi kayu - Bercak daun Coklat"@id ;
+    kbr:memilikiFase kbr:FaseGeneratifUmum ;
     kbr:memilikiObservasi kbr:GejalaBercakDaunCoklatUbiKayuBercakDaun,
         kbr:ObservasiLingkunganBercakDaunCoklatUbiKayu ;
     kbr:memilikiTanaman kbr:UbiKayu ;
@@ -583,7 +586,7 @@ kbr:KondisiTanahBasa a kbr:KondisiTanah,
     dcterms:source "Kurasi pakar"@id ;
     skos:definition "Kondisi lingkungan tanah basa yang memengaruhi penyakit tanaman."@id .
 
-kbr:KondisiTanahBerpasir a kbr:KondisiTanah,
+kbr:KondisiTanahBerpasir a kbr:TeksturTanah,
         owl:NamedIndividual ;
     rdfs:label "Tanah berpasir"@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -1092,15 +1095,6 @@ kbr:menyerangBagian a owl:ObjectProperty ;
     skos:definition "Bagian tanaman yang terserang penyakit."@id ;
     skos:prefLabel "menyerang bagian"@id .
 
-kbr:menyerangFase a owl:ObjectProperty ;
-    rdfs:label "menyerang fase"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Fase pertumbuhan tanaman yang diserang penyakit."@id ;
-    rdfs:domain kbr:Penyakit ;
-    rdfs:range kbr:FasePertumbuhan ;
-    skos:definition "Fase pertumbuhan tanaman yang diserang penyakit."@id ;
-    skos:prefLabel "menyerang fase"@id .
-
 kbr:mulaiFase a owl:DatatypeProperty ;
     rdfs:label "mulai fase"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1190,15 +1184,6 @@ kbr:operatorNilai a owl:DatatypeProperty ;
     rdfs:range xsd:string ;
     skos:definition "Operator pembanding pada observasi lingkungan."@id ;
     skos:prefLabel "operator nilai"@id .
-
-kbr:rentanTerhadap a owl:ObjectProperty ;
-    rdfs:label "rentan terhadap"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Varietas dinyatakan rentan atau peka terhadap penyakit."@id ;
-    rdfs:domain kbr:Varietas ;
-    rdfs:range kbr:Penyakit ;
-    skos:definition "Menyatakan varietas rentan atau peka terhadap penyakit tertentu."@id ;
-    skos:prefLabel "rentan terhadap"@id .
 
 kbr:satuan a owl:DatatypeProperty ;
     rdfs:label "satuan"@id ;
@@ -8835,14 +8820,6 @@ kbr:TanahTergenangPadaBusukUmbiUbiKayu a kbr:KelembapanTanah,
     dcterms:source "Turunan relasi ontology"@id ;
     skos:definition "Observasi lingkungan: Tanah tergenang pada Busuk Umbi."@id .
 
-kbr:TeksturTanah a owl:Class ;
-    rdfs:label "Tekstur Tanah"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor tekstur tanah."@id ;
-    rdfs:subClassOf kbr:FaktorLahan ;
-    skos:definition "Faktor tekstur tanah."@id ;
-    skos:prefLabel "Tekstur Tanah"@id .
-
 kbr:VarietasAbomourow a kbr:Varietas,
         owl:NamedIndividual ;
     rdfs:label "Abomourow"@id ;
@@ -9776,6 +9753,15 @@ kbr:menandaiRisikoLingkungan a owl:ObjectProperty ;
     skos:definition "Diagnosis menandai penyakit yang risikonya meningkat oleh kondisi lingkungan."@id ;
     skos:prefLabel "menandai risiko lingkungan"@id .
 
+kbr:menandaiVarietasRentan a owl:ObjectProperty ;
+    rdfs:label "menandai varietas rentan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis menandai varietas yang rentan terhadap penyakit kandidat."@id ;
+    rdfs:domain kbr:Diagnosis ;
+    rdfs:range kbr:Varietas ;
+    skos:definition "Diagnosis menandai varietas yang rentan terhadap penyakit kandidat."@id ;
+    skos:prefLabel "menandai varietas rentan"@id .
+
 kbr:mengendalikanPenyakit a owl:ObjectProperty ;
     rdfs:label "mengendalikan penyakit"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -9785,6 +9771,15 @@ kbr:mengendalikanPenyakit a owl:ObjectProperty ;
     owl:inverseOf kbr:dikendalikanDengan ;
     skos:definition "Kebalikan dari dikendalikanDengan."@id ;
     skos:prefLabel "mengendalikan penyakit"@id .
+
+kbr:mengidentifikasiPatogen a owl:ObjectProperty ;
+    rdfs:label "mengidentifikasi patogen"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis mengidentifikasi patogen penyebab penyakit kandidat."@id ;
+    rdfs:domain kbr:Diagnosis ;
+    rdfs:range kbr:Patogen ;
+    skos:definition "Diagnosis mengidentifikasi patogen penyebab penyakit kandidat."@id ;
+    skos:prefLabel "mengidentifikasi patogen"@id .
 
 kbr:menyebabkanPenyakit a owl:ObjectProperty ;
     rdfs:label "menyebabkan penyakit"@id ;
@@ -9844,6 +9839,33 @@ kbr:pengendalianUmum a owl:ObjectProperty ;
     rdfs:subPropertyOf kbr:berkaitanPengendalian ;
     skos:definition "Pengendalian umum pada tingkat tanaman."@id ;
     skos:prefLabel "pengendalian umum"@id .
+
+kbr:penyakitPadaFase a owl:ObjectProperty ;
+    rdfs:label "penyakit pada fase"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis menandai penyakit yang menyerang tanaman pada fase pertumbuhan terpilih."@id ;
+    rdfs:domain kbr:Diagnosis ;
+    rdfs:range kbr:Penyakit ;
+    skos:definition "Diagnosis menandai penyakit yang menyerang tanaman pada fase pertumbuhan terpilih."@id ;
+    skos:prefLabel "penyakit pada fase"@id .
+
+kbr:rentanPadaFase a owl:ObjectProperty ;
+    rdfs:label "rentan pada fase"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis menandai penyakit kandidat yang menyerang fase terpilih."@id ;
+    rdfs:domain kbr:Diagnosis ;
+    rdfs:range kbr:Penyakit ;
+    skos:definition "Diagnosis menandai penyakit kandidat yang menyerang fase terpilih."@id ;
+    skos:prefLabel "rentan pada fase"@id .
+
+kbr:rentanTerhadap a owl:ObjectProperty ;
+    rdfs:label "rentan terhadap"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Varietas dinyatakan rentan atau peka terhadap penyakit."@id ;
+    rdfs:domain kbr:Varietas ;
+    rdfs:range kbr:Penyakit ;
+    skos:definition "Menyatakan varietas rentan atau peka terhadap penyakit tertentu."@id ;
+    skos:prefLabel "rentan terhadap"@id .
 
 kbr:tahanTerhadap a owl:ObjectProperty ;
     rdfs:label "tahan terhadap"@id ;
@@ -16022,7 +16044,7 @@ kbr:KondisiDrainase a owl:Class ;
     skos:definition "Faktor kondisi drainase lahan."@id ;
     skos:prefLabel "Kondisi Drainase"@id .
 
-kbr:KondisiTanahGembur a kbr:KondisiTanah,
+kbr:KondisiTanahGembur a kbr:TeksturTanah,
         owl:NamedIndividual ;
     rdfs:label "Tanah gembur"@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -16333,6 +16355,15 @@ kbr:kodeGejala a owl:DatatypeProperty ;
     skos:definition "Kode stabil konsep gejala kanonik untuk pembeda pada SWRL."@id ;
     skos:prefLabel "kode gejala"@id .
 
+kbr:memilikiFase a owl:ObjectProperty ;
+    rdfs:label "memiliki fase"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis memiliki fase pertumbuhan yang dipilih pengguna."@id ;
+    rdfs:domain kbr:Diagnosis ;
+    rdfs:range kbr:FasePertumbuhan ;
+    skos:definition "Diagnosis memiliki fase pertumbuhan yang dipilih pengguna."@id ;
+    skos:prefLabel "memiliki fase"@id .
+
 kbr:memilikiReferensi a owl:ObjectProperty ;
     rdfs:label "memiliki referensi"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -16343,15 +16374,14 @@ kbr:memilikiReferensi a owl:ObjectProperty ;
     skos:definition "Penyakit didukung oleh referensi sumber."@id ;
     skos:prefLabel "memiliki referensi"@id .
 
-kbr:memilikiVarietas a owl:ObjectProperty ;
-    rdfs:label "memiliki varietas"@id ;
+kbr:menyerangFase a owl:ObjectProperty ;
+    rdfs:label "menyerang fase"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Tanaman pangan memiliki varietas tertentu."@id ;
-    rdfs:domain kbr:TanamanPangan ;
-    rdfs:range kbr:Varietas ;
-    owl:inverseOf kbr:merupakanVarietasDari ;
-    skos:definition "Menghubungkan tanaman pangan dengan varietas yang disebut sumber."@id ;
-    skos:prefLabel "memiliki varietas"@id .
+    rdfs:comment "Fase pertumbuhan tanaman yang diserang penyakit."@id ;
+    rdfs:domain kbr:Penyakit ;
+    rdfs:range kbr:FasePertumbuhan ;
+    skos:definition "Fase pertumbuhan tanaman yang diserang penyakit."@id ;
+    skos:prefLabel "menyerang fase"@id .
 
 kbr:merekomendasikanPengendalian a owl:ObjectProperty ;
     rdfs:label "merekomendasikan pengendalian"@id ;
@@ -16364,6 +16394,8 @@ kbr:merekomendasikanPengendalian a owl:ObjectProperty ;
     skos:prefLabel "merekomendasikan pengendalian"@id .
 
 kbr:o2 a ns1:Variable .
+
+kbr:pat a ns1:Variable .
 
 kbr:BuktiGejalaAntraknosaUbiKayuDaun a kbr:BuktiGejala,
         owl:NamedIndividual ;
@@ -18908,6 +18940,14 @@ kbr:Serealia a owl:Class ;
     skos:definition "Kelompok tanaman pangan serealia dalam ruang lingkup."@id ;
     skos:prefLabel "Serealia"@id .
 
+kbr:TeksturTanah a owl:Class ;
+    rdfs:label "Tekstur Tanah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor tekstur tanah."@id ;
+    rdfs:subClassOf kbr:FaktorLahan ;
+    skos:definition "Faktor tekstur tanah."@id ;
+    skos:prefLabel "Tekstur Tanah"@id .
+
 kbr:UmbiUmbian a owl:Class ;
     rdfs:label "Umbi-Umbian"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -18938,7 +18978,15 @@ kbr:dipengaruhiOleh a owl:ObjectProperty ;
 
 kbr:g2 a ns1:Variable .
 
-kbr:v a ns1:Variable .
+kbr:memilikiVarietas a owl:ObjectProperty ;
+    rdfs:label "memiliki varietas"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanaman pangan memiliki varietas tertentu."@id ;
+    rdfs:domain kbr:TanamanPangan ;
+    rdfs:range kbr:Varietas ;
+    owl:inverseOf kbr:merupakanVarietasDari ;
+    skos:definition "Menghubungkan tanaman pangan dengan varietas yang disebut sumber."@id ;
+    skos:prefLabel "memiliki varietas"@id .
 
 kbr:BelangTanaman a kbr:GejalaKanonik,
         owl:NamedIndividual,
@@ -19337,6 +19385,14 @@ kbr:KategoriPerubahanWarna a owl:NamedIndividual,
         kbr:MosaikDaun ;
     skos:prefLabel "Perubahan warna"@id .
 
+kbr:KondisiTanah a owl:Class ;
+    rdfs:label "Kondisi Tanah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor kondisi tanah."@id ;
+    rdfs:subClassOf kbr:FaktorLahan ;
+    skos:definition "Faktor kondisi tanah."@id ;
+    skos:prefLabel "Kondisi Tanah"@id .
+
 kbr:KulturMeristem a kbr:PengendalianKulturTeknis,
         owl:NamedIndividual ;
     rdfs:label "Kultur meristem"@id ;
@@ -19510,8 +19566,6 @@ kbr:c a ns1:Variable .
 
 kbr:eo a ns1:Variable .
 
-kbr:f a ns1:Variable .
-
 kbr:gp a ns1:Variable .
 
 kbr:klasifikasiTurunan a owl:DatatypeProperty ;
@@ -19522,15 +19576,6 @@ kbr:klasifikasiTurunan a owl:DatatypeProperty ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Klasifikasi turunan eksplisit, bukan fakta tambahan."@id ;
     skos:prefLabel "klasifikasi turunan"@id .
-
-kbr:memilikiTanaman a owl:ObjectProperty ;
-    rdfs:label "memiliki tanaman"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Diagnosis memiliki tanaman yang diamati."@id ;
-    rdfs:domain kbr:Diagnosis ;
-    rdfs:range kbr:TanamanPangan ;
-    skos:definition "Diagnosis memiliki tanaman yang diamati."@id ;
-    skos:prefLabel "memiliki tanaman"@id .
 
 kbr:Biji a kbr:BagianTanaman,
         owl:NamedIndividual ;
@@ -19745,15 +19790,6 @@ kbr:memilikiObservasi a owl:ObjectProperty ;
     rdfs:domain kbr:Diagnosis ;
     skos:definition "Diagnosis memiliki observasi gejala atau faktor lingkungan."@id ;
     skos:prefLabel "memiliki observasi"@id .
-
-kbr:menghasilkanPenyakit a owl:ObjectProperty ;
-    rdfs:label "menghasilkan penyakit"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Diagnosis atau kandidat diagnosis menghasilkan penyakit."@id ;
-    rdfs:domain kbr:Diagnosis ;
-    rdfs:range kbr:Penyakit ;
-    skos:definition "Diagnosis atau kandidat diagnosis menghasilkan penyakit."@id ;
-    skos:prefLabel "menghasilkan penyakit"@id .
 
 kbr:AntraknosaUbiKayuBatang a kbr:Penyakit,
         owl:NamedIndividual ;
@@ -20088,14 +20124,6 @@ kbr:KondisiSuhuDingin a kbr:Suhu,
     dcterms:source "Kurasi pakar"@id ;
     skos:definition "Kondisi lingkungan suhu dingin yang memengaruhi penyakit tanaman."@id .
 
-kbr:KondisiTanah a owl:Class ;
-    rdfs:label "Kondisi Tanah"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor kondisi tanah."@id ;
-    rdfs:subClassOf kbr:FaktorLahan ;
-    skos:definition "Faktor kondisi tanah."@id ;
-    skos:prefLabel "Kondisi Tanah"@id .
-
 kbr:Malai a kbr:BagianTanaman,
         owl:NamedIndividual ;
     rdfs:label "Malai"@id ;
@@ -20303,6 +20331,17 @@ kbr:memilikiGejala a owl:ObjectProperty ;
     skos:definition "Menghubungkan penyakit dengan pengamatan gejala yang didukung sumber."@id ;
     skos:prefLabel "memiliki gejala"@id .
 
+kbr:memilikiTanaman a owl:ObjectProperty ;
+    rdfs:label "memiliki tanaman"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis memiliki tanaman yang diamati."@id ;
+    rdfs:domain kbr:Diagnosis ;
+    rdfs:range kbr:TanamanPangan ;
+    skos:definition "Diagnosis memiliki tanaman yang diamati."@id ;
+    skos:prefLabel "memiliki tanaman"@id .
+
+kbr:v a ns1:Variable .
+
 kbr:AntraknosaUbiKayuDaun a kbr:Penyakit,
         owl:NamedIndividual ;
     rdfs:label "Antraknosa"@id ;
@@ -20500,17 +20539,6 @@ kbr:NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu a kbr:Penyakit,
     skos:prefLabel "Cassava bud necrosis"@en,
         "Nekrosis pada titik tunas (Cassava bud necrosis)"@id .
 
-kbr:disebabkanOleh a owl:ObjectProperty ;
-    rdfs:label "disebabkan oleh"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Penyakit disebabkan oleh patogen."@id ;
-    rdfs:domain kbr:Penyakit ;
-    rdfs:range kbr:Patogen ;
-    rdfs:subPropertyOf <https://gwsp.cs.ksu.edu/disease-management/disease/caused_by> ;
-    owl:inverseOf kbr:menyebabkanPenyakit ;
-    skos:definition "Menghubungkan penyakit dengan patogen penyebabnya."@id ;
-    skos:prefLabel "disebabkan oleh"@id .
-
 kbr:memilikiGejalaKanonik a owl:ObjectProperty ;
     rdfs:label "memiliki gejala kanonik"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -20686,15 +20714,27 @@ kbr:PenyakitBusukPelepahJagung a kbr:Penyakit,
     skos:prefLabel "Sheath rot"@en,
         "Penyakit Busuk Pelepah"@id .
 
-kbr:menyerangTanaman a owl:ObjectProperty ;
-    rdfs:label "menyerang tanaman"@id ;
+kbr:disebabkanOleh a owl:ObjectProperty ;
+    rdfs:label "disebabkan oleh"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Penyakit menyerang tanaman pangan inang."@id ;
+    rdfs:comment "Penyakit disebabkan oleh patogen."@id ;
     rdfs:domain kbr:Penyakit ;
-    rdfs:range kbr:TanamanPangan ;
-    owl:inverseOf kbr:diserangPenyakit ;
-    skos:definition "Penyakit menyerang tanaman pangan inang."@id ;
-    skos:prefLabel "menyerang tanaman"@id .
+    rdfs:range kbr:Patogen ;
+    rdfs:subPropertyOf <https://gwsp.cs.ksu.edu/disease-management/disease/caused_by> ;
+    owl:inverseOf kbr:menyebabkanPenyakit ;
+    skos:definition "Menghubungkan penyakit dengan patogen penyebabnya."@id ;
+    skos:prefLabel "disebabkan oleh"@id .
+
+kbr:f a ns1:Variable .
+
+kbr:menghasilkanPenyakit a owl:ObjectProperty ;
+    rdfs:label "menghasilkan penyakit"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis atau kandidat diagnosis menghasilkan penyakit."@id ;
+    rdfs:domain kbr:Diagnosis ;
+    rdfs:range kbr:Penyakit ;
+    skos:definition "Diagnosis atau kandidat diagnosis menghasilkan penyakit."@id ;
+    skos:prefLabel "menghasilkan penyakit"@id .
 
 kbr:Bakteri a owl:Class ;
     rdfs:label "Bakteri"@id ;
@@ -20921,6 +20961,16 @@ kbr:Pucuk a kbr:BagianTanaman,
     skos:definition "Tunas atau bagian ujung tanaman yang sedang tumbuh; tempat munculnya gejala mati pucuk atau klorosis."@id ;
     skos:prefLabel "shoot"@en,
         "Pucuk"@id .
+
+kbr:menyerangTanaman a owl:ObjectProperty ;
+    rdfs:label "menyerang tanaman"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penyakit menyerang tanaman pangan inang."@id ;
+    rdfs:domain kbr:Penyakit ;
+    rdfs:range kbr:TanamanPangan ;
+    owl:inverseOf kbr:diserangPenyakit ;
+    skos:definition "Penyakit menyerang tanaman pangan inang."@id ;
+    skos:prefLabel "menyerang tanaman"@id .
 
 kbr:FaktorLingkungan a owl:Class ;
     rdfs:label "Faktor Lingkungan"@id ;
@@ -21402,8 +21452,6 @@ kbr:Observasi a owl:Class ;
         kbr:Varietas ;
     skos:definition "Observasi yang menjadi masukan proses diagnosis."@id ;
     skos:prefLabel "Observasi"@id .
-
-kbr:t a ns1:Variable .
 
 kbr:FaseGeneratif a owl:Class ;
     rdfs:label "Fase Generatif"@id ;
@@ -22620,6 +22668,8 @@ kbr:PenyakitLayuStewartJagung a kbr:Penyakit,
     skos:prefLabel "Stewart's wilt"@en,
         "Penyakit Layu Stewart"@id .
 
+kbr:t a ns1:Variable .
+
 kbr:Iklim a owl:Class ;
     rdfs:label "Iklim"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -23152,8 +23202,6 @@ kbr:PenyakitTungroPadi a kbr:Penyakit,
     skos:prefLabel "Tungro"@en,
         "Penyakit Tungro"@id .
 
-kbr:p a ns1:Variable .
-
 kbr:PengendalianKulturTeknis a owl:Class ;
     rdfs:label "Pengendalian Kultur Teknis"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -23326,27 +23374,6 @@ kbr:KelembapanUdara a owl:Class ;
     skos:definition "Faktor kelembapan udara."@id ;
     skos:prefLabel "Kelembapan Udara"@id .
 
-kbr:Patogen a owl:Class ;
-    rdfs:label "Patogen"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Organisme penyebab penyakit tanaman."@id ;
-    rdfs:subClassOf <https://gwsp.cs.ksu.edu/disease-management/pathogen/Pathogen> ;
-    owl:disjointWith kbr:BagianTanaman,
-        kbr:BuktiSumber,
-        kbr:Diagnosis,
-        kbr:FaktorRisiko,
-        kbr:FasePertumbuhan,
-        kbr:Gejala,
-        kbr:GejalaKanonik,
-        kbr:Observasi,
-        kbr:Pengendalian,
-        kbr:Penyakit,
-        kbr:Referensi,
-        kbr:TanamanPangan,
-        kbr:Varietas ;
-    skos:definition "Organisme penyebab penyakit tanaman, seperti jamur, bakteri, virus, atau oomycete."@id ;
-    skos:prefLabel "Patogen"@id .
-
 kbr:PenggunaanBacillus a kbr:PengendalianBiologis,
         owl:NamedIndividual ;
     rdfs:label "Penggunaan Bacillus"@id ;
@@ -23484,6 +23511,27 @@ kbr:PerlakuanBenih a kbr:PengendalianKulturTeknis,
     skos:altLabel "perlakuan benih"@id ;
     skos:definition "Memperlakukan benih sebelum tanam, misalnya dengan fungisida atau air panas, untuk mencegah infeksi awal."@id ;
     skos:prefLabel "Perlakuan benih"@id .
+
+kbr:Patogen a owl:Class ;
+    rdfs:label "Patogen"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Organisme penyebab penyakit tanaman."@id ;
+    rdfs:subClassOf <https://gwsp.cs.ksu.edu/disease-management/pathogen/Pathogen> ;
+    owl:disjointWith kbr:BagianTanaman,
+        kbr:BuktiSumber,
+        kbr:Diagnosis,
+        kbr:FaktorRisiko,
+        kbr:FasePertumbuhan,
+        kbr:Gejala,
+        kbr:GejalaKanonik,
+        kbr:Observasi,
+        kbr:Pengendalian,
+        kbr:Penyakit,
+        kbr:Referensi,
+        kbr:TanamanPangan,
+        kbr:Varietas ;
+    skos:definition "Organisme penyebab penyakit tanaman, seperti jamur, bakteri, virus, atau oomycete."@id ;
+    skos:prefLabel "Patogen"@id .
 
 kbr:Referensi a owl:Class ;
     rdfs:label "Referensi"@id ;
@@ -23690,8 +23738,6 @@ kbr:Suhu a owl:Class ;
     skos:definition "Faktor suhu lingkungan."@id ;
     skos:prefLabel "Suhu"@id .
 
-kbr:d a ns1:Variable .
-
 kbr:BagianTanaman a owl:Class ;
     rdfs:label "Bagian Tanaman"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -23857,6 +23903,8 @@ kbr:PenyakitKudisUbiJalar a kbr:Penyakit,
     skos:definition "Penyakit kudis pada tanaman Ubi jalar, disebabkan oleh Elsinoe batatas, Spaceloma batatas, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Klorosis pada tanaman."@id ;
     skos:prefLabel "Scab"@en,
         "Penyakit kudis"@id .
+
+kbr:p a ns1:Variable .
 
 kbr:PenggunaanFungisida a kbr:PengendalianKimiawi,
         owl:NamedIndividual ;
@@ -24437,6 +24485,8 @@ kbr:FaseVegetatifUmum a kbr:FaseVegetatif,
     skos:prefLabel "vegetative stage"@en,
         "Fase vegetatif"@id .
 
+kbr:d a ns1:Variable .
+
 kbr:Jamur a owl:Class ;
     rdfs:label "Jamur"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -24518,6 +24568,66 @@ kbr:GejalaKanonik a owl:Class ;
     skos:definition "Konsep gejala yang dipakai untuk normalisasi pengamatan gejala dari sumber."@id ;
     skos:prefLabel "Gejala Kanonik"@id .
 
+kbr:SanitasiLahan a kbr:PengendalianKulturTeknis,
+        owl:NamedIndividual ;
+    rdfs:label "Sanitasi lahan"@id ;
+    kbr:deskripsiPengendalian "(2017), di antaranya: Pembakaran atau pengomposan jaringan yang sakit."@id ;
+    kbr:didukungOleh kbr:BuktiCTLEXT002,
+        kbr:BuktiCTLEXT004,
+        kbr:BuktiCTLEXT006,
+        kbr:BuktiCTLEXT008,
+        kbr:BuktiCTLEXT010,
+        kbr:BuktiPengendalianLayuFusariumUbiJalar,
+        kbr:BuktiPengendalianPenyakitAntraknosaKedelai,
+        kbr:BuktiPengendalianPenyakitAntraknosaKedelai7,
+        kbr:BuktiPengendalianPenyakitBakteriPustulKedelai,
+        kbr:BuktiPengendalianPenyakitBercakDaunKacangTanah37,
+        kbr:BuktiPengendalianPenyakitBercakDaunKacangTanah41,
+        kbr:BuktiPengendalianPenyakitBercakKuningUbiJalar,
+        kbr:BuktiPengendalianPenyakitBercakTargetKedelai2,
+        kbr:BuktiPengendalianPenyakitBlasPadi2,
+        kbr:BuktiPengendalianPenyakitEmbunPalsuDownyMildewKedelai,
+        kbr:BuktiPengendalianPenyakitEmbunTepungPowderyMildewKedelai2,
+        kbr:BuktiPengendalianPenyakitHawarDaunJagung,
+        kbr:BuktiPengendalianPenyakitHawarDaunJagung2,
+        kbr:BuktiPengendalianPenyakitHawarPelepahDaunPadi,
+        kbr:BuktiPengendalianPenyakitKaratDaunJagung,
+        kbr:BuktiPengendalianPenyakitKaratDaunKacangTanah2,
+        kbr:BuktiPengendalianPenyakitKerdilRumputDanKerdilHampaPadi5,
+        kbr:BuktiPengendalianPenyakitKudisUbiJalar2,
+        kbr:BuktiPengendalianPenyakitLayuStewartJagung8,
+        kbr:BuktiPengendalianPenyakitMosaikKedelaiSoybeanMosaicVirusKede,
+        kbr:BuktiPengendalianPenyakitRebahKecambahKedelai2,
+        kbr:BuktiPengendalianPenyakitSamarKacangTunggakCowpeaMildMottle4,
+        kbr:BuktiPengendalianPenyakitTungroPadi2,
+        kbr:BuktiPengendalianUmumUbiKayu4 ;
+    kbr:mengendalikanPenyakit kbr:LayuFusariumUbiJalar,
+        kbr:PenyakitAntraknosaKedelai,
+        kbr:PenyakitBakteriPustulKedelai,
+        kbr:PenyakitBercakDaunKacangTanah,
+        kbr:PenyakitBercakKuningUbiJalar,
+        kbr:PenyakitBercakTargetKedelai,
+        kbr:PenyakitBlasPadi,
+        kbr:PenyakitEmbunPalsuDownyMildewKedelai,
+        kbr:PenyakitEmbunTepungPowderyMildewKedelai,
+        kbr:PenyakitHawarDaunJagung,
+        kbr:PenyakitHawarPelepahDaunPadi,
+        kbr:PenyakitKaratDaunJagung,
+        kbr:PenyakitKaratDaunKacangTanah,
+        kbr:PenyakitKerdilRumputDanKerdilHampaPadi,
+        kbr:PenyakitKudisUbiJalar,
+        kbr:PenyakitLayuStewartJagung,
+        kbr:PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai,
+        kbr:PenyakitRebahKecambahKedelai,
+        kbr:PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai,
+        kbr:PenyakitTungroPadi ;
+    kbr:namaPengendalian "Sanitasi lahan"@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Tindakan kanonik sanitasi lahan dan sisa tanaman."@id ;
+    skos:altLabel "sanitasi lahan"@id ;
+    skos:definition "Membersihkan sisa tanaman, gulma, dan sumber inokulum lain dari lahan."@id ;
+    skos:prefLabel "Sanitasi lahan"@id .
+
 kbr:FaseGeneratifUmum a kbr:FaseGeneratif,
         owl:NamedIndividual ;
     rdfs:label "Fase generatif"@id ;
@@ -24583,66 +24693,6 @@ kbr:FaseGeneratifUmum a kbr:FaseGeneratif,
     skos:definition "Tahap pembentukan bunga, buah, biji, polong, atau umbi yang menentukan hasil panen."@id ;
     skos:prefLabel "generative stage"@en,
         "Fase generatif"@id .
-
-kbr:SanitasiLahan a kbr:PengendalianKulturTeknis,
-        owl:NamedIndividual ;
-    rdfs:label "Sanitasi lahan"@id ;
-    kbr:deskripsiPengendalian "(2017), di antaranya: Pembakaran atau pengomposan jaringan yang sakit."@id ;
-    kbr:didukungOleh kbr:BuktiCTLEXT002,
-        kbr:BuktiCTLEXT004,
-        kbr:BuktiCTLEXT006,
-        kbr:BuktiCTLEXT008,
-        kbr:BuktiCTLEXT010,
-        kbr:BuktiPengendalianLayuFusariumUbiJalar,
-        kbr:BuktiPengendalianPenyakitAntraknosaKedelai,
-        kbr:BuktiPengendalianPenyakitAntraknosaKedelai7,
-        kbr:BuktiPengendalianPenyakitBakteriPustulKedelai,
-        kbr:BuktiPengendalianPenyakitBercakDaunKacangTanah37,
-        kbr:BuktiPengendalianPenyakitBercakDaunKacangTanah41,
-        kbr:BuktiPengendalianPenyakitBercakKuningUbiJalar,
-        kbr:BuktiPengendalianPenyakitBercakTargetKedelai2,
-        kbr:BuktiPengendalianPenyakitBlasPadi2,
-        kbr:BuktiPengendalianPenyakitEmbunPalsuDownyMildewKedelai,
-        kbr:BuktiPengendalianPenyakitEmbunTepungPowderyMildewKedelai2,
-        kbr:BuktiPengendalianPenyakitHawarDaunJagung,
-        kbr:BuktiPengendalianPenyakitHawarDaunJagung2,
-        kbr:BuktiPengendalianPenyakitHawarPelepahDaunPadi,
-        kbr:BuktiPengendalianPenyakitKaratDaunJagung,
-        kbr:BuktiPengendalianPenyakitKaratDaunKacangTanah2,
-        kbr:BuktiPengendalianPenyakitKerdilRumputDanKerdilHampaPadi5,
-        kbr:BuktiPengendalianPenyakitKudisUbiJalar2,
-        kbr:BuktiPengendalianPenyakitLayuStewartJagung8,
-        kbr:BuktiPengendalianPenyakitMosaikKedelaiSoybeanMosaicVirusKede,
-        kbr:BuktiPengendalianPenyakitRebahKecambahKedelai2,
-        kbr:BuktiPengendalianPenyakitSamarKacangTunggakCowpeaMildMottle4,
-        kbr:BuktiPengendalianPenyakitTungroPadi2,
-        kbr:BuktiPengendalianUmumUbiKayu4 ;
-    kbr:mengendalikanPenyakit kbr:LayuFusariumUbiJalar,
-        kbr:PenyakitAntraknosaKedelai,
-        kbr:PenyakitBakteriPustulKedelai,
-        kbr:PenyakitBercakDaunKacangTanah,
-        kbr:PenyakitBercakKuningUbiJalar,
-        kbr:PenyakitBercakTargetKedelai,
-        kbr:PenyakitBlasPadi,
-        kbr:PenyakitEmbunPalsuDownyMildewKedelai,
-        kbr:PenyakitEmbunTepungPowderyMildewKedelai,
-        kbr:PenyakitHawarDaunJagung,
-        kbr:PenyakitHawarPelepahDaunPadi,
-        kbr:PenyakitKaratDaunJagung,
-        kbr:PenyakitKaratDaunKacangTanah,
-        kbr:PenyakitKerdilRumputDanKerdilHampaPadi,
-        kbr:PenyakitKudisUbiJalar,
-        kbr:PenyakitLayuStewartJagung,
-        kbr:PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai,
-        kbr:PenyakitRebahKecambahKedelai,
-        kbr:PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai,
-        kbr:PenyakitTungroPadi ;
-    kbr:namaPengendalian "Sanitasi lahan"@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Tindakan kanonik sanitasi lahan dan sisa tanaman."@id ;
-    skos:altLabel "sanitasi lahan"@id ;
-    skos:definition "Membersihkan sisa tanaman, gulma, dan sumber inokulum lain dari lahan."@id ;
-    skos:prefLabel "Sanitasi lahan"@id .
 
 kbr:Gejala a owl:Class ;
     rdfs:label "Gejala"@id ;
@@ -24811,40 +24861,6 @@ kbr:Diagnosis a owl:Class ;
     skos:definition "Catatan proses diagnosis tanaman."@id ;
     skos:prefLabel "Diagnosis"@id .
 
-kbr:Penyakit a owl:Class ;
-    rdfs:label "Penyakit"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Penyakit tanaman pangan yang dicatat dalam sumber."@id ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty kbr:menyerangTanaman ;
-            owl:someValuesFrom kbr:TanamanPangan ],
-        [ a owl:Restriction ;
-            owl:onProperty kbr:memilikiGejala ;
-            owl:someValuesFrom kbr:Gejala ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass kbr:Referensi ;
-            owl:onProperty kbr:memilikiReferensi ],
-        [ a owl:Restriction ;
-            owl:allValuesFrom kbr:Patogen ;
-            owl:onProperty kbr:disebabkanOleh ],
-        <https://gwsp.cs.ksu.edu/disease-management/disease/Disease> ;
-    owl:disjointWith kbr:BagianTanaman,
-        kbr:BuktiSumber,
-        kbr:Diagnosis,
-        kbr:FaktorRisiko,
-        kbr:FasePertumbuhan,
-        kbr:Gejala,
-        kbr:GejalaKanonik,
-        kbr:Observasi,
-        kbr:Patogen,
-        kbr:Pengendalian,
-        kbr:Referensi,
-        kbr:TanamanPangan,
-        kbr:Varietas ;
-    skos:definition "Penyakit tanaman pangan yang tercatat pada sumber."@id ;
-    skos:prefLabel "Penyakit"@id .
-
 kbr:Varietas a owl:Class ;
     rdfs:label "Varietas"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -24865,6 +24881,40 @@ kbr:Varietas a owl:Class ;
     skos:closeMatch <https://gwsp.cs.ksu.edu/nutrient-management/nutrient/Cultivar> ;
     skos:definition "Varietas tanaman yang disebut sumber, termasuk status tahan atau rentan."@id ;
     skos:prefLabel "Varietas"@id .
+
+kbr:Penyakit a owl:Class ;
+    rdfs:label "Penyakit"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penyakit tanaman pangan yang dicatat dalam sumber."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass kbr:Referensi ;
+            owl:onProperty kbr:memilikiReferensi ],
+        [ a owl:Restriction ;
+            owl:allValuesFrom kbr:Patogen ;
+            owl:onProperty kbr:disebabkanOleh ],
+        [ a owl:Restriction ;
+            owl:onProperty kbr:menyerangTanaman ;
+            owl:someValuesFrom kbr:TanamanPangan ],
+        [ a owl:Restriction ;
+            owl:onProperty kbr:memilikiGejala ;
+            owl:someValuesFrom kbr:Gejala ],
+        <https://gwsp.cs.ksu.edu/disease-management/disease/Disease> ;
+    owl:disjointWith kbr:BagianTanaman,
+        kbr:BuktiSumber,
+        kbr:Diagnosis,
+        kbr:FaktorRisiko,
+        kbr:FasePertumbuhan,
+        kbr:Gejala,
+        kbr:GejalaKanonik,
+        kbr:Observasi,
+        kbr:Patogen,
+        kbr:Pengendalian,
+        kbr:Referensi,
+        kbr:TanamanPangan,
+        kbr:Varietas ;
+    skos:definition "Penyakit tanaman pangan yang tercatat pada sumber."@id ;
+    skos:prefLabel "Penyakit"@id .
 
 kbr:ReferensiKurasiPakar a kbr:Buku,
         owl:NamedIndividual ;
@@ -25002,37 +25052,6 @@ kbr:BukuDOC002 a kbr:Buku,
     skos:prefLabel "Penyakit Tanaman dan Pengendaliannya"@id .
 
 [] a ns1:Imp ;
-    rdfs:label "RuleRekomendasiUmum" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Rekomendasi pengendalian umum tanaman"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:classPredicate kbr:Diagnosis ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                            ns1:argument1 kbr:d ;
-                            ns1:argument2 kbr:p ;
-                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                    ns1:argument1 kbr:p ;
-                                    ns1:argument2 kbr:t ;
-                                    ns1:propertyPredicate kbr:menyerangTanaman ] ;
-                            rdf:rest [ a ns1:AtomList ;
-                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                            ns1:argument1 kbr:t ;
-                                            ns1:argument2 kbr:c ;
-                                            ns1:propertyPredicate kbr:pengendalianUmum ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:IndividualPropertyAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:argument2 kbr:c ;
-                    ns1:propertyPredicate kbr:merekomendasikanPengendalian ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
     rdfs:label "RuleRekomendasiVarietasTahan" ;
     ns2:isRuleEnabled true ;
     rdfs:comment "Rekomendasi varietas tahan"@id ;
@@ -25069,9 +25088,9 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest () ] .
 
 [] a ns1:Imp ;
-    rdfs:label "RuleKandidatGejala" ;
+    rdfs:label "RulePatogenKandidat" ;
     ns2:isRuleEnabled true ;
-    rdfs:comment "Kandidat penyakit dari gejala kanonik"@id ;
+    rdfs:comment "Patogen kandidat dari penyakit hasil diagnosis"@id ;
     ns1:body [ a ns1:AtomList ;
             rdf:first [ a ns1:ClassAtom ;
                     ns1:argument1 kbr:d ;
@@ -25079,43 +25098,19 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest [ a ns1:AtomList ;
                     rdf:first [ a ns1:IndividualPropertyAtom ;
                             ns1:argument1 kbr:d ;
-                            ns1:argument2 kbr:t ;
-                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
+                            ns1:argument2 kbr:p ;
+                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
                     rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:ClassAtom ;
-                                    ns1:argument1 kbr:t ;
-                                    ns1:classPredicate kbr:TanamanPangan ] ;
-                            rdf:rest [ a ns1:AtomList ;
-                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                            ns1:argument1 kbr:d ;
-                                            ns1:argument2 kbr:o ;
-                                            ns1:propertyPredicate kbr:memilikiObservasi ] ;
-                                    rdf:rest [ a ns1:AtomList ;
-                                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                    ns1:argument1 kbr:o ;
-                                                    ns1:argument2 kbr:g ;
-                                                    ns1:propertyPredicate kbr:memilikiGejalaKanonik ] ;
-                                            rdf:rest [ a ns1:AtomList ;
-                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                            ns1:argument1 kbr:p ;
-                                                            ns1:argument2 kbr:t ;
-                                                            ns1:propertyPredicate kbr:menyerangTanaman ] ;
-                                                    rdf:rest [ a ns1:AtomList ;
-                                                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                                    ns1:argument1 kbr:p ;
-                                                                    ns1:argument2 kbr:gp ;
-                                                                    ns1:propertyPredicate kbr:memilikiGejala ] ;
-                                                            rdf:rest [ a ns1:AtomList ;
-                                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                                            ns1:argument1 kbr:gp ;
-                                                                            ns1:argument2 kbr:g ;
-                                                                            ns1:propertyPredicate kbr:memilikiGejalaKanonik ] ;
-                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 kbr:p ;
+                                    ns1:argument2 kbr:pat ;
+                                    ns1:propertyPredicate kbr:disebabkanOleh ] ;
+                            rdf:rest () ] ] ] ;
     ns1:head [ a ns1:AtomList ;
             rdf:first [ a ns1:IndividualPropertyAtom ;
                     ns1:argument1 kbr:d ;
-                    ns1:argument2 kbr:p ;
-                    ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+                    ns1:argument2 kbr:pat ;
+                    ns1:propertyPredicate kbr:mengidentifikasiPatogen ] ;
             rdf:rest () ] .
 
 [] a ns1:Imp ;
@@ -25199,9 +25194,9 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest () ] .
 
 [] a ns1:Imp ;
-    rdfs:label "RuleKandidatLingkungan" ;
+    rdfs:label "RuleRekomendasiSpesifik" ;
     ns2:isRuleEnabled true ;
-    rdfs:comment "Kandidat penyakit dari faktor lingkungan"@id ;
+    rdfs:comment "Rekomendasi pengendalian spesifik penyakit"@id ;
     ns1:body [ a ns1:AtomList ;
             rdf:first [ a ns1:ClassAtom ;
                     ns1:argument1 kbr:d ;
@@ -25209,43 +25204,81 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest [ a ns1:AtomList ;
                     rdf:first [ a ns1:IndividualPropertyAtom ;
                             ns1:argument1 kbr:d ;
-                            ns1:argument2 kbr:t ;
-                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
+                            ns1:argument2 kbr:p ;
+                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 kbr:p ;
+                                    ns1:argument2 kbr:c ;
+                                    ns1:propertyPredicate kbr:dikendalikanDengan ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:argument2 kbr:c ;
+                    ns1:propertyPredicate kbr:merekomendasikanPengendalian ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleRekomendasiUmum" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Rekomendasi pengendalian umum tanaman"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:classPredicate kbr:Diagnosis ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:d ;
+                            ns1:argument2 kbr:p ;
+                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 kbr:p ;
+                                    ns1:argument2 kbr:t ;
+                                    ns1:propertyPredicate kbr:menyerangTanaman ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 kbr:t ;
+                                            ns1:argument2 kbr:c ;
+                                            ns1:propertyPredicate kbr:pengendalianUmum ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:argument2 kbr:c ;
+                    ns1:propertyPredicate kbr:merekomendasikanPengendalian ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleFaseRentan" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Penyakit rentan pada fase pertumbuhan terpilih"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:classPredicate kbr:Diagnosis ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:d ;
+                            ns1:argument2 kbr:p ;
+                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
                     rdf:rest [ a ns1:AtomList ;
                             rdf:first [ a ns1:IndividualPropertyAtom ;
                                     ns1:argument1 kbr:d ;
-                                    ns1:argument2 kbr:o ;
-                                    ns1:propertyPredicate kbr:memilikiObservasi ] ;
+                                    ns1:argument2 kbr:f ;
+                                    ns1:propertyPredicate kbr:memilikiFase ] ;
                             rdf:rest [ a ns1:AtomList ;
-                                    rdf:first [ a ns1:ClassAtom ;
-                                            ns1:argument1 kbr:o ;
-                                            ns1:classPredicate kbr:ObservasiLingkungan ] ;
-                                    rdf:rest [ a ns1:AtomList ;
-                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                                                    ns1:argument1 kbr:o ;
-                                                    ns1:argument2 kbr:f ;
-                                                    ns1:propertyPredicate kbr:klasifikasiTurunan ] ;
-                                            rdf:rest [ a ns1:AtomList ;
-                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                            ns1:argument1 kbr:p ;
-                                                            ns1:argument2 kbr:eo ;
-                                                            ns1:propertyPredicate kbr:dipengaruhiOleh ] ;
-                                                    rdf:rest [ a ns1:AtomList ;
-                                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                                                                    ns1:argument1 kbr:eo ;
-                                                                    ns1:argument2 kbr:f ;
-                                                                    ns1:propertyPredicate kbr:klasifikasiTurunan ] ;
-                                                            rdf:rest [ a ns1:AtomList ;
-                                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                                            ns1:argument1 kbr:p ;
-                                                                            ns1:argument2 kbr:t ;
-                                                                            ns1:propertyPredicate kbr:menyerangTanaman ] ;
-                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 kbr:p ;
+                                            ns1:argument2 kbr:f ;
+                                            ns1:propertyPredicate kbr:menyerangFase ] ;
+                                    rdf:rest () ] ] ] ] ;
     ns1:head [ a ns1:AtomList ;
             rdf:first [ a ns1:IndividualPropertyAtom ;
                     ns1:argument1 kbr:d ;
                     ns1:argument2 kbr:p ;
-                    ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+                    ns1:propertyPredicate kbr:rentanPadaFase ] ;
             rdf:rest () ] .
 
 [] a ns1:Imp ;
@@ -25299,9 +25332,9 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest () ] .
 
 [] a ns1:Imp ;
-    rdfs:label "RuleRekomendasiSpesifik" ;
+    rdfs:label "RuleKandidatLingkungan" ;
     ns2:isRuleEnabled true ;
-    rdfs:comment "Rekomendasi pengendalian spesifik penyakit"@id ;
+    rdfs:comment "Kandidat penyakit dari faktor lingkungan"@id ;
     ns1:body [ a ns1:AtomList ;
             rdf:first [ a ns1:ClassAtom ;
                     ns1:argument1 kbr:d ;
@@ -25309,19 +25342,165 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest [ a ns1:AtomList ;
                     rdf:first [ a ns1:IndividualPropertyAtom ;
                             ns1:argument1 kbr:d ;
-                            ns1:argument2 kbr:p ;
-                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+                            ns1:argument2 kbr:t ;
+                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
                     rdf:rest [ a ns1:AtomList ;
                             rdf:first [ a ns1:IndividualPropertyAtom ;
-                                    ns1:argument1 kbr:p ;
-                                    ns1:argument2 kbr:c ;
-                                    ns1:propertyPredicate kbr:dikendalikanDengan ] ;
-                            rdf:rest () ] ] ] ;
+                                    ns1:argument1 kbr:d ;
+                                    ns1:argument2 kbr:o ;
+                                    ns1:propertyPredicate kbr:memilikiObservasi ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:ClassAtom ;
+                                            ns1:argument1 kbr:o ;
+                                            ns1:classPredicate kbr:ObservasiLingkungan ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                                                    ns1:argument1 kbr:o ;
+                                                    ns1:argument2 kbr:f ;
+                                                    ns1:propertyPredicate kbr:klasifikasiTurunan ] ;
+                                            rdf:rest [ a ns1:AtomList ;
+                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                            ns1:argument1 kbr:p ;
+                                                            ns1:argument2 kbr:eo ;
+                                                            ns1:propertyPredicate kbr:dipengaruhiOleh ] ;
+                                                    rdf:rest [ a ns1:AtomList ;
+                                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                                                                    ns1:argument1 kbr:eo ;
+                                                                    ns1:argument2 kbr:f ;
+                                                                    ns1:propertyPredicate kbr:klasifikasiTurunan ] ;
+                                                            rdf:rest [ a ns1:AtomList ;
+                                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                                            ns1:argument1 kbr:p ;
+                                                                            ns1:argument2 kbr:t ;
+                                                                            ns1:propertyPredicate kbr:menyerangTanaman ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
     ns1:head [ a ns1:AtomList ;
             rdf:first [ a ns1:IndividualPropertyAtom ;
                     ns1:argument1 kbr:d ;
-                    ns1:argument2 kbr:c ;
-                    ns1:propertyPredicate kbr:merekomendasikanPengendalian ] ;
+                    ns1:argument2 kbr:p ;
+                    ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleVarietasRentan" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Varietas rentan terhadap penyakit kandidat"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:classPredicate kbr:Diagnosis ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:d ;
+                            ns1:argument2 kbr:t ;
+                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 kbr:d ;
+                                    ns1:argument2 kbr:p ;
+                                    ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 kbr:t ;
+                                            ns1:argument2 kbr:v ;
+                                            ns1:propertyPredicate kbr:memilikiVarietas ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 kbr:v ;
+                                                    ns1:argument2 kbr:p ;
+                                                    ns1:propertyPredicate kbr:rentanTerhadap ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:argument2 kbr:v ;
+                    ns1:propertyPredicate kbr:menandaiVarietasRentan ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleKandidatGejala" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Kandidat penyakit dari gejala kanonik"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:classPredicate kbr:Diagnosis ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:d ;
+                            ns1:argument2 kbr:t ;
+                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 kbr:t ;
+                                    ns1:classPredicate kbr:TanamanPangan ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 kbr:d ;
+                                            ns1:argument2 kbr:o ;
+                                            ns1:propertyPredicate kbr:memilikiObservasi ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 kbr:o ;
+                                                    ns1:argument2 kbr:g ;
+                                                    ns1:propertyPredicate kbr:memilikiGejalaKanonik ] ;
+                                            rdf:rest [ a ns1:AtomList ;
+                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                            ns1:argument1 kbr:p ;
+                                                            ns1:argument2 kbr:t ;
+                                                            ns1:propertyPredicate kbr:menyerangTanaman ] ;
+                                                    rdf:rest [ a ns1:AtomList ;
+                                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                                    ns1:argument1 kbr:p ;
+                                                                    ns1:argument2 kbr:gp ;
+                                                                    ns1:propertyPredicate kbr:memilikiGejala ] ;
+                                                            rdf:rest [ a ns1:AtomList ;
+                                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                                            ns1:argument1 kbr:gp ;
+                                                                            ns1:argument2 kbr:g ;
+                                                                            ns1:propertyPredicate kbr:memilikiGejalaKanonik ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:argument2 kbr:p ;
+                    ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RulePenyakitPadaFase" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Penyakit pada fase pertumbuhan terpilih"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:classPredicate kbr:Diagnosis ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:d ;
+                            ns1:argument2 kbr:t ;
+                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 kbr:d ;
+                                    ns1:argument2 kbr:f ;
+                                    ns1:propertyPredicate kbr:memilikiFase ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 kbr:p ;
+                                            ns1:argument2 kbr:t ;
+                                            ns1:propertyPredicate kbr:menyerangTanaman ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 kbr:p ;
+                                                    ns1:argument2 kbr:f ;
+                                                    ns1:propertyPredicate kbr:menyerangFase ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:argument2 kbr:p ;
+                    ns1:propertyPredicate kbr:penyakitPadaFase ] ;
             rdf:rest () ] .
 
 [] a owl:AllDisjointClasses ;
@@ -25331,14 +25510,14 @@ kbr:BukuDOC002 a kbr:Buku,
     owl:members ( kbr:PengendalianKulturTeknis kbr:PengendalianMekanis kbr:PengendalianBiologis kbr:PengendalianKimiawi kbr:PengendalianFisik kbr:PengendalianTerpadu ) .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( kbr:Buku kbr:JurnalIlmiah kbr:PublikasiInstansi ) .
+    owl:members ( kbr:FaktorLingkungan kbr:FaktorLahan ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( kbr:Serealia kbr:Legum kbr:UmbiUmbian ) .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( kbr:FaseVegetatif kbr:FaseGeneratif kbr:FasePembibitan kbr:FaseAnakan kbr:FasePemasakan kbr:FasePanen ) .
+    owl:members ( kbr:Buku kbr:JurnalIlmiah kbr:PublikasiInstansi ) .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( kbr:FaktorLingkungan kbr:FaktorLahan ) .
+    owl:members ( kbr:FaseVegetatif kbr:FaseGeneratif kbr:FasePembibitan kbr:FaseAnakan kbr:FasePemasakan kbr:FasePanen ) .
 
