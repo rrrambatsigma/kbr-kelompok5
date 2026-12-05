@@ -147,12 +147,12 @@ az containerapp update \
   --image kbrregistry.azurecr.io/node-api:<commit-sha>
 ```
 
-Workflow kemudian menunggu:
+Workflow kemudian:
 
-1. Revision ACA berstatus `Healthy`.
-2. `GET /api/health/ready` mengembalikan `200`.
+1. Menampilkan status revision ACA untuk diagnosa. `healthState` bisa `None` jika Container App tidak memakai health probe; nilai itu tidak dipakai sebagai gate.
+2. Menunggu `GET /api/health/ready` mengembalikan `200`.
 
-Readiness Node API mengecek Fuseki, Java, dan checksum ontology. Jika salah satu tidak sehat, deploy dianggap gagal.
+Readiness Node API mengecek Fuseki, Java, dan checksum ontology. Jika endpoint readiness tidak sehat sampai timeout, deploy dianggap gagal.
 
 ### Rollback
 
