@@ -151,10 +151,16 @@ az containerapp update \
 
 Workflow kemudian:
 
-1. Menampilkan status revision ACA untuk diagnosa. `healthState` bisa `None` jika Container App tidak memakai health probe; nilai itu tidak dipakai sebagai gate.
+1. Menunggu revision baru menjadi `latestReadyRevisionName` dan image-nya
+   sesuai commit SHA.
 2. Menunggu `GET /api/health/ready` mengembalikan `200`.
+3. Menampilkan daftar revision untuk diagnosa.
 
-Readiness Node API mengecek Fuseki, Java, dan checksum ontology. Jika endpoint readiness tidak sehat sampai timeout, deploy dianggap gagal.
+Readiness Node API mengecek Fuseki, Java, dan checksum ontology. Revision lama
+tetap melayani traffic selama revision baru belum siap. Karena itu, workflow
+tidak boleh hanya memanggil endpoint publik: endpoint itu bisa masih dilayani
+revision lama. Gate `latestReadyRevisionName` memastikan revision baru benar-
+benar aktif. Jika revision baru gagal, deploy dianggap gagal.
 
 ### Rollback
 
@@ -224,6 +230,10 @@ curl -fsS https://kbr-node-api.wittyhill-7f7bc515.eastasia.azurecontainerapps.io
 curl -fsS https://kbr-node-api.wittyhill-7f7bc515.eastasia.azurecontainerapps.io/api/plants
 ```
 
+   Pastikan `/api/health/ontology` melaporkan checksum
+   `16ec9eebebdbfb3bc8318e9c3343a3f765504699a8971c17bbdeb0b45404b488`,
+   dan `latestReadyRevisionName` sama dengan `latestRevisionName`.
+
 7. Cek halaman frontend:
 
 ```text
@@ -276,6 +286,24 @@ az containerapp revision list -n kbr-node-api -g rg-kbr -o table
 - Cek `FUSEKI_BASE_URL` dan `REASONING_API_URL`.
 - Pastikan Fuseki dan Java sehat.
 - Rollback ke revision sebelumnya jika perlu.
+
+### Revision baru gagal, tetapi endpoint publik masih 200
+
+Gejala: `latestReadyRevisionName` tetap revision lama, revision baru berstatus
+`ActivationFailed`, dan `/api/health/ready` publik masih 200 karena dilayani
+revision lama. Ini bukan deploy sukses.
+
+- Workflow sekarang menunggu `latestReadyRevisionName == latestRevisionName`
+  sebelum menerima hasil.
+- Cek checksum ontology Node dan Java:
+  `GET /api/health/ontology` harus melaporkan
+  `16ec9eebebdbfb3bc8318e9c3343a3f765504699a8971c17bbdeb0b45404b488`.
+- File `04_ontology/ontology_md_inferred.ttl` ditandai `-text` di
+  `.gitattributes`. Jangan mengubahnya menjadi LF: CI Linux harus memakai byte
+  yang sama dengan file yang dimuat Java. Perbedaan line ending mengubah
+  SHA-256 dan membuat revision baru gagal readiness.
+- Setelah mengubah ontology, deploy ulang Node API; jangan menganggap revision
+  lama sebagai hasil deploy baru.
 
 ### Frontend masih memakai API lama
 

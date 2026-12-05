@@ -13,11 +13,12 @@ Dokumen hasil deployment Node API publik TaniCare.
 | Ingress | Public |
 | FQDN | `kbr-node-api.wittyhill-7f7bc515.eastasia.azurecontainerapps.io` |
 | URL | `https://kbr-node-api.wittyhill-7f7bc515.eastasia.azurecontainerapps.io` |
-| Image | `kbrregistry.azurecr.io/node-api:0ace7c29e35745314979be48d8c1540a183259ec` |
-| Digest | `sha256:11d90ccd3cd1f24e0ef0be36563a2c32d81828f6b1e41594d97e3d9daf4bff99` |
+| Image | `kbrregistry.azurecr.io/node-api:62f733dc2b4cedf435132cd586aa30f5b5363474` |
+| Digest | `sha256:f11ff910740041cb01e28c0209e2d11395716aeb8d834693afc62f39e29c77d3` |
+| Ontology SHA-256 | `16ec9eebebdbfb3bc8318e9c3343a3f765504699a8971c17bbdeb0b45404b488` |
 | Min/max replica | 1 / 2 |
 | CPU / memory | 0.5 vCPU / 1 GiB |
-| Revision | `kbr-node-api--zqfex9m` |
+| Revision | `kbr-node-api--0000006` |
 | Frontend | `https://purple-field-037c13200.6.azurestaticapps.net` |
 | Auth | Mode C: PostgreSQL private siap, `DATABASE_URL` belum diaktifkan |
 
@@ -237,8 +238,9 @@ Invoke-RestMethod "https://kbr-node-api.wittyhill-7f7bc515.eastasia.azurecontain
 Deploy production Node API dilakukan oleh workflow GitHub Actions
 `.github/workflows/deploy-node-api.yml` dari tag `v*`. Workflow membangun image,
 push ke ACR dengan tag commit SHA, memperbarui revision Container App, lalu
-menunggu revision sehat dan `/api/health/ready` mengembalikan `200`. Detail
-pipeline ada di [`ci-cd.md`](ci-cd.md).
+menunggu revision baru menjadi `latestReadyRevisionName` dan
+`/api/health/ready` mengembalikan `200`. Detail pipeline ada di
+[`ci-cd.md`](ci-cd.md).
 
 Deploy manual masih bisa dipakai sebagai fallback:
 
@@ -257,7 +259,7 @@ Restart revision:
 az containerapp revision restart `
   -n kbr-node-api `
   -g rg-kbr `
-  --revision kbr-node-api--zqfex9m
+  --revision kbr-node-api--0000006
 ```
 
 Rollback traffic:
