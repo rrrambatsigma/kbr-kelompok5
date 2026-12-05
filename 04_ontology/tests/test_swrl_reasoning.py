@@ -104,7 +104,7 @@ class TestSwrlReasoning(unittest.TestCase):
 
     def test_swrl_rules_are_loaded(self) -> None:
         rules = list(self.onto.rules())
-        self.assertEqual(len(rules), 11)
+        self.assertEqual(len(rules), 29)
         self.assertTrue(any("gejala" in str(rule).lower() for rule in rules))
 
     def test_symptom_rule_infers_candidate_disease(self) -> None:
@@ -181,7 +181,7 @@ class TestSwrlReasoning(unittest.TestCase):
         self.assertTrue(TTL_ARTIFACT.exists())
         md = Graph()
         md.parse(TTL_ARTIFACT, format="turtle")
-        self.assertEqual(len(list(md.subjects(RDF.type, SWRL_IMP))), 11)
+        self.assertEqual(len(list(md.subjects(RDF.type, SWRL_IMP))), 29)
 
         canonical = Graph()
         canonical.parse(CANONICAL_ARTIFACT, format="turtle")

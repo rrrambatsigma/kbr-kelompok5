@@ -1,4 +1,4 @@
-"""Gate test untuk ontology_md.ttl (enrichment 7 tanaman utama)."""
+﻿"""Gate test untuk ontology_md.ttl (enrichment 7 tanaman utama)."""
 
 from __future__ import annotations
 
@@ -71,7 +71,7 @@ class TestOntologyMd(unittest.TestCase):
 
     def test_swrl_rules_use_typed_atom_lists(self) -> None:
         rules = set(self.graph.subjects(RDF.type, SWRL.Imp))
-        self.assertEqual(len(rules), 11)
+        self.assertEqual(len(rules), 29)
         for imp in rules:
             for predicate in (SWRL.body, SWRL.head):
                 lists = list(self.graph.objects(imp, predicate))
@@ -83,7 +83,7 @@ class TestOntologyMd(unittest.TestCase):
 
     def test_swrl_rules_are_anonymous_with_metadata(self) -> None:
         rules = set(self.graph.subjects(RDF.type, SWRL.Imp))
-        self.assertEqual(len(rules), 11)
+        self.assertEqual(len(rules), 29)
         for imp in rules:
             self.assertIsInstance(imp, BNode)
             self.assertIsNotNone(self.graph.value(imp, RDFS.label))
@@ -148,7 +148,7 @@ class TestOntologyMd(unittest.TestCase):
         self.assertTrue(INFERRED_ARTIFACT.exists())
         graph = Graph()
         graph.parse(INFERRED_ARTIFACT, format="turtle")
-        self.assertEqual(len(set(graph.subjects(RDF.type, SWRL.Imp))), 11)
+        self.assertEqual(len(set(graph.subjects(RDF.type, SWRL.Imp))), 29)
         self.assertTrue(list(graph.triples((None, KBR("menghasilkanPenyakit"), None))))
         self.assertEqual(list(graph.objects(None, OWL.imports)), [])
 

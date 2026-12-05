@@ -11,6 +11,30 @@
     rdfs:label "Ontologi Penyakit Tanaman Pangan Indonesia"@id ;
     rdfs:comment "Knowledge base penyakit tanaman pangan Indonesia untuk tujuh tanaman: padi, jagung, kedelai, kacang hijau, kacang tanah, ubi kayu, dan ubi jalar."@id .
 
+ptp:Angin a owl:Class ;
+    rdfs:label "Angin"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor angin."@id ;
+    rdfs:subClassOf ptp:FaktorLingkungan ;
+    skos:definition "Faktor angin."@id ;
+    skos:prefLabel "Angin"@id .
+
+ptp:BahanOrganikRendah a owl:Class ;
+    rdfs:label "Bahan Organik Rendah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kandungan bahan organik rendah."@id ;
+    rdfs:subClassOf ptp:BahanOrganik ;
+    skos:definition "Kandungan bahan organik rendah."@id ;
+    skos:prefLabel "Bahan Organik Rendah"@id .
+
+ptp:BahanOrganikTinggi a owl:Class ;
+    rdfs:label "Bahan Organik Tinggi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kandungan bahan organik tinggi."@id ;
+    rdfs:subClassOf ptp:BahanOrganik ;
+    skos:definition "Kandungan bahan organik tinggi."@id ;
+    skos:prefLabel "Bahan Organik Tinggi"@id .
+
 ptp:BukuSRCEXT056 a ptp:Buku,
         owl:NamedIndividual ;
     rdfs:label "Cassava Superelongation Disease in the Caribbean"@id ;
@@ -21,6 +45,118 @@ ptp:BukuSRCEXT056 a ptp:Buku,
     ptp:urlReferensi "https://www.intechopen.com/chapters/57611"^^xsd:anyURI ;
     rdfs:comment "Referensi eksternal buku dari registry sumber."@id ;
     skos:prefLabel "Cassava Superelongation Disease in the Caribbean"@id .
+
+ptp:CurahHujanRendah a owl:Class ;
+    rdfs:label "Curah Hujan Rendah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Curah hujan rendah."@id ;
+    rdfs:subClassOf ptp:CurahHujan ;
+    skos:definition "Curah hujan rendah."@id ;
+    skos:prefLabel "Curah Hujan Rendah"@id .
+
+ptp:CurahHujanSedang a owl:Class ;
+    rdfs:label "Curah Hujan Sedang"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Curah hujan sedang."@id ;
+    rdfs:subClassOf ptp:CurahHujan ;
+    skos:definition "Curah hujan sedang."@id ;
+    skos:prefLabel "Curah Hujan Sedang"@id .
+
+ptp:CurahHujanTinggi a owl:Class ;
+    rdfs:label "Curah Hujan Tinggi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Curah hujan tinggi."@id ;
+    rdfs:subClassOf ptp:CurahHujan ;
+    skos:definition "Curah hujan tinggi."@id ;
+    skos:prefLabel "Curah Hujan Tinggi"@id .
+
+ptp:DrainaseBaik a owl:Class ;
+    rdfs:label "Drainase Baik"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Drainase tanah baik."@id ;
+    rdfs:subClassOf ptp:KondisiDrainase ;
+    skos:definition "Drainase tanah baik."@id ;
+    skos:prefLabel "Drainase Baik"@id .
+
+ptp:DrainaseBuruk a owl:Class ;
+    rdfs:label "Drainase Buruk"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Drainase tanah buruk."@id ;
+    rdfs:subClassOf ptp:KondisiDrainase ;
+    skos:definition "Drainase tanah buruk."@id ;
+    skos:prefLabel "Drainase Buruk"@id .
+
+ptp:HaraKRendah a owl:Class ;
+    rdfs:label "Hara K Rendah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Ketersediaan kalium rendah."@id ;
+    rdfs:subClassOf ptp:StatusHara ;
+    skos:definition "Ketersediaan kalium rendah."@id ;
+    skos:prefLabel "Hara K Rendah"@id .
+
+ptp:HaraKSedang a owl:Class ;
+    rdfs:label "Hara K Sedang"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Ketersediaan kalium sedang."@id ;
+    rdfs:subClassOf ptp:StatusHara ;
+    skos:definition "Ketersediaan kalium sedang."@id ;
+    skos:prefLabel "Hara K Sedang"@id .
+
+ptp:HaraKTinggi a owl:Class ;
+    rdfs:label "Hara K Tinggi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Ketersediaan kalium tinggi."@id ;
+    rdfs:subClassOf ptp:StatusHara ;
+    skos:definition "Ketersediaan kalium tinggi."@id ;
+    skos:prefLabel "Hara K Tinggi"@id .
+
+ptp:HaraNRendah a owl:Class ;
+    rdfs:label "Hara N Rendah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Ketersediaan nitrogen rendah."@id ;
+    rdfs:subClassOf ptp:StatusHara ;
+    skos:definition "Ketersediaan nitrogen rendah."@id ;
+    skos:prefLabel "Hara N Rendah"@id .
+
+ptp:HaraNSedang a owl:Class ;
+    rdfs:label "Hara N Sedang"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Ketersediaan nitrogen sedang."@id ;
+    rdfs:subClassOf ptp:StatusHara ;
+    skos:definition "Ketersediaan nitrogen sedang."@id ;
+    skos:prefLabel "Hara N Sedang"@id .
+
+ptp:HaraNTinggi a owl:Class ;
+    rdfs:label "Hara N Tinggi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Ketersediaan nitrogen tinggi."@id ;
+    rdfs:subClassOf ptp:StatusHara ;
+    skos:definition "Ketersediaan nitrogen tinggi."@id ;
+    skos:prefLabel "Hara N Tinggi"@id .
+
+ptp:HaraPRendah a owl:Class ;
+    rdfs:label "Hara P Rendah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Ketersediaan fosfor rendah."@id ;
+    rdfs:subClassOf ptp:StatusHara ;
+    skos:definition "Ketersediaan fosfor rendah."@id ;
+    skos:prefLabel "Hara P Rendah"@id .
+
+ptp:HaraPSedang a owl:Class ;
+    rdfs:label "Hara P Sedang"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Ketersediaan fosfor sedang."@id ;
+    rdfs:subClassOf ptp:StatusHara ;
+    skos:definition "Ketersediaan fosfor sedang."@id ;
+    skos:prefLabel "Hara P Sedang"@id .
+
+ptp:HaraPTinggi a owl:Class ;
+    rdfs:label "Hara P Tinggi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Ketersediaan fosfor tinggi."@id ;
+    rdfs:subClassOf ptp:StatusHara ;
+    skos:definition "Ketersediaan fosfor tinggi."@id ;
+    skos:prefLabel "Hara P Tinggi"@id .
 
 ptp:Iklim a owl:Class ;
     rdfs:label "Iklim"@id ;
@@ -37,6 +173,14 @@ ptp:IntensitasCahaya a owl:Class ;
     rdfs:subClassOf ptp:FaktorLingkungan ;
     skos:definition "Faktor intensitas cahaya."@id ;
     skos:prefLabel "Intensitas Cahaya"@id .
+
+ptp:JarakTanam a owl:Class ;
+    rdfs:label "Jarak Tanam"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pengaturan jarak tanam."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Pengaturan jarak tanam."@id ;
+    skos:prefLabel "Jarak Tanam"@id .
 
 ptp:JurnalSRCEXT001 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
@@ -247,13 +391,53 @@ ptp:JurnalSRCEXT055 a ptp:JurnalIlmiah,
     rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
     skos:prefLabel "Seleksi ubi kayu berdasarkan perbedaan waktu panen dan inisiasi kultur in vitro"@id .
 
-ptp:KelembapanTanah a owl:Class ;
-    rdfs:label "Kelembapan Tanah"@id ;
+ptp:KelembapanTanahRendah a owl:Class ;
+    rdfs:label "Kelembapan Tanah Rendah"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor kelembapan tanah."@id ;
-    rdfs:subClassOf ptp:FaktorLingkungan ;
-    skos:definition "Faktor kelembapan tanah."@id ;
-    skos:prefLabel "Kelembapan Tanah"@id .
+    rdfs:comment "Kelembapan tanah rendah."@id ;
+    rdfs:subClassOf ptp:KelembapanTanah ;
+    skos:definition "Kelembapan tanah rendah."@id ;
+    skos:prefLabel "Kelembapan Tanah Rendah"@id .
+
+ptp:KelembapanTanahSedang a owl:Class ;
+    rdfs:label "Kelembapan Tanah Sedang"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kelembapan tanah sedang."@id ;
+    rdfs:subClassOf ptp:KelembapanTanah ;
+    skos:definition "Kelembapan tanah sedang."@id ;
+    skos:prefLabel "Kelembapan Tanah Sedang"@id .
+
+ptp:KelembapanTanahTinggi a owl:Class ;
+    rdfs:label "Kelembapan Tanah Tinggi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kelembapan tanah tinggi."@id ;
+    rdfs:subClassOf ptp:KelembapanTanah ;
+    skos:definition "Kelembapan tanah tinggi."@id ;
+    skos:prefLabel "Kelembapan Tanah Tinggi"@id .
+
+ptp:KelembapanUdaraRendah a owl:Class ;
+    rdfs:label "Kelembapan Udara Rendah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kelembapan udara rendah."@id ;
+    rdfs:subClassOf ptp:KelembapanUdara ;
+    skos:definition "Kelembapan udara rendah."@id ;
+    skos:prefLabel "Kelembapan Udara Rendah"@id .
+
+ptp:KelembapanUdaraSedang a owl:Class ;
+    rdfs:label "Kelembapan Udara Sedang"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kelembapan udara sedang."@id ;
+    rdfs:subClassOf ptp:KelembapanUdara ;
+    skos:definition "Kelembapan udara sedang."@id ;
+    skos:prefLabel "Kelembapan Udara Sedang"@id .
+
+ptp:KelembapanUdaraTinggi a owl:Class ;
+    rdfs:label "Kelembapan Udara Tinggi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kelembapan udara tinggi."@id ;
+    rdfs:subClassOf ptp:KelembapanUdara ;
+    skos:definition "Kelembapan udara tinggi."@id ;
+    skos:prefLabel "Kelembapan Udara Tinggi"@id .
 
 ptp:KetinggianTempat a owl:Class ;
     rdfs:label "Ketinggian Tempat"@id ;
@@ -262,6 +446,14 @@ ptp:KetinggianTempat a owl:Class ;
     rdfs:subClassOf ptp:FaktorLingkungan ;
     skos:definition "Faktor ketinggian tempat."@id ;
     skos:prefLabel "Ketinggian Tempat"@id .
+
+ptp:Kompos a owl:Class ;
+    rdfs:label "Kompos"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pupuk organik dari bahan terkompos."@id ;
+    rdfs:subClassOf ptp:Pupuk ;
+    skos:definition "Pupuk organik dari bahan terkompos."@id ;
+    skos:prefLabel "Kompos"@id .
 
 ptp:KondisiCurahHujanRendah a ptp:CurahHujan,
         owl:NamedIndividual ;
@@ -278,14 +470,6 @@ ptp:KondisiCurahHujanTinggi a ptp:CurahHujan,
     rdfs:comment "Kondisi lingkungan kualitatif terkait penyakit tanaman."@id ;
     skos:definition "Curah hujan tinggi yang meningkatkan percikan air dan penyebaran patogen."@id ;
     skos:prefLabel "Curah hujan tinggi"@id .
-
-ptp:KondisiDrainase a owl:Class ;
-    rdfs:label "Kondisi Drainase"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor kondisi drainase lahan."@id ;
-    rdfs:subClassOf ptp:FaktorLahan ;
-    skos:definition "Faktor kondisi drainase lahan."@id ;
-    skos:prefLabel "Kondisi Drainase"@id .
 
 ptp:KondisiKelembapanRendah a ptp:KelembapanUdara,
         owl:NamedIndividual ;
@@ -319,6 +503,14 @@ ptp:KondisiTanah a owl:Class ;
     skos:definition "Faktor kondisi tanah."@id ;
     skos:prefLabel "Kondisi Tanah"@id .
 
+ptp:Mulsa a owl:Class ;
+    rdfs:label "Mulsa"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penggunaan mulsa."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Penggunaan mulsa."@id ;
+    skos:prefLabel "Mulsa"@id .
+
 ptp:PemangkasanTanaman a ptp:PengendalianKulturTeknis,
         owl:NamedIndividual ;
     rdfs:label "Pemangkasan tanaman"@id ;
@@ -338,6 +530,30 @@ ptp:PembersihanAlat a ptp:PengendalianKulturTeknis,
     skos:altLabel "pembersihan alat"@id ;
     skos:definition "Membersihkan dan mensterilkan alat pertanian agar tidak menyebarkan patogen."@id ;
     skos:prefLabel "Pembersihan alat"@id .
+
+ptp:PemupukanNitrogenBerlebih a owl:Class ;
+    rdfs:label "Pemupukan Nitrogen Berlebih"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Aplikasi nitrogen melebihi kebutuhan tanaman."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Aplikasi nitrogen melebihi kebutuhan tanaman."@id ;
+    skos:prefLabel "Pemupukan Nitrogen Berlebih"@id .
+
+ptp:PemupukanOrganik a owl:Class ;
+    rdfs:label "Pemupukan Organik"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penggunaan pupuk organik/kompos."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Penggunaan pupuk organik/kompos."@id ;
+    skos:prefLabel "Pemupukan Organik"@id .
+
+ptp:PemupukanPresisi a owl:Class ;
+    rdfs:label "Pemupukan Presisi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pemupukan presisi berdasarkan kebutuhan."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Pemupukan presisi berdasarkan kebutuhan."@id ;
+    skos:prefLabel "Pemupukan Presisi"@id .
 
 ptp:PenerapanKulturTeknis a ptp:PengendalianKulturTeknis,
         owl:NamedIndividual ;
@@ -369,6 +585,14 @@ ptp:PenerapanPengendalianMekanis a ptp:PengendalianMekanis,
     skos:definition "Menerapkan pengendalian mekanis dengan tindakan fisik seperti pencabutan, pemangkasan, atau pengumpulan bagian terserang."@id ;
     skos:prefLabel "Penerapan pengendalian mekanis"@id .
 
+ptp:Pengairan a owl:Class ;
+    rdfs:label "Pengairan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pengaturan pengairan/irigasi."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Pengaturan pengairan/irigasi."@id ;
+    skos:prefLabel "Pengairan"@id .
+
 ptp:PengendalianHamaTerpadu a ptp:PengendalianTerpadu,
         owl:NamedIndividual ;
     rdfs:label "Pengendalian hama terpadu"@id ;
@@ -388,6 +612,14 @@ ptp:PenggunaanPerangkap a ptp:PengendalianMekanis,
     skos:altLabel "penggunaan perangkap"@id ;
     skos:definition "Memasang perangkap untuk memantau atau menangkap serangga vektor atau hama."@id ;
     skos:prefLabel "Penggunaan perangkap"@id .
+
+ptp:PengolahanTanah a owl:Class ;
+    rdfs:label "Pengolahan Tanah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pengolahan/persiapan tanah."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Pengolahan/persiapan tanah."@id ;
+    skos:prefLabel "Pengolahan Tanah"@id .
 
 ptp:PenyakitBakteri a owl:Class ;
     rdfs:label "Penyakit Bakteri"@id ;
@@ -437,6 +669,70 @@ ptp:PenyakitOomycete a owl:Class ;
     skos:definition "Penyakit yang disebabkan oleh patogen kelompok oomycete."@id ;
     skos:prefLabel "Penyakit Oomycete"@id .
 
+ptp:PenyakitRisikoCurahHujanTinggi a owl:Class ;
+    rdfs:label "Penyakit Risiko Curah Hujan Tinggi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi curah hujan tinggi."@id ;
+    rdfs:subClassOf ptp:PenyakitRisiko ;
+    skos:definition "Penyakit yang dipengaruhi curah hujan tinggi."@id ;
+    skos:prefLabel "Penyakit Risiko Curah Hujan Tinggi"@id .
+
+ptp:PenyakitRisikoDrainaseBuruk a owl:Class ;
+    rdfs:label "Penyakit Risiko Drainase Buruk"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi drainase buruk."@id ;
+    rdfs:subClassOf ptp:PenyakitRisiko ;
+    skos:definition "Penyakit yang dipengaruhi drainase buruk."@id ;
+    skos:prefLabel "Penyakit Risiko Drainase Buruk"@id .
+
+ptp:PenyakitRisikoKelembapanTinggi a owl:Class ;
+    rdfs:label "Penyakit Risiko Kelembapan Tinggi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi kelembapan tinggi."@id ;
+    rdfs:subClassOf ptp:PenyakitRisiko ;
+    skos:definition "Penyakit yang dipengaruhi kelembapan tinggi."@id ;
+    skos:prefLabel "Penyakit Risiko Kelembapan Tinggi"@id .
+
+ptp:PenyakitRisikoMusimHujan a owl:Class ;
+    rdfs:label "Penyakit Risiko Musim Hujan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi musim hujan."@id ;
+    rdfs:subClassOf ptp:PenyakitRisiko ;
+    skos:definition "Penyakit yang dipengaruhi musim hujan."@id ;
+    skos:prefLabel "Penyakit Risiko Musim Hujan"@id .
+
+ptp:PenyakitRisikoPemupukanNBerlebih a owl:Class ;
+    rdfs:label "Penyakit Risiko Pemupukan N Berlebih"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi pemupukan nitrogen berlebih."@id ;
+    rdfs:subClassOf ptp:PenyakitRisiko ;
+    skos:definition "Penyakit yang dipengaruhi pemupukan nitrogen berlebih."@id ;
+    skos:prefLabel "Penyakit Risiko Pemupukan N Berlebih"@id .
+
+ptp:PenyakitRisikoSuhuTinggi a owl:Class ;
+    rdfs:label "Penyakit Risiko Suhu Tinggi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi suhu tinggi."@id ;
+    rdfs:subClassOf ptp:PenyakitRisiko ;
+    skos:definition "Penyakit yang dipengaruhi suhu tinggi."@id ;
+    skos:prefLabel "Penyakit Risiko Suhu Tinggi"@id .
+
+ptp:PenyakitRisikoTanahLembap a owl:Class ;
+    rdfs:label "Penyakit Risiko Tanah Lembap"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi tanah lembap."@id ;
+    rdfs:subClassOf ptp:PenyakitRisiko ;
+    skos:definition "Penyakit yang dipengaruhi tanah lembap."@id ;
+    skos:prefLabel "Penyakit Risiko Tanah Lembap"@id .
+
+ptp:PenyakitRisikoTanahMasam a owl:Class ;
+    rdfs:label "Penyakit Risiko Tanah Masam"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penyakit yang dipengaruhi tanah masam."@id ;
+    rdfs:subClassOf ptp:PenyakitRisiko ;
+    skos:definition "Penyakit yang dipengaruhi tanah masam."@id ;
+    skos:prefLabel "Penyakit Risiko Tanah Masam"@id .
+
 ptp:PenyakitVirus a owl:Class ;
     rdfs:label "Penyakit Virus"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -458,6 +754,30 @@ ptp:PerlakuanRadiasi a ptp:PengendalianFisik,
     skos:altLabel "perlakuan radiasi"@id ;
     skos:definition "Menggunakan radiasi tertentu untuk menekan patogen pada bahan tanam atau hasil panen."@id ;
     skos:prefLabel "Perlakuan radiasi"@id .
+
+ptp:PraktikPemupukanBerimbang a owl:Class ;
+    rdfs:label "Pemupukan Berimbang"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pemupukan tepat jenis, dosis, waktu, dan cara."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Pemupukan tepat jenis, dosis, waktu, dan cara."@id ;
+    skos:prefLabel "Pemupukan Berimbang"@id .
+
+ptp:PraktikPenggunaanBenihSehat a owl:Class ;
+    rdfs:label "Penggunaan Benih Sehat"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penggunaan benih sehat."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Penggunaan benih sehat."@id ;
+    skos:prefLabel "Penggunaan Benih Sehat"@id .
+
+ptp:PraktikRotasiTanaman a owl:Class ;
+    rdfs:label "Praktik Rotasi Tanaman"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pergiliran tanaman."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Pergiliran tanaman."@id ;
+    skos:prefLabel "Praktik Rotasi Tanaman"@id .
 
 ptp:PublikasiSRCEXT003 a ptp:PublikasiInstansi,
         owl:NamedIndividual ;
@@ -822,6 +1142,158 @@ ptp:PublikasiSRCEXT059 a ptp:PublikasiInstansi,
     rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
     skos:prefLabel "Karakteristik Tanaman Ubi Kayu"@id .
 
+ptp:PupukHayati a owl:Class ;
+    rdfs:label "Pupuk Hayati"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Penggunaan pupuk hayati/mikroba."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Penggunaan pupuk hayati/mikroba."@id ;
+    skos:prefLabel "Pupuk Hayati"@id .
+
+ptp:PupukKCl a owl:Class ;
+    rdfs:label "Pupuk KCl"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pupuk sumber kalium."@id ;
+    rdfs:subClassOf ptp:Pupuk ;
+    skos:definition "Pupuk sumber kalium."@id ;
+    skos:prefLabel "Pupuk KCl"@id .
+
+ptp:PupukKandang a owl:Class ;
+    rdfs:label "Pupuk Kandang"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pupuk organik dari kotoran hewan."@id ;
+    rdfs:subClassOf ptp:Pupuk ;
+    skos:definition "Pupuk organik dari kotoran hewan."@id ;
+    skos:prefLabel "Pupuk Kandang"@id .
+
+ptp:PupukNPK a owl:Class ;
+    rdfs:label "Pupuk NPK"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pupuk majemuk nitrogen-fosfor-kalium."@id ;
+    rdfs:subClassOf ptp:Pupuk ;
+    skos:definition "Pupuk majemuk nitrogen-fosfor-kalium."@id ;
+    skos:prefLabel "Pupuk NPK"@id .
+
+ptp:PupukOrganikCair a owl:Class ;
+    rdfs:label "Pupuk Organik Cair"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pupuk organik cair/POC."@id ;
+    rdfs:subClassOf ptp:Pupuk ;
+    skos:definition "Pupuk organik cair/POC."@id ;
+    skos:prefLabel "Pupuk Organik Cair"@id .
+
+ptp:PupukSP36 a owl:Class ;
+    rdfs:label "Pupuk SP-36"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pupuk sumber fosfor."@id ;
+    rdfs:subClassOf ptp:Pupuk ;
+    skos:definition "Pupuk sumber fosfor."@id ;
+    skos:prefLabel "Pupuk SP-36"@id .
+
+ptp:PupukUrea a owl:Class ;
+    rdfs:label "Pupuk Urea"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Pupuk sumber nitrogen urea."@id ;
+    rdfs:subClassOf ptp:Pupuk ;
+    skos:definition "Pupuk sumber nitrogen urea."@id ;
+    skos:prefLabel "Pupuk Urea"@id .
+
+ptp:Sanitasi a owl:Class ;
+    rdfs:label "Sanitasi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Sanitasi lahan dan sisa tanaman."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Sanitasi lahan dan sisa tanaman."@id ;
+    skos:prefLabel "Sanitasi"@id .
+
+ptp:SuhuRendah a owl:Class ;
+    rdfs:label "Suhu Rendah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Suhu tergolong rendah."@id ;
+    rdfs:subClassOf ptp:Suhu ;
+    skos:definition "Suhu tergolong rendah."@id ;
+    skos:prefLabel "Suhu Rendah"@id .
+
+ptp:SuhuSedang a owl:Class ;
+    rdfs:label "Suhu Sedang"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Suhu tergolong sedang."@id ;
+    rdfs:subClassOf ptp:Suhu ;
+    skos:definition "Suhu tergolong sedang."@id ;
+    skos:prefLabel "Suhu Sedang"@id .
+
+ptp:SuhuTinggi a owl:Class ;
+    rdfs:label "Suhu Tinggi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Suhu tergolong tinggi."@id ;
+    rdfs:subClassOf ptp:Suhu ;
+    skos:definition "Suhu tergolong tinggi."@id ;
+    skos:prefLabel "Suhu Tinggi"@id .
+
+ptp:TanahBerpasir a owl:Class ;
+    rdfs:label "Tanah Berpasir"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanah dengan fraksi pasir tinggi."@id ;
+    rdfs:subClassOf ptp:JenisTanah ;
+    skos:definition "Tanah dengan fraksi pasir tinggi."@id ;
+    skos:prefLabel "Tanah Berpasir"@id .
+
+ptp:TanahGembur a owl:Class ;
+    rdfs:label "Tanah Gembur"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanah gembur dan mudah diolah."@id ;
+    rdfs:subClassOf ptp:JenisTanah ;
+    skos:definition "Tanah gembur dan mudah diolah."@id ;
+    skos:prefLabel "Tanah Gembur"@id .
+
+ptp:TanahHumus a owl:Class ;
+    rdfs:label "Tanah Humus"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanah kaya bahan organik."@id ;
+    rdfs:subClassOf ptp:JenisTanah ;
+    skos:definition "Tanah kaya bahan organik."@id ;
+    skos:prefLabel "Tanah Humus"@id .
+
+ptp:TanahJenuhAir a owl:Class ;
+    rdfs:label "Tanah Jenuh Air"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kondisi tanah jenuh air."@id ;
+    rdfs:subClassOf ptp:KelembapanTanah ;
+    skos:definition "Kondisi tanah jenuh air."@id ;
+    skos:prefLabel "Tanah Jenuh Air"@id .
+
+ptp:TanahKering a owl:Class ;
+    rdfs:label "Tanah Kering"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kondisi tanah kering."@id ;
+    rdfs:subClassOf ptp:KelembapanTanah ;
+    skos:definition "Kondisi tanah kering."@id ;
+    skos:prefLabel "Tanah Kering"@id .
+
+ptp:TanahLembap a owl:Class ;
+    rdfs:label "Tanah Lembap"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kondisi tanah lembap."@id ;
+    rdfs:subClassOf ptp:KelembapanTanah ;
+    skos:definition "Kondisi tanah lembap."@id ;
+    skos:prefLabel "Tanah Lembap"@id .
+
+ptp:TanahLempung a owl:Class ;
+    rdfs:label "Tanah Lempung"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanah lempung/loam."@id ;
+    rdfs:subClassOf ptp:JenisTanah ;
+    skos:definition "Tanah lempung/loam."@id ;
+    skos:prefLabel "Tanah Lempung"@id .
+
+ptp:TanahLiat a owl:Class ;
+    rdfs:label "Tanah Liat"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanah dengan fraksi liat tinggi."@id ;
+    rdfs:subClassOf ptp:JenisTanah ;
+    skos:definition "Tanah dengan fraksi liat tinggi."@id ;
+    skos:prefLabel "Tanah Liat"@id .
+
 ptp:TeksturTanah a owl:Class ;
     rdfs:label "Tekstur Tanah"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -839,6 +1311,14 @@ ptp:bagianDari a owl:ObjectProperty,
     rdfs:range ptp:BagianTanaman ;
     skos:definition "Menghubungkan bagian tanaman dengan bagian tanaman induknya (partonomy)."@id ;
     skos:prefLabel "bagian dari"@id .
+
+ptp:caraAplikasi a owl:DatatypeProperty ;
+    rdfs:label "cara aplikasi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Cara/metode aplikasi praktik budidaya."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:definition "Cara/metode aplikasi praktik budidaya."@id ;
+    skos:prefLabel "cara aplikasi"@id .
 
 ptp:catatanKualitas a owl:DatatypeProperty ;
     rdfs:label "catatan kualitas"@id ;
@@ -902,6 +1382,22 @@ ptp:dokumenSumber a owl:DatatypeProperty ;
     skos:definition "Kode dokumen sumber."@id ;
     skos:prefLabel "dokumen sumber"@id .
 
+ptp:dosis a owl:DatatypeProperty ;
+    rdfs:label "dosis"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Dosis aplikasi praktik budidaya/pupuk."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:definition "Dosis aplikasi praktik budidaya/pupuk."@id ;
+    skos:prefLabel "dosis"@id .
+
+ptp:frekuensi a owl:DatatypeProperty ;
+    rdfs:label "frekuensi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Frekuensi aplikasi praktik budidaya."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:definition "Frekuensi aplikasi praktik budidaya."@id ;
+    skos:prefLabel "frekuensi"@id .
+
 ptp:halamanSumber a owl:DatatypeProperty ;
     rdfs:label "halaman sumber"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -954,6 +1450,22 @@ ptp:kandidatKuat a owl:ObjectProperty ;
     rdfs:range ptp:Penyakit ;
     skos:definition "Diagnosis memiliki kandidat penyakit yang didukung minimal dua gejala kanonik berbeda."@id ;
     skos:prefLabel "kandidat kuat"@id .
+
+ptp:kandunganHara a owl:DatatypeProperty ;
+    rdfs:label "kandungan hara"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kandungan unsur hara pada pupuk."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:definition "Kandungan unsur hara pada pupuk."@id ;
+    skos:prefLabel "kandungan hara"@id .
+
+ptp:keterangan a owl:DatatypeProperty ;
+    rdfs:label "keterangan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Keterangan tambahan entitas/praktik."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:definition "Keterangan tambahan entitas/praktik."@id ;
+    skos:prefLabel "keterangan"@id .
 
 ptp:klasifikasiTurunan a owl:DatatypeProperty ;
     rdfs:label "klasifikasi turunan"@id ;
@@ -1009,6 +1521,24 @@ ptp:memilikiFase a owl:ObjectProperty ;
     skos:definition "Diagnosis memiliki fase pertumbuhan yang dipilih pengguna."@id ;
     skos:prefLabel "memiliki fase"@id .
 
+ptp:memilikiKebutuhanLingkungan a owl:ObjectProperty ;
+    rdfs:label "memiliki kebutuhan lingkungan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanaman pangan memiliki kebutuhan/kesesuaian faktor lingkungan."@id ;
+    rdfs:domain ptp:TanamanPangan ;
+    rdfs:range ptp:FaktorLingkungan ;
+    skos:definition "Tanaman pangan memiliki kebutuhan/kesesuaian faktor lingkungan."@id ;
+    skos:prefLabel "memiliki kebutuhan lingkungan"@id .
+
+ptp:memilikiKebutuhanTanah a owl:ObjectProperty ;
+    rdfs:label "memiliki kebutuhan tanah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanaman pangan memiliki kebutuhan/kesesuaian faktor tanah."@id ;
+    rdfs:domain ptp:TanamanPangan ;
+    rdfs:range ptp:FaktorLahan ;
+    skos:definition "Tanaman pangan memiliki kebutuhan/kesesuaian faktor tanah."@id ;
+    skos:prefLabel "memiliki kebutuhan tanah"@id .
+
 ptp:memilikiObservasi a owl:ObjectProperty ;
     rdfs:label "memiliki observasi"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1016,6 +1546,24 @@ ptp:memilikiObservasi a owl:ObjectProperty ;
     rdfs:domain ptp:Diagnosis ;
     skos:definition "Diagnosis memiliki observasi gejala atau faktor lingkungan."@id ;
     skos:prefLabel "memiliki observasi"@id .
+
+ptp:memilikiPraktikAnjuran a owl:ObjectProperty ;
+    rdfs:label "memiliki praktik anjuran"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanaman pangan memiliki praktik budidaya anjuran."@id ;
+    rdfs:domain ptp:TanamanPangan ;
+    rdfs:range ptp:FaktorBudidaya ;
+    skos:definition "Tanaman pangan memiliki praktik budidaya anjuran."@id ;
+    skos:prefLabel "memiliki praktik anjuran"@id .
+
+ptp:memilikiPupuk a owl:ObjectProperty ;
+    rdfs:label "memiliki pupuk"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Praktik pemupukan menggunakan jenis pupuk tertentu."@id ;
+    rdfs:domain ptp:FaktorBudidaya ;
+    rdfs:range ptp:Pupuk ;
+    skos:definition "Praktik pemupukan menggunakan jenis pupuk tertentu."@id ;
+    skos:prefLabel "memiliki pupuk"@id .
 
 ptp:memilikiTanaman a owl:ObjectProperty ;
     rdfs:label "memiliki tanaman"@id ;
@@ -1190,6 +1738,30 @@ ptp:operatorNilai a owl:DatatypeProperty ;
     skos:definition "Operator pembanding pada observasi lingkungan."@id ;
     skos:prefLabel "operator nilai"@id .
 
+ptp:pHBasa a owl:Class ;
+    rdfs:label "pH Basa"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanah bereaksi basa."@id ;
+    rdfs:subClassOf ptp:DerajatKeasamanTanah ;
+    skos:definition "Tanah bereaksi basa."@id ;
+    skos:prefLabel "pH Basa"@id .
+
+ptp:pHMasam a owl:Class ;
+    rdfs:label "pH Masam"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanah bereaksi masam."@id ;
+    rdfs:subClassOf ptp:DerajatKeasamanTanah ;
+    skos:definition "Tanah bereaksi masam."@id ;
+    skos:prefLabel "pH Masam"@id .
+
+ptp:pHNetral a owl:Class ;
+    rdfs:label "pH Netral"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanah bereaksi netral."@id ;
+    rdfs:subClassOf ptp:DerajatKeasamanTanah ;
+    skos:definition "Tanah bereaksi netral."@id ;
+    skos:prefLabel "pH Netral"@id .
+
 ptp:pengendalianUmum a owl:ObjectProperty ;
     rdfs:label "pengendalian umum"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1236,6 +1808,14 @@ ptp:satuan a owl:DatatypeProperty ;
     skos:definition "Satuan nilai observasi lingkungan."@id ;
     skos:prefLabel "satuan"@id .
 
+ptp:satuanDosis a owl:DatatypeProperty ;
+    rdfs:label "satuan dosis"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Satuan dosis praktik budidaya."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:definition "Satuan dosis praktik budidaya."@id ;
+    skos:prefLabel "satuan dosis"@id .
+
 ptp:satuanFase a owl:DatatypeProperty ;
     rdfs:label "satuan fase"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1253,6 +1833,24 @@ ptp:selesaiFase a owl:DatatypeProperty ;
     rdfs:range xsd:decimal ;
     skos:definition "Nilai akhir fase pertumbuhan pada satuan sumber."@id ;
     skos:prefLabel "selesai fase"@id .
+
+ptp:sesuaiBudidaya a owl:ObjectProperty ;
+    rdfs:label "sesuai budidaya"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Varietas sesuai untuk praktik budidaya tertentu."@id ;
+    rdfs:domain ptp:Varietas ;
+    rdfs:range ptp:FaktorBudidaya ;
+    skos:definition "Varietas sesuai untuk praktik budidaya tertentu."@id ;
+    skos:prefLabel "sesuai budidaya"@id .
+
+ptp:sesuaiLingkungan a owl:ObjectProperty ;
+    rdfs:label "sesuai lingkungan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Varietas sesuai untuk faktor lingkungan tertentu."@id ;
+    rdfs:domain ptp:Varietas ;
+    rdfs:range ptp:FaktorLingkungan ;
+    skos:definition "Varietas sesuai untuk faktor lingkungan tertentu."@id ;
+    skos:prefLabel "sesuai lingkungan"@id .
 
 ptp:tahanTerhadap a owl:ObjectProperty ;
     rdfs:label "tahan terhadap"@id ;
@@ -1289,6 +1887,14 @@ ptp:urutanFase a owl:DatatypeProperty ;
     rdfs:range xsd:integer ;
     skos:definition "Urutan fase pertumbuhan dalam siklus tanaman."@id ;
     skos:prefLabel "urutan fase"@id .
+
+ptp:waktuAplikasi a owl:DatatypeProperty ;
+    rdfs:label "waktu aplikasi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Waktu aplikasi praktik budidaya."@id ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:definition "Waktu aplikasi praktik budidaya."@id ;
+    skos:prefLabel "waktu aplikasi"@id .
 
 ptp:BuktiFaseAntraknosaUbiKayuBatangFaseGeneratifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
@@ -7210,6 +7816,14 @@ prov:wasDerivedFrom a owl:ObjectProperty ;
     rdfs:comment "Entitas diturunkan dari sumber atau entitas lain."@id ;
     skos:prefLabel "was derived from"@id .
 
+ptp:BahanOrganik a owl:Class ;
+    rdfs:label "Bahan Organik"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kandungan bahan organik tanah."@id ;
+    rdfs:subClassOf ptp:FaktorLahan ;
+    skos:definition "Kandungan bahan organik tanah."@id ;
+    skos:prefLabel "Bahan Organik"@id .
+
 ptp:Begomovirus a ptp:Virus,
         owl:NamedIndividual ;
     rdfs:label "Begomovirus"@id ;
@@ -11560,14 +12174,6 @@ ptp:CercosporidiumHenningsii a ptp:Jamur,
     skos:definition "Jamur Cercosporidium henningsii yang menyebabkan penyakit Bercak daun Coklat pada tanaman Ubi kayu."@id ;
     skos:prefLabel "Cercosporidium henningsii"@id .
 
-ptp:CurahHujan a owl:Class ;
-    rdfs:label "Curah Hujan"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor curah hujan."@id ;
-    rdfs:subClassOf ptp:FaktorLingkungan ;
-    skos:definition "Faktor curah hujan."@id ;
-    skos:prefLabel "Curah Hujan"@id .
-
 ptp:DiplodiaSpp a ptp:Jamur,
         owl:NamedIndividual ;
     rdfs:label "Diplodia spp"@id ;
@@ -13951,6 +14557,14 @@ ptp:KategoriLainnya a owl:NamedIndividual,
         ptp:TepungDaun ;
     skos:prefLabel "Gejala lainnya"@id .
 
+ptp:KondisiDrainase a owl:Class ;
+    rdfs:label "Kondisi Drainase"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor kondisi drainase lahan."@id ;
+    rdfs:subClassOf ptp:FaktorLahan ;
+    skos:definition "Faktor kondisi drainase lahan."@id ;
+    skos:prefLabel "Kondisi Drainase"@id .
+
 ptp:KondisiMusimKemarau a ptp:Musim,
         owl:NamedIndividual ;
     rdfs:label "Musim kemarau"@id ;
@@ -15342,6 +15956,14 @@ ptp:DaunKering a ptp:GejalaKanonik,
     skos:prefLabel "leaf drying"@en,
         "Daun kering"@id .
 
+ptp:DerajatKeasamanTanah a owl:Class ;
+    rdfs:label "Derajat Keasaman Tanah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tingkat keasaman (pH) tanah."@id ;
+    rdfs:subClassOf ptp:FaktorLahan ;
+    skos:definition "Tingkat keasaman (pH) tanah."@id ;
+    skos:prefLabel "Derajat Keasaman Tanah"@id .
+
 ptp:FaseGeneratif a owl:Class ;
     rdfs:label "Fase Generatif"@id ;
     dcterms:source "Dokumentasi TBox"@id,
@@ -15402,14 +16024,6 @@ ptp:GejalaPolong a owl:Class ;
     rdfs:subClassOf ptp:Gejala ;
     skos:definition "Gejala yang diamati pada polong."@id ;
     skos:prefLabel "Gejala Polong"@id .
-
-ptp:KelembapanUdara a owl:Class ;
-    rdfs:label "Kelembapan Udara"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor kelembapan udara."@id ;
-    rdfs:subClassOf ptp:FaktorLingkungan ;
-    skos:definition "Faktor kelembapan udara."@id ;
-    skos:prefLabel "Kelembapan Udara"@id .
 
 ptp:PengendalianTerpadu a owl:Class ;
     rdfs:label "Pengendalian Terpadu"@id ;
@@ -15795,14 +16409,6 @@ ptp:BuktiVarietasPadi a ptp:BuktiSumber,
     skos:prefLabel "Bukti varietas Penyakit Tungro (Padi)"@id ;
     prov:wasDerivedFrom ptp:BukuDOC002 .
 
-ptp:FaktorLahan a owl:Class ;
-    rdfs:label "Faktor Lahan"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor kondisi lahan."@id ;
-    rdfs:subClassOf ptp:FaktorRisiko ;
-    skos:definition "Faktor kondisi lahan."@id ;
-    skos:prefLabel "Faktor Lahan"@id .
-
 ptp:GejalaBiji a owl:Class ;
     rdfs:label "Gejala Biji"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -16039,14 +16645,6 @@ ptp:SeleksiBahanTanam a ptp:PengendalianKulturTeknis,
     skos:definition "Menyeleksi bahan tanam atau bahan perbanyakan yang sehat dan bebas patogen."@id ;
     skos:prefLabel "Seleksi bahan tanam"@id .
 
-ptp:Suhu a owl:Class ;
-    rdfs:label "Suhu"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor suhu lingkungan."@id ;
-    rdfs:subClassOf ptp:FaktorLingkungan ;
-    skos:definition "Faktor suhu lingkungan."@id ;
-    skos:prefLabel "Suhu"@id .
-
 ptp:AntraknosaUbiKayuBatang a ptp:Penyakit,
         owl:NamedIndividual ;
     rdfs:label "Antraknosa"@id ;
@@ -16268,6 +16866,14 @@ ptp:CassavaMosaicBegomovirusCMBsUbiKayu a ptp:Penyakit,
     skos:prefLabel "Cassava mosaic disease"@en,
         "Cassava Mosaic Begomovirus (CMBs)"@id .
 
+ptp:CurahHujan a owl:Class ;
+    rdfs:label "Curah Hujan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor curah hujan."@id ;
+    rdfs:subClassOf ptp:FaktorLingkungan ;
+    skos:definition "Faktor curah hujan."@id ;
+    skos:prefLabel "Curah Hujan"@id .
+
 ptp:GejalaPucuk a owl:Class ;
     rdfs:label "Gejala Pucuk"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -16317,6 +16923,14 @@ ptp:HawarDaun a ptp:GejalaKanonik,
     skos:prefLabel "leaf blight"@en,
         "Hawar daun"@id ;
     prov:wasDerivedFrom ptp:BukuDOC006 .
+
+ptp:JenisTanah a owl:Class ;
+    rdfs:label "Jenis Tanah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Jenis/tekstur tanah tempat tanaman tumbuh."@id ;
+    rdfs:subClassOf ptp:FaktorLahan ;
+    skos:definition "Jenis/tekstur tanah tempat tanaman tumbuh."@id ;
+    skos:prefLabel "Jenis Tanah"@id .
 
 ptp:MiseliumPadaTanaman a ptp:GejalaKanonik,
         owl:NamedIndividual,
@@ -16690,6 +17304,22 @@ ptp:KategoriPertumbuhan a owl:NamedIndividual,
         ptp:PertumbuhanTerhambat ;
     skos:prefLabel "Gangguan pertumbuhan"@id .
 
+ptp:KelembapanTanah a owl:Class ;
+    rdfs:label "Kelembapan Tanah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor kelembapan tanah."@id ;
+    rdfs:subClassOf ptp:FaktorLingkungan ;
+    skos:definition "Faktor kelembapan tanah."@id ;
+    skos:prefLabel "Kelembapan Tanah"@id .
+
+ptp:KelembapanUdara a owl:Class ;
+    rdfs:label "Kelembapan Udara"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor kelembapan udara."@id ;
+    rdfs:subClassOf ptp:FaktorLingkungan ;
+    skos:definition "Faktor kelembapan udara."@id ;
+    skos:prefLabel "Kelembapan Udara"@id .
+
 ptp:KematianTanaman a ptp:GejalaKanonik,
         owl:NamedIndividual,
         skos:Concept ;
@@ -16931,6 +17561,14 @@ ptp:HawarDaunBakteriUbiKayu a ptp:Penyakit,
     skos:prefLabel "Bacterial leaf blight"@en,
         "Hawar daun bakteri"@id .
 
+ptp:Suhu a owl:Class ;
+    rdfs:label "Suhu"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor suhu lingkungan."@id ;
+    rdfs:subClassOf ptp:FaktorLingkungan ;
+    skos:definition "Faktor suhu lingkungan."@id ;
+    skos:prefLabel "Suhu"@id .
+
 ptp:disebabkanOleh a owl:ObjectProperty ;
     rdfs:label "disebabkan oleh"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -17098,6 +17736,22 @@ ptp:PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai a ptp:Penyakit,
     skos:prefLabel "Frogeye Leaf Spot"@en,
         "Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot)"@id .
 
+ptp:PenyakitRisiko a owl:Class ;
+    rdfs:label "Penyakit Risiko"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Kelas turunan penyakit berdasarkan faktor risiko detail (inferensi SWRL)."@id ;
+    rdfs:subClassOf ptp:Penyakit ;
+    skos:definition "Kelas turunan penyakit berdasarkan faktor risiko detail (inferensi SWRL)."@id ;
+    skos:prefLabel "Penyakit Risiko"@id .
+
+ptp:Pupuk a owl:Class ;
+    rdfs:label "Pupuk"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Jenis pupuk yang diaplikasikan."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Jenis pupuk yang diaplikasikan."@id ;
+    skos:prefLabel "Pupuk"@id .
+
 ptp:Bakteri a owl:Class ;
     rdfs:label "Bakteri"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -17157,6 +17811,14 @@ ptp:DaunRontok a ptp:GejalaKanonik,
     skos:definition "Daun gugur atau rontok sebelum waktunya."@id ;
     skos:prefLabel "leaf drop"@en,
         "Daun rontok"@id .
+
+ptp:FaktorLahan a owl:Class ;
+    rdfs:label "Faktor Lahan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor kondisi lahan."@id ;
+    rdfs:subClassOf ptp:FaktorRisiko ;
+    skos:definition "Faktor kondisi lahan."@id ;
+    skos:prefLabel "Faktor Lahan"@id .
 
 ptp:NekrosisTanaman a ptp:GejalaKanonik,
         owl:NamedIndividual,
@@ -17313,13 +17975,13 @@ ptp:Pucuk a ptp:BagianTanaman,
     skos:prefLabel "shoot"@en,
         "Pucuk"@id .
 
-ptp:FaktorLingkungan a owl:Class ;
-    rdfs:label "Faktor Lingkungan"@id ;
+ptp:StatusHara a owl:Class ;
+    rdfs:label "Status Hara"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor lingkungan abiotik atau iklim."@id ;
-    rdfs:subClassOf ptp:FaktorRisiko ;
-    skos:definition "Faktor lingkungan abiotik atau iklim."@id ;
-    skos:prefLabel "Faktor Lingkungan"@id .
+    rdfs:comment "Status ketersediaan unsur hara tanah."@id ;
+    rdfs:subClassOf ptp:FaktorLahan ;
+    skos:definition "Status ketersediaan unsur hara tanah."@id ;
+    skos:prefLabel "Status Hara"@id .
 
 ptp:ObservasiLingkungan a owl:Class ;
     rdfs:label "Observasi Lingkungan"@id ;
@@ -17766,6 +18428,14 @@ ptp:PenyakitHawarDaunJagung a ptp:Penyakit,
     skos:definition "Penyakit Hawar Daun pada tanaman Jagung, disebabkan oleh Helminthosporium maydis, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Hawar daun, Nekrosis daun."@id ;
     skos:prefLabel "Leaf blight"@en,
         "Penyakit Hawar Daun"@id .
+
+ptp:FaktorLingkungan a owl:Class ;
+    rdfs:label "Faktor Lingkungan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor lingkungan abiotik atau iklim."@id ;
+    rdfs:subClassOf ptp:FaktorRisiko ;
+    skos:definition "Faktor lingkungan abiotik atau iklim."@id ;
+    skos:prefLabel "Faktor Lingkungan"@id .
 
 ptp:KacangTanah a ptp:Legum,
         owl:NamedIndividual ;
@@ -18453,6 +19123,14 @@ ptp:PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai a ptp:Penyakit,
     skos:prefLabel "Cowpea Mild Mottle Virus"@en,
         "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)"@id .
 
+ptp:FaktorBudidaya a owl:Class ;
+    rdfs:label "Faktor Budidaya"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Praktik budidaya yang memengaruhi penyakit dan produksi."@id ;
+    rdfs:subClassOf ptp:FaktorRisiko ;
+    skos:definition "Praktik budidaya yang memengaruhi penyakit dan produksi."@id ;
+    skos:prefLabel "Faktor Budidaya"@id .
+
 ptp:FaseMatangSusu a ptp:FasePemasakan,
         owl:NamedIndividual ;
     rdfs:label "Fase matang susu"@id ;
@@ -18728,26 +19406,6 @@ ptp:Virus a owl:Class ;
     skos:definition "Patogen kelompok virus."@id ;
     skos:prefLabel "Virus"@id .
 
-ptp:FaktorRisiko a owl:Class ;
-    rdfs:label "Faktor Risiko"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor lingkungan, budidaya, atau lahan yang memengaruhi penyakit."@id ;
-    owl:disjointWith ptp:BagianTanaman,
-        ptp:BuktiSumber,
-        ptp:Diagnosis,
-        ptp:FasePertumbuhan,
-        ptp:Gejala,
-        ptp:GejalaKanonik,
-        ptp:Observasi,
-        ptp:Patogen,
-        ptp:Pengendalian,
-        ptp:Penyakit,
-        ptp:Referensi,
-        ptp:TanamanPangan,
-        ptp:Varietas ;
-    skos:definition "Faktor lingkungan, budidaya, atau lahan yang memengaruhi penyakit."@id ;
-    skos:prefLabel "Faktor Risiko"@id .
-
 ptp:FasePembibitanTanaman a ptp:FasePembibitan,
         owl:NamedIndividual ;
     rdfs:label "Fase pembibitan"@id ;
@@ -18778,6 +19436,26 @@ ptp:FasePembibitanTanaman a ptp:FasePembibitan,
     skos:definition "Tahap awal pertumbuhan sejak benih disemai atau ditanam hingga bibit siap dipindah ke lahan; fokus pada perkecambahan dan pembentukan akar, batang, serta daun muda."@id ;
     skos:prefLabel "nursery stage"@en,
         "Fase pembibitan"@id .
+
+ptp:FaktorRisiko a owl:Class ;
+    rdfs:label "Faktor Risiko"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor lingkungan, budidaya, atau lahan yang memengaruhi penyakit."@id ;
+    owl:disjointWith ptp:BagianTanaman,
+        ptp:BuktiSumber,
+        ptp:Diagnosis,
+        ptp:FasePertumbuhan,
+        ptp:Gejala,
+        ptp:GejalaKanonik,
+        ptp:Observasi,
+        ptp:Patogen,
+        ptp:Pengendalian,
+        ptp:Penyakit,
+        ptp:Referensi,
+        ptp:TanamanPangan,
+        ptp:Varietas ;
+    skos:definition "Faktor lingkungan, budidaya, atau lahan yang memengaruhi penyakit."@id ;
+    skos:prefLabel "Faktor Risiko"@id .
 
 ptp:PenggunaanPseudomonas a ptp:PengendalianBiologis,
         owl:NamedIndividual ;
@@ -19847,26 +20525,6 @@ ptp:PenyakitKaratDaunKedelai a ptp:Penyakit,
     skos:prefLabel "Rust"@en,
         "Penyakit Karat Daun"@id .
 
-ptp:TanamanPangan a owl:Class ;
-    rdfs:label "Tanaman Pangan"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Tanaman pangan dalam ruang lingkup knowledge base."@id ;
-    owl:disjointWith ptp:BagianTanaman,
-        ptp:BuktiSumber,
-        ptp:Diagnosis,
-        ptp:FaktorRisiko,
-        ptp:FasePertumbuhan,
-        ptp:Gejala,
-        ptp:GejalaKanonik,
-        ptp:Observasi,
-        ptp:Patogen,
-        ptp:Pengendalian,
-        ptp:Penyakit,
-        ptp:Referensi,
-        ptp:Varietas ;
-    skos:definition "Tanaman pangan dalam ruang lingkup knowledge base."@id ;
-    skos:prefLabel "Tanaman Pangan"@id .
-
 ptp:Pengendalian a owl:Class ;
     rdfs:label "Pengendalian"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -19945,6 +20603,26 @@ ptp:Kedelai a ptp:Legum,
         "kedelai"@id ;
     skos:definition "Tanaman pangan legum penghasil biji kedelai yang kaya protein, dibudidayakan sebagai tanaman pangan dan bahan baku olahan."@id ;
     skos:prefLabel "Kedelai"@id .
+
+ptp:TanamanPangan a owl:Class ;
+    rdfs:label "Tanaman Pangan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanaman pangan dalam ruang lingkup knowledge base."@id ;
+    owl:disjointWith ptp:BagianTanaman,
+        ptp:BuktiSumber,
+        ptp:Diagnosis,
+        ptp:FaktorRisiko,
+        ptp:FasePertumbuhan,
+        ptp:Gejala,
+        ptp:GejalaKanonik,
+        ptp:Observasi,
+        ptp:Patogen,
+        ptp:Pengendalian,
+        ptp:Penyakit,
+        ptp:Referensi,
+        ptp:Varietas ;
+    skos:definition "Tanaman pangan dalam ruang lingkup knowledge base."@id ;
+    skos:prefLabel "Tanaman Pangan"@id .
 
 ptp:FasePertumbuhan a owl:Class ;
     rdfs:label "Fase Pertumbuhan"@id ;
@@ -20733,15 +21411,15 @@ ptp:Penyakit a owl:Class ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Penyakit tanaman pangan yang dicatat dalam sumber."@id ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:onProperty ptp:menyerangTanaman ;
+            owl:someValuesFrom ptp:TanamanPangan ],
+        [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass ptp:Referensi ;
             owl:onProperty ptp:memilikiReferensi ],
         [ a owl:Restriction ;
             owl:allValuesFrom ptp:Patogen ;
             owl:onProperty ptp:disebabkanOleh ],
-        [ a owl:Restriction ;
-            owl:onProperty ptp:menyerangTanaman ;
-            owl:someValuesFrom ptp:TanamanPangan ],
         [ a owl:Restriction ;
             owl:onProperty ptp:memilikiGejala ;
             owl:someValuesFrom ptp:Gejala ] ;
@@ -20889,19 +21567,19 @@ ptp:BukuDOC002 a ptp:Buku,
     skos:prefLabel "Penyakit Tanaman dan Pengendaliannya"@id .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( ptp:Jamur ptp:Bakteri ptp:Virus ptp:Oomycete ptp:Fitoplasma ) .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( ptp:PengendalianKulturTeknis ptp:PengendalianMekanis ptp:PengendalianBiologis ptp:PengendalianKimiawi ptp:PengendalianFisik ptp:PengendalianTerpadu ) .
+    owl:members ( ptp:Serealia ptp:Legum ptp:UmbiUmbian ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( ptp:FaktorLingkungan ptp:FaktorLahan ) .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( ptp:Serealia ptp:Legum ptp:UmbiUmbian ) .
+    owl:members ( ptp:Jamur ptp:Bakteri ptp:Virus ptp:Oomycete ptp:Fitoplasma ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( ptp:Buku ptp:JurnalIlmiah ptp:PublikasiInstansi ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ptp:PengendalianKulturTeknis ptp:PengendalianMekanis ptp:PengendalianBiologis ptp:PengendalianKimiawi ptp:PengendalianFisik ptp:PengendalianTerpadu ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( ptp:FaseVegetatif ptp:FaseGeneratif ptp:FasePembibitan ptp:FaseAnakan ptp:FasePemasakan ptp:FasePanen ) .
