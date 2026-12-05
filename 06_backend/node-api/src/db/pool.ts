@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import pg from "pg";
 import type { Pool, QueryResult, QueryResultRow } from "pg";
 
@@ -18,18 +20,32 @@ export function getPool(): Pool {
   }
 
   if (pool === null) {
+    const ssl = env.databaseSsl
+      ? {
+          rejectUnauthorized: env.databaseSslRejectUnauthorized,
+          ...(env.databaseSslCaPath === ""
+            ? {}
+            : { ca: readFileSync(env.databaseSslCaPath, "utf8") }),
+        }
+      : undefined;
+
     pool = new pg.Pool({
       connectionString: env.databaseUrl,
-      max: 10,
+      max: env.databasePoolMax,
       idleTimeoutMillis: 30_000,
-      connectionTimeoutMillis: 5_000,
-      ...(env.databaseSsl
-        ? { ssl: { rejectUnauthorized: false } }
-        : {}),
+      connectionTimeoutMillis: env.databaseConnectionTimeoutMs,
+      ...(ssl === undefined ? {} : { ssl }),
     });
 
     pool.on("error", (error) => {
-      console.error("PostgreSQL pool error:", error);
+      const code =
+        typeof error === "object" &&
+        error !== null &&
+        "code" in error &&
+        typeof (error as { code?: unknown }).code === "string"
+          ? (error as { code: string }).code
+          : "UNKNOWN";
+      console.error(`PostgreSQL pool error (${code}).`);
     });
   }
 
@@ -40,7 +56,39 @@ export async function query<T extends QueryResultRow>(
   text: string,
   values: unknown[] = []
 ): Promise<QueryResult<T>> {
-  return getPool().query<T>(text, values);
+  try {
+    return await getPool().query<T>(text, values);
+  } catch (error) {
+    if (isDatabaseAvailabilityError(error)) {
+      throw new AuthUnavailableError(
+        "Database akun sedang tidak dapat dihubungi."
+      );
+    }
+    throw error;
+  }
+}
+
+function isDatabaseAvailabilityError(error: unknown): boolean {
+  if (typeof error !== "object" || error === null) {
+    return false;
+  }
+
+  const code =
+    "code" in error && typeof (error as { code?: unknown }).code === "string"
+      ? (error as { code: string }).code
+      : "";
+
+  return [
+    "ECONNREFUSED",
+    "ENOTFOUND",
+    "ETIMEDOUT",
+    "08001",
+    "08004",
+    "08006",
+    "57P01",
+    "57P03",
+    "53300",
+  ].includes(code);
 }
 
 export async function closePool(): Promise<void> {

@@ -1,0 +1,43 @@
+{
+  "release": "v1.0.0",
+  "commit_sha": "0ace7c29e35745314979be48d8c1540a183259ec",
+  "registry": "kbrregistry.azurecr.io",
+  "registry_name": "kbrregistry",
+  "resource_group": "rg-kbr",
+  "region": "eastasia",
+  "sku": "Standard",
+  "built_at": "2026-12-04T17:03:52Z",
+  "platform": "linux/amd64",
+  "images": {
+    "node_api": {
+      "repository": "node-api",
+      "tags": [
+        "0ace7c29e35745314979be48d8c1540a183259ec",
+        "v1.0.0"
+      ],
+      "digest": "sha256:11d90ccd3cd1f24e0ef0be36563a2c32d81828f6b1e41594d97e3d9daf4bff99",
+      "local_size": "255MB",
+      "dockerfile": "deploy/node-api/Dockerfile"
+    },
+    "java_api": {
+      "repository": "java-api",
+      "tags": [
+        "0ace7c29e35745314979be48d8c1540a183259ec",
+        "v1.0.0"
+      ],
+      "digest": "sha256:32d1d72a3c0d0fb9aae68f2870b52b9840f57ea1377cc4be3373fd661836407e",
+      "local_size": "556MB",
+      "dockerfile": "deploy/reasoning-api/Dockerfile"
+    },
+    "fuseki": {
+      "repository": "fuseki",
+      "tags": [
+        "0ace7c29e35745314979be48d8c1540a183259ec",
+        "v1.0.0"
+      ],
+      "digest": "sha256:535d0aadf68fad8e82fa499beaba363ee97abb071f992669bcec6f704b1ef1db",
+      "local_size": "670MB",
+      "dockerfile": "deploy/fuseki/Dockerfile"
+    }
+  }
+}

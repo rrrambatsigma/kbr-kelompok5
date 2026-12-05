@@ -78,6 +78,10 @@ FRONTEND_URL=http://localhost:5173
 # Akun pengguna (opsional; kosongkan bila belum dipakai)
 DATABASE_URL=postgresql://tanicare:tanicare@127.0.0.1:5436/tanicare
 DATABASE_SSL=false
+DATABASE_SSL_REJECT_UNAUTHORIZED=true
+DATABASE_SSL_CA_PATH=
+DATABASE_POOL_MAX=10
+DATABASE_CONNECTION_TIMEOUT_MS=5000
 SESSION_COOKIE_NAME=tanicare_session
 SESSION_COOKIE_DOMAIN=
 SESSION_COOKIE_SECURE=false
@@ -103,7 +107,14 @@ cd node-api
 npm run db:migrate
 ```
 
-Migrasi membuat tabel `users` dan `sessions`. Endpoint auth:
+Migrasi memakai tabel tracking `schema_migrations`, advisory lock, dan
+transaksi per file. Cek status dengan `npm run db:migrate:status`. Migrasi
+membuat tabel `users` dan `sessions`.
+
+Health database tersedia di `GET /api/health/database`. Endpoint ini tidak
+mengubah readiness utama karena auth bersifat opsional.
+
+Endpoint auth:
 
 | Method | Endpoint | Keterangan |
 |---|---|---|

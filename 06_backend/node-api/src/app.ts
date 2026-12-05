@@ -49,6 +49,7 @@ app.get("/", (_req, res) => {
         "GET /api/health/ready",
         "GET /api/health/fuseki",
         "GET /api/health/ontology",
+        "GET /api/health/database",
         "POST /api/auth/register",
         "POST /api/auth/login",
         "POST /api/auth/logout",
