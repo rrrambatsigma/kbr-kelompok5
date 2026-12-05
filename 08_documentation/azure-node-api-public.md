@@ -267,9 +267,8 @@ Gunakan budget alert dan review replica. Node dapat diturunkan ke min 0 jika col
 
 - Aktivasi auth setelah custom domain (PostgreSQL private sudah siap).
 - Custom domain frontend `app.<domain>` dan API `api.<domain>`.
-- CI/CD dan GitHub secret/variable.
 - End-to-end login dari browser.
-- Deployment production dari `main`/tag.
+- Cleanup resource Malaysia West (butuh approval).
 
 ## 15. Acceptance checklist
 
@@ -289,4 +288,5 @@ Gunakan budget alert dan review replica. Node dapat diturunkan ke min 0 jika col
 - [x] Secret `database-url` tersimpan tanpa mengaktifkan `DATABASE_URL`.
 - [ ] Aktivasi auth setelah domain.
 - [ ] Custom domain.
-- [ ] Deployment dari `main`/tag.
+- [x] CI/CD dan GitHub secret/variable.
+- [x] Deployment dari `main`/tag (`v1.0.0`).

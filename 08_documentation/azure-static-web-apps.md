@@ -12,8 +12,8 @@ Dokumen hasil deployment frontend TaniCare ke Azure Static Web Apps.
 | Plan | `Free` |
 | URL | `https://purple-field-037c13200.6.azurestaticapps.net` |
 | Default hostname | `purple-field-037c13200.6.azurestaticapps.net` |
-| Source commit | `0ace7c29e35745314979be48d8c1540a183259ec` (baseline; build staging memakai working tree P0) |
-| Branch | `deploy/azure` |
+| Source commit | Tag `v1.0.0` (`2d11c030440a3f62f2566514b83c6779bdc7a2c2`) |
+| Branch | `main` (tag `v1.0.0`) |
 | Build tool | Vite 6 |
 | Output | `07_frontend/dist` |
 | Ukuran artifact | ± 2,2 MB |
@@ -27,9 +27,8 @@ Frontend adalah aplikasi React SPA yang dilayani Static Web Apps. Semua request 
 > **Update 2026-12-05 (Mode C):** environment ACA direcreate ke `cae-kbr-prod`
 > (East Asia, VNet `vnet-kbr-prod`) setelah `cae-kbr-wp` dihapus karena kuota
 > Azure for Students hanya mengizinkan satu ACA environment. PostgreSQL
-> private `pg-kbr-prod` aktif, schema dan user aplikasi sudah dibuat. Build
-> staging ini berasal dari working tree P0; rilis production nanti tetap harus
-> dari `main`/tag.
+> private `pg-kbr-prod` aktif, schema dan user aplikasi sudah dibuat. Rilis
+> production sudah dideploy dari tag `v1.0.0` melalui workflow GitHub Actions.
 
 ## 2. Arsitektur
 
@@ -361,15 +360,14 @@ Jangan mengubah ingress Fuseki/Java saat rollback frontend.
 
 - Custom domain frontend dan API (ditunda; auth tetap `503`).
 - Aktivasi auth setelah domain; PostgreSQL private dan user aplikasi sudah siap.
-- CI/CD otomatis dan GitHub secret/variable.
 - End-to-end login dari browser.
-- Deployment production dari `main`/tag. Deploy saat ini adalah staging dari working tree P0 branch `deploy/azure`.
 - Cleanup `vnet-kbr-prod-my` dan DNS link `link-kbr-prod-my` (butuh approval).
+- Monitoring/alerting dan budget alert (P1).
 
 ## 13. Acceptance checklist
 
 - [x] Static Web App dibuat.
-- [x] Build staging dari working tree P0 (production nanti dari `main`/tag).
+- [x] Build production dari tag `v1.0.0` melalui workflow GitHub Actions.
 - [x] Test frontend 28/28 lulus.
 - [x] Frontend public dapat diakses.
 - [x] SPA fallback berjalan di semua route.
@@ -386,7 +384,7 @@ Jangan mengubah ingress Fuseki/Java saat rollback frontend.
 - [x] Auth tetap 503; database sengaja belum diaktifkan.
 - [ ] Custom domain.
 - [ ] Aktivasi auth setelah domain.
-- [ ] CI/CD dan GitHub secret/variable.
-- [ ] Deployment dari `main`/tag.
+- [x] CI/CD dan GitHub secret/variable.
+- [x] Deployment dari `main`/tag (`v1.0.0`).
 - [ ] Cleanup VNet Malaysia West.
-- [ ] Commit P0/docs dan rilis production.
+- [x] Commit P0/docs dan rilis production.
