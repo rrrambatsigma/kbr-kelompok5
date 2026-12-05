@@ -109,7 +109,6 @@ jobs:
           az containerapp revision list \
             --name "$CONTAINER_APP" \
             --resource-group "$RESOURCE_GROUP" \
-            --query "[?properties.trafficWeight==\`100\`].{name:name,provisioningState:properties.provisioningState,runningState:properties.runningState,healthState:properties.healthState,image:properties.template.containers[0].image}" \
             --output table
 
       - name: Wait until ready
