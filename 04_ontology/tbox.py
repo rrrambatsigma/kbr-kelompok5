@@ -565,6 +565,36 @@ OBJECT_PROPERTIES: dict[str, dict] = {
         "domain": "Diagnosis",
         "range": "Penyakit",
     },
+    "memilikiFase": {
+        "label": "memiliki fase",
+        "comment": "Diagnosis memiliki fase pertumbuhan yang dipilih pengguna.",
+        "domain": "Diagnosis",
+        "range": "FasePertumbuhan",
+    },
+    "rentanPadaFase": {
+        "label": "rentan pada fase",
+        "comment": "Diagnosis menandai penyakit kandidat yang menyerang fase terpilih.",
+        "domain": "Diagnosis",
+        "range": "Penyakit",
+    },
+    "mengidentifikasiPatogen": {
+        "label": "mengidentifikasi patogen",
+        "comment": "Diagnosis mengidentifikasi patogen penyebab penyakit kandidat.",
+        "domain": "Diagnosis",
+        "range": "Patogen",
+    },
+    "menandaiVarietasRentan": {
+        "label": "menandai varietas rentan",
+        "comment": "Diagnosis menandai varietas yang rentan terhadap penyakit kandidat.",
+        "domain": "Diagnosis",
+        "range": "Varietas",
+    },
+    "penyakitPadaFase": {
+        "label": "penyakit pada fase",
+        "comment": "Diagnosis menandai penyakit yang menyerang tanaman pada fase pertumbuhan terpilih.",
+        "domain": "Diagnosis",
+        "range": "Penyakit",
+    },
 }
 
 SUBPROPERTY_OF: list[tuple[str, str]] = [

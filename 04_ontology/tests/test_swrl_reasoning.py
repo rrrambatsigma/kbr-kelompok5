@@ -83,11 +83,28 @@ class TestSwrlReasoning(unittest.TestCase):
         observation.klasifikasiTurunan = [locstr("Suhu", "id")]
         cls.environment_diagnosis.memilikiObservasi = [observation]
 
+        cls.fase_diagnosis = cls.onto.Diagnosis("DiagnosisUjiFase")
+        cls.fase_diagnosis.menghasilkanPenyakit = [cls.onto.AntraknosaUbiKayuBatang]
+        cls.fase_diagnosis.memilikiFase = [cls.onto.FaseGeneratifUmum]
+
+        cls.patogen_diagnosis = cls.onto.Diagnosis("DiagnosisUjiPatogen")
+        cls.patogen_diagnosis.menghasilkanPenyakit = [cls.onto.AntraknosaUbiKayuBatang]
+
+        cls.rentan_diagnosis = cls.onto.Diagnosis("DiagnosisUjiVarietasRentan")
+        cls.rentan_diagnosis.memilikiTanaman = [cls.onto.Kedelai]
+        cls.rentan_diagnosis.menghasilkanPenyakit = [
+            cls.onto.PenyakitEmbunTepungPowderyMildewKedelai
+        ]
+
+        cls.penyakit_fase_diagnosis = cls.onto.Diagnosis("DiagnosisUjiPenyakitPadaFase")
+        cls.penyakit_fase_diagnosis.memilikiTanaman = [cls.onto.UbiKayu]
+        cls.penyakit_fase_diagnosis.memilikiFase = [cls.onto.FaseGeneratifUmum]
+
         sync_reasoner_for_tests(cls.onto, infer_property_values=True)
 
     def test_swrl_rules_are_loaded(self) -> None:
         rules = list(self.onto.rules())
-        self.assertEqual(len(rules), 7)
+        self.assertEqual(len(rules), 11)
         self.assertTrue(any("gejala" in str(rule).lower() for rule in rules))
 
     def test_symptom_rule_infers_candidate_disease(self) -> None:
@@ -138,11 +155,33 @@ class TestSwrlReasoning(unittest.TestCase):
         )
         self.assertIn("PemupukanBerimbang", inferred)
 
+    def test_fase_rule_infers_susceptible_disease(self) -> None:
+        inferred = inferred_names(self.world, self.fase_diagnosis, "rentanPadaFase")
+        self.assertIn("AntraknosaUbiKayuBatang", inferred)
+
+    def test_pathogen_rule_infers_pathogen(self) -> None:
+        inferred = inferred_names(
+            self.world, self.patogen_diagnosis, "mengidentifikasiPatogen"
+        )
+        self.assertIn("CollectothricumGloeosporioides", inferred)
+
+    def test_susceptible_variety_rule(self) -> None:
+        inferred = inferred_names(
+            self.world, self.rentan_diagnosis, "menandaiVarietasRentan"
+        )
+        self.assertIn("VarietasAnjasmoro", inferred)
+
+    def test_disease_on_phase_rule(self) -> None:
+        inferred = inferred_names(
+            self.world, self.penyakit_fase_diagnosis, "penyakitPadaFase"
+        )
+        self.assertIn("AntraknosaUbiKayuBatang", inferred)
+
     def test_swrl_rules_only_in_md_artifact(self) -> None:
         self.assertTrue(TTL_ARTIFACT.exists())
         md = Graph()
         md.parse(TTL_ARTIFACT, format="turtle")
-        self.assertEqual(len(list(md.subjects(RDF.type, SWRL_IMP))), 7)
+        self.assertEqual(len(list(md.subjects(RDF.type, SWRL_IMP))), 11)
 
         canonical = Graph()
         canonical.parse(CANONICAL_ARTIFACT, format="turtle")

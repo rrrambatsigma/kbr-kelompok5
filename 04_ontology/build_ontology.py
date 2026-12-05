@@ -99,13 +99,6 @@ def significant_words(text: str, limit: int = 5) -> str:
     return " ".join(words[:limit])
 
 
-IMPACT_MARKERS = re.compile(
-    r"\b(?:menyebabkan|mengakibatkan|berdampak|menurunkan|mengurangi|"
-    r"kehilangan hasil|defoliasi|pengurangan)\b",
-    re.I,
-)
-
-
 def compact_local(prefix: str, limit: int = 60) -> str:
     return (prefix or "Entitas")[:limit]
 
@@ -163,29 +156,6 @@ def disease_qualifier(entry: dict[str, str]) -> str:
         return en
     sec = pascal(entry.get("section") or "")
     return sec or "Umum"
-
-
-DISEASE_LOCAL_ALIASES = {
-    "ANTRAKNOSAKedelai": "PenyakitAntraknosaKedelai",
-    "BERCAKDAUNKacangTanah": "PenyakitBercakDaunKacangTanah",
-    "KARATKedelai": "PenyakitKaratDaunKedelai",
-    "EMBUNBULUKedelai": "PenyakitEmbunPalsuDownyMildewKedelai",
-    "BERCAKDAUNKacangHijau": "PenyakitBercakDaunKacangHijau",
-    "EMBUNTEPUNGKacangHijau": "PenyakitEmbunTepungKacangHijau",
-    "KARATKacangTanah": "PenyakitKaratDaunKacangTanah",
-    "LAYUKacangHijau": "PenyakitLayuKacangHijau",
-}
-
-DISEASE_LABEL_ALIASES = {
-    "ANTRAKNOSAKedelai": "Penyakit Antraknosa",
-    "BERCAKDAUNKacangTanah": "Penyakit Bercak Daun",
-    "KARATKedelai": "Penyakit Karat Daun",
-    "EMBUNBULUKedelai": "Penyakit Embun Palsu (Downy mildew)",
-    "BERCAKDAUNKacangHijau": "Penyakit Bercak Daun",
-    "EMBUNTEPUNGKacangHijau": "Penyakit Embun Tepung",
-    "KARATKacangTanah": "Penyakit Karat Daun",
-    "LAYUKacangHijau": "Penyakit Layu",
-}
 
 
 def match_canonical_symptoms(text: str | None) -> list[str]:
@@ -554,12 +524,8 @@ class Builder:
         self.graph.add((uri, prop, target))
 
 
-NON_SYMPTOM_MARKERS = re.compile(
-    r"\b(kelembaban|kelembapan|suhu|angin|curah hujan|iklim|intensitas cahaya|naungan|ph)\b"
-    r"|\b(kejadian penyakit|insidensi|kehilangan hasil|fase (vegetatif|generatif|pembibitan|anakan|matang))\b"
-    r"|\b(hari setelah (infeksi|tanam|inokulasi)|musim|tingkat keparahan|bervariasi antara)\b"
-    r"|\d+\s*%",
-    re.I,
+NON_SYMPTOM_MARKERS = knowledge.TEXT_FILTERS.get(
+    "non_symptom_markers", re.compile(r"$^")
 )
 
 
@@ -695,11 +661,11 @@ def penyakit_entries() -> list[dict[str, str]]:
             entry["local"] = entry["base"] + disease_qualifier(entry)
 
     for entry in entries:
-        canonical = DISEASE_LOCAL_ALIASES.get(entry["local"])
+        canonical = defs.DISEASE_LOCAL_ALIASES.get(entry["local"])
         if canonical:
             entry["legacy_local"] = entry["local"]
             entry["local"] = canonical
-            entry["label"] = DISEASE_LABEL_ALIASES.get(
+            entry["label"] = defs.DISEASE_LABEL_ALIASES.get(
                 entry["legacy_local"], entry["nama"]
             )
         else:

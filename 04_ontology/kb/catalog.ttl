@@ -913,3 +913,7 @@ kbr:Daun rdfs:label "Daun"@id ;
     kbr:partParent kbr:Pucuk ;
     kbr:partSubclass kbr:GejalaDaun .
 
+kbr:TextFilterNonSymptomMarkers kbr:filterName "non_symptom_markers" ;
+    kbr:knowledgeType "text_filter" ;
+    kbr:pattern "\\b(kelembaban|kelembapan|suhu|angin|curah hujan|iklim|intensitas cahaya|naungan|ph)\\b|\\b(kejadian penyakit|insidensi|kehilangan hasil|fase (vegetatif|generatif|pembibitan|anakan|matang))\\b|\\b(hari setelah (infeksi|tanam|inokulasi)|musim|tingkat keparahan|bervariasi antara)\\b|\\d+\\s*%" .
+
