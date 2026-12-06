@@ -1128,3 +1128,17 @@ kbr:PracticeMapPOC kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pupuk
 kbr:DefaultClassLingkungan kbr:knowledgeType "default_class" ; kbr:defaultClassFor "env" ; kbr:defaultClass kbr:FaktorLingkungan .
 kbr:DefaultClassRisiko kbr:knowledgeType "default_class" ; kbr:defaultClassFor "risk" ; kbr:defaultClass kbr:FaktorRisiko .
 kbr:EnvContextSuhu kbr:knowledgeType "env_pattern_context" ; kbr:targetLocal "KondisiSuhu" ; kbr:pattern "suhu[^.]{0,80}(?:\\d|optimum|tinggi|rendah|dingin|hangat)" .
+
+# ---------------------------------------------------------------- pemetaan praktik dari pengendalian
+kbr:PracticeMapSanitasi kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "sanitasi" ; kbr:practiceClass kbr:Sanitasi .
+kbr:PracticeMapSanitasiLahan kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "sanitasi lahan" ; kbr:practiceClass kbr:Sanitasi .
+kbr:PracticeMapRotasi kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "rotasi tanaman" ; kbr:practiceClass kbr:PraktikRotasiTanaman .
+kbr:PracticeMapPergiliran kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pergiliran" ; kbr:practiceClass kbr:PraktikRotasiTanaman .
+kbr:PracticeMapMulsa kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "mulsa" ; kbr:practiceClass kbr:Mulsa .
+kbr:PracticeMapPengairan kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pengairan" ; kbr:practiceClass kbr:Pengairan .
+kbr:PracticeMapIrigasi kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "irigasi" ; kbr:practiceClass kbr:Pengairan .
+kbr:PracticeMapJarakTanam kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "jarak tanam" ; kbr:practiceClass kbr:JarakTanam .
+kbr:PracticeMapPengolahanTanah kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pengolahan tanah" ; kbr:practiceClass kbr:PengolahanTanah .
+kbr:PracticeMapBenihSehat kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "benih sehat" ; kbr:practiceClass kbr:PraktikPenggunaanBenihSehat .
+kbr:PracticeMapPerlakuanBenih kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "perlakuan benih" ; kbr:practiceClass kbr:PraktikPenggunaanBenihSehat .
+kbr:PracticeMapPemupukan kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pemupukan" ; kbr:practiceClass kbr:PraktikPemupukanBerimbang .

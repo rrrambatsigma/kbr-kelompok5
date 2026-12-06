@@ -58,6 +58,8 @@ COLUMNS = [
     "timing",
     "method",
     "source_id",
+    "source_document",
+    "disease_local",
     "locator",
     "quote",
     "confidence",
@@ -121,6 +123,8 @@ def base_row(row: dict[str, str]) -> dict[str, str]:
         "timing": "",
         "method": "",
         "source_id": "DOC004",
+        "source_document": "DOC004",
+        "disease_local": "",
         "locator": locator(row),
         "quote": (row.get("verbatim_text") or "").strip(),
         "confidence": "high",
@@ -182,6 +186,65 @@ def practice_rows() -> list[dict[str, str]]:
     return rows
 
 
+def control_rows(start: int) -> list[dict[str, str]]:
+    """Praktik spesifik tanaman dari pengendalian DOC002/DOC005."""
+    rows: list[dict[str, str]] = []
+    seen: set[tuple[str, str, str]] = set()
+    counter = start - 1
+    for doc in ("DOC005", "DOC002"):
+        for row in read_csv(TABLE_DIR / "curated" / doc / "controls.csv"):
+            plant = knowledge.PLANT_LOCAL.get((row.get("plant_id") or "").strip())
+            if not plant or plant not in knowledge.PLANT_ORDER:
+                continue
+            quote = (row.get("verbatim_text") or "").strip()
+            if not quote:
+                continue
+            category = (row.get("control_category") or "").strip()
+            haystack = f"{category} {quote}".lower()
+            classes = sorted(
+                {
+                    practice_class
+                    for keyword, practice_class in knowledge.PRACTICE_MAP.items()
+                    if keyword and keyword in haystack
+                }
+            )
+            for practice_class in classes:
+                key = (plant, practice_class, quote.lower())
+                if key in seen:
+                    continue
+                seen.add(key)
+                counter += 1
+                page = (row.get("page_start") or "").strip()
+                chunk = (row.get("chunk_id") or "").strip()
+                locator = "; ".join(
+                    part for part in (f"hal. {page}" if page else "", chunk) if part
+                )
+                rows.append(
+                    {
+                        "practice_id": f"PPR_{counter:04d}",
+                        "plant": plant,
+                        "practice_local": f"Praktik{plant}{pascal(practice_class)}{counter}",
+                        "practice_label": category or practice_class,
+                        "practice_class": practice_class,
+                        "detail_type": "pengendalian",
+                        "value": "",
+                        "unit": "",
+                        "timing": "",
+                        "method": "",
+                        "source_id": doc,
+                        "source_document": doc,
+                        "disease_local": "",
+                        "locator": locator,
+                        "quote": quote,
+                        "confidence": "medium",
+                        "review_status": (row.get("review_status") or "verified").strip(),
+                        "notes": (row.get("control_id") or "").strip(),
+                        "berlaku_umum": "false",
+                    }
+                )
+    return rows
+
+
 def factor_rows() -> list[dict[str, str]]:
     cards = {
         (row.get("card_id") or "").strip(): row
@@ -229,6 +292,7 @@ def write_csv(path: Path, columns: list[str], rows: list[dict[str, str]]) -> Non
 
 def main() -> int:
     rows = practice_rows()
+    rows.extend(control_rows(len(rows) + 1))
     write_csv(OUT_CSV, COLUMNS, rows)
     factors = factor_rows()
     write_csv(FACTOR_CSV, FACTOR_COLUMNS, factors)

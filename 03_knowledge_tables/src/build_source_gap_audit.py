@@ -415,13 +415,13 @@ def build() -> dict:
             )
 
     symptoms, errors = bo.symptom_records(entries)
-    unmapped_symptoms = [
+    unmapped_source_symptoms = [
         record
         for record in symptoms
         if not bo.match_canonical_symptoms(record["text"])
     ]
     controls = bo.control_records(entries) + bo.chapter_control_records()
-    unmapped_controls = [
+    unmapped_source_controls = [
         record
         for record in controls
         if not bo.match_control_actions(
@@ -436,7 +436,7 @@ def build() -> dict:
             unit_for_record(record, units_by_source),
             "gejala",
         )
-        for record in unmapped_symptoms
+        for record in unmapped_source_symptoms
     ] + [
         source_record_row(
             record,
@@ -444,7 +444,7 @@ def build() -> dict:
             unit_for_record(record, units_by_source),
             "pengendalian",
         )
-        for record in unmapped_controls
+        for record in unmapped_source_controls
     ]
 
     drainage = [
@@ -461,8 +461,8 @@ def build() -> dict:
     return {
         "summary": {
             "diseases": len(gaps),
-            "unmapped_symptoms": len(unmapped_symptoms),
-            "unmapped_controls": len(unmapped_controls),
+            "unmapped_source_symptoms": len(unmapped_source_symptoms),
+            "unmapped_source_controls": len(unmapped_source_controls),
             "metadata_rows": len(metadata_rows),
             "status_counts": {
                 gap: dict(counts) for gap, counts in sorted(status_counts.items())
@@ -534,8 +534,8 @@ def markdown(report: dict) -> str:
         "| Item | Jumlah |",
         "|---|---:|",
         f"| Penyakit | {summary['diseases']} |",
-        f"| Gejala belum dipetakan | {summary['unmapped_symptoms']} |",
-        f"| Pengendalian belum dipetakan | {summary['unmapped_controls']} |",
+        f"| Kalimat sumber: gejala belum dipetakan | {summary['unmapped_source_symptoms']} |",
+        f"| Kalimat sumber: pengendalian belum dipetakan | {summary['unmapped_source_controls']} |",
         f"| Baris audit metadata | {summary['metadata_rows']} |",
         f"| Unit sumber menyebut drainase | {summary['drainage_units']} |",
         f"| Unit sumber menyebut rotasi/pergiliran | {summary['rotation_units']} |",
@@ -583,7 +583,7 @@ def markdown(report: dict) -> str:
 
     lines += [
         "",
-        "## Gejala belum dipetakan",
+        "## Kalimat sumber: gejala belum dipetakan",
         "",
         "Semua baris di bawah berasal dari sumber. Status `available` berarti teks "
         "bukti ada; kolom `triase awal` memisahkan kandidat gejala nyata dari noise.",
@@ -601,7 +601,7 @@ def markdown(report: dict) -> str:
 
     lines += [
         "",
-        "## Pengendalian belum dipetakan",
+        "## Kalimat sumber: pengendalian belum dipetakan",
         "",
         "| # | Tanaman | Penyakit | Triase awal | Kutipan | Sumber | Chunk |",
         "|---:|---|---|---|---|---|---|",
@@ -664,8 +664,8 @@ def main() -> int:
     print(f"output: {OUTPUT_MD}")
     print(f"output: {OUTPUT_JSON}")
     print(f"metadata rows: {report['summary']['metadata_rows']}")
-    print(f"unmapped symptoms: {report['summary']['unmapped_symptoms']}")
-    print(f"unmapped controls: {report['summary']['unmapped_controls']}")
+    print(f"unmapped source symptoms: {report['summary']['unmapped_source_symptoms']}")
+    print(f"unmapped source controls: {report['summary']['unmapped_source_controls']}")
     return 0
 
 

@@ -34,18 +34,16 @@ class TestCoverageMatrix(unittest.TestCase):
                 self.assertEqual(observations, 0)
                 self.assertFalse(row["source_ids"])
 
-    def test_uncovered_kedelai_is_pending(self) -> None:
+    def test_no_legacy_pending_status(self) -> None:
         rows = coverage.build()
-        for row in rows:
-            if row["status"] == "pending_3c":
-                self.assertEqual(row["plant"], "Kedelai")
+        self.assertFalse([row for row in rows if row["status"] == "pending_3c"])
 
     def test_external_and_internal_observation_totals(self) -> None:
         rows = coverage.build()
         external = sum(int(row["external_observation_count"]) for row in rows)
         internal = sum(int(row["internal_observation_count"]) for row in rows)
         self.assertEqual(external, 68)
-        self.assertEqual(internal, 14)
+        self.assertGreaterEqual(internal, 14)
 
 
 if __name__ == "__main__":

@@ -35,7 +35,8 @@ class TestPracticeFacts(unittest.TestCase):
     def test_provenance_is_complete(self) -> None:
         for row in self.rows:
             with self.subTest(practice=row["practice_id"]):
-                self.assertEqual(row["source_id"], "DOC004")
+                self.assertIn(row["source_document"], {"DOC002", "DOC004", "DOC005"})
+                self.assertEqual(row["source_id"], row["source_document"])
                 self.assertTrue(row["locator"].strip())
                 self.assertTrue(row["quote"].strip())
                 self.assertTrue(row["practice_class"].strip())
@@ -60,6 +61,14 @@ class TestPracticeFacts(unittest.TestCase):
         for plant in knowledge.PLANT_ORDER:
             with self.subTest(plant=plant):
                 self.assertTrue(any(row["plant"] == plant for row in general))
+
+    def test_specific_practices_cover_seven_plants(self) -> None:
+        specific = [row for row in self.rows if row["source_document"] != "DOC004"]
+        self.assertTrue(specific)
+        self.assertEqual({row["source_document"] for row in specific} & {"DOC002", "DOC005"}, {"DOC002", "DOC005"})
+        for plant in knowledge.PLANT_ORDER:
+            with self.subTest(plant=plant):
+                self.assertTrue(any(row["plant"] == plant for row in specific))
 
     def test_factor_details_have_provenance(self) -> None:
         rows = read_csv(TABLE_DIR / "curated" / "EXTERNAL_ENV" / "disease_factor_details.csv")
