@@ -26,7 +26,7 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 Ringkasan kanonik:
 
-- **141 kelas bernama**, **46 object property** PTP, **40 data property**.
+- **145 kelas bernama**, **46 object property** PTP, **46 data property**.
 - **7 tanaman**, **53 penyakit**, **78 tautan penyakit-patogen**.
 - **192 pengamatan gejala kanonik**, **0 belum dipetakan**.
 - **257 baris pengendalian disease-scope + 45 baris chapter-scope**.

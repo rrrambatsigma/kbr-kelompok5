@@ -464,9 +464,9 @@ Catatan:
 
 Angka yang sering ditanyakan:
 
-- 141 kelas bernama.
+- 145 kelas bernama.
 - 46 object property.
-- 40 data property.
+- 46 data property.
 - 1.352 individu kanonik.
 - 20.601 triple kanonik.
 - 1.882 individu enrichment.
