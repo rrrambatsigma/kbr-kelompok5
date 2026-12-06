@@ -246,10 +246,15 @@ VARIETY_FALLBACK_RE = re.compile(VARIETY_PATTERNS.get("fallbackRegex", r"$^"), r
 
 
 def condition_class(local: str, default: str) -> str:
-    for prefix, class_name in CONDITION_CLASS_RULES:
-        if local.startswith(prefix):
-            return class_name
-    return default
+    matches = [
+        (prefix, class_name)
+        for prefix, class_name in CONDITION_CLASS_RULES
+        if local.startswith(prefix)
+    ]
+    if not matches:
+        return default
+    # Prefix paling spesifik menang, tidak bergantung urutan iterasi graph.
+    return max(matches, key=lambda item: len(item[0]))[1]
 
 
 def classify_numeric(factor: str, low: float, high: float) -> str:

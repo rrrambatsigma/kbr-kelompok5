@@ -41,8 +41,7 @@ class TestHardcodeGuard(unittest.TestCase):
                     if pattern.search(line):
                         problems.append(f"{path.name}:{number}: {stripped}")
                 if PLANT_NAME.search(line) and not (
-                    "plant=" in line
-                    or "plant_scope" in line
+                    "plant_scope" in line
                     or "plant_target" in line
                 ):
                     problems.append(f"{path.name}:{number}: {stripped}")

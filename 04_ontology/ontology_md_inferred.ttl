@@ -5574,7 +5574,7 @@ ns1:KondisiTanahBerpasir a ns1:TeksturTanah,
     skos:definition "Kondisi lingkungan tanah berpasir yang memengaruhi penyakit tanaman."@id ;
     skos:prefLabel "Tanah berpasir"@id .
 
-ns1:KondisiTanahLiat a ns1:KondisiTanah,
+ns1:KondisiTanahLiat a ns1:TeksturTanah,
         owl:NamedIndividual ;
     rdfs:label "Tanah liat"@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -17861,15 +17861,6 @@ ns1:TanahTergenangPadaBusukUmbiUbiKayu a ns1:KelembapanTanah,
     skos:definition "Observasi lingkungan: Tanah tergenang pada Busuk Umbi."@id ;
     skos:prefLabel "Tanah tergenang pada Busuk Umbi"@id .
 
-ns1:TeksturTanah a owl:Class ;
-    rdfs:label "Tekstur Tanah"@id ;
-    dcterms:source "04_ontology/README.md - desain TBox"@id ;
-    rdfs:comment "Faktor tekstur tanah."@id ;
-    rdfs:subClassOf ns1:FaktorLahan,
-        owl:Thing ;
-    skos:definition "Faktor tekstur tanah."@id ;
-    skos:prefLabel "Tekstur Tanah"@id .
-
 ns1:didahuluiOleh a owl:AsymmetricProperty,
         owl:ObjectProperty,
         owl:Thing,
@@ -24661,7 +24652,7 @@ ns1:KondisiTanahBasa a ns1:KondisiTanah,
     skos:definition "Kondisi lingkungan tanah basa yang memengaruhi penyakit tanaman."@id ;
     skos:prefLabel "Tanah basa"@id .
 
-ns1:KondisiTanahGembur a ns1:KondisiTanah,
+ns1:KondisiTanahGembur a ns1:TeksturTanah,
         owl:NamedIndividual ;
     rdfs:label "Tanah gembur"@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -27974,6 +27965,15 @@ ns1:Serealia a owl:Class ;
     skos:definition "Kelompok tanaman pangan serealia dalam ruang lingkup."@id ;
     skos:prefLabel "Serealia"@id .
 
+ns1:TeksturTanah a owl:Class ;
+    rdfs:label "Tekstur Tanah"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Faktor tekstur tanah."@id ;
+    rdfs:subClassOf ns1:FaktorLahan,
+        owl:Thing ;
+    skos:definition "Faktor tekstur tanah."@id ;
+    skos:prefLabel "Tekstur Tanah"@id .
+
 ns1:UmbiUmbian a owl:Class ;
     rdfs:label "Umbi-Umbian"@id ;
     dcterms:source "04_ontology/README.md - desain TBox"@id ;
@@ -28501,6 +28501,15 @@ ns1:KondisiDrainase a owl:Class ;
         owl:Thing ;
     skos:definition "Faktor kondisi drainase lahan."@id ;
     skos:prefLabel "Kondisi Drainase"@id .
+
+ns1:KondisiTanah a owl:Class ;
+    rdfs:label "Kondisi Tanah"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Faktor kondisi tanah."@id ;
+    rdfs:subClassOf ns1:FaktorLahan,
+        owl:Thing ;
+    skos:definition "Faktor kondisi tanah."@id ;
+    skos:prefLabel "Kondisi Tanah"@id .
 
 ns1:Legum a owl:Class ;
     rdfs:label "Legum"@id ;
@@ -30630,15 +30639,6 @@ ns1:KondisiSuhuDingin a ns1:Suhu,
     dcterms:source "Kurasi pakar"@id ;
     skos:definition "Kondisi lingkungan suhu dingin yang memengaruhi penyakit tanaman."@id ;
     skos:prefLabel "Suhu dingin"@id .
-
-ns1:KondisiTanah a owl:Class ;
-    rdfs:label "Kondisi Tanah"@id ;
-    dcterms:source "04_ontology/README.md - desain TBox"@id ;
-    rdfs:comment "Faktor kondisi tanah."@id ;
-    rdfs:subClassOf ns1:FaktorLahan,
-        owl:Thing ;
-    skos:definition "Faktor kondisi tanah."@id ;
-    skos:prefLabel "Kondisi Tanah"@id .
 
 ns1:Malai a ns1:BagianTanaman,
         owl:NamedIndividual ;
@@ -39001,6 +39001,10 @@ ns1:Penyakit a owl:Class ;
     dcterms:source "04_ontology/README.md - desain TBox"@id ;
     rdfs:comment "Penyakit tanaman pangan yang dicatat dalam sumber."@id ;
     rdfs:subClassOf [ a owl:Restriction ;
+            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onClass ns1:Referensi ;
+            owl:onProperty ns1:memilikiReferensi ],
+        [ a owl:Restriction ;
             owl:allValuesFrom ns1:Patogen ;
             owl:onProperty ns1:disebabkanOleh ],
         [ a owl:Restriction ;
@@ -39009,10 +39013,6 @@ ns1:Penyakit a owl:Class ;
         [ a owl:Restriction ;
             owl:onProperty ns1:memilikiGejala ;
             owl:someValuesFrom ns1:Gejala ],
-        [ a owl:Restriction ;
-            owl:minCardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onClass ns1:Referensi ;
-            owl:onProperty ns1:memilikiReferensi ],
         owl:Thing,
         ns3:Disease ;
     owl:disjointWith ns1:BagianTanaman,
@@ -39459,59 +39459,33 @@ ns1:BukuDOC002 a ns1:Buku,
     skos:prefLabel "Penyakit Tanaman dan Pengendaliannya"@id .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleRisikoSuhuTinggi"^^xsd:string ;
+    rdfs:label "RuleKelembapanUdaraRendah"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit suhu tinggi"@id ;
+    rdfs:comment "Klasifikasi kelembapan udara rendah"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:Penyakit ] ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanUdara ] ;
             rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:p ;
-                            ns2:argument2 ns1:f ;
-                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
                     rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:ClassAtom ;
-                                    ns2:argument1 ns1:f ;
-                                    ns2:classPredicate ns1:SuhuTinggi ] ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 60.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
                             rdf:rest () ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoSuhuTinggi ] ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanUdaraRendah ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleRekomendasiSpesifik"^^xsd:string ;
+    rdfs:label "RuleRisikoLingkungan"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Rekomendasi pengendalian spesifik penyakit"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:classPredicate ns1:Diagnosis ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:d ;
-                            ns2:argument2 ns1:p ;
-                            ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                    ns2:argument1 ns1:p ;
-                                    ns2:argument2 ns1:c ;
-                                    ns2:propertyPredicate ns1:dikendalikanDengan ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:IndividualPropertyAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:c ;
-                    ns2:propertyPredicate ns1:merekomendasikanPengendalian ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleKandidatLingkungan"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Kandidat penyakit dari faktor lingkungan"@id ;
+    rdfs:comment "Risiko lingkungan"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:d ;
@@ -39555,33 +39529,150 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:first [ a ns2:IndividualPropertyAtom ;
                     ns2:argument1 ns1:d ;
                     ns2:argument2 ns1:p ;
-                    ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
+                    ns2:propertyPredicate ns1:menandaiRisikoLingkungan ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleRisikoMusimHujan"^^xsd:string ;
+    rdfs:label "RuleKelembapanUdaraSedang"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit musim hujan"@id ;
+    rdfs:comment "Klasifikasi kelembapan udara sedang"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:Penyakit ] ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanUdara ] ;
             rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:p ;
-                            ns2:argument2 ns1:KondisiMusimHujan ;
-                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
-                    rdf:rest () ] ] ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 60.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:BuiltinAtom ;
+                                            ns2:arguments ( ns1:n 80.0 ) ;
+                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoMusimHujan ] ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanUdaraSedang ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleKelembapanTanahSedang"^^xsd:string ;
+    rdfs:label "RuleCurahHujanRendah"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan tanah sedang"@id ;
+    rdfs:comment "Klasifikasi curah hujan rendah"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:CurahHujan ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 1000.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:CurahHujanRendah ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleRekomendasiUmum"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Rekomendasi pengendalian umum tanaman"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:classPredicate ns1:Diagnosis ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:d ;
+                            ns2:argument2 ns1:p ;
+                            ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                    ns2:argument1 ns1:p ;
+                                    ns2:argument2 ns1:t ;
+                                    ns2:propertyPredicate ns1:menyerangTanaman ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                                            ns2:argument1 ns1:t ;
+                                            ns2:argument2 ns1:c ;
+                                            ns2:propertyPredicate ns1:pengendalianUmum ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:IndividualPropertyAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:argument2 ns1:c ;
+                    ns2:propertyPredicate ns1:merekomendasikanPengendalian ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RulePatogenKandidat"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Patogen kandidat dari penyakit hasil diagnosis"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:classPredicate ns1:Diagnosis ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:d ;
+                            ns2:argument2 ns1:p ;
+                            ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                    ns2:argument1 ns1:p ;
+                                    ns2:argument2 ns1:pat ;
+                                    ns2:propertyPredicate ns1:disebabkanOleh ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:IndividualPropertyAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:argument2 ns1:pat ;
+                    ns2:propertyPredicate ns1:mengidentifikasiPatogen ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleCurahHujanSedang"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi curah hujan sedang"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:CurahHujan ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 1000.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:BuiltinAtom ;
+                                            ns2:arguments ( ns1:n 2500.0 ) ;
+                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:CurahHujanSedang ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleKelembapanTanahTinggi"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi kelembapan tanah tinggi"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:f ;
@@ -39593,67 +39684,13 @@ ns1:BukuDOC002 a ns1:Buku,
                             ns2:propertyPredicate ns1:nilaiRataRata ] ;
                     rdf:rest [ a ns2:AtomList ;
                             rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 40.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:BuiltinAtom ;
-                                            ns2:arguments ( ns1:n 70.0 ) ;
-                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
-                                    rdf:rest () ] ] ] ] ;
+                                    ns2:arguments ( ns1:n 70.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest () ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanTanahSedang ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleKandidatGejala"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Kandidat penyakit dari gejala kanonik"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:classPredicate ns1:Diagnosis ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:d ;
-                            ns2:argument2 ns1:t ;
-                            ns2:propertyPredicate ns1:memilikiTanaman ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:ClassAtom ;
-                                    ns2:argument1 ns1:t ;
-                                    ns2:classPredicate ns1:TanamanPangan ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                                            ns2:argument1 ns1:d ;
-                                            ns2:argument2 ns1:o ;
-                                            ns2:propertyPredicate ns1:memilikiObservasi ] ;
-                                    rdf:rest [ a ns2:AtomList ;
-                                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                    ns2:argument1 ns1:o ;
-                                                    ns2:argument2 ns1:g ;
-                                                    ns2:propertyPredicate ns1:memilikiGejalaKanonik ] ;
-                                            rdf:rest [ a ns2:AtomList ;
-                                                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                            ns2:argument1 ns1:p ;
-                                                            ns2:argument2 ns1:t ;
-                                                            ns2:propertyPredicate ns1:menyerangTanaman ] ;
-                                                    rdf:rest [ a ns2:AtomList ;
-                                                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                                    ns2:argument1 ns1:p ;
-                                                                    ns2:argument2 ns1:gp ;
-                                                                    ns2:propertyPredicate ns1:memilikiGejala ] ;
-                                                            rdf:rest [ a ns2:AtomList ;
-                                                                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                                            ns2:argument1 ns1:gp ;
-                                                                            ns2:argument2 ns1:g ;
-                                                                            ns2:propertyPredicate ns1:memilikiGejalaKanonik ] ;
-                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:IndividualPropertyAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:p ;
-                    ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
+                    ns2:classPredicate ns1:KelembapanTanahTinggi ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
@@ -39737,57 +39774,48 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleSuhuRendah"^^xsd:string ;
+    rdfs:label "RuleVarietasRentan"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi suhu rendah"@id ;
+    rdfs:comment "Varietas rentan terhadap penyakit kandidat"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:Suhu ] ;
+                    ns2:argument1 ns1:d ;
+                    ns2:classPredicate ns1:Diagnosis ] ;
             rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:d ;
+                            ns2:argument2 ns1:t ;
+                            ns2:propertyPredicate ns1:memilikiTanaman ] ;
                     rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 20.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
-                            rdf:rest () ] ] ] ;
+                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                    ns2:argument1 ns1:d ;
+                                    ns2:argument2 ns1:p ;
+                                    ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                                            ns2:argument1 ns1:t ;
+                                            ns2:argument2 ns1:v ;
+                                            ns2:propertyPredicate ns1:memilikiVarietas ] ;
+                                    rdf:rest [ a ns2:AtomList ;
+                                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                                    ns2:argument1 ns1:v ;
+                                                    ns2:argument2 ns1:p ;
+                                                    ns2:propertyPredicate ns1:rentanTerhadap ] ;
+                                            rdf:rest () ] ] ] ] ] ;
     ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:SuhuRendah ] ;
+            rdf:first [ a ns2:IndividualPropertyAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:argument2 ns1:v ;
+                    ns2:propertyPredicate ns1:menandaiVarietasRentan ] ;
             rdf:rest () ] .
 
-[] a ns2:Imp ;
-    rdfs:label "RuleCurahHujanRendah"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi curah hujan rendah"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:CurahHujan ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 1000.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:CurahHujanRendah ] ;
-            rdf:rest () ] .
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns1:PengendalianKulturTeknis ns1:PengendalianMekanis ns1:PengendalianBiologis ns1:PengendalianKimiawi ns1:PengendalianFisik ns1:PengendalianTerpadu ) .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleRisikoCurahHujanTinggi"^^xsd:string ;
+    rdfs:label "RuleRisikoKelembapanTinggi"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit curah hujan tinggi"@id ;
+    rdfs:comment "Risiko penyakit kelembapan tinggi"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:p ;
@@ -39800,18 +39828,259 @@ ns1:BukuDOC002 a ns1:Buku,
                     rdf:rest [ a ns2:AtomList ;
                             rdf:first [ a ns2:ClassAtom ;
                                     ns2:argument1 ns1:f ;
-                                    ns2:classPredicate ns1:CurahHujanTinggi ] ;
+                                    ns2:classPredicate ns1:KelembapanUdaraTinggi ] ;
                             rdf:rest () ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoCurahHujanTinggi ] ;
+                    ns2:classPredicate ns1:PenyakitRisikoKelembapanTinggi ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleRisikoLingkungan"^^xsd:string ;
+    rdfs:label "RulePHBasa"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko lingkungan"@id ;
+    rdfs:comment "Klasifikasi pH tanah basa"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:DerajatKeasamanTanah ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 7.5 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:pHBasa ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleRekomendasiVarietasTahan"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Rekomendasi varietas tahan"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:classPredicate ns1:Diagnosis ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:d ;
+                            ns2:argument2 ns1:p ;
+                            ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                    ns2:argument1 ns1:p ;
+                                    ns2:argument2 ns1:t ;
+                                    ns2:propertyPredicate ns1:menyerangTanaman ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                                            ns2:argument1 ns1:t ;
+                                            ns2:argument2 ns1:v ;
+                                            ns2:propertyPredicate ns1:memilikiVarietas ] ;
+                                    rdf:rest [ a ns2:AtomList ;
+                                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                                    ns2:argument1 ns1:v ;
+                                                    ns2:argument2 ns1:p ;
+                                                    ns2:propertyPredicate ns1:tahanTerhadap ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:IndividualPropertyAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:argument2 ns1:v ;
+                    ns2:propertyPredicate ns1:merekomendasikanVarietas ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleSuhuSedang"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi suhu sedang"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:Suhu ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 20.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:BuiltinAtom ;
+                                            ns2:arguments ( ns1:n 27.0 ) ;
+                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:SuhuSedang ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleKelembapanTanahRendah"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi kelembapan tanah rendah"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanTanah ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 40.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanTanahRendah ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleRisikoDrainaseBuruk"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Risiko penyakit drainase buruk"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:Penyakit ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:p ;
+                            ns2:argument2 ns1:f ;
+                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:ClassAtom ;
+                                    ns2:argument1 ns1:f ;
+                                    ns2:classPredicate ns1:DrainaseBuruk ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:PenyakitRisikoDrainaseBuruk ] ;
+            rdf:rest () ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns1:Serealia ns1:Legum ns1:UmbiUmbian ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns1:Jamur ns1:Bakteri ns1:Virus ns1:Oomycete ns1:Fitoplasma ) .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleKelembapanTanahSedang"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi kelembapan tanah sedang"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanTanah ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 40.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:BuiltinAtom ;
+                                            ns2:arguments ( ns1:n 70.0 ) ;
+                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanTanahSedang ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleRisikoSuhuTinggi"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Risiko penyakit suhu tinggi"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:Penyakit ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:p ;
+                            ns2:argument2 ns1:f ;
+                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:ClassAtom ;
+                                    ns2:argument1 ns1:f ;
+                                    ns2:classPredicate ns1:SuhuTinggi ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:PenyakitRisikoSuhuTinggi ] ;
+            rdf:rest () ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns1:FaktorLingkungan ns1:FaktorLahan ) .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleRisikoMusimHujan"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Risiko penyakit musim hujan"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:Penyakit ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:p ;
+                            ns2:argument2 ns1:KondisiMusimHujan ;
+                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                    rdf:rest () ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:PenyakitRisikoMusimHujan ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleRisikoPemupukanNBerlebih"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Risiko penyakit pemupukan nitrogen berlebih"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:Penyakit ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:p ;
+                            ns2:argument2 ns1:f ;
+                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:ClassAtom ;
+                                    ns2:argument1 ns1:f ;
+                                    ns2:classPredicate ns1:PemupukanNitrogenBerlebih ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:PenyakitRisikoPemupukanNBerlebih ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleKandidatLingkungan"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Kandidat penyakit dari faktor lingkungan"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:d ;
@@ -39855,58 +40124,7 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:first [ a ns2:IndividualPropertyAtom ;
                     ns2:argument1 ns1:d ;
                     ns2:argument2 ns1:p ;
-                    ns2:propertyPredicate ns1:menandaiRisikoLingkungan ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleKelembapanUdaraRendah"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan udara rendah"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanUdara ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 60.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanUdaraRendah ] ;
-            rdf:rest () ] .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( ns1:Buku ns1:JurnalIlmiah ns1:PublikasiInstansi ns1:BasisData ns1:RepositoriAkademik ns1:OntologiRujukan ns1:KurasiPakar ) .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleRisikoPemupukanNBerlebih"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit pemupukan nitrogen berlebih"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:Penyakit ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:p ;
-                            ns2:argument2 ns1:f ;
-                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:ClassAtom ;
-                                    ns2:argument1 ns1:f ;
-                                    ns2:classPredicate ns1:PemupukanNitrogenBerlebih ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoPemupukanNBerlebih ] ;
+                    ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
@@ -39946,64 +40164,13 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleRekomendasiPraktik"^^xsd:string ;
+    rdfs:label "RuleCurahHujanTinggi"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Rekomendasi praktik budidaya tanaman"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:classPredicate ns1:Diagnosis ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:d ;
-                            ns2:argument2 ns1:p ;
-                            ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                    ns2:argument1 ns1:p ;
-                                    ns2:argument2 ns1:t ;
-                                    ns2:propertyPredicate ns1:menyerangTanaman ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                                            ns2:argument1 ns1:t ;
-                                            ns2:argument2 ns1:praktikDipilih ;
-                                            ns2:propertyPredicate ns1:memilikiPraktikAnjuran ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:IndividualPropertyAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:praktikDipilih ;
-                    ns2:propertyPredicate ns1:merekomendasikanPraktik ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleCurahHujanKualitatifTinggi"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi curah hujan tinggi dari kondisi kualitatif"@id ;
+    rdfs:comment "Klasifikasi curah hujan tinggi"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:ObservasiLingkungan ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:KondisiCurahHujanTinggi ;
-                            ns2:propertyPredicate ns1:menggambarkanKondisi ] ;
-                    rdf:rest () ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:CurahHujanTinggi ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleKelembapanTanahTinggi"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan tanah tinggi"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanTanah ] ;
+                    ns2:classPredicate ns1:CurahHujan ] ;
             rdf:rest [ a ns2:AtomList ;
                     rdf:first [ a ns2:DatavaluedPropertyAtom ;
                             ns2:argument1 ns1:f ;
@@ -40011,13 +40178,116 @@ ns1:BukuDOC002 a ns1:Buku,
                             ns2:propertyPredicate ns1:nilaiRataRata ] ;
                     rdf:rest [ a ns2:AtomList ;
                             rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 70.0 ) ;
+                                    ns2:arguments ( ns1:n 2500.0 ) ;
                                     ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
                             rdf:rest () ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanTanahTinggi ] ;
+                    ns2:classPredicate ns1:CurahHujanTinggi ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RulePHRendah"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi pH tanah masam"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:DerajatKeasamanTanah ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 6.5 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:pHMasam ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleSuhuTinggi"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi suhu tinggi"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:Suhu ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 27.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:SuhuTinggi ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleRisikoCurahHujanTinggi"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Risiko penyakit curah hujan tinggi"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:Penyakit ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:p ;
+                            ns2:argument2 ns1:f ;
+                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:ClassAtom ;
+                                    ns2:argument1 ns1:f ;
+                                    ns2:classPredicate ns1:CurahHujanTinggi ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:PenyakitRisikoCurahHujanTinggi ] ;
+            rdf:rest () ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns1:FaseVegetatif ns1:FaseGeneratif ns1:FasePembibitan ns1:FaseAnakan ns1:FasePemasakan ns1:FasePanen ) .
+
+[] a ns2:Imp ;
+    rdfs:label "RulePHNetral"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi pH tanah netral"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:DerajatKeasamanTanah ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 6.5 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:BuiltinAtom ;
+                                            ns2:arguments ( ns1:n 7.5 ) ;
+                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:pHNetral ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
@@ -40045,35 +40315,31 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleRekomendasiUmum"^^xsd:string ;
+    rdfs:label "RuleRisikoTanahMasam"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Rekomendasi pengendalian umum tanaman"@id ;
+    rdfs:comment "Risiko penyakit tanah masam"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:classPredicate ns1:Diagnosis ] ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:Penyakit ] ;
             rdf:rest [ a ns2:AtomList ;
                     rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:d ;
-                            ns2:argument2 ns1:p ;
-                            ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
+                            ns2:argument1 ns1:p ;
+                            ns2:argument2 ns1:f ;
+                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
                     rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                    ns2:argument1 ns1:p ;
-                                    ns2:argument2 ns1:t ;
-                                    ns2:propertyPredicate ns1:menyerangTanaman ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                                            ns2:argument1 ns1:t ;
-                                            ns2:argument2 ns1:c ;
-                                            ns2:propertyPredicate ns1:pengendalianUmum ] ;
-                                    rdf:rest () ] ] ] ] ;
+                            rdf:first [ a ns2:ClassAtom ;
+                                    ns2:argument1 ns1:f ;
+                                    ns2:classPredicate ns1:pHMasam ] ;
+                            rdf:rest () ] ] ] ;
     ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:IndividualPropertyAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:c ;
-                    ns2:propertyPredicate ns1:merekomendasikanPengendalian ] ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:PenyakitRisikoTanahMasam ] ;
             rdf:rest () ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns1:Buku ns1:JurnalIlmiah ns1:PublikasiInstansi ns1:BasisData ns1:RepositoriAkademik ns1:OntologiRujukan ns1:KurasiPakar ) .
 
 [] a ns2:Imp ;
     rdfs:label "RuleFaseRentan"^^xsd:string ;
@@ -40106,13 +40372,54 @@ ns1:BukuDOC002 a ns1:Buku,
                     ns2:propertyPredicate ns1:rentanPadaFase ] ;
             rdf:rest () ] .
 
-[] a owl:AllDisjointClasses ;
-    owl:members ( ns1:FaktorLingkungan ns1:FaktorLahan ) .
+[] a ns2:Imp ;
+    rdfs:label "RuleSuhuRendah"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi suhu rendah"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:Suhu ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 20.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:SuhuRendah ] ;
+            rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RulePatogenKandidat"^^xsd:string ;
+    rdfs:label "RuleCurahHujanKualitatifTinggi"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Patogen kandidat dari penyakit hasil diagnosis"@id ;
+    rdfs:comment "Klasifikasi curah hujan tinggi dari kondisi kualitatif"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:ObservasiLingkungan ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:KondisiCurahHujanTinggi ;
+                            ns2:propertyPredicate ns1:menggambarkanKondisi ] ;
+                    rdf:rest () ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:CurahHujanTinggi ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleRekomendasiSpesifik"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Rekomendasi pengendalian spesifik penyakit"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:d ;
@@ -40125,96 +40432,20 @@ ns1:BukuDOC002 a ns1:Buku,
                     rdf:rest [ a ns2:AtomList ;
                             rdf:first [ a ns2:IndividualPropertyAtom ;
                                     ns2:argument1 ns1:p ;
-                                    ns2:argument2 ns1:pat ;
-                                    ns2:propertyPredicate ns1:disebabkanOleh ] ;
+                                    ns2:argument2 ns1:c ;
+                                    ns2:propertyPredicate ns1:dikendalikanDengan ] ;
                             rdf:rest () ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:IndividualPropertyAtom ;
                     ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:pat ;
-                    ns2:propertyPredicate ns1:mengidentifikasiPatogen ] ;
+                    ns2:argument2 ns1:c ;
+                    ns2:propertyPredicate ns1:merekomendasikanPengendalian ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleSuhuTinggi"^^xsd:string ;
+    rdfs:label "RuleKandidatGejala"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi suhu tinggi"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:Suhu ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 27.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:SuhuTinggi ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RulePHNetral"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi pH tanah netral"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:DerajatKeasamanTanah ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 6.5 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:BuiltinAtom ;
-                                            ns2:arguments ( ns1:n 7.5 ) ;
-                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:pHNetral ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RulePHRendah"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi pH tanah masam"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:DerajatKeasamanTanah ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 6.5 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:pHMasam ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleVarietasRentan"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Varietas rentan terhadap penyakit kandidat"@id ;
+    rdfs:comment "Kandidat penyakit dari gejala kanonik"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:d ;
@@ -40225,116 +40456,46 @@ ns1:BukuDOC002 a ns1:Buku,
                             ns2:argument2 ns1:t ;
                             ns2:propertyPredicate ns1:memilikiTanaman ] ;
                     rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                    ns2:argument1 ns1:d ;
-                                    ns2:argument2 ns1:p ;
-                                    ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
+                            rdf:first [ a ns2:ClassAtom ;
+                                    ns2:argument1 ns1:t ;
+                                    ns2:classPredicate ns1:TanamanPangan ] ;
                             rdf:rest [ a ns2:AtomList ;
                                     rdf:first [ a ns2:IndividualPropertyAtom ;
-                                            ns2:argument1 ns1:t ;
-                                            ns2:argument2 ns1:v ;
-                                            ns2:propertyPredicate ns1:memilikiVarietas ] ;
+                                            ns2:argument1 ns1:d ;
+                                            ns2:argument2 ns1:o ;
+                                            ns2:propertyPredicate ns1:memilikiObservasi ] ;
                                     rdf:rest [ a ns2:AtomList ;
                                             rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                    ns2:argument1 ns1:v ;
-                                                    ns2:argument2 ns1:p ;
-                                                    ns2:propertyPredicate ns1:rentanTerhadap ] ;
-                                            rdf:rest () ] ] ] ] ] ;
+                                                    ns2:argument1 ns1:o ;
+                                                    ns2:argument2 ns1:g ;
+                                                    ns2:propertyPredicate ns1:memilikiGejalaKanonik ] ;
+                                            rdf:rest [ a ns2:AtomList ;
+                                                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                                                            ns2:argument1 ns1:p ;
+                                                            ns2:argument2 ns1:t ;
+                                                            ns2:propertyPredicate ns1:menyerangTanaman ] ;
+                                                    rdf:rest [ a ns2:AtomList ;
+                                                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                                                    ns2:argument1 ns1:p ;
+                                                                    ns2:argument2 ns1:gp ;
+                                                                    ns2:propertyPredicate ns1:memilikiGejala ] ;
+                                                            rdf:rest [ a ns2:AtomList ;
+                                                                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                                                                            ns2:argument1 ns1:gp ;
+                                                                            ns2:argument2 ns1:g ;
+                                                                            ns2:propertyPredicate ns1:memilikiGejalaKanonik ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:IndividualPropertyAtom ;
                     ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:v ;
-                    ns2:propertyPredicate ns1:menandaiVarietasRentan ] ;
-            rdf:rest () ] .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( ns1:FaseVegetatif ns1:FaseGeneratif ns1:FasePembibitan ns1:FaseAnakan ns1:FasePemasakan ns1:FasePanen ) .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleKelembapanTanahRendah"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan tanah rendah"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanTanah ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 40.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanTanahRendah ] ;
-            rdf:rest () ] .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( ns1:PengendalianKulturTeknis ns1:PengendalianMekanis ns1:PengendalianBiologis ns1:PengendalianKimiawi ns1:PengendalianFisik ns1:PengendalianTerpadu ) .
-
-[] a ns2:Imp ;
-    rdfs:label "RulePHBasa"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi pH tanah basa"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:DerajatKeasamanTanah ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 7.5 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:pHBasa ] ;
-            rdf:rest () ] .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( ns1:Serealia ns1:Legum ns1:UmbiUmbian ) .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( ns1:Jamur ns1:Bakteri ns1:Virus ns1:Oomycete ns1:Fitoplasma ) .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleRisikoKelembapanTinggi"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit kelembapan tinggi"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:Penyakit ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:p ;
-                            ns2:argument2 ns1:f ;
-                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:ClassAtom ;
-                                    ns2:argument1 ns1:f ;
-                                    ns2:classPredicate ns1:KelembapanUdaraTinggi ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoKelembapanTinggi ] ;
+                    ns2:argument2 ns1:p ;
+                    ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleRekomendasiVarietasTahan"^^xsd:string ;
+    rdfs:label "RuleRekomendasiPraktik"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Rekomendasi varietas tahan"@id ;
+    rdfs:comment "Rekomendasi praktik budidaya tanaman"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:d ;
@@ -40352,127 +40513,14 @@ ns1:BukuDOC002 a ns1:Buku,
                             rdf:rest [ a ns2:AtomList ;
                                     rdf:first [ a ns2:IndividualPropertyAtom ;
                                             ns2:argument1 ns1:t ;
-                                            ns2:argument2 ns1:v ;
-                                            ns2:propertyPredicate ns1:memilikiVarietas ] ;
-                                    rdf:rest [ a ns2:AtomList ;
-                                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                    ns2:argument1 ns1:v ;
-                                                    ns2:argument2 ns1:p ;
-                                                    ns2:propertyPredicate ns1:tahanTerhadap ] ;
-                                            rdf:rest () ] ] ] ] ] ;
+                                            ns2:argument2 ns1:praktikDipilih ;
+                                            ns2:propertyPredicate ns1:memilikiPraktikAnjuran ] ;
+                                    rdf:rest () ] ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:IndividualPropertyAtom ;
                     ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:v ;
-                    ns2:propertyPredicate ns1:merekomendasikanVarietas ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleCurahHujanSedang"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi curah hujan sedang"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:CurahHujan ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 1000.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:BuiltinAtom ;
-                                            ns2:arguments ( ns1:n 2500.0 ) ;
-                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:CurahHujanSedang ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleKelembapanUdaraSedang"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan udara sedang"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanUdara ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 60.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:BuiltinAtom ;
-                                            ns2:arguments ( ns1:n 80.0 ) ;
-                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanUdaraSedang ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleSuhuSedang"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi suhu sedang"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:Suhu ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 20.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:BuiltinAtom ;
-                                            ns2:arguments ( ns1:n 27.0 ) ;
-                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:SuhuSedang ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleRisikoTanahMasam"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit tanah masam"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:Penyakit ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:p ;
-                            ns2:argument2 ns1:f ;
-                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:ClassAtom ;
-                                    ns2:argument1 ns1:f ;
-                                    ns2:classPredicate ns1:pHMasam ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoTanahMasam ] ;
+                    ns2:argument2 ns1:praktikDipilih ;
+                    ns2:propertyPredicate ns1:merekomendasikanPraktik ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
@@ -40497,53 +40545,5 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:p ;
                     ns2:classPredicate ns1:PenyakitRisikoTanahLembap ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleCurahHujanTinggi"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi curah hujan tinggi"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:CurahHujan ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiRataRata ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 2500.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:CurahHujanTinggi ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleRisikoDrainaseBuruk"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit drainase buruk"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:Penyakit ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:p ;
-                            ns2:argument2 ns1:f ;
-                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:ClassAtom ;
-                                    ns2:argument1 ns1:f ;
-                                    ns2:classPredicate ns1:DrainaseBuruk ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoDrainaseBuruk ] ;
             rdf:rest () ] .
 

@@ -50,6 +50,47 @@ PLANT_LABELS = knowledge.PLANT_LABELS
 PLANT_LOCAL_BY_LABEL = {label: local for local, label in PLANT_LABELS.items()}
 DOC002_CHAPTER_PLANT = knowledge.DOC002_CHAPTER_PLANT
 DOC005_PLANT_MAP = knowledge.DOC005_PLANT_MAP
+CHAPTER_MAP_JSON = TABLE_DIR / "config" / "chapter_map.json"
+_DOC002_CHAPTERS: list[dict] | None = None
+
+
+def doc002_chapters() -> list[dict]:
+    global _DOC002_CHAPTERS
+    if _DOC002_CHAPTERS is None:
+        if not CHAPTER_MAP_JSON.exists():
+            _DOC002_CHAPTERS = []
+        else:
+            data = json.loads(CHAPTER_MAP_JSON.read_text(encoding="utf-8"))
+            _DOC002_CHAPTERS = data.get("chapters", [])
+    return _DOC002_CHAPTERS
+
+
+def doc002_plant_for_page(page: str) -> str:
+    """Petakan halaman tabel DOC002 ke tanaman lewat chapter_map.json."""
+    try:
+        page_number = int(str(page).strip())
+    except (TypeError, ValueError):
+        return ""
+    for chapter in doc002_chapters():
+        start = int(chapter.get("page_start") or 0)
+        end = int(chapter.get("page_end") or 0)
+        if start <= page_number <= end:
+            number = int(chapter.get("chapter_number") or 0)
+            return DOC002_CHAPTER_PLANT.get(number, "")
+    return ""
+
+
+def doc005_plant_for_title(text: str) -> str:
+    """Petakan judul dokumen DOC005 ke tanaman lewat source_plant_map di katalog."""
+    title = (text.splitlines()[0] if text else "").lower()
+    matches = [
+        (label, local)
+        for label, local in DOC005_PLANT_MAP.items()
+        if label and label in title
+    ]
+    if not matches:
+        return ""
+    return max(matches, key=lambda item: len(item[0]))[1]
 
 FACT_COLUMNS = [
     "fact_id",
@@ -336,7 +377,7 @@ def load_doc005_md_units() -> list[Unit]:
                 chapter="KACANG HIJAU",
                 section="Pendahuluan",
                 subsection="",
-                plant="KacangHijau",
+                plant=doc005_plant_for_title(text),
                 disease="",
                 content_type="paragraph",
                 text=value,
@@ -674,15 +715,16 @@ def extract_table_descriptions(
         elif source_type == "table_row":
             notes.append("sel tabel terkurasi; belum ditemukan verbatim di MD/baseline")
 
+        page = (row.get("page") or "").strip()
         unit = Unit(
             document="DOC002",
             source_type=source_type,
             source_id=source_id,
-            page=(row.get("page") or "").strip(),
+            page=page,
             chapter="Bab 5",
             section="5.2 Patogen Pada Tanaman Ubi Kayu",
             subsection=(row.get("table_title") or "").strip(),
-            plant="UbiKayu",
+            plant=doc002_plant_for_page(page),
             disease=local,
             content_type="table",
             text=symptom,
