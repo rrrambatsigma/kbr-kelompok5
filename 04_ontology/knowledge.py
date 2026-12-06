@@ -70,6 +70,9 @@ VARIETY_STOPWORDS: set[str] = set()
 PLANT_WORDS: set[str] = set()
 VARIETY_PATTERNS: dict[str, str] = {}
 CONDITION_CLASS_RULES: list[tuple[str, str]] = []
+DOC002_CHAPTER_PLANT: dict[int, str] = {}
+DOC005_PLANT_MAP: dict[str, str] = {}
+CONDITION_LABELS: dict[str, str] = {}
 
 _plant_order_items: list[tuple[int, str]] = []
 for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
@@ -152,6 +155,25 @@ for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
         cls = _literal(CATALOG, node, KBR["conditionClass"]).split("#")[-1]
         if prefix and cls:
             CONDITION_CLASS_RULES.append((prefix, cls))
+    elif kind == "source_plant_map":
+        target = _local(CATALOG.value(node, KBR["plantTarget"]))
+        document = _literal(CATALOG, node, KBR["sourceDocument"])
+        chapter = _literal(CATALOG, node, KBR["chapterNumber"])
+        label = _literal(CATALOG, node, KBR["sourceLabel"])
+        if document == "DOC002" and chapter:
+            DOC002_CHAPTER_PLANT[int(chapter)] = target
+        elif document == "DOC005" and label:
+            DOC005_PLANT_MAP[label.lower()] = target
+    elif kind == "condition_label":
+        CONDITION_LABELS[local] = _literal(CATALOG, node, RDFS.label) or local
+
+# Node kondisi bisa punya lebih dari satu knowledgeType (mis. qualitative_rule
+# + condition_label); _kind() hanya mengembalikan satu nilai, jadi label
+# kondisi dibaca langsung dari triple knowledgeType.
+for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
+    kinds = {str(value) for value in CATALOG.objects(node, KBR["knowledgeType"])}
+    if "condition_label" in kinds:
+        CONDITION_LABELS[_local(node)] = _literal(CATALOG, node, RDFS.label) or _local(node)
 
 PLANT_ORDER = [local for _order, local in sorted(_plant_order_items)]
 ENV_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [

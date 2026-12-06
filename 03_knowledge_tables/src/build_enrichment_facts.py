@@ -26,6 +26,7 @@ sys.path.insert(0, str(ONTO_DIR))
 sys.path.insert(0, str(TABLE_DIR / "src"))
 
 import build_ontology as bo  # noqa: E402
+import knowledge  # noqa: E402
 from tbox import KBR  # noqa: E402
 
 CURATED2 = TABLE_DIR / "curated" / "DOC002"
@@ -43,31 +44,12 @@ FACTS_CSV = OUTPUT_DIR / "DOC002_enrichment_facts.csv"
 ENTITIES_CSV = OUTPUT_DIR / "DOC002_enrichment_entities.csv"
 REPORT_MD = TABLE_DIR / "reports" / "DOC002_enrichment_gaps.md"
 
-SCOPE_PLANTS = ["Padi", "Kedelai", "Jagung", "UbiJalar", "UbiKayu", "KacangTanah", "KacangHijau"]
-TABLE_PART = {"T5.1_DAUN": "daun", "T5.2_BATANG": "batang", "T5.3_AKAR": "akar"}
-PLANT_LABELS = {
-    "Padi": "Padi",
-    "Kedelai": "Kedelai",
-    "Jagung": "Jagung",
-    "UbiJalar": "Ubi jalar",
-    "UbiKayu": "Ubi kayu",
-    "KacangTanah": "Kacang tanah",
-    "KacangHijau": "Kacang hijau",
-}
+SCOPE_PLANTS = knowledge.PLANT_ORDER
+TABLE_PART = knowledge.TABLE_PART
+PLANT_LABELS = knowledge.PLANT_LABELS
 PLANT_LOCAL_BY_LABEL = {label: local for local, label in PLANT_LABELS.items()}
-DOC002_CHAPTER_PLANT = {
-    1: "Padi",
-    2: "Kedelai",
-    3: "KacangTanah",
-    4: "UbiJalar",
-    5: "UbiKayu",
-    6: "Jagung",
-}
-DOC005_PLANT_MAP = {
-    "kedelai": "Kedelai",
-    "kacang tanah": "KacangTanah",
-    "kacang hijau": "KacangHijau",
-}
+DOC002_CHAPTER_PLANT = knowledge.DOC002_CHAPTER_PLANT
+DOC005_PLANT_MAP = knowledge.DOC005_PLANT_MAP
 
 FACT_COLUMNS = [
     "fact_id",
@@ -91,36 +73,7 @@ FACT_COLUMNS = [
 ]
 ENTITY_COLUMNS = ["entity_local", "entity_class", "label", "source_document", "source_id", "notes"]
 
-CONDITION_LABELS = {
-    "KondisiDataranRendah": "Dataran rendah",
-    "KondisiDataranTinggi": "Dataran tinggi",
-    "KondisiSuhuDingin": "Suhu dingin",
-    "KondisiSuhuSedang": "Suhu sedang",
-    "KondisiSuhuHangat": "Suhu hangat",
-    "KondisiCurahHujanRendah": "Curah hujan rendah",
-    "KondisiCurahHujanSedang": "Curah hujan sedang",
-    "KondisiCurahHujanTinggi": "Curah hujan tinggi",
-    "KondisiKelembapanUdaraRendah": "Kelembapan udara rendah",
-    "KondisiKelembapanUdaraSedang": "Kelembapan udara sedang",
-    "KondisiKelembapanUdaraTinggi": "Kelembapan udara tinggi",
-    "KondisiKelembapanTanahRendah": "Kelembapan tanah rendah",
-    "KondisiKelembapanTanahSedang": "Kelembapan tanah sedang",
-    "KondisiKelembapanTanahTinggi": "Kelembapan tanah tinggi",
-    "KondisiCahayaRendah": "Cahaya rendah",
-    "KondisiCahayaSedang": "Cahaya sedang",
-    "KondisiCahayaTinggi": "Cahaya tinggi",
-    "KondisiTanahSubur": "Tanah subur",
-    "KondisiTanahGembur": "Tanah gembur",
-    "KondisiTanahBerpasir": "Tanah berpasir",
-    "KondisiTanahLiat": "Tanah liat",
-    "KondisiTanahAsam": "Tanah asam",
-    "KondisiTanahNetral": "Tanah netral",
-    "KondisiTanahBasa": "Tanah basa",
-    "KondisiDrainaseBaik": "Drainase baik",
-    "KondisiDrainaseBuruk": "Drainase buruk",
-    "KondisiIklimKering": "Iklim kering",
-    "KondisiIklimBasah": "Iklim basah",
-}
+CONDITION_LABELS = knowledge.CONDITION_LABELS
 EXISTING_FACTOR_LABELS = {
     local: label for local, _cls, label, _pattern in bo.QUALITATIVE_RULES
 }

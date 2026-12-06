@@ -24,9 +24,24 @@ class TestKbCompleteness(unittest.TestCase):
         self.assertEqual(summary["growth_conditions_missing_plants"], 0)
         self.assertEqual(summary["plant_phase_missing"], 0)
 
-    def test_control_fallback_is_available(self) -> None:
+    def test_control_coverage_is_complete(self) -> None:
         report = completeness.build()
-        self.assertGreater(report["summary"]["control_fallback"], 0)
+        summary = report["summary"]
+        self.assertEqual(summary["control_missing"], 0)
+        self.assertEqual(summary["control_specific_missing"], 0)
+
+    def test_control_fallback_logic(self) -> None:
+        from rdflib import Graph, Namespace, URIRef
+
+        kbr = Namespace("http://kbr.kelompok5.org/penyakit-tanaman-pangan#")
+        graph = Graph()
+        disease = URIRef("urn:disease")
+        plant = URIRef("urn:plant")
+        action = URIRef("urn:action")
+        graph.add((plant, kbr.pengendalianUmum, action))
+        self.assertEqual(completeness.control_status(graph, disease, plant), "fallback")
+        graph.add((disease, kbr.dikendalikanDengan, action))
+        self.assertEqual(completeness.control_status(graph, disease, plant), "specific")
 
     def test_scope_is_fixed(self) -> None:
         report = completeness.build()
