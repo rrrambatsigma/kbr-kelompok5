@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "_instructions": "Metadata sumber lokal yang tidak berasal dari PDF di pdf_original. Isi hanya dari halaman judul, kolofon, atau artefak yang tersedia. Jangan menebak.",
+  "sources": [
+    {
+      "source_id": "DOC006",
+      "kelompok": "buku",
+      "judul": "Penyakit-Penyakit Tanaman Hortikultura di Indonesia",
+      "penulis": [
+        "Haryono Semangun"
+      ],
+      "tahun": 1994,
+      "penerbit": "Gadjah Mada University Press",
+      "bahasa": "id",
+      "status_verifikasi": "verified",
+      "path_lokal": "00_sumber_data/06_PenyakitTanamanHorti.md",
+      "digunakan_untuk": [
+        "glosarium"
+      ],
+      "catatan": [
+        "Dipakai untuk glosarium istilah penyakit tanaman.",
+        "PDF asli tidak disertakan di repo; teks Markdown tersedia di 00_sumber_data/06_PenyakitTanamanHorti.md."
+      ]
+    },
+    {
+      "source_id": "KURASI_PAKAR",
+      "kelompok": "kurasi_pakar",
+      "judul": "Kurasi pakar tim TaniCare",
+      "penulis": [
+        "Tim TaniCare Kelompok 5"
+      ],
+      "tahun": 2026,
+      "penerbit": "Tim TaniCare Kelompok 5",
+      "bahasa": "id",
+      "status_verifikasi": "verified",
+      "path_lokal": "03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv",
+      "digunakan_untuk": [
+        "fase"
+      ],
+      "catatan": [
+        "Pemetaan fase penyakit hasil kurasi pakar, bukan klaim dari dokumen sumber."
+      ]
+    }
+  ]
+}
