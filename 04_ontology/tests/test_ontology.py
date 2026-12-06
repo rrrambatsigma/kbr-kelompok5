@@ -195,9 +195,16 @@ class OntologyArtifactTest(unittest.TestCase):
                 self.assertNotEqual(str(obj), "", f"literal kosong pada {obj}")
 
     def test_literals_are_indonesian_or_typed(self) -> None:
+        english_allowed = {
+            SKOS.prefLabel,
+            SKOS.altLabel,
+            SKOS.definition,
+            KBR["kutipanSumber"],
+            KBR["kutipanNormalisasi"],
+        }
         for _subj, predicate, obj in self.graph:
             if isinstance(obj, Literal) and obj.language:
-                if predicate in (SKOS.prefLabel, SKOS.altLabel, SKOS.definition):
+                if predicate in english_allowed:
                     self.assertIn(obj.language, {"id", "en"}, f"literal @{obj.language}: {obj}")
                 else:
                     self.assertEqual(obj.language, "id", f"literal @{obj.language}: {obj}")
@@ -845,11 +852,13 @@ class OntologyAxiomTest(unittest.TestCase):
             if spec["range"] == RDF.PlainLiteral
         ]
         self.assertTrue(language_props)
+        english_allowed = {"kutipanSumber", "kutipanNormalisasi"}
         for name in language_props:
             with self.subTest(prop=name):
                 self.assertNotEqual(self.graph.value(KBR[name], RDFS.range), RDF.langString)
+                allowed = {"id", "en"} if name in english_allowed else {"id"}
                 for value in self.graph.objects(None, KBR[name]):
-                    self.assertEqual(value.language, "id", f"{name}: {value!r}")
+                    self.assertIn(value.language, allowed, f"{name}: {value!r}")
 
     def test_object_property_domain_range(self) -> None:
         for name, spec in tbox.OBJECT_PROPERTIES.items():

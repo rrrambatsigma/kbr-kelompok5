@@ -47,6 +47,7 @@ EXPECTED_MISSING_CLASSES = [
     "BuktiGejala",
     "BuktiPatogen",
     "BuktiPengendalian",
+    "BuktiPraktik",
     "BuktiSumber",
     "DerajatKeasamanTanah",
     "FaktorRisiko",

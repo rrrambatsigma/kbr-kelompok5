@@ -52,7 +52,7 @@ Sumber baris: `DOC002_descriptions.csv`; seluruh literal verbatim dari sumber.
 | bukti tautan kondisi | 1 |
 
 Individu sasaran: 173, terisi: 154, kosong: 19.
-Kelas: 146, terisi: 86, kosong: 60.
+Kelas: 147, terisi: 86, kosong: 61.
 
 ## Individu tanpa deskripsi
 
@@ -88,6 +88,7 @@ Kelas: 146, terisi: 86, kosong: 60.
 | BuktiGejala | Bukti Gejala |
 | BuktiPatogen | Bukti Patogen |
 | BuktiPengendalian | Bukti Pengendalian |
+| BuktiPraktik | Bukti Praktik |
 | BuktiSumber | Bukti Sumber |
 | DerajatKeasamanTanah | Derajat Keasaman Tanah |
 | FaktorRisiko | Faktor Risiko |

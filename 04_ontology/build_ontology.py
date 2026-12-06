@@ -568,16 +568,19 @@ def symptom_display(text: str | None) -> str:
     return normalize_quote(text)
 
 
+TBOX_SOURCE = "04_ontology/README.md - desain TBox"
+
+
 def apply_class_property_definitions(builder: Builder) -> None:
     for name, (_label, _parent, comment) in tbox.CLASSES.items():
         text = defs.CLASS_DEFINITIONS.get(name, comment)
-        builder.definition(KBR[name], text, "Dokumentasi TBox")
+        builder.definition(KBR[name], text, TBOX_SOURCE)
     for name, spec in tbox.OBJECT_PROPERTIES.items():
         text = defs.PROPERTY_DEFINITIONS.get(name, spec.get("comment"))
-        builder.definition(KBR[name], text, "Dokumentasi TBox")
+        builder.definition(KBR[name], text, TBOX_SOURCE)
     for name, spec in tbox.DATA_PROPERTIES.items():
         text = defs.PROPERTY_DEFINITIONS.get(name, spec.get("comment"))
-        builder.definition(KBR[name], text, "Dokumentasi TBox")
+        builder.definition(KBR[name], text, TBOX_SOURCE)
 
 
 def build_category_concepts(builder: Builder) -> None:
@@ -918,6 +921,9 @@ def make_evidence(
     builder.lang(uri, "kutipanNormalisasi", normalized)
     builder.plain(uri, "dokumenSumber", record.get("source"))
     builder.plain(uri, "identifierSumber", record.get("source_id"))
+    source_document = (record.get("source") or "").strip()
+    if source_document:
+        builder.graph.add((uri, DCTERMS.source, Literal(source_document, lang="id")))
     builder.plain(uri, "idChunkSumber", record.get("chunk_id") or record.get("evidence_chunk_id"))
     builder.plain(uri, "idBlokSumber", record.get("source_block_id"))
     builder.plain(uri, "halamanSumber", record.get("page"))
@@ -1040,6 +1046,11 @@ def build_referensi(builder: Builder) -> None:
         uri = builder.ensure_individual(local, cls_name)
         builder.label(uri, title)
         builder.comment(uri, f"Referensi {kelompok} dari registry sumber.")
+        builder.definition(
+            uri,
+            f"Sumber {kelompok}: {title}",
+            "01_knowledge_sources/sources.csv",
+        )
         builder.lang(uri, "judulReferensi", title)
         builder.integer(uri, "tahunTerbit", (row.get("tahun") or "").strip())
         builder.plain(uri, "namaPenulis", (row.get("penulis") or "").strip())

@@ -51,6 +51,7 @@ SWRL_RULES_TTL = ONTO_DIR / "swrl_rules.ttl"
 ALIGNMENTS_CSV = TABLE_DIR / "curated" / "external_ontology" / "alignments.csv"
 EXT_REPORT_JSON = TABLE_DIR / "reports" / "EXTERNAL_ENV" / "external_env_report.json"
 SOURCE_REGISTRY_CSV = PROJECT_ROOT / "01_knowledge_sources" / "external" / "source_registry.csv"
+SOURCES_CSV = PROJECT_ROOT / "01_knowledge_sources" / "sources.csv"
 BASE_TTL = ONTO_DIR / "ontology.ttl"
 DEMO_CASES_TTL = ONTO_DIR / "demo_cases.ttl"
 OUTPUT_TTL = ONTO_DIR / "ontology_md.ttl"
@@ -73,6 +74,34 @@ def read_csv_optional(path: Path) -> list[dict[str, str]]:
     return read_csv(path) if path.exists() else []
 
 
+SOURCE_LANGUAGE: dict[str, str] = {}
+
+
+def source_languages() -> dict[str, str]:
+    """Bahasa dokumen sumber dari registry tunggal ``sources.csv``."""
+    if not SOURCE_LANGUAGE and SOURCES_CSV.exists():
+        SOURCE_LANGUAGE.update(
+            {
+                (row.get("source_id") or "").strip(): (row.get("bahasa") or "").strip()
+                for row in read_csv(SOURCES_CSV)
+                if (row.get("source_id") or "").strip()
+            }
+        )
+    return SOURCE_LANGUAGE
+
+
+def quote_language(graph: Graph, subject: URIRef, row: dict[str, str]) -> str:
+    """Bahasa kutipan mengikuti bahasa dokumen sumbernya, bukan selalu ``id``."""
+    document = (row.get("source_document") or "").strip()
+    if not document:
+        document = next(
+            (str(value) for value in graph.objects(subject, KBR.dokumenSumber)),
+            "",
+        )
+    language = source_languages().get(document, "")
+    return language if language in {"id", "en"} else "id"
+
+
 def add_entities(graph: Graph, rows: list[dict[str, str]]) -> None:
     for row in rows:
         local = (row.get("entity_local") or "").strip()
@@ -86,9 +115,19 @@ def add_entities(graph: Graph, rows: list[dict[str, str]]) -> None:
         label = (row.get("label") or "").strip()
         if label:
             graph.add((uri, RDFS.label, Literal(label, lang="id")))
+            graph.add((uri, SKOS.prefLabel, Literal(label, lang="id")))
+        pref_label = (row.get("pref_label") or "").strip()
+        if pref_label:
+            graph.add((uri, SKOS.prefLabel, Literal(pref_label, lang="id")))
         comment = (row.get("comment") or "").strip()
         if comment:
             graph.add((uri, RDFS.comment, Literal(comment, lang="id")))
+        definition = (row.get("definition") or "").strip()
+        if definition:
+            graph.add((uri, SKOS.definition, Literal(definition, lang="id")))
+        source = (row.get("source") or "").strip()
+        if source:
+            graph.add((uri, DCTERMS.source, Literal(source, lang="id")))
 
 
 def _nl(text: str) -> str:
@@ -417,6 +456,9 @@ def practice_rows() -> tuple[list[dict[str, str]], list[dict[str, str]], list[tu
                 "entity_local": local,
                 "entity_class": class_name,
                 "label": label,
+                "pref_label": label,
+                "definition": quote,
+                "source": source_id,
                 "source_document": source_id,
                 "source_id": source_id,
                 "notes": locator,
@@ -451,6 +493,88 @@ def practice_rows() -> tuple[list[dict[str, str]], list[dict[str, str]], list[tu
             if value:
                 properties.append((local, prop, value))
     return entities, facts, properties
+
+
+def add_practice_evidence(graph: Graph) -> int:
+    """Buat node bukti praktik dan hubungkan ke praktik yang didukungnya."""
+    added = 0
+    for row in read_csv_optional(PRACTICES_CSV):
+        local = (row.get("practice_local") or "").strip()
+        label = (row.get("practice_label") or "").strip()
+        source_id = (row.get("source_id") or "").strip()
+        quote = (row.get("quote") or "").strip()
+        if not (local and source_id and quote):
+            continue
+        practice = KBR[local]
+        practice_id = (row.get("practice_id") or local).strip()
+        evidence = KBR["BuktiPraktik" + practice_id]
+        document = (row.get("source_document") or source_id).strip()
+        locator = (row.get("locator") or "").strip()
+        plant = (row.get("plant") or "").strip()
+
+        graph.add((evidence, RDF.type, OWL.NamedIndividual))
+        graph.add((evidence, RDF.type, KBR.BuktiPraktik))
+        evidence_label = f"Bukti praktik {label} ({plant})".strip()
+        graph.add((evidence, RDFS.label, Literal(evidence_label, lang="id")))
+        graph.add((evidence, SKOS.prefLabel, Literal(evidence_label, lang="id")))
+        graph.add(
+            (
+                evidence,
+                RDFS.comment,
+                Literal(
+                    "Node bukti yang menyimpan kutipan dan lokasi praktik.",
+                    lang="id",
+                ),
+            )
+        )
+        graph.add((evidence, KBR.kutipanSumber, Literal(quote, lang="id")))
+        graph.add(
+            (
+                evidence,
+                KBR.kutipanNormalisasi,
+                Literal(re.sub(r"\s+", " ", quote).strip(), lang="id"),
+            )
+        )
+        graph.add((evidence, KBR.dokumenSumber, Literal(document)))
+        graph.add((evidence, KBR.identifierSumber, Literal(practice_id)))
+        graph.add((evidence, DCTERMS.source, Literal(document, lang="id")))
+        if locator:
+            graph.add((evidence, KBR.locatorSumber, Literal(locator)))
+
+        book = KBR["Buku" + document]
+        if any(graph.predicate_objects(book)):
+            graph.add((evidence, PROV.wasDerivedFrom, book))
+        graph.add((practice, KBR.didukungOleh, evidence))
+        added += 1
+    return added
+
+
+def add_evidence_locators(graph: Graph) -> int:
+    """Lengkapi locator bukti yang tidak punya halaman sumber."""
+    evidence_classes = {KBR.BuktiSumber}
+    changed = True
+    while changed:
+        changed = False
+        for child, _predicate, parent in graph.triples((None, RDFS.subClassOf, None)):
+            if parent in evidence_classes and child not in evidence_classes:
+                evidence_classes.add(child)
+                changed = True
+
+    added = 0
+    for cls in evidence_classes:
+        for node in graph.subjects(RDF.type, cls):
+            if any(graph.objects(node, KBR.halamanSumber)):
+                continue
+            if any(graph.objects(node, KBR.locatorSumber)):
+                continue
+            identifier = next(iter(graph.objects(node, KBR.identifierSumber)), None)
+            document = next(iter(graph.objects(node, KBR.dokumenSumber)), None)
+            parts = [str(value) for value in (document, identifier) if value]
+            locator = " entri ".join(parts) if parts else str(node).rsplit("#", 1)[-1]
+            if locator:
+                graph.add((node, KBR.locatorSumber, Literal(locator)))
+                added += 1
+    return added
 
 
 def add_observation_averages(graph: Graph) -> None:
@@ -493,6 +617,8 @@ def add_facts(graph: Graph, rows: list[dict[str, str]]) -> None:
         if predicate in {"nilaiMin", "nilaiMaks", "nilaiTunggal", "mulaiFase", "selesaiFase"}:
             graph.add((subject, prop, Literal(float(literal_value), datatype=XSD.decimal)))
             continue
+        if predicate in {"kutipanSumber", "kutipanNormalisasi"}:
+            lang = lang or quote_language(graph, subject, row)
         graph.add((subject, prop, Literal(literal_value, lang=lang)))
 
 
@@ -566,7 +692,13 @@ def validate(
         elif not literal_value:
             errors.append(f"fakta tanpa objek/literal: {subject_local} {predicate}")
         if literal_lang and literal_lang != "id":
-            errors.append(f"tag bahasa fakta bukan id: {subject_local} {predicate}")
+            allowed = {"id"}
+            if predicate in {"kutipanSumber", "kutipanNormalisasi"}:
+                allowed.add("en")
+            if literal_lang not in allowed:
+                errors.append(
+                    f"tag bahasa fakta tidak valid: {subject_local} {predicate} ({literal_lang})"
+                )
 
     for row in descriptions:
         subject_local = (row.get("subject_local") or "").strip()
@@ -692,6 +824,8 @@ def build() -> tuple[Graph, dict, list[str]]:
     add_observation_averages(graph)
     for local, prop, value in practice_props:
         graph.add((KBR[local], KBR[prop], Literal(value, lang="id")))
+    practice_evidence = add_practice_evidence(graph)
+    evidence_locators = add_evidence_locators(graph)
     external_source_links = add_external_source_links(graph)
     apply_entity_definitions(graph)
     apply_phase_metadata(graph)
@@ -737,6 +871,8 @@ def build() -> tuple[Graph, dict, list[str]]:
         "external_control_facts": len(ext_control_facts),
         "practice_entities": len(practice_entities),
         "practice_facts": len(practice_facts),
+        "practice_evidence": practice_evidence,
+        "evidence_locators": evidence_locators,
         "external_source_links": external_source_links,
         "swrl_rules": swrl_rule_count,
         "external_alignments": sum(alignment_counts.values()),

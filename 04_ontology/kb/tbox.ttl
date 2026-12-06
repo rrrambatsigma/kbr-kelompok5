@@ -52,6 +52,12 @@
     rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
     skos:prefLabel "Bukti Penyakit"@id .
 
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiPraktik> a owl:Class ;
+    rdfs:label "Bukti Praktik"@id ;
+    rdfs:comment "Bukti untuk praktik budidaya yang dianjurkan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    skos:prefLabel "Bukti Praktik"@id .
+
 <http://kbr.kelompok5.org/penyakit-tanaman-pangan#CurahHujanRendah> a owl:Class ;
     rdfs:label "Curah Hujan Rendah"@id ;
     rdfs:comment "Curah hujan rendah."@id ;
@@ -628,6 +634,13 @@
     rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
     rdfs:range xsd:string ;
     skos:prefLabel "halaman sumber"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#locatorSumber> a owl:DatatypeProperty ;
+    rdfs:label "locator sumber"@id ;
+    rdfs:comment "Lokasi sumber berupa halaman, blok, atau bagian kutipan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BuktiSumber> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "locator sumber"@id .
 
 <http://kbr.kelompok5.org/penyakit-tanaman-pangan#idBlokSumber> a owl:DatatypeProperty ;
     rdfs:label "id blok sumber"@id ;

@@ -8,10 +8,10 @@
     "control_records_chapter": 45,
     "metadata_rows": 50,
     "named_individuals": 1365,
-    "triples": 20847,
-    "classes": 146,
+    "triples": 21798,
+    "classes": 147,
     "object_properties": 46,
-    "data_properties": 47
+    "data_properties": 48
   },
   "controls": {
     "disease": [
@@ -2284,8 +2284,8 @@
     "skipped_non_symptom": 45
   },
   "definitions": {
-    "filled": 301,
-    "missing": 1085,
+    "filled": 369,
+    "missing": 1017,
     "by_type": {
       "Angin": {
         "total": 0,
@@ -2319,8 +2319,8 @@
       },
       "BasisData": {
         "total": 1,
-        "filled": 0,
-        "missing": 1
+        "filled": 1,
+        "missing": 0
       },
       "BuktiGejala": {
         "total": 195,
@@ -2342,6 +2342,11 @@
         "filled": 0,
         "missing": 57
       },
+      "BuktiPraktik": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
       "BuktiSumber": {
         "total": 171,
         "filled": 0,
@@ -2349,8 +2354,8 @@
       },
       "Buku": {
         "total": 6,
-        "filled": 0,
-        "missing": 6
+        "filled": 6,
+        "missing": 0
       },
       "CurahHujan": {
         "total": 2,
@@ -2579,8 +2584,8 @@
       },
       "JurnalIlmiah": {
         "total": 19,
-        "filled": 0,
-        "missing": 19
+        "filled": 19,
+        "missing": 0
       },
       "KelembapanTanah": {
         "total": 0,
@@ -2644,8 +2649,8 @@
       },
       "KurasiPakar": {
         "total": 1,
-        "filled": 0,
-        "missing": 1
+        "filled": 1,
+        "missing": 0
       },
       "Legum": {
         "total": 3,
@@ -2679,8 +2684,8 @@
       },
       "OntologiRujukan": {
         "total": 3,
-        "filled": 0,
-        "missing": 3
+        "filled": 3,
+        "missing": 0
       },
       "Oomycete": {
         "total": 2,
@@ -2844,8 +2849,8 @@
       },
       "PublikasiInstansi": {
         "total": 36,
-        "filled": 0,
-        "missing": 36
+        "filled": 36,
+        "missing": 0
       },
       "Pupuk": {
         "total": 0,
@@ -2889,13 +2894,13 @@
       },
       "Referensi": {
         "total": 1,
-        "filled": 0,
-        "missing": 1
+        "filled": 1,
+        "missing": 0
       },
       "RepositoriAkademik": {
         "total": 1,
-        "filled": 0,
-        "missing": 1
+        "filled": 1,
+        "missing": 0
       },
       "Sanitasi": {
         "total": 0,
@@ -3032,21 +3037,21 @@
       },
       {
         "disease": "PenyakitBulaiJagung",
-        "factor": "Suhu",
-        "min": "",
-        "max": "",
-        "value": "24",
-        "operator": "<",
-        "unit": "°C"
-      },
-      {
-        "disease": "PenyakitBulaiJagung",
         "factor": "Kelembapan",
         "min": "",
         "max": "",
         "value": "90",
         "operator": ">",
         "unit": "%"
+      },
+      {
+        "disease": "PenyakitBulaiJagung",
+        "factor": "Suhu",
+        "min": "",
+        "max": "",
+        "value": "24",
+        "operator": "<",
+        "unit": "°C"
       }
     ],
     "qualitative": [
