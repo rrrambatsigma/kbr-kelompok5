@@ -237,7 +237,7 @@ Narasi besar:
   - 19.326 triple enrichment
   - 1.367 individu enrichment
 - Rantai bukti di bawah: PDF → chunk → offset CSV → `BuktiSumber` → `prov:wasDerivedFrom`.
-- Angka pendukung: 783 node bukti; 1.407 tautan `didukungOleh`; 114 test ontology.
+- Angka pendukung: 899 node bukti; 1.600 tautan `didukungOleh`; 114 test ontology.
 
 **Poin di slide:**
 - Kanonik: 87 kelas, 32 object property, 34 data property.
