@@ -38,20 +38,20 @@ menyimpan RDF dan melayani SPARQL read-only.
 
 ## Angka kunci
 
-- Ontologi kanonik: **18.048 triple**, **1.214 individu**, **70 kelas**,
-  **34 object property**, **53 penyakit**, **7 tanaman**, **78 tautan penyakit-patogen**.
-- `ontology_md_inferred.ttl`: **26.645 triple**, **1.757 individu**, **7 aturan
-  SWRL**, dan **53 diagnosis demo**; closure Pellet penuh termasuk kategori
-  penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1). Dipakai
-  Fuseki, reasoning-api, dan Node sebagai satu sumber runtime.
-- `ontology_md.ttl`: **23.715 triple**; hasil enrichment + SWRL untuk
-  Protégé/verifikasi dan fallback offline.
+- Ontologi kanonik: **20.601 triple**, **1.352 individu**, **141 kelas bernama**,
+  **46 object property**, **40 data property**, **53 penyakit**, **7 tanaman**, **78 tautan penyakit-patogen**.
+- `ontology_md.ttl`: **26.700 triple**; `ontology_md_inferred.ttl`: **30.356 triple**,
+  **29 aturan SWRL**, dan **53 diagnosis demo**; closure Pellet penuh termasuk kategori
+  penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1).
 - **192 pengamatan gejala kanonik**; **0** pengamatan belum dipetakan.
-- **277 tautan `dikendalikanDengan`**; kontrol eksternal UbiKayu tersimpan dengan bukti.
+- **190 baris praktik budidaya** untuk 7 tanaman (DOC004, provenance lengkap).
 - **79 tautan varietas**, **118 tautan fase**, **50 baris metadata terkurasi**.
-- **117 observasi lingkungan** dan **115 tautan klasifikasi kondisi**.
-- **1.334 fakta enrichment** dan **561 deskripsi `rdfs:comment`**.
-- Audit terbaru: **severity 39**, **fase lengkap 53/53 penyakit**, **varietas tahan 45**, dan
+- **1.589 baris fakta enrichment/praktik** dan **594 deskripsi `rdfs:comment`**.
+- Registry sumber: **68 sumber** (59 dipakai), **0** dipakai tanpa node ontology,
+  **0** sumber non-verified dipakai sebagai bukti; lihat
+  `01_knowledge_sources/DAFTAR_SUMBER.md`.
+- Audit terbaru: **7/7 tanaman** punya lingkungan + tanah + praktik, **52/53 penyakit**
+  punya detail faktor risiko, **severity 39**, **varietas tahan 41**, dan
   **nama Inggris 43** masih kosong. Angka ini best-effort, bukan target yang
   dipaksakan.
 
@@ -64,8 +64,10 @@ pip install -r 04_ontology/requirements.txt
 
 # bahan teks dan tabel pengetahuan
 python 02_extraction/build_doc005_chunks.py
+python 03_knowledge_tables/src/build_sources.py
 python 03_knowledge_tables/src/build_source_gap_audit.py
 python 03_knowledge_tables/src/build_external_env_facts.py
+python 03_knowledge_tables/src/build_practice_facts.py
 python 03_knowledge_tables/src/build_coverage_matrix.py
 
 # ontologi kanonik
@@ -78,6 +80,8 @@ python 04_ontology/build_ontology_md.py
 python 04_ontology/materialize_inferred.py
 
 # audit akhir
+python 03_knowledge_tables/src/build_sources.py
+python 03_knowledge_tables/src/build_env_practice_gap_audit.py
 python 03_knowledge_tables/src/build_kb_completeness_report.py
 python 03_knowledge_tables/src/build_mapping_triage.py
 ```
@@ -100,8 +104,8 @@ python -m unittest discover -s tests -p "test_*.py"
 
 Status terakhir:
 
-- `03_knowledge_tables`: **115 test OK**, 8 skipped.
-- `04_ontology`: **101 test OK**, termasuk test Pellet/SWRL.
+- `03_knowledge_tables`: **100 test OK**, 25 skipped.
+- `04_ontology`: **114 test OK**, termasuk test Pellet/SWRL.
 
 Test SWRL membutuhkan Java dan `owlready2`. Jika Java tidak tersedia, test
 reasoning di-skip.
@@ -148,7 +152,7 @@ Detail konfigurasi, kontrak, dan troubleshooting ada di `06_backend/README.md`.
   Lihat `08_documentation/node-java-contract.md` dan
   `08_documentation/node-java-runbook.md`.
 - **M7 - Pengujian dan evaluasi:** 65 test Node, 27 test frontend, 4 test Java,
-  115 test `03_knowledge_tables` (8 skip), 101 test `04_ontology`,
+  100 test `03_knowledge_tables` (25 skip), 114 test `04_ontology`,
   smoke/integration test (termasuk fase pertumbuhan), 75 kasus evaluasi, dan
   uji ketahanan.
   Lihat `08_documentation/backend-test-report.md`.

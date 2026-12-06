@@ -53,8 +53,8 @@ Alur: `auto` → `review` → `curated`. Baris `auto` tidak pernah ditimpa kuras
 | `auto/ubi_kayu_table_rows.csv` | baris tabel 5.1–5.3 termasuk penanda celah |
 | `auto/DOC002_md/DOC002_md_chunks.csv` | 31 chunk MD DOC002 (prosa dan tabel, nomor baris) |
 | `auto/DOC002_md/DOC002_enrichment_facts.csv` | 81 fakta enrichment berformat panjang + jejak sumber |
-| `auto/DOC002_md/DOC002_enrichment_entities.csv` | 93 individu hasil fakta (tanaman, penyakit, faktor) |
-| `auto/DOC002_md/DOC002_descriptions.csv` | 425 deskripsi + jejak sumber |
+| `auto/DOC002_md/DOC002_enrichment_entities.csv` | 92 individu hasil fakta (tanaman, penyakit, faktor) |
+| `auto/DOC002_md/DOC002_descriptions.csv` | 458 deskripsi + jejak sumber |
 | `review/curation_decisions.json` | keputusan manusia penyakit: kutipan + alasan |
 | `review/pathogen_decisions.json` | keputusan manusia patogen: tolak, takson, catatan |
 | `review/curation_log.csv` / `pathogen_log.csv` | log per field yang berubah |
@@ -82,7 +82,12 @@ Alur: `auto` → `review` → `curated`. Baris `auto` tidak pernah ditimpa kuras
 | `reports/EXTERNAL_ENV/external_env_report.json` | hasil validasi dan hitungan relasi eksternal |
 | `src/build_coverage_matrix.py` | matriks cakupan penyakit terhadap sumber eksternal/internal |
 | `reports/EXTERNAL_ENV/coverage_matrix.csv` | status, jumlah observasi, dan sumber per penyakit |
-| `curated/EXTERNAL_ENV/plant_growth_conditions.csv` | kondisi tumbuh 7 tanaman dari sumber eksternal |
+| `curated/EXTERNAL_ENV/plant_growth_conditions.csv` | kondisi tumbuh 7 tanaman dari sumber eksternal + pernyataan umum DOC004 |
+| `curated/EXTERNAL_ENV/plant_practices.csv` | 190 baris praktik budidaya DOC004 untuk 7 tanaman + provenance |
+| `curated/EXTERNAL_ENV/variety_suitability.csv` | kesesuaian varietas eksplisit (kosong bila sumber tidak menyatakan) |
+| `src/build_practice_facts.py` | builder tabel praktik dari DOC004 |
+| `src/build_sources.py` | builder registry sumber, `DAFTAR_SUMBER.md`, dan audit provenance |
+| `reports/SUMBER_AUDIT.md` / `.json` | audit pemakaian, node ontology, dan kelengkapan metadata sumber |
 | `src/build_kb_completeness_report.py` | audit kelengkapan KB lintas dimensi |
 | `reports/KB_COMPLETENESS.md` / `.json` | dashboard gap lingkungan, patogen, kendali, bagian, dan kondisi tumbuh |
 | `tests/test_external_env_facts.py` | 13 gate test kontrak lingkungan eksternal |

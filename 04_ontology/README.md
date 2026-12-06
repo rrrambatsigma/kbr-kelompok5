@@ -2,7 +2,8 @@
 
 Folder ini membangun ontologi OWL 2 berbahasa Indonesia untuk **tujuh tanaman
 pangan** dari knowledge tables terkurasi di `03_knowledge_tables/`. TBox
-didefinisikan manual di `tbox.py`; ABox dibangkitkan oleh `build_ontology.py`
+didefinisikan di `kb/tbox.ttl` (dan `kb/tbox_md.ttl` untuk properti enrichment);
+`tbox.py` hanya loader/derivasi. ABox dibangkitkan oleh `build_ontology.py`
 dari DOC002 + DOC005, lalu divalidasi sebelum artefak ditulis.
 
 Cakupan tanaman: **Padi, Kedelai, Jagung, Ubi Jalar, Ubi Kayu, Kacang Tanah,
@@ -12,20 +13,20 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 | Artefak | Isi |
 |---|---|
-| `ontology.ttl` | Turtle kanonik, **18.048 triple**, **1.214 individu** |
+| `ontology.ttl` | Turtle kanonik, **20.601 triple**, **1.352 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk ProtAcgAc dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **23.716 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **26.700 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **26.645 triple** |
-| `swrl_rules.ttl` | 11 aturan SWRL yang digabung ke `ontology_md` |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **30.356 triple** |
+| `swrl_rules.ttl` | 29 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
 | `demo_cases.ttl` | Kasus demo diagnosis (input SWRL) |
 
 Ringkasan kanonik:
 
-- **70 kelas**, **34 object property** PTP, **33 data property**.
+- **141 kelas bernama**, **46 object property** PTP, **40 data property**.
 - **7 tanaman**, **53 penyakit**, **78 tautan penyakit-patogen**.
 - **192 pengamatan gejala kanonik**, **0 belum dipetakan**.
 - **257 baris pengendalian disease-scope + 45 baris chapter-scope**.
