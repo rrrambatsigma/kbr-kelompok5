@@ -206,14 +206,6 @@ ptp:HaraPTinggi a owl:Class ;
     skos:definition "Ketersediaan fosfor tinggi."@id ;
     skos:prefLabel "Hara P Tinggi"@id .
 
-ptp:Iklim a owl:Class ;
-    rdfs:label "Iklim"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor iklim umum."@id ;
-    rdfs:subClassOf ptp:FaktorLingkungan ;
-    skos:definition "Faktor iklim umum."@id ;
-    skos:prefLabel "Iklim"@id .
-
 ptp:IntensitasCahaya a owl:Class ;
     rdfs:label "Intensitas Cahaya"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -651,14 +643,6 @@ ptp:KondisiSuhuTinggi a ptp:Suhu,
     rdfs:comment "Kondisi lingkungan kualitatif terkait penyakit tanaman."@id ;
     skos:definition "Suhu udara tinggi yang dapat mendukung atau menekan perkembangan patogen tertentu."@id ;
     skos:prefLabel "Suhu tinggi"@id .
-
-ptp:KondisiTanah a owl:Class ;
-    rdfs:label "Kondisi Tanah"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor kondisi tanah."@id ;
-    rdfs:subClassOf ptp:FaktorLahan ;
-    skos:definition "Faktor kondisi tanah."@id ;
-    skos:prefLabel "Kondisi Tanah"@id .
 
 ptp:Mulsa a owl:Class ;
     rdfs:label "Mulsa"@id ;
@@ -6977,13 +6961,21 @@ ptp:KategoriKelainanBentuk a owl:NamedIndividual,
 ptp:KondisiSuhuRendah a ptp:Suhu,
         owl:NamedIndividual ;
     rdfs:label "Suhu rendah"@id ;
-    ptp:didukungOleh ptp:BuktiLingkunganPenyakitKaratDaunJagung2 ;
+    ptp:didukungOleh ptp:BuktiLingkunganPenyakitKaratDaunJagung3 ;
     ptp:memengaruhiPenyakit ptp:PenyakitKaratDaunJagung ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Kondisi lingkungan kualitatif terkait penyakit tanaman."@id,
         "Kondisi lingkungan kualitatif yang dinyatakan sumber."@id ;
     skos:definition "Suhu udara rendah yang dapat mendukung perkembangan patogen tertentu."@id ;
     skos:prefLabel "Suhu rendah"@id .
+
+ptp:KondisiTanah a owl:Class ;
+    rdfs:label "Kondisi Tanah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor kondisi tanah."@id ;
+    rdfs:subClassOf ptp:FaktorLahan ;
+    skos:definition "Faktor kondisi tanah."@id ;
+    skos:prefLabel "Kondisi Tanah"@id .
 
 ptp:MagnaportheGrisea a ptp:Jamur,
         owl:NamedIndividual ;
@@ -7044,7 +7036,7 @@ ptp:ObservasiPenyakitKaratDaunJagungSuhu25Koma2Sampai28Koma8Celsius a ptp:Observ
         ptp:Suhu,
         owl:NamedIndividual ;
     rdfs:label "Suhu 25Koma2Sampai28Koma8Celsius pada Penyakit Karat Daun"@id ;
-    ptp:didukungOleh ptp:BuktiLingkunganPenyakitKaratDaunJagung ;
+    ptp:didukungOleh ptp:BuktiLingkunganPenyakitKaratDaunJagung2 ;
     ptp:klasifikasiTurunan "Optimum"@id ;
     ptp:kondisi "Optimum"@id ;
     ptp:memengaruhiPenyakit ptp:PenyakitKaratDaunJagung ;
@@ -9103,7 +9095,60 @@ ptp:BuktiGejalaTanamanKerdilStuntUbiKayu a ptp:BuktiGejala,
     skos:prefLabel "Bukti gejala Tanaman kerdil (stunt) (Ubi kayu)"@id ;
     prov:wasDerivedFrom ptp:BukuDOC002 .
 
+ptp:BuktiLingkunganLayuFusariumUbiJalar a ptp:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan layu fusarium (Ubi jalar)"@id ;
+    ptp:dokumenSumber "DOC002" ;
+    ptp:halamanSumber "80" ;
+    ptp:idChunkSumber "DOC002_C080_01" ;
+    ptp:identifierSumber "SYM_159" ;
+    ptp:kutipanNormalisasi "Gejala serangan Fusarium pada umbi ubi jalar berupa kanker melingkar permukaan yang minimal memengaruhi jaringan di bawahnya, berwarna coklat pucat sampai kehitaman kering, rerata diameter awalnya 2-4 mm, luka dapat tumbuh dan berkembang menghasilkan area gelap yang lebih luas (Gambar 2A)."@id ;
+    ptp:kutipanSumber "Gejala serangan Fusarium pada umbi ubi jalar berupa kanker melingkar permukaan yang minimal memengaruhi jaringan di bawahnya, berwarna coklat pucat sampai kehitaman kering, rerata diameter awalnya 2-4 mm, luka dapat tumbuh dan berkembang menghasilkan area gelap yang lebih luas (Gambar 2A)."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan layu fusarium (Ubi jalar)"@id ;
+    prov:wasDerivedFrom ptp:BukuDOC002 .
+
+ptp:BuktiLingkunganPenyakitBercakDaunKacangTanah a ptp:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Bercak Daun (Kacang tanah)"@id ;
+    ptp:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ptp:dokumenSumber "DOC002" ;
+    ptp:halamanSumber "65" ;
+    ptp:idChunkSumber "DOC002_C065_02" ;
+    ptp:identifierSumber "SYM_131" ;
+    ptp:kutipanNormalisasi "lebih lanjut Semangun, 2007 menyatakan bahwa pada gejala lanjut penyakit ini dapat menyebabkan daun berlubang kemudian kering dan mati."@id ;
+    ptp:kutipanSumber "lebih lanjut Semangun, 2007 menyatakan bahwa pada gejala lanjut penyakit ini dapat menyebabkan daun berlubang kemudian kering dan mati."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Bercak Daun (Kacang tanah)"@id ;
+    prov:wasDerivedFrom ptp:BukuDOC002 .
+
+ptp:BuktiLingkunganPenyakitBercakDaunKacangTanah2 a ptp:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Bercak Daun (Kacang tanah)"@id ;
+    ptp:dokumenSumber "DOC002" ;
+    ptp:halamanSumber "70" ;
+    ptp:idChunkSumber "DOC002_C070_01" ;
+    ptp:identifierSumber "CTL_139" ;
+    ptp:kutipanNormalisasi "Karat daun merupakan penyakit tular udara yang penyebarannya melalui angin dan percikan air hujan."@id ;
+    ptp:kutipanSumber "Karat daun merupakan penyakit tular udara yang penyebarannya melalui angin dan percikan air hujan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Bercak Daun (Kacang tanah)"@id ;
+    prov:wasDerivedFrom ptp:BukuDOC002 .
+
 ptp:BuktiLingkunganPenyakitBlasPadi a ptp:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Blas (Padi)"@id ;
+    ptp:dokumenSumber "DOC002" ;
+    ptp:halamanSumber "30" ;
+    ptp:idChunkSumber "DOC002_C030_02" ;
+    ptp:identifierSumber "CTL_012" ;
+    ptp:kutipanNormalisasi "Penggunaan benih sehat yang bebas penyakit, dapat pula dilakukan perlakuan benih dengan larutan amonium sulfat maupun larutan garam untuk memisahkan benih yang cukup matang kemudian dilanjutkan dengan desinfeksi benih dengan fungisida Praktik budidaya diperhatikan untuk mencegah padi terinfeksi blas seperti pengaturan pengairan supaya tidak terjadi kekeringan karena padi rentan blas saat kekeringan."@id ;
+    ptp:kutipanSumber "Penggunaan benih sehat yang bebas penyakit, dapat pula dilakukan perlakuan benih dengan larutan amonium sulfat maupun larutan garam untuk memisahkan benih yang cukup matang kemudian dilanjutkan dengan desinfeksi benih dengan fungisida Praktik budidaya diperhatikan untuk mencegah padi terinfeksi blas seperti pengaturan pengairan supaya tidak terjadi kekeringan karena padi rentan blas saat kekeringan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Blas (Padi)"@id ;
+    prov:wasDerivedFrom ptp:BukuDOC002 .
+
+ptp:BuktiLingkunganPenyakitBlasPadi2 a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti faktor lingkungan Penyakit Blas (Padi)"@id ;
     ptp:dokumenSumber "DOC002" ;
@@ -9116,7 +9161,34 @@ ptp:BuktiLingkunganPenyakitBlasPadi a ptp:BuktiSumber,
     skos:prefLabel "Bukti faktor lingkungan Penyakit Blas (Padi)"@id ;
     prov:wasDerivedFrom ptp:BukuDOC002 .
 
+ptp:BuktiLingkunganPenyakitHawarDaunBakteriPadi2 a ptp:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    ptp:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ptp:dokumenSumber "DOC002" ;
+    ptp:halamanSumber "28" ;
+    ptp:idChunkSumber "DOC002_C028_01" ;
+    ptp:identifierSumber "CTL_005" ;
+    ptp:kutipanNormalisasi "Selain itu perlakuan panas kering juga dapat menjadi alternatif lainnya, seperti perlakuan panas kering pada suhu 55°C yang dapat mengeliminasi Pantoea stewartii pada benih jagung (Nalis et al."@id ;
+    ptp:kutipanSumber "Selain itu perlakuan panas kering juga dapat menjadi alternatif lainnya, seperti perlakuan panas kering pada suhu 55°C yang dapat mengeliminasi Pantoea stewartii pada benih jagung (Nalis et al."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    prov:wasDerivedFrom ptp:BukuDOC002 .
+
 ptp:BuktiLingkunganPenyakitKaratDaunJagung a ptp:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Karat Daun (Jagung)"@id ;
+    ptp:dokumenSumber "DOC002" ;
+    ptp:halamanSumber "103" ;
+    ptp:idChunkSumber "DOC002_C103_03" ;
+    ptp:identifierSumber "SYM_183" ;
+    ptp:kutipanNormalisasi "Jika bintil pecah, spora akan keluar dan terbawa angin maupun percikan air hujan sehingga menjadi sumber inokulum baru dan dapat menginfeksi tanaman lain."@id ;
+    ptp:kutipanSumber "Jika bintil pecah, spora akan keluar dan terbawa angin maupun percikan air hujan sehingga menjadi sumber inokulum baru dan dapat menginfeksi tanaman lain."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Karat Daun (Jagung)"@id ;
+    prov:wasDerivedFrom ptp:BukuDOC002 .
+
+ptp:BuktiLingkunganPenyakitKaratDaunJagung2 a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti faktor lingkungan Penyakit Karat Daun (Jagung)"@id ;
     ptp:dokumenSumber "DOC002" ;
@@ -9129,7 +9201,7 @@ ptp:BuktiLingkunganPenyakitKaratDaunJagung a ptp:BuktiSumber,
     skos:prefLabel "Bukti faktor lingkungan Penyakit Karat Daun (Jagung)"@id ;
     prov:wasDerivedFrom ptp:BukuDOC002 .
 
-ptp:BuktiLingkunganPenyakitKaratDaunJagung2 a ptp:BuktiSumber,
+ptp:BuktiLingkunganPenyakitKaratDaunJagung3 a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti faktor lingkungan Penyakit Karat Daun (Jagung)"@id ;
     ptp:dokumenSumber "DOC002" ;
@@ -9155,6 +9227,19 @@ ptp:BuktiLingkunganPenyakitKaratDaunKedelai a ptp:BuktiSumber,
     skos:prefLabel "Bukti faktor lingkungan Penyakit Karat Daun (Kedelai)"@id ;
     prov:wasDerivedFrom ptp:BukuDOC005 .
 
+ptp:BuktiLingkunganPenyakitKaratDaunKedelai2 a ptp:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Karat Daun (Kedelai)"@id ;
+    ptp:dokumenSumber "DOC005" ;
+    ptp:halamanSumber "18" ;
+    ptp:idChunkSumber "DOC005_C018_01" ;
+    ptp:identifierSumber "SYM_611" ;
+    ptp:kutipanNormalisasi "Penyakit karat menyebabkan daun kedelai menjadi kering dan rontok sebelum waktunya."@id ;
+    ptp:kutipanSumber "Penyakit karat menyebabkan daun kedelai menjadi kering dan rontok sebelum waktunya."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Karat Daun (Kedelai)"@id ;
+    prov:wasDerivedFrom ptp:BukuDOC005 .
+
 ptp:BuktiLingkunganPenyakitKudisUbiJalar a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti faktor lingkungan Penyakit kudis (Ubi jalar)"@id ;
@@ -9166,6 +9251,20 @@ ptp:BuktiLingkunganPenyakitKudisUbiJalar a ptp:BuktiSumber,
     ptp:kutipanSumber "Sumber inokulum penyakit kudis biasanya berasal dari bahan tanam (setek) yang terinfeksi jamur, penyakit ini menyebar lebih cepat ke tanaman yang sehat percikan air hujan yang disertai angin, lebih banyak terjadi serangan pada musim hujan (Saleh and Rahayuningsih, 2013)."@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti faktor lingkungan Penyakit kudis (Ubi jalar)"@id ;
+    prov:wasDerivedFrom ptp:BukuDOC002 .
+
+ptp:BuktiLingkunganPenyakitLayuFusariumKedelai a ptp:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Layu Fusarium (Kedelai)"@id ;
+    ptp:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ptp:dokumenSumber "DOC002" ;
+    ptp:halamanSumber "43" ;
+    ptp:idChunkSumber "DOC002_C043_02" ;
+    ptp:identifierSumber "CTL_049" ;
+    ptp:kutipanNormalisasi "dapat dilakukan dengan beberapa teknik pengendalian seperti memperbaiki saluran air yang buruk, mengatur waktu penanaman kedelai agar tidak pada musim penghujan dengan curah hujan yang tinggi, pengendalian dengan solarisasi pada lahan yang akan dibudidayakan, penggunaan sistem tanam dengan mulsa plastik, perlakuan seed treatment pada benih yang akan ditanam dengan fungisida berbahan aktif thiram dan karbendazim, secara hayati dengan jamur antagonis Trichoderma dan Gliocladium, dan penyemprotan fungisida berbahan aktif etridiazole dan tiofanat (Inayati and Yusnawan, 2017)."@id ;
+    ptp:kutipanSumber "dapat dilakukan dengan beberapa teknik pengendalian seperti memperbaiki saluran air yang buruk, mengatur waktu penanaman kedelai agar tidak pada musim penghujan dengan curah hujan yang tinggi, pengendalian dengan solarisasi pada lahan yang akan dibudidayakan, penggunaan sistem tanam dengan mulsa plastik, perlakuan seed treatment pada benih yang akan ditanam dengan fungisida berbahan aktif thiram dan karbendazim, secara hayati dengan jamur antagonis Trichoderma dan Gliocladium, dan penyemprotan fungisida berbahan aktif etridiazole dan tiofanat (Inayati and Yusnawan, 2017)."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Layu Fusarium (Kedelai)"@id ;
     prov:wasDerivedFrom ptp:BukuDOC002 .
 
 ptp:BuktiLingkunganPenyakitRebahKecambahKedelai a ptp:BuktiSumber,
@@ -15001,6 +15100,14 @@ ptp:GejalaTanamanKerdilStuntUbiKayuPertumbuhanTerhambat a ptp:GejalaBatang,
     rdfs:comment "Gejala pertumbuhan terhambat pada tanaman Ubi kayu: Tanaman tidak tumbuh secara normal, gejala ini umumnya terjadi pada tanaman yang mengalami infeksi awal oleh virus ini. Tanaman yang terinfeksi virus ini umumnya akan memiliki batang yang berukuran kecil"@id ;
     skos:prefLabel "Pertumbuhan terhambat"@id .
 
+ptp:Iklim a owl:Class ;
+    rdfs:label "Iklim"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor iklim umum."@id ;
+    rdfs:subClassOf ptp:FaktorLingkungan ;
+    skos:definition "Faktor iklim umum."@id ;
+    skos:prefLabel "Iklim"@id .
+
 ptp:KarantinaTanaman a ptp:PengendalianKulturTeknis,
         owl:NamedIndividual ;
     rdfs:label "Karantina tanaman"@id ;
@@ -15044,6 +15151,18 @@ ptp:KondisiMusimKemarau a ptp:Musim,
         "Kondisi lingkungan kualitatif yang dinyatakan sumber."@id ;
     skos:definition "Musim kemarau dengan curah hujan rendah yang dapat menekan atau mengubah pola penyakit."@id ;
     skos:prefLabel "Musim kemarau"@id .
+
+ptp:KondisiTanahBasa a ptp:KondisiTanah,
+        owl:NamedIndividual ;
+    rdfs:label "Tanah basa"@id ;
+    ptp:didukungOleh ptp:BuktiLingkunganPenyakitHawarDaunBakteriPadi,
+        ptp:BuktiLingkunganPenyakitHawarDaunJagung ;
+    ptp:memengaruhiPenyakit ptp:PenyakitHawarDaunBakteriPadi,
+        ptp:PenyakitHawarDaunJagung ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Kondisi lingkungan kualitatif yang dinyatakan sumber."@id ;
+    skos:definition "Kondisi lingkungan tanah basa yang memengaruhi penyakit tanaman."@id ;
+    skos:prefLabel "Tanah basa"@id .
 
 ptp:Kresek a ptp:GejalaKanonik,
         owl:NamedIndividual,
@@ -15467,6 +15586,32 @@ ptp:BuktiLingkunganPenyakitBulaiJagung a ptp:BuktiSumber,
     ptp:kutipanSumber "Kecepatan angin, kelembaban yang tinggi lebih dari 90% dan suhu di bawah 24°C dapat meningkatkan laju infeksi penyakit bulai."@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti faktor lingkungan Penyakit Bulai (Jagung)"@id ;
+    prov:wasDerivedFrom ptp:BukuDOC002 .
+
+ptp:BuktiLingkunganPenyakitHawarDaunBakteriPadi a ptp:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    ptp:dokumenSumber "DOC002" ;
+    ptp:halamanSumber "27" ;
+    ptp:idChunkSumber "DOC002_C027_01" ;
+    ptp:identifierSumber "SYM_002" ;
+    ptp:kutipanNormalisasi "Lesi yang muncul akan tampak berupa garis bercak kebasahan pada tepi daun (Gambar 1.2)."@id ;
+    ptp:kutipanSumber "Lesi yang muncul akan tampak berupa garis bercak kebasahan pada tepi daun (Gambar 1.2)."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    prov:wasDerivedFrom ptp:BukuDOC002 .
+
+ptp:BuktiLingkunganPenyakitHawarDaunJagung a ptp:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Hawar Daun (Jagung)"@id ;
+    ptp:dokumenSumber "DOC002" ;
+    ptp:halamanSumber "101" ;
+    ptp:idChunkSumber "DOC002_C101_02" ;
+    ptp:identifierSumber "SYM_178" ;
+    ptp:kutipanNormalisasi "Ditandai dengan adanya bercak kecil berwarna coklat kehijauan dan basah."@id ;
+    ptp:kutipanSumber "Ditandai dengan adanya bercak kecil berwarna coklat kehijauan dan basah."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Hawar Daun (Jagung)"@id ;
     prov:wasDerivedFrom ptp:BukuDOC002 .
 
 ptp:BuktiMetadataPhasePenyakitBercakDaunKacangTanah a ptp:BuktiSumber,
@@ -16930,7 +17075,7 @@ ptp:KondisiMusimHujan a ptp:Musim,
         owl:NamedIndividual ;
     rdfs:label "Musim hujan"@id ;
     ptp:didukungOleh ptp:BuktiLingkunganPenyakitBelangMottleKacangTanah,
-        ptp:BuktiLingkunganPenyakitBlasPadi,
+        ptp:BuktiLingkunganPenyakitBlasPadi2,
         ptp:BuktiLingkunganPenyakitKudisUbiJalar,
         ptp:BuktiLingkunganPenyakitRebahKecambahKedelai ;
     ptp:memengaruhiPenyakit ptp:PenyakitBelangMottleKacangTanah,
@@ -17422,6 +17567,42 @@ ptp:JenisTanah a owl:Class ;
     rdfs:subClassOf ptp:FaktorLahan ;
     skos:definition "Jenis/tekstur tanah tempat tanaman tumbuh."@id ;
     skos:prefLabel "Jenis Tanah"@id .
+
+ptp:KondisiIklimBasah a ptp:Iklim,
+        owl:NamedIndividual ;
+    rdfs:label "Iklim basah"@id ;
+    ptp:didukungOleh ptp:BuktiLingkunganPenyakitBercakDaunKacangTanah2,
+        ptp:BuktiLingkunganPenyakitHawarDaunBakteriPadi,
+        ptp:BuktiLingkunganPenyakitHawarDaunJagung,
+        ptp:BuktiLingkunganPenyakitKaratDaunJagung,
+        ptp:BuktiLingkunganPenyakitLayuFusariumKedelai ;
+    ptp:memengaruhiPenyakit ptp:PenyakitBercakDaunKacangTanah,
+        ptp:PenyakitHawarDaunBakteriPadi,
+        ptp:PenyakitHawarDaunJagung,
+        ptp:PenyakitKaratDaunJagung,
+        ptp:PenyakitLayuFusariumKedelai ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Kondisi lingkungan kualitatif yang dinyatakan sumber."@id ;
+    skos:definition "Kondisi lingkungan iklim basah yang memengaruhi penyakit tanaman."@id ;
+    skos:prefLabel "Iklim basah"@id .
+
+ptp:KondisiIklimKering a ptp:Iklim,
+        owl:NamedIndividual ;
+    rdfs:label "Iklim kering"@id ;
+    ptp:didukungOleh ptp:BuktiLingkunganLayuFusariumUbiJalar,
+        ptp:BuktiLingkunganPenyakitBercakDaunKacangTanah,
+        ptp:BuktiLingkunganPenyakitBlasPadi,
+        ptp:BuktiLingkunganPenyakitHawarDaunBakteriPadi2,
+        ptp:BuktiLingkunganPenyakitKaratDaunKedelai2 ;
+    ptp:memengaruhiPenyakit ptp:LayuFusariumUbiJalar,
+        ptp:PenyakitBercakDaunKacangTanah,
+        ptp:PenyakitBlasPadi,
+        ptp:PenyakitHawarDaunBakteriPadi,
+        ptp:PenyakitKaratDaunKedelai ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Kondisi lingkungan kualitatif yang dinyatakan sumber."@id ;
+    skos:definition "Kondisi lingkungan iklim kering yang memengaruhi penyakit tanaman."@id ;
+    skos:prefLabel "Iklim kering"@id .
 
 ptp:MiseliumPadaTanaman a ptp:GejalaKanonik,
         owl:NamedIndividual,
@@ -18880,49 +19061,6 @@ ptp:PenyakitEmbunTepungPowderyMildewKedelai a ptp:Penyakit,
     skos:prefLabel "Powdery Mildew"@en,
         "Penyakit Embun Tepung (Powdery Mildew)"@id .
 
-ptp:PenyakitHawarDaunJagung a ptp:Penyakit,
-        owl:NamedIndividual ;
-    rdfs:label "Penyakit Hawar Daun"@id ;
-    ptp:berkaitanPengendalian ptp:PengelolaanGulma,
-        ptp:PenggunaanAgensHayati,
-        ptp:PenggunaanTrichoderma,
-        ptp:PenggunaanVarietasTahan,
-        ptp:SanitasiLahan ;
-    ptp:didukungOleh ptp:BuktiMetadataPhasePenyakitHawarDaunJagung,
-        ptp:BuktiMetadataSeverityPenyakitHawarDaunJagung,
-        ptp:BuktiPatogenPenyakitHawarDaunJagung,
-        ptp:BuktiPengendalianPenyakitHawarDaunJagung,
-        ptp:BuktiPengendalianPenyakitHawarDaunJagung2,
-        ptp:BuktiPengendalianPenyakitHawarDaunJagung3,
-        ptp:BuktiPengendalianPenyakitHawarDaunJagung4,
-        ptp:BuktiPengendalianPenyakitHawarDaunJagung5,
-        ptp:BuktiPengendalianPenyakitHawarDaunJagung6,
-        ptp:BuktiPengendalianPenyakitHawarDaunJagung7,
-        ptp:BuktiPengendalianPenyakitHawarDaunJagung8,
-        ptp:BuktiPenyakitPenyakitHawarDaunJagung ;
-    ptp:dikendalikanDengan ptp:PengelolaanGulma,
-        ptp:PenggunaanAgensHayati,
-        ptp:PenggunaanTrichoderma,
-        ptp:PenggunaanVarietasTahan,
-        ptp:SanitasiLahan ;
-    ptp:disebabkanOleh ptp:HelminthosporiumMaydis ;
-    ptp:identifierSumber "DIS_044" ;
-    ptp:memilikiGejala ptp:GejalaPenyakitHawarDaunJagungBercakDaun,
-        ptp:GejalaPenyakitHawarDaunJagungBercakTanaman,
-        ptp:GejalaPenyakitHawarDaunJagungHawarDaun,
-        ptp:GejalaPenyakitHawarDaunJagungNekrosisDaun ;
-    ptp:memilikiReferensi ptp:BukuDOC002 ;
-    ptp:menyerangBagian ptp:Daun ;
-    ptp:menyerangFase ptp:FaseGeneratifUmum ;
-    ptp:menyerangTanaman ptp:Jagung ;
-    ptp:tingkatKeparahan "Keparahan penyakit hawar jagung terus meningkat pada setiap pengamatan dari 40.83% hingga 83.78%."@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Leaf blight"@en ;
-    skos:definition "Penyakit Hawar Daun pada tanaman Jagung, disebabkan oleh Helminthosporium maydis, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Hawar daun, Nekrosis daun."@id ;
-    skos:prefLabel "Leaf blight"@en,
-        "Penyakit Hawar Daun"@id .
-
 ptp:FaktorLingkungan a owl:Class ;
     rdfs:label "Faktor Lingkungan"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -19355,6 +19493,52 @@ ptp:PenggunaanTanamanBukanInang a ptp:PengendalianKulturTeknis,
     skos:definition "Menanam tanaman yang bukan inang patogen untuk memutus siklus penyakit."@id ;
     skos:prefLabel "Penggunaan tanaman bukan inang"@id .
 
+ptp:PenyakitHawarDaunJagung a ptp:Penyakit,
+        owl:NamedIndividual ;
+    rdfs:label "Penyakit Hawar Daun"@id ;
+    ptp:berkaitanPengendalian ptp:PengelolaanGulma,
+        ptp:PenggunaanAgensHayati,
+        ptp:PenggunaanTrichoderma,
+        ptp:PenggunaanVarietasTahan,
+        ptp:SanitasiLahan ;
+    ptp:didukungOleh ptp:BuktiLingkunganPenyakitHawarDaunJagung,
+        ptp:BuktiMetadataPhasePenyakitHawarDaunJagung,
+        ptp:BuktiMetadataSeverityPenyakitHawarDaunJagung,
+        ptp:BuktiPatogenPenyakitHawarDaunJagung,
+        ptp:BuktiPengendalianPenyakitHawarDaunJagung,
+        ptp:BuktiPengendalianPenyakitHawarDaunJagung2,
+        ptp:BuktiPengendalianPenyakitHawarDaunJagung3,
+        ptp:BuktiPengendalianPenyakitHawarDaunJagung4,
+        ptp:BuktiPengendalianPenyakitHawarDaunJagung5,
+        ptp:BuktiPengendalianPenyakitHawarDaunJagung6,
+        ptp:BuktiPengendalianPenyakitHawarDaunJagung7,
+        ptp:BuktiPengendalianPenyakitHawarDaunJagung8,
+        ptp:BuktiPenyakitPenyakitHawarDaunJagung ;
+    ptp:dikendalikanDengan ptp:PengelolaanGulma,
+        ptp:PenggunaanAgensHayati,
+        ptp:PenggunaanTrichoderma,
+        ptp:PenggunaanVarietasTahan,
+        ptp:SanitasiLahan ;
+    ptp:dipengaruhiOleh ptp:KondisiIklimBasah,
+        ptp:KondisiTanahBasa ;
+    ptp:disebabkanOleh ptp:HelminthosporiumMaydis ;
+    ptp:identifierSumber "DIS_044" ;
+    ptp:memilikiGejala ptp:GejalaPenyakitHawarDaunJagungBercakDaun,
+        ptp:GejalaPenyakitHawarDaunJagungBercakTanaman,
+        ptp:GejalaPenyakitHawarDaunJagungHawarDaun,
+        ptp:GejalaPenyakitHawarDaunJagungNekrosisDaun ;
+    ptp:memilikiReferensi ptp:BukuDOC002 ;
+    ptp:menyerangBagian ptp:Daun ;
+    ptp:menyerangFase ptp:FaseGeneratifUmum ;
+    ptp:menyerangTanaman ptp:Jagung ;
+    ptp:tingkatKeparahan "Keparahan penyakit hawar jagung terus meningkat pada setiap pengamatan dari 40.83% hingga 83.78%."@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Leaf blight"@en ;
+    skos:definition "Penyakit Hawar Daun pada tanaman Jagung, disebabkan oleh Helminthosporium maydis, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Hawar daun, Nekrosis daun."@id ;
+    skos:prefLabel "Leaf blight"@en,
+        "Penyakit Hawar Daun"@id .
+
 ptp:PenyakitKaratDaunKacangTanah a ptp:Penyakit,
         owl:NamedIndividual ;
     rdfs:label "Penyakit Karat Daun"@id ;
@@ -19391,48 +19575,6 @@ ptp:PenyakitKaratDaunKacangTanah a ptp:Penyakit,
     skos:prefLabel "Rust"@en,
         "Penyakit Karat Daun"@id .
 
-ptp:PenyakitLayuFusariumKedelai a ptp:Penyakit,
-        owl:NamedIndividual ;
-    rdfs:label "Penyakit Layu Fusarium"@id ;
-    ptp:berkaitanPengendalian ptp:PemupukanBerimbang,
-        ptp:PenggunaanAgensHayati,
-        ptp:PenggunaanFungisida,
-        ptp:PenggunaanMulsa,
-        ptp:PenggunaanTrichoderma,
-        ptp:PerlakuanBenih,
-        ptp:SolarisasiTanah ;
-    ptp:didukungOleh ptp:BuktiPatogenPenyakitLayuFusariumKedelai,
-        ptp:BuktiPengendalianPenyakitLayuFusariumKedelai,
-        ptp:BuktiPengendalianPenyakitLayuFusariumKedelai2,
-        ptp:BuktiPengendalianPenyakitLayuFusariumKedelai3,
-        ptp:BuktiPengendalianPenyakitLayuFusariumKedelai4,
-        ptp:BuktiPenyakitPenyakitLayuFusariumKedelai ;
-    ptp:dikendalikanDengan ptp:PemupukanBerimbang,
-        ptp:PenggunaanAgensHayati,
-        ptp:PenggunaanFungisida,
-        ptp:PenggunaanMulsa,
-        ptp:PenggunaanTrichoderma,
-        ptp:PerlakuanBenih,
-        ptp:SolarisasiTanah ;
-    ptp:disebabkanOleh ptp:FusariumSpp ;
-    ptp:identifierSumber "DIS_008" ;
-    ptp:memilikiGejala ptp:GejalaPenyakitLayuFusariumKedelaiBusukAkar,
-        ptp:GejalaPenyakitLayuFusariumKedelaiKematianTanaman,
-        ptp:GejalaPenyakitLayuFusariumKedelaiLayuDaun,
-        ptp:GejalaPenyakitLayuFusariumKedelaiNekrosisTanaman ;
-    ptp:memilikiReferensi ptp:BukuDOC002 ;
-    ptp:menyerangBagian ptp:Akar,
-        ptp:Daun ;
-    ptp:menyerangFase ptp:FasePembibitanTanaman,
-        ptp:FaseVegetatifUmum ;
-    ptp:menyerangTanaman ptp:Kedelai ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Fusarium wilt"@en ;
-    skos:definition "Penyakit Layu Fusarium pada tanaman Kedelai, disebabkan oleh Fusarium spp, dengan gejala antara lain Busuk akar, Kematian tanaman, Layu daun, Nekrosis pada tanaman."@id ;
-    skos:prefLabel "Fusarium wilt"@en,
-        "Penyakit Layu Fusarium"@id .
-
 ptp:GejalaAkar a owl:Class ;
     rdfs:label "Gejala Akar"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -19440,48 +19582,6 @@ ptp:GejalaAkar a owl:Class ;
     rdfs:subClassOf ptp:Gejala ;
     skos:definition "Gejala yang diamati pada akar."@id ;
     skos:prefLabel "Gejala Akar"@id .
-
-ptp:LayuFusariumUbiJalar a ptp:Penyakit,
-        owl:NamedIndividual ;
-    rdfs:label "layu fusarium"@id ;
-    ptp:berkaitanPengendalian ptp:PengaturanSuhuPenyimpanan,
-        ptp:PenggunaanFungisida,
-        ptp:PenggunaanVarietasTahan,
-        ptp:SanitasiLahan ;
-    ptp:didukungOleh ptp:BuktiPatogenLayuFusariumUbiJalar,
-        ptp:BuktiPengendalianLayuFusariumUbiJalar,
-        ptp:BuktiPengendalianLayuFusariumUbiJalar2,
-        ptp:BuktiPengendalianLayuFusariumUbiJalar3,
-        ptp:BuktiPengendalianLayuFusariumUbiJalar4,
-        ptp:BuktiPengendalianLayuFusariumUbiJalar5,
-        ptp:BuktiPenyakitLayuFusariumUbiJalar ;
-    ptp:dikendalikanDengan ptp:PengaturanSuhuPenyimpanan,
-        ptp:PenggunaanFungisida,
-        ptp:PenggunaanVarietasTahan,
-        ptp:SanitasiLahan ;
-    ptp:disebabkanOleh ptp:FusariumOxysporum ;
-    ptp:identifierSumber "DIS_024" ;
-    ptp:memilikiGejala ptp:GejalaLayuFusariumUbiJalarBercakTanaman,
-        ptp:GejalaLayuFusariumUbiJalarBusukTanaman,
-        ptp:GejalaLayuFusariumUbiJalarKematianTanaman,
-        ptp:GejalaLayuFusariumUbiJalarKerdilTanaman,
-        ptp:GejalaLayuFusariumUbiJalarKlorosisDaun,
-        ptp:GejalaLayuFusariumUbiJalarLayuDaun,
-        ptp:GejalaLayuFusariumUbiJalarMiseliumPadaTanaman,
-        ptp:GejalaLayuFusariumUbiJalarNekrosisTanaman ;
-    ptp:memilikiReferensi ptp:BukuDOC002 ;
-    ptp:menyerangBagian ptp:Batang,
-        ptp:Daun,
-        ptp:Umbi ;
-    ptp:menyerangFase ptp:FasePembibitanTanaman,
-        ptp:FaseVegetatifUmum ;
-    ptp:menyerangTanaman ptp:UbiJalar ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Fusarium wilt"@en ;
-    skos:definition "Penyakit layu fusarium pada tanaman Ubi jalar, disebabkan oleh Fusarium oxysporum, dengan gejala antara lain Bercak pada tanaman, Busuk pada tanaman, Kematian tanaman, Kerdil tanaman."@id ;
-    skos:prefLabel "Fusarium wilt"@en,
-        "layu fusarium"@id .
 
 ptp:PenyakitEmbunTepungKacangHijau a ptp:Penyakit,
         owl:NamedIndividual ;
@@ -19570,6 +19670,50 @@ ptp:PenyakitHawarBakteriBacterialBlightKedelai a ptp:Penyakit,
     skos:prefLabel "Bacterial Blight"@en,
         "Penyakit Hawar Bakteri (Bacterial Blight)"@id .
 
+ptp:PenyakitLayuFusariumKedelai a ptp:Penyakit,
+        owl:NamedIndividual ;
+    rdfs:label "Penyakit Layu Fusarium"@id ;
+    ptp:berkaitanPengendalian ptp:PemupukanBerimbang,
+        ptp:PenggunaanAgensHayati,
+        ptp:PenggunaanFungisida,
+        ptp:PenggunaanMulsa,
+        ptp:PenggunaanTrichoderma,
+        ptp:PerlakuanBenih,
+        ptp:SolarisasiTanah ;
+    ptp:didukungOleh ptp:BuktiLingkunganPenyakitLayuFusariumKedelai,
+        ptp:BuktiPatogenPenyakitLayuFusariumKedelai,
+        ptp:BuktiPengendalianPenyakitLayuFusariumKedelai,
+        ptp:BuktiPengendalianPenyakitLayuFusariumKedelai2,
+        ptp:BuktiPengendalianPenyakitLayuFusariumKedelai3,
+        ptp:BuktiPengendalianPenyakitLayuFusariumKedelai4,
+        ptp:BuktiPenyakitPenyakitLayuFusariumKedelai ;
+    ptp:dikendalikanDengan ptp:PemupukanBerimbang,
+        ptp:PenggunaanAgensHayati,
+        ptp:PenggunaanFungisida,
+        ptp:PenggunaanMulsa,
+        ptp:PenggunaanTrichoderma,
+        ptp:PerlakuanBenih,
+        ptp:SolarisasiTanah ;
+    ptp:dipengaruhiOleh ptp:KondisiIklimBasah ;
+    ptp:disebabkanOleh ptp:FusariumSpp ;
+    ptp:identifierSumber "DIS_008" ;
+    ptp:memilikiGejala ptp:GejalaPenyakitLayuFusariumKedelaiBusukAkar,
+        ptp:GejalaPenyakitLayuFusariumKedelaiKematianTanaman,
+        ptp:GejalaPenyakitLayuFusariumKedelaiLayuDaun,
+        ptp:GejalaPenyakitLayuFusariumKedelaiNekrosisTanaman ;
+    ptp:memilikiReferensi ptp:BukuDOC002 ;
+    ptp:menyerangBagian ptp:Akar,
+        ptp:Daun ;
+    ptp:menyerangFase ptp:FasePembibitanTanaman,
+        ptp:FaseVegetatifUmum ;
+    ptp:menyerangTanaman ptp:Kedelai ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Fusarium wilt"@en ;
+    skos:definition "Penyakit Layu Fusarium pada tanaman Kedelai, disebabkan oleh Fusarium spp, dengan gejala antara lain Busuk akar, Kematian tanaman, Layu daun, Nekrosis pada tanaman."@id ;
+    skos:prefLabel "Fusarium wilt"@en,
+        "Penyakit Layu Fusarium"@id .
+
 ptp:PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai a ptp:Penyakit,
         owl:NamedIndividual ;
     rdfs:label "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)"@id ;
@@ -19652,6 +19796,50 @@ ptp:FaseMatangSusu a ptp:FasePemasakan,
     skos:definition "Tahap biji mengeras dan berisi cairan seperti susu, menandakan menjelang pemasakan."@id ;
     skos:prefLabel "milk stage"@en,
         "Fase matang susu"@id .
+
+ptp:LayuFusariumUbiJalar a ptp:Penyakit,
+        owl:NamedIndividual ;
+    rdfs:label "layu fusarium"@id ;
+    ptp:berkaitanPengendalian ptp:PengaturanSuhuPenyimpanan,
+        ptp:PenggunaanFungisida,
+        ptp:PenggunaanVarietasTahan,
+        ptp:SanitasiLahan ;
+    ptp:didukungOleh ptp:BuktiLingkunganLayuFusariumUbiJalar,
+        ptp:BuktiPatogenLayuFusariumUbiJalar,
+        ptp:BuktiPengendalianLayuFusariumUbiJalar,
+        ptp:BuktiPengendalianLayuFusariumUbiJalar2,
+        ptp:BuktiPengendalianLayuFusariumUbiJalar3,
+        ptp:BuktiPengendalianLayuFusariumUbiJalar4,
+        ptp:BuktiPengendalianLayuFusariumUbiJalar5,
+        ptp:BuktiPenyakitLayuFusariumUbiJalar ;
+    ptp:dikendalikanDengan ptp:PengaturanSuhuPenyimpanan,
+        ptp:PenggunaanFungisida,
+        ptp:PenggunaanVarietasTahan,
+        ptp:SanitasiLahan ;
+    ptp:dipengaruhiOleh ptp:KondisiIklimKering ;
+    ptp:disebabkanOleh ptp:FusariumOxysporum ;
+    ptp:identifierSumber "DIS_024" ;
+    ptp:memilikiGejala ptp:GejalaLayuFusariumUbiJalarBercakTanaman,
+        ptp:GejalaLayuFusariumUbiJalarBusukTanaman,
+        ptp:GejalaLayuFusariumUbiJalarKematianTanaman,
+        ptp:GejalaLayuFusariumUbiJalarKerdilTanaman,
+        ptp:GejalaLayuFusariumUbiJalarKlorosisDaun,
+        ptp:GejalaLayuFusariumUbiJalarLayuDaun,
+        ptp:GejalaLayuFusariumUbiJalarMiseliumPadaTanaman,
+        ptp:GejalaLayuFusariumUbiJalarNekrosisTanaman ;
+    ptp:memilikiReferensi ptp:BukuDOC002 ;
+    ptp:menyerangBagian ptp:Batang,
+        ptp:Daun,
+        ptp:Umbi ;
+    ptp:menyerangFase ptp:FasePembibitanTanaman,
+        ptp:FaseVegetatifUmum ;
+    ptp:menyerangTanaman ptp:UbiJalar ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Fusarium wilt"@en ;
+    skos:definition "Penyakit layu fusarium pada tanaman Ubi jalar, disebabkan oleh Fusarium oxysporum, dengan gejala antara lain Bercak pada tanaman, Busuk pada tanaman, Kematian tanaman, Kerdil tanaman."@id ;
+    skos:prefLabel "Fusarium wilt"@en,
+        "layu fusarium"@id .
 
 ptp:PengelolaanGulma a ptp:PengendalianKulturTeknis,
         owl:NamedIndividual ;
@@ -20595,69 +20783,6 @@ ptp:PenggunaanBacillus a ptp:PengendalianBiologis,
     skos:definition "Memanfaatkan bakteri Bacillus sebagai agens hayati pengendali patogen."@id ;
     skos:prefLabel "Penggunaan Bacillus"@id .
 
-ptp:PenyakitBlasPadi a ptp:Penyakit,
-        owl:NamedIndividual ;
-    rdfs:label "Penyakit Blas"@id ;
-    ptp:berkaitanPengendalian ptp:PemupukanBerimbang,
-        ptp:PengairanDanDrainase,
-        ptp:PengaturanWaktuTanam,
-        ptp:PenggunaanAgensHayati,
-        ptp:PenggunaanBacillus,
-        ptp:PenggunaanBakterisida,
-        ptp:PenggunaanBenihSehat,
-        ptp:PenggunaanFungisida,
-        ptp:PenggunaanPseudomonas,
-        ptp:PenggunaanTrichoderma,
-        ptp:PengumpulanDanPemusnahan,
-        ptp:PerlakuanBenih,
-        ptp:SanitasiLahan ;
-    ptp:didukungOleh ptp:BuktiLingkunganPenyakitBlasPadi,
-        ptp:BuktiPatogenPenyakitBlasPadi,
-        ptp:BuktiPatogenPenyakitBlasPadi2,
-        ptp:BuktiPatogenPenyakitBlasPadi3,
-        ptp:BuktiPengendalianPenyakitBlasPadi,
-        ptp:BuktiPengendalianPenyakitBlasPadi2,
-        ptp:BuktiPengendalianPenyakitBlasPadi3,
-        ptp:BuktiPengendalianPenyakitBlasPadi4,
-        ptp:BuktiPengendalianPenyakitBlasPadi5,
-        ptp:BuktiPengendalianPenyakitBlasPadi6,
-        ptp:BuktiPengendalianPenyakitBlasPadi7,
-        ptp:BuktiPengendalianPenyakitBlasPadi8,
-        ptp:BuktiPenyakitPenyakitBlasPadi ;
-    ptp:dikendalikanDengan ptp:PemupukanBerimbang,
-        ptp:PengairanDanDrainase,
-        ptp:PengaturanWaktuTanam,
-        ptp:PenggunaanAgensHayati,
-        ptp:PenggunaanBacillus,
-        ptp:PenggunaanBakterisida,
-        ptp:PenggunaanBenihSehat,
-        ptp:PenggunaanFungisida,
-        ptp:PenggunaanPseudomonas,
-        ptp:PenggunaanTrichoderma,
-        ptp:PengumpulanDanPemusnahan,
-        ptp:PerlakuanBenih,
-        ptp:SanitasiLahan ;
-    ptp:dipengaruhiOleh ptp:KondisiMusimHujan ;
-    ptp:disebabkanOleh ptp:MagnaportheGrisea,
-        ptp:PyriculariaGrisea,
-        ptp:PyriculariaOryzae ;
-    ptp:identifierSumber "DIS_002" ;
-    ptp:memilikiGejala ptp:GejalaPenyakitBlasPadiBercakDaun,
-        ptp:GejalaPenyakitBlasPadiBercakTanaman,
-        ptp:GejalaPenyakitBlasPadiMalaiPatah ;
-    ptp:memilikiReferensi ptp:BukuDOC002 ;
-    ptp:menyerangBagian ptp:Daun,
-        ptp:Malai ;
-    ptp:menyerangFase ptp:FaseGeneratifUmum,
-        ptp:FaseVegetatifUmum ;
-    ptp:menyerangTanaman ptp:Padi ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Rice blast"@en ;
-    skos:definition "Penyakit Blas pada tanaman Padi, disebabkan oleh Magnaporthe grisea, Pyricularia grisea, Pyricularia oryzae, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Malai patah."@id ;
-    skos:prefLabel "Rice blast"@en,
-        "Penyakit Blas"@id .
-
 ptp:PerlakuanBenih a ptp:PengendalianKulturTeknis,
         owl:NamedIndividual ;
     rdfs:label "Perlakuan benih"@id ;
@@ -20714,6 +20839,71 @@ ptp:Patogen a owl:Class ;
     skos:definition "Organisme penyebab penyakit tanaman, seperti jamur, bakteri, virus, atau oomycete."@id ;
     skos:prefLabel "Patogen"@id .
 
+ptp:PenyakitBlasPadi a ptp:Penyakit,
+        owl:NamedIndividual ;
+    rdfs:label "Penyakit Blas"@id ;
+    ptp:berkaitanPengendalian ptp:PemupukanBerimbang,
+        ptp:PengairanDanDrainase,
+        ptp:PengaturanWaktuTanam,
+        ptp:PenggunaanAgensHayati,
+        ptp:PenggunaanBacillus,
+        ptp:PenggunaanBakterisida,
+        ptp:PenggunaanBenihSehat,
+        ptp:PenggunaanFungisida,
+        ptp:PenggunaanPseudomonas,
+        ptp:PenggunaanTrichoderma,
+        ptp:PengumpulanDanPemusnahan,
+        ptp:PerlakuanBenih,
+        ptp:SanitasiLahan ;
+    ptp:didukungOleh ptp:BuktiLingkunganPenyakitBlasPadi,
+        ptp:BuktiLingkunganPenyakitBlasPadi2,
+        ptp:BuktiPatogenPenyakitBlasPadi,
+        ptp:BuktiPatogenPenyakitBlasPadi2,
+        ptp:BuktiPatogenPenyakitBlasPadi3,
+        ptp:BuktiPengendalianPenyakitBlasPadi,
+        ptp:BuktiPengendalianPenyakitBlasPadi2,
+        ptp:BuktiPengendalianPenyakitBlasPadi3,
+        ptp:BuktiPengendalianPenyakitBlasPadi4,
+        ptp:BuktiPengendalianPenyakitBlasPadi5,
+        ptp:BuktiPengendalianPenyakitBlasPadi6,
+        ptp:BuktiPengendalianPenyakitBlasPadi7,
+        ptp:BuktiPengendalianPenyakitBlasPadi8,
+        ptp:BuktiPenyakitPenyakitBlasPadi ;
+    ptp:dikendalikanDengan ptp:PemupukanBerimbang,
+        ptp:PengairanDanDrainase,
+        ptp:PengaturanWaktuTanam,
+        ptp:PenggunaanAgensHayati,
+        ptp:PenggunaanBacillus,
+        ptp:PenggunaanBakterisida,
+        ptp:PenggunaanBenihSehat,
+        ptp:PenggunaanFungisida,
+        ptp:PenggunaanPseudomonas,
+        ptp:PenggunaanTrichoderma,
+        ptp:PengumpulanDanPemusnahan,
+        ptp:PerlakuanBenih,
+        ptp:SanitasiLahan ;
+    ptp:dipengaruhiOleh ptp:KondisiIklimKering,
+        ptp:KondisiMusimHujan ;
+    ptp:disebabkanOleh ptp:MagnaportheGrisea,
+        ptp:PyriculariaGrisea,
+        ptp:PyriculariaOryzae ;
+    ptp:identifierSumber "DIS_002" ;
+    ptp:memilikiGejala ptp:GejalaPenyakitBlasPadiBercakDaun,
+        ptp:GejalaPenyakitBlasPadiBercakTanaman,
+        ptp:GejalaPenyakitBlasPadiMalaiPatah ;
+    ptp:memilikiReferensi ptp:BukuDOC002 ;
+    ptp:menyerangBagian ptp:Daun,
+        ptp:Malai ;
+    ptp:menyerangFase ptp:FaseGeneratifUmum,
+        ptp:FaseVegetatifUmum ;
+    ptp:menyerangTanaman ptp:Padi ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Rice blast"@en ;
+    skos:definition "Penyakit Blas pada tanaman Padi, disebabkan oleh Magnaporthe grisea, Pyricularia grisea, Pyricularia oryzae, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Malai patah."@id ;
+    skos:prefLabel "Rice blast"@en,
+        "Penyakit Blas"@id .
+
 ptp:PenyakitKudisUbiJalar a ptp:Penyakit,
         owl:NamedIndividual ;
     rdfs:label "Penyakit kudis"@id ;
@@ -20761,70 +20951,6 @@ ptp:PenyakitKudisUbiJalar a ptp:Penyakit,
     skos:definition "Penyakit kudis pada tanaman Ubi jalar, disebabkan oleh Elsinoe batatas, Spaceloma batatas, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Klorosis pada tanaman."@id ;
     skos:prefLabel "Scab"@en,
         "Penyakit kudis"@id .
-
-ptp:PenyakitHawarDaunBakteriPadi a ptp:Penyakit,
-        owl:NamedIndividual ;
-    rdfs:label "Penyakit Hawar Daun Bakteri"@id ;
-    ptp:berkaitanPengendalian ptp:PemupukanBerimbang,
-        ptp:PencabutanTanaman,
-        ptp:PenerapanPengendalianFisik,
-        ptp:PengairanDanDrainase,
-        ptp:PengelolaanGulma,
-        ptp:PenggunaanAgensHayati,
-        ptp:PenggunaanBacillus,
-        ptp:PenggunaanBakterisida,
-        ptp:PenggunaanBenihSehat,
-        ptp:PenggunaanPseudomonas,
-        ptp:PenggunaanVarietasTahan,
-        ptp:PerlakuanAirPanas,
-        ptp:PerlakuanBenih ;
-    ptp:didukungOleh ptp:BuktiPatogenPenyakitHawarDaunBakteriPadi,
-        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi,
-        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi2,
-        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi3,
-        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi4,
-        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi5,
-        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi6,
-        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi7,
-        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi8,
-        ptp:BuktiPenyakitPenyakitHawarDaunBakteriPadi ;
-    ptp:dikendalikanDengan ptp:PemupukanBerimbang,
-        ptp:PencabutanTanaman,
-        ptp:PenerapanPengendalianFisik,
-        ptp:PengairanDanDrainase,
-        ptp:PengelolaanGulma,
-        ptp:PenggunaanAgensHayati,
-        ptp:PenggunaanBacillus,
-        ptp:PenggunaanBakterisida,
-        ptp:PenggunaanBenihSehat,
-        ptp:PenggunaanPseudomonas,
-        ptp:PenggunaanVarietasTahan,
-        ptp:PerlakuanAirPanas,
-        ptp:PerlakuanBenih ;
-    ptp:disebabkanOleh ptp:XanthomonasOryzae ;
-    ptp:identifierSumber "DIS_001" ;
-    ptp:memilikiGejala ptp:GejalaPenyakitHawarDaunBakteriPadiBercakDaun,
-        ptp:GejalaPenyakitHawarDaunBakteriPadiHawarDaun,
-        ptp:GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun,
-        ptp:GejalaPenyakitHawarDaunBakteriPadiKlorosisTanaman,
-        ptp:GejalaPenyakitHawarDaunBakteriPadiKresek,
-        ptp:GejalaPenyakitHawarDaunBakteriPadiLayuDaun,
-        ptp:GejalaPenyakitHawarDaunBakteriPadiNekrosisTanaman,
-        ptp:GejalaPenyakitHawarDaunBakteriPadiPertumbuhanAbnormal ;
-    ptp:memilikiReferensi ptp:BukuDOC002 ;
-    ptp:menyerangBagian ptp:Daun ;
-    ptp:menyerangFase ptp:FaseAnakanTanaman,
-        ptp:FaseGeneratifUmum,
-        ptp:FaseMatangSusu,
-        ptp:FasePembibitanTanaman,
-        ptp:FaseVegetatifUmum ;
-    ptp:menyerangTanaman ptp:Padi ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Bacterial leaf blight"@en ;
-    skos:definition "Penyakit Hawar Daun Bakteri pada tanaman Padi, disebabkan oleh Xanthomonas oryzae, dengan gejala antara lain Bercak daun, Hawar daun, Klorosis daun, Klorosis pada tanaman."@id ;
-    skos:prefLabel "Bacterial leaf blight"@en,
-        "Penyakit Hawar Daun Bakteri"@id .
 
 ptp:BercakDaun a ptp:GejalaKanonik,
         owl:NamedIndividual,
@@ -20939,6 +21065,26 @@ ptp:Diagnosis a owl:Class ;
     skos:definition "Catatan proses diagnosis tanaman."@id ;
     skos:prefLabel "Diagnosis"@id .
 
+ptp:Pengendalian a owl:Class ;
+    rdfs:label "Pengendalian"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tindakan pengendalian penyakit tanaman."@id ;
+    owl:disjointWith ptp:BagianTanaman,
+        ptp:BuktiSumber,
+        ptp:Diagnosis,
+        ptp:FaktorRisiko,
+        ptp:FasePertumbuhan,
+        ptp:Gejala,
+        ptp:GejalaKanonik,
+        ptp:Observasi,
+        ptp:Patogen,
+        ptp:Penyakit,
+        ptp:Referensi,
+        ptp:TanamanPangan,
+        ptp:Varietas ;
+    skos:definition "Tindakan yang direkomendasikan untuk menekan penyakit tanaman."@id ;
+    skos:prefLabel "Pengendalian"@id .
+
 ptp:PenyakitKaratDaunKedelai a ptp:Penyakit,
         owl:NamedIndividual ;
     rdfs:label "Penyakit Karat Daun"@id ;
@@ -20949,6 +21095,7 @@ ptp:PenyakitKaratDaunKedelai a ptp:Penyakit,
         ptp:PenggunaanTanamanBukanInang,
         ptp:PenggunaanVarietasTahan ;
     ptp:didukungOleh ptp:BuktiLingkunganPenyakitKaratDaunKedelai,
+        ptp:BuktiLingkunganPenyakitKaratDaunKedelai2,
         ptp:BuktiPatogenPenyakitKaratDaunKedelai,
         ptp:BuktiPatogenPenyakitKaratDaunKedelai2,
         ptp:BuktiPatogenPenyakitKaratDaunKedelai3,
@@ -20974,7 +21121,8 @@ ptp:PenyakitKaratDaunKedelai a ptp:Penyakit,
         ptp:PenggunaanPestisidaNabati,
         ptp:PenggunaanTanamanBukanInang,
         ptp:PenggunaanVarietasTahan ;
-    ptp:dipengaruhiOleh ptp:KondisiMusimKemarau ;
+    ptp:dipengaruhiOleh ptp:KondisiIklimKering,
+        ptp:KondisiMusimKemarau ;
     ptp:disebabkanOleh ptp:PhakopsoraMeibomiae,
         ptp:PhakopsoraPachyrhizi,
         ptp:PhakopsporaPachyrhizi ;
@@ -20999,26 +21147,6 @@ ptp:PenyakitKaratDaunKedelai a ptp:Penyakit,
     skos:prefLabel "Rust"@en,
         "Penyakit Karat Daun"@id .
 
-ptp:Pengendalian a owl:Class ;
-    rdfs:label "Pengendalian"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Tindakan pengendalian penyakit tanaman."@id ;
-    owl:disjointWith ptp:BagianTanaman,
-        ptp:BuktiSumber,
-        ptp:Diagnosis,
-        ptp:FaktorRisiko,
-        ptp:FasePertumbuhan,
-        ptp:Gejala,
-        ptp:GejalaKanonik,
-        ptp:Observasi,
-        ptp:Patogen,
-        ptp:Penyakit,
-        ptp:Referensi,
-        ptp:TanamanPangan,
-        ptp:Varietas ;
-    skos:definition "Tindakan yang direkomendasikan untuk menekan penyakit tanaman."@id ;
-    skos:prefLabel "Pengendalian"@id .
-
 ptp:BagianTanaman a owl:Class ;
     rdfs:label "Bagian Tanaman"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -21038,6 +21166,75 @@ ptp:BagianTanaman a owl:Class ;
         ptp:Varietas ;
     skos:definition "Bagian tanaman yang dapat menjadi lokasi gejala atau serangan penyakit."@id ;
     skos:prefLabel "Bagian Tanaman"@id .
+
+ptp:PenyakitHawarDaunBakteriPadi a ptp:Penyakit,
+        owl:NamedIndividual ;
+    rdfs:label "Penyakit Hawar Daun Bakteri"@id ;
+    ptp:berkaitanPengendalian ptp:PemupukanBerimbang,
+        ptp:PencabutanTanaman,
+        ptp:PenerapanPengendalianFisik,
+        ptp:PengairanDanDrainase,
+        ptp:PengelolaanGulma,
+        ptp:PenggunaanAgensHayati,
+        ptp:PenggunaanBacillus,
+        ptp:PenggunaanBakterisida,
+        ptp:PenggunaanBenihSehat,
+        ptp:PenggunaanPseudomonas,
+        ptp:PenggunaanVarietasTahan,
+        ptp:PerlakuanAirPanas,
+        ptp:PerlakuanBenih ;
+    ptp:didukungOleh ptp:BuktiLingkunganPenyakitHawarDaunBakteriPadi,
+        ptp:BuktiLingkunganPenyakitHawarDaunBakteriPadi2,
+        ptp:BuktiPatogenPenyakitHawarDaunBakteriPadi,
+        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi,
+        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi2,
+        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi3,
+        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi4,
+        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi5,
+        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi6,
+        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi7,
+        ptp:BuktiPengendalianPenyakitHawarDaunBakteriPadi8,
+        ptp:BuktiPenyakitPenyakitHawarDaunBakteriPadi ;
+    ptp:dikendalikanDengan ptp:PemupukanBerimbang,
+        ptp:PencabutanTanaman,
+        ptp:PenerapanPengendalianFisik,
+        ptp:PengairanDanDrainase,
+        ptp:PengelolaanGulma,
+        ptp:PenggunaanAgensHayati,
+        ptp:PenggunaanBacillus,
+        ptp:PenggunaanBakterisida,
+        ptp:PenggunaanBenihSehat,
+        ptp:PenggunaanPseudomonas,
+        ptp:PenggunaanVarietasTahan,
+        ptp:PerlakuanAirPanas,
+        ptp:PerlakuanBenih ;
+    ptp:dipengaruhiOleh ptp:KondisiIklimBasah,
+        ptp:KondisiIklimKering,
+        ptp:KondisiTanahBasa ;
+    ptp:disebabkanOleh ptp:XanthomonasOryzae ;
+    ptp:identifierSumber "DIS_001" ;
+    ptp:memilikiGejala ptp:GejalaPenyakitHawarDaunBakteriPadiBercakDaun,
+        ptp:GejalaPenyakitHawarDaunBakteriPadiHawarDaun,
+        ptp:GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun,
+        ptp:GejalaPenyakitHawarDaunBakteriPadiKlorosisTanaman,
+        ptp:GejalaPenyakitHawarDaunBakteriPadiKresek,
+        ptp:GejalaPenyakitHawarDaunBakteriPadiLayuDaun,
+        ptp:GejalaPenyakitHawarDaunBakteriPadiNekrosisTanaman,
+        ptp:GejalaPenyakitHawarDaunBakteriPadiPertumbuhanAbnormal ;
+    ptp:memilikiReferensi ptp:BukuDOC002 ;
+    ptp:menyerangBagian ptp:Daun ;
+    ptp:menyerangFase ptp:FaseAnakanTanaman,
+        ptp:FaseGeneratifUmum,
+        ptp:FaseMatangSusu,
+        ptp:FasePembibitanTanaman,
+        ptp:FaseVegetatifUmum ;
+    ptp:menyerangTanaman ptp:Padi ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Bacterial leaf blight"@en ;
+    skos:definition "Penyakit Hawar Daun Bakteri pada tanaman Padi, disebabkan oleh Xanthomonas oryzae, dengan gejala antara lain Bercak daun, Hawar daun, Klorosis daun, Klorosis pada tanaman."@id ;
+    skos:prefLabel "Bacterial leaf blight"@en,
+        "Penyakit Hawar Daun Bakteri"@id .
 
 ptp:Kedelai a ptp:Legum,
         owl:NamedIndividual ;
@@ -21176,110 +21373,6 @@ ptp:PenggunaanFungisida a ptp:PengendalianKimiawi,
     skos:definition "Menggunakan fungisida yang sesuai sasaran untuk menekan pertumbuhan jamur patogen."@id ;
     skos:prefLabel "Penggunaan fungisida"@id .
 
-ptp:PenyakitBercakDaunKacangTanah a ptp:Penyakit,
-        owl:NamedIndividual ;
-    rdfs:label "Penyakit Bercak Daun"@id ;
-    ptp:berkaitanPengendalian ptp:PenerapanPengendalianKimiawi,
-        ptp:PengelolaanTerpadu,
-        ptp:PenggunaanAgensHayati,
-        ptp:PenggunaanBakterisida,
-        ptp:PenggunaanEkstrakTanaman,
-        ptp:PenggunaanFungisida,
-        ptp:PenggunaanHerbisida,
-        ptp:PenggunaanInsektisida,
-        ptp:PenggunaanPestisidaNabati,
-        ptp:PenggunaanTrichoderma,
-        ptp:PenggunaanVarietasTahan,
-        ptp:RotasiTanaman,
-        ptp:SanitasiLahan ;
-    ptp:didukungOleh ptp:BuktiMetadataPhasePenyakitBercakDaunKacangTanah,
-        ptp:BuktiPatogenPenyakitBercakDaunKacangTanah,
-        ptp:BuktiPatogenPenyakitBercakDaunKacangTanah2,
-        ptp:BuktiPatogenPenyakitBercakDaunKacangTanah3,
-        ptp:BuktiPatogenPenyakitBercakDaunKacangTanah4,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah10,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah11,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah12,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah13,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah14,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah15,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah16,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah17,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah18,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah19,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah2,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah20,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah21,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah22,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah23,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah24,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah25,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah26,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah27,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah28,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah29,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah3,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah30,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah31,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah32,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah33,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah34,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah35,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah36,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah37,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah38,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah39,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah4,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah40,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah41,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah5,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah6,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah7,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah8,
-        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah9,
-        ptp:BuktiPenyakitPenyakitBercakDaunKacangTanah,
-        ptp:BuktiPenyakitPenyakitBercakDaunKacangTanah2 ;
-    ptp:dikendalikanDengan ptp:PenerapanPengendalianKimiawi,
-        ptp:PengelolaanTerpadu,
-        ptp:PenggunaanAgensHayati,
-        ptp:PenggunaanBakterisida,
-        ptp:PenggunaanEkstrakTanaman,
-        ptp:PenggunaanFungisida,
-        ptp:PenggunaanHerbisida,
-        ptp:PenggunaanInsektisida,
-        ptp:PenggunaanPestisidaNabati,
-        ptp:PenggunaanTrichoderma,
-        ptp:PenggunaanVarietasTahan,
-        ptp:RotasiTanaman,
-        ptp:SanitasiLahan ;
-    ptp:disebabkanOleh ptp:CercosporaArachidicola,
-        ptp:CercosporaPersonata,
-        ptp:PucciniaArachidis ;
-    ptp:identifierSumber "DIS_021",
-        "DIS_122" ;
-    ptp:memilikiGejala ptp:GejalaPenyakitBercakDaunKacangTanahBercakDaun,
-        ptp:GejalaPenyakitBercakDaunKacangTanahBercakTanaman,
-        ptp:GejalaPenyakitBercakDaunKacangTanahDaunBerlubang,
-        ptp:GejalaPenyakitBercakDaunKacangTanahDaunKering,
-        ptp:GejalaPenyakitBercakDaunKacangTanahDaunRontok,
-        ptp:GejalaPenyakitBercakDaunKacangTanahKlorosisDaun,
-        ptp:GejalaPenyakitBercakDaunKacangTanahKlorosisTanaman ;
-    ptp:memilikiReferensi ptp:BukuDOC002,
-        ptp:BukuDOC005 ;
-    ptp:menyerangBagian ptp:Daun ;
-    ptp:menyerangFase ptp:FaseGeneratifUmum,
-        ptp:FaseMatangSusu,
-        ptp:FasePengisianPolong ;
-    ptp:menyerangTanaman ptp:KacangTanah ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Leaf spot"@en,
-        "BERCAK DAUN"@id ;
-    skos:definition "Penyakit Bercak Daun pada tanaman Kacang tanah, disebabkan oleh Cercospora arachidicola, Cercospora personata, Puccinia arachidis, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Daun berlubang, Daun kering."@id ;
-    skos:prefLabel "Leaf spot"@en,
-        "Penyakit Bercak Daun"@id .
-
 ptp:RotasiTanaman a ptp:PengendalianKulturTeknis,
         owl:NamedIndividual ;
     rdfs:label "Rotasi tanaman"@id ;
@@ -21371,6 +21464,114 @@ ptp:Jagung a ptp:Serealia,
     skos:definition "Tanaman pangan serealia penghasil tongkol jagung yang digunakan sebagai bahan pangan dan pakan."@id ;
     skos:prefLabel "Jagung"@id .
 
+ptp:PenyakitBercakDaunKacangTanah a ptp:Penyakit,
+        owl:NamedIndividual ;
+    rdfs:label "Penyakit Bercak Daun"@id ;
+    ptp:berkaitanPengendalian ptp:PenerapanPengendalianKimiawi,
+        ptp:PengelolaanTerpadu,
+        ptp:PenggunaanAgensHayati,
+        ptp:PenggunaanBakterisida,
+        ptp:PenggunaanEkstrakTanaman,
+        ptp:PenggunaanFungisida,
+        ptp:PenggunaanHerbisida,
+        ptp:PenggunaanInsektisida,
+        ptp:PenggunaanPestisidaNabati,
+        ptp:PenggunaanTrichoderma,
+        ptp:PenggunaanVarietasTahan,
+        ptp:RotasiTanaman,
+        ptp:SanitasiLahan ;
+    ptp:didukungOleh ptp:BuktiLingkunganPenyakitBercakDaunKacangTanah,
+        ptp:BuktiLingkunganPenyakitBercakDaunKacangTanah2,
+        ptp:BuktiMetadataPhasePenyakitBercakDaunKacangTanah,
+        ptp:BuktiPatogenPenyakitBercakDaunKacangTanah,
+        ptp:BuktiPatogenPenyakitBercakDaunKacangTanah2,
+        ptp:BuktiPatogenPenyakitBercakDaunKacangTanah3,
+        ptp:BuktiPatogenPenyakitBercakDaunKacangTanah4,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah10,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah11,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah12,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah13,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah14,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah15,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah16,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah17,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah18,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah19,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah2,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah20,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah21,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah22,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah23,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah24,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah25,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah26,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah27,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah28,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah29,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah3,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah30,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah31,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah32,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah33,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah34,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah35,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah36,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah37,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah38,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah39,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah4,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah40,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah41,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah5,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah6,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah7,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah8,
+        ptp:BuktiPengendalianPenyakitBercakDaunKacangTanah9,
+        ptp:BuktiPenyakitPenyakitBercakDaunKacangTanah,
+        ptp:BuktiPenyakitPenyakitBercakDaunKacangTanah2 ;
+    ptp:dikendalikanDengan ptp:PenerapanPengendalianKimiawi,
+        ptp:PengelolaanTerpadu,
+        ptp:PenggunaanAgensHayati,
+        ptp:PenggunaanBakterisida,
+        ptp:PenggunaanEkstrakTanaman,
+        ptp:PenggunaanFungisida,
+        ptp:PenggunaanHerbisida,
+        ptp:PenggunaanInsektisida,
+        ptp:PenggunaanPestisidaNabati,
+        ptp:PenggunaanTrichoderma,
+        ptp:PenggunaanVarietasTahan,
+        ptp:RotasiTanaman,
+        ptp:SanitasiLahan ;
+    ptp:dipengaruhiOleh ptp:KondisiIklimBasah,
+        ptp:KondisiIklimKering ;
+    ptp:disebabkanOleh ptp:CercosporaArachidicola,
+        ptp:CercosporaPersonata,
+        ptp:PucciniaArachidis ;
+    ptp:identifierSumber "DIS_021",
+        "DIS_122" ;
+    ptp:memilikiGejala ptp:GejalaPenyakitBercakDaunKacangTanahBercakDaun,
+        ptp:GejalaPenyakitBercakDaunKacangTanahBercakTanaman,
+        ptp:GejalaPenyakitBercakDaunKacangTanahDaunBerlubang,
+        ptp:GejalaPenyakitBercakDaunKacangTanahDaunKering,
+        ptp:GejalaPenyakitBercakDaunKacangTanahDaunRontok,
+        ptp:GejalaPenyakitBercakDaunKacangTanahKlorosisDaun,
+        ptp:GejalaPenyakitBercakDaunKacangTanahKlorosisTanaman ;
+    ptp:memilikiReferensi ptp:BukuDOC002,
+        ptp:BukuDOC005 ;
+    ptp:menyerangBagian ptp:Daun ;
+    ptp:menyerangFase ptp:FaseGeneratifUmum,
+        ptp:FaseMatangSusu,
+        ptp:FasePengisianPolong ;
+    ptp:menyerangTanaman ptp:KacangTanah ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Leaf spot"@en,
+        "BERCAK DAUN"@id ;
+    skos:definition "Penyakit Bercak Daun pada tanaman Kacang tanah, disebabkan oleh Cercospora arachidicola, Cercospora personata, Puccinia arachidis, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Daun berlubang, Daun kering."@id ;
+    skos:prefLabel "Leaf spot"@en,
+        "Penyakit Bercak Daun"@id .
+
 ptp:Referensi a owl:Class ;
     rdfs:label "Referensi"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -21398,46 +21599,6 @@ ptp:GejalaBatang a owl:Class ;
     rdfs:subClassOf ptp:Gejala ;
     skos:definition "Gejala yang diamati pada batang."@id ;
     skos:prefLabel "Gejala Batang"@id .
-
-ptp:PenyakitKaratDaunJagung a ptp:Penyakit,
-        owl:NamedIndividual ;
-    rdfs:label "Penyakit Karat Daun"@id ;
-    ptp:berkaitanPengendalian ptp:PengaturanJarakTanam,
-        ptp:PengaturanKelembapan,
-        ptp:PengelolaanGulma,
-        ptp:PenggunaanVarietasTahan,
-        ptp:SanitasiLahan ;
-    ptp:didukungOleh ptp:BuktiLingkunganPenyakitKaratDaunJagung,
-        ptp:BuktiLingkunganPenyakitKaratDaunJagung2,
-        ptp:BuktiMetadataPhasePenyakitKaratDaunJagung,
-        ptp:BuktiMetadataSeverityPenyakitKaratDaunJagung,
-        ptp:BuktiPatogenPenyakitKaratDaunJagung,
-        ptp:BuktiPengendalianPenyakitKaratDaunJagung,
-        ptp:BuktiPengendalianPenyakitKaratDaunJagung2,
-        ptp:BuktiPengendalianPenyakitKaratDaunJagung3,
-        ptp:BuktiPenyakitPenyakitKaratDaunJagung ;
-    ptp:dikendalikanDengan ptp:PengaturanJarakTanam,
-        ptp:PengaturanKelembapan,
-        ptp:PengelolaanGulma,
-        ptp:PenggunaanVarietasTahan,
-        ptp:SanitasiLahan ;
-    ptp:dipengaruhiOleh ptp:KondisiSuhuRendah,
-        ptp:ObservasiPenyakitKaratDaunJagungSuhu25Koma2Sampai28Koma8Celsius ;
-    ptp:disebabkanOleh ptp:PucciniaPolysora ;
-    ptp:identifierSumber "DIS_045" ;
-    ptp:memilikiGejala ptp:GejalaPenyakitKaratDaunJagungBercakTanaman,
-        ptp:GejalaPenyakitKaratDaunJagungKlorosisDaun ;
-    ptp:memilikiReferensi ptp:BukuDOC002 ;
-    ptp:menyerangBagian ptp:Daun ;
-    ptp:menyerangFase ptp:FaseGeneratifUmum ;
-    ptp:menyerangTanaman ptp:Jagung ;
-    ptp:tingkatKeparahan "Keparahan penyakit yang disebabkan karat daun dapat berkisar antara 26.67% hingga 90.91%."@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Rust"@en ;
-    skos:definition "Penyakit Karat Daun pada tanaman Jagung, disebabkan oleh Puccinia polysora, dengan gejala antara lain Bercak pada tanaman, Klorosis daun."@id ;
-    skos:prefLabel "Rust"@en,
-        "Penyakit Karat Daun"@id .
 
 ptp:PublikasiInstansi a owl:Class ;
     rdfs:label "Publikasi Instansi"@id ;
@@ -21542,6 +21703,48 @@ ptp:PenggunaanAgensHayati a ptp:PengendalianBiologis,
     skos:altLabel "penggunaan agens hayati"@id ;
     skos:definition "Memanfaatkan organisme antagonis atau agens hayati untuk menekan patogen."@id ;
     skos:prefLabel "Penggunaan agens hayati"@id .
+
+ptp:PenyakitKaratDaunJagung a ptp:Penyakit,
+        owl:NamedIndividual ;
+    rdfs:label "Penyakit Karat Daun"@id ;
+    ptp:berkaitanPengendalian ptp:PengaturanJarakTanam,
+        ptp:PengaturanKelembapan,
+        ptp:PengelolaanGulma,
+        ptp:PenggunaanVarietasTahan,
+        ptp:SanitasiLahan ;
+    ptp:didukungOleh ptp:BuktiLingkunganPenyakitKaratDaunJagung,
+        ptp:BuktiLingkunganPenyakitKaratDaunJagung2,
+        ptp:BuktiLingkunganPenyakitKaratDaunJagung3,
+        ptp:BuktiMetadataPhasePenyakitKaratDaunJagung,
+        ptp:BuktiMetadataSeverityPenyakitKaratDaunJagung,
+        ptp:BuktiPatogenPenyakitKaratDaunJagung,
+        ptp:BuktiPengendalianPenyakitKaratDaunJagung,
+        ptp:BuktiPengendalianPenyakitKaratDaunJagung2,
+        ptp:BuktiPengendalianPenyakitKaratDaunJagung3,
+        ptp:BuktiPenyakitPenyakitKaratDaunJagung ;
+    ptp:dikendalikanDengan ptp:PengaturanJarakTanam,
+        ptp:PengaturanKelembapan,
+        ptp:PengelolaanGulma,
+        ptp:PenggunaanVarietasTahan,
+        ptp:SanitasiLahan ;
+    ptp:dipengaruhiOleh ptp:KondisiIklimBasah,
+        ptp:KondisiSuhuRendah,
+        ptp:ObservasiPenyakitKaratDaunJagungSuhu25Koma2Sampai28Koma8Celsius ;
+    ptp:disebabkanOleh ptp:PucciniaPolysora ;
+    ptp:identifierSumber "DIS_045" ;
+    ptp:memilikiGejala ptp:GejalaPenyakitKaratDaunJagungBercakTanaman,
+        ptp:GejalaPenyakitKaratDaunJagungKlorosisDaun ;
+    ptp:memilikiReferensi ptp:BukuDOC002 ;
+    ptp:menyerangBagian ptp:Daun ;
+    ptp:menyerangFase ptp:FaseGeneratifUmum ;
+    ptp:menyerangTanaman ptp:Jagung ;
+    ptp:tingkatKeparahan "Keparahan penyakit yang disebabkan karat daun dapat berkisar antara 26.67% hingga 90.91%."@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Rust"@en ;
+    skos:definition "Penyakit Karat Daun pada tanaman Jagung, disebabkan oleh Puccinia polysora, dengan gejala antara lain Bercak pada tanaman, Klorosis daun."@id ;
+    skos:prefLabel "Rust"@en,
+        "Penyakit Karat Daun"@id .
 
 ptp:FaseVegetatifUmum a ptp:FaseVegetatif,
         owl:NamedIndividual ;
@@ -21969,6 +22172,14 @@ ptp:Daun a ptp:BagianTanaman,
     skos:prefLabel "leaf"@en,
         "Daun"@id .
 
+ptp:BuktiGejala a owl:Class ;
+    rdfs:label "Bukti Gejala"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Bukti untuk pengamatan gejala."@id ;
+    rdfs:subClassOf ptp:BuktiSumber ;
+    skos:definition "Bukti untuk pengamatan gejala."@id ;
+    skos:prefLabel "Bukti Gejala"@id .
+
 ptp:BuktiSumber a owl:Class ;
     rdfs:label "Bukti Sumber"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -21991,14 +22202,6 @@ ptp:BuktiSumber a owl:Class ;
         ptp:Varietas ;
     skos:definition "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti Sumber"@id .
-
-ptp:BuktiGejala a owl:Class ;
-    rdfs:label "Bukti Gejala"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Bukti untuk pengamatan gejala."@id ;
-    rdfs:subClassOf ptp:BuktiSumber ;
-    skos:definition "Bukti untuk pengamatan gejala."@id ;
-    skos:prefLabel "Bukti Gejala"@id .
 
 ptp:BuktiPengendalian a owl:Class ;
     rdfs:label "Bukti Pengendalian"@id ;

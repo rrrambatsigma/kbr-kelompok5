@@ -72,18 +72,18 @@ Sumber: `04_ontology/ontology_md.ttl`
 | UbiKayu | Cassava Mosaic Begomovirus (CMBs) | 1 | ok | specific | 1 | - | ya | 2 | 0 | ya |
 | UbiKayu | Hawar bakteri | 3 | ok | specific | 2 | - | ya | 2 | 0 | ya |
 | UbiKayu | Hawar daun bakteri | 3 | ok | specific | 1 | - | ya | 4 | 4 | ya |
-| UbiJalar | layu fusarium | 2 | ok | specific | 3 | - | ya | 8 | 0 | ya |
+| UbiJalar | layu fusarium | 3 | ok | specific | 3 | - | ya | 8 | 0 | ya |
 | UbiKayu | Nekrosis pada titik tunas (Cassava bud necrosis) | 2 | ok | specific | 1 | - | ya | 2 | 0 | ya |
 | Kedelai | Penyakit Antraknosa | 1 | ok | specific | 2 | - | ya | 7 | 0 | ya |
 | Kedelai | Penyakit Bakteri Pustul | 2 | ok | specific | 1 | - | ya | 4 | 0 | ya |
 | KacangTanah | Penyakit Belang (Mottle) | 2 | ok | specific | 1 | - | ya | 4 | 0 | ya |
 | Kedelai | Penyakit Bercak Biji Ungu | 1 | ok | specific | 1 | - | ya | 4 | 0 | ya |
 | KacangHijau | Penyakit Bercak Daun | 2 | ok | specific | 1 | ya | ya | 3 | 0 | ya |
-| KacangTanah | Penyakit Bercak Daun | 2 | ok | specific | 1 | ya | ya | 7 | 6 | ya |
+| KacangTanah | Penyakit Bercak Daun | 4 | ok | specific | 1 | ya | ya | 7 | 6 | ya |
 | Kedelai | Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot) | 2 | ok | specific | 1 | - | ya | 2 | 0 | ya |
 | UbiJalar | Penyakit bercak kuning | 1 | ok | specific | 2 | - | ya | 7 | 0 | ya |
 | Kedelai | Penyakit Bercak Target | 1 | ok | specific | 1 | - | ya | 3 | 0 | ya |
-| Padi | Penyakit Blas | 1 | ok | specific | 2 | ya | ya | 3 | 0 | ya |
+| Padi | Penyakit Blas | 2 | ok | specific | 2 | ya | ya | 3 | 0 | ya |
 | Jagung | Penyakit Bulai | 2 | ok | specific | 2 | ya | ya | 4 | 3 | ya |
 | UbiJalar | Penyakit busuk hitam (black rot) | 1 | ok | specific | 2 | - | ya | 3 | 0 | ya |
 | Jagung | Penyakit Busuk Pelepah | 2 | ok | specific | 3 | - | ya | 2 | 0 | ya |
@@ -91,17 +91,17 @@ Sumber: `04_ontology/ontology_md.ttl`
 | KacangHijau | Penyakit Embun Tepung | 2 | ok | specific | 1 | ya | ya | 2 | 5 | ya |
 | Kedelai | Penyakit Embun Tepung (Powdery Mildew) | 2 | ok | specific | 1 | - | ya | 2 | 0 | ya |
 | Kedelai | Penyakit Hawar Bakteri (Bacterial Blight) | 1 | ok | specific | 3 | ya | ya | 6 | 0 | ya |
-| Padi | Penyakit Hawar Daun Bakteri | 3 | ok | specific | 1 | ya | ya | 8 | 0 | ya |
-| Jagung | Penyakit Hawar Daun | 2 | ok | specific | 1 | ya | ya | 4 | 0 | ya |
+| Padi | Penyakit Hawar Daun Bakteri | 6 | ok | specific | 1 | ya | ya | 8 | 0 | ya |
+| Jagung | Penyakit Hawar Daun | 4 | ok | specific | 1 | ya | ya | 4 | 0 | ya |
 | Padi | Penyakit Hawar Pelepah Daun | 2 | ok | specific | 1 | ya | ya | 3 | 0 | ya |
-| Jagung | Penyakit Karat Daun | 2 | ok | specific | 1 | ya | ya | 2 | 25 | ya |
+| Jagung | Penyakit Karat Daun | 3 | ok | specific | 1 | ya | ya | 2 | 25 | ya |
 | KacangTanah | Penyakit Karat Daun | 2 | ok | specific | 1 | ya | ya | 5 | 2 | ya |
-| Kedelai | Penyakit Karat Daun | 2 | ok | specific | 1 | ya | ya | 6 | 6 | ya |
+| Kedelai | Penyakit Karat Daun | 3 | ok | specific | 1 | ya | ya | 6 | 6 | ya |
 | Kedelai | Penyakit Kerdil Kedelai (Soybean Stunt Virus) | 1 | ok | specific | 2 | - | ya | 3 | 0 | ya |
 | Padi | Penyakit Kerdil Rumput dan Kerdil Hampa | 1 | ok | specific | 2 | - | ya | 4 | 0 | ya |
 | UbiJalar | Penyakit kudis | 2 | ok | specific | 1 | - | ya | 3 | 12 | ya |
 | KacangTanah | Penyakit Layu Bakteri | 2 | ok | specific | 1 | - | ya | 2 | 0 | ya |
-| Kedelai | Penyakit Layu Fusarium | 1 | ok | specific | 2 | - | ya | 4 | 0 | ya |
+| Kedelai | Penyakit Layu Fusarium | 2 | ok | specific | 2 | - | ya | 4 | 0 | ya |
 | KacangHijau | Penyakit Layu | 2 | ok | specific | 2 | - | ya | 3 | 2 | ya |
 | Jagung | Penyakit Layu Stewart | 1 | ok | specific | 2 | ya | ya | 4 | 0 | ya |
 | Kedelai | Penyakit Mosaik Kedelai (Soybean Mosaic Virus) | 1 | ok | specific | 2 | - | ya | 5 | 0 | ya |

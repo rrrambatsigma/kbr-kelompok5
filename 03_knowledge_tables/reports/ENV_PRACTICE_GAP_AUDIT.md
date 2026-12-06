@@ -42,18 +42,18 @@ Dihitung dari `04_ontology/ontology_md.ttl`.
 | CassavaMosaicBegomovirusCMBsUbiKayu | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
 | HawarBakteriUbiKayu | 3 | KelembapanUdara, Musim, NamedIndividual, ObservasiLingkungan, Suhu | - |
 | HawarDaunBakteriUbiKayu | 3 | KelembapanUdara, Musim, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| LayuFusariumUbiJalar | 2 | KelembapanTanah, NamedIndividual, ObservasiLingkungan, Suhu | - |
+| LayuFusariumUbiJalar | 3 | Iklim, KelembapanTanah, NamedIndividual, ObservasiLingkungan, Suhu | - |
 | NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu | 2 | Iklim, KelembapanUdara, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitAntraknosaKedelai | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitBakteriPustulKedelai | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
 | PenyakitBelangMottleKacangTanah | 2 | Musim, NamedIndividual | - |
 | PenyakitBercakBijiUnguKedelai | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitBercakDaunKacangHijau | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitBercakDaunKacangTanah | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
+| PenyakitBercakDaunKacangTanah | 4 | Iklim, KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
 | PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
 | PenyakitBercakKuningUbiJalar | 1 | NamedIndividual, ObservasiLingkungan, Suhu | - |
 | PenyakitBercakTargetKedelai | 1 | KelembapanUdara, NamedIndividual, ObservasiLingkungan | - |
-| PenyakitBlasPadi | 1 | Musim, NamedIndividual | - |
+| PenyakitBlasPadi | 2 | Iklim, Musim, NamedIndividual | - |
 | PenyakitBulaiJagung | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
 | PenyakitBusukHitamBlackRotUbiJalar | 1 | NamedIndividual, ObservasiLingkungan, Suhu | - |
 | PenyakitBusukPelepahJagung | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
@@ -61,17 +61,17 @@ Dihitung dari `04_ontology/ontology_md.ttl`.
 | PenyakitEmbunTepungKacangHijau | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
 | PenyakitEmbunTepungPowderyMildewKedelai | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
 | PenyakitHawarBakteriBacterialBlightKedelai | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
-| PenyakitHawarDaunBakteriPadi | 3 | Iklim, KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitHawarDaunJagung | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
+| PenyakitHawarDaunBakteriPadi | 6 | Iklim, KelembapanUdara, KondisiTanah, NamedIndividual, ObservasiLingkungan, Suhu | - |
+| PenyakitHawarDaunJagung | 4 | Iklim, KelembapanUdara, KondisiTanah, NamedIndividual, ObservasiLingkungan, Suhu | - |
 | PenyakitHawarPelepahDaunPadi | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitKaratDaunJagung | 2 | NamedIndividual, ObservasiLingkungan, Suhu | - |
+| PenyakitKaratDaunJagung | 3 | Iklim, NamedIndividual, ObservasiLingkungan, Suhu | - |
 | PenyakitKaratDaunKacangTanah | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitKaratDaunKedelai | 2 | CurahHujan, Musim, NamedIndividual | - |
+| PenyakitKaratDaunKedelai | 3 | CurahHujan, Iklim, Musim, NamedIndividual | - |
 | PenyakitKerdilKedelaiSoybeanStuntVirusKedelai | 1 | FaktorRisiko, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitKerdilRumputDanKerdilHampaPadi | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitKudisUbiJalar | 2 | Musim, NamedIndividual, Suhu | - |
 | PenyakitLayuBakteriKacangTanah | 2 | KelembapanTanah, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitLayuFusariumKedelai | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
+| PenyakitLayuFusariumKedelai | 2 | Iklim, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitLayuKacangHijau | 2 | KelembapanTanah, NamedIndividual, ObservasiLingkungan, Suhu | - |
 | PenyakitLayuStewartJagung | 1 | Musim, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai | 1 | FaktorRisiko, NamedIndividual, ObservasiLingkungan | - |

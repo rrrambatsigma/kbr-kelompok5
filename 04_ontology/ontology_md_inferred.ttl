@@ -3652,12 +3652,6 @@ ns1:KondisiDrainaseBaik a ns1:KondisiDrainase,
     dcterms:source "Kurasi pakar"@id ;
     skos:definition "Kondisi lingkungan drainase baik yang memengaruhi penyakit tanaman."@id .
 
-ns1:KondisiIklimKering a ns1:Iklim,
-        owl:NamedIndividual ;
-    rdfs:label "Iklim kering"@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    skos:definition "Kondisi lingkungan iklim kering yang memengaruhi penyakit tanaman."@id .
-
 ns1:KondisiKelembapanRendah a ns1:KelembapanUdara,
         owl:NamedIndividual ;
     rdfs:label "Kelembapan rendah"@id ;
@@ -3686,19 +3680,13 @@ ns1:KondisiTanahAsam a ns1:KondisiTanah,
     dcterms:source "Kurasi pakar"@id ;
     skos:definition "Kondisi lingkungan tanah asam yang memengaruhi penyakit tanaman."@id .
 
-ns1:KondisiTanahBasa a ns1:KondisiTanah,
-        owl:NamedIndividual ;
-    rdfs:label "Tanah basa"@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    skos:definition "Kondisi lingkungan tanah basa yang memengaruhi penyakit tanaman."@id .
-
-ns1:KondisiTanahBerpasir a ns1:TeksturTanah,
+ns1:KondisiTanahBerpasir a ns1:KondisiTanah,
         owl:NamedIndividual ;
     rdfs:label "Tanah berpasir"@id ;
     dcterms:source "Kurasi pakar"@id ;
     skos:definition "Kondisi lingkungan tanah berpasir yang memengaruhi penyakit tanaman."@id .
 
-ns1:KondisiTanahLiat a ns1:TeksturTanah,
+ns1:KondisiTanahLiat a ns1:KondisiTanah,
         owl:NamedIndividual ;
     rdfs:label "Tanah liat"@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -4243,6 +4231,15 @@ ns1:TanahLiat a owl:Class ;
         owl:Thing ;
     skos:definition "Tanah dengan fraksi liat tinggi."@id ;
     skos:prefLabel "Tanah Liat"@id .
+
+ns1:TeksturTanah a owl:Class ;
+    rdfs:label "Tekstur Tanah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor tekstur tanah."@id ;
+    rdfs:subClassOf ns1:FaktorLahan,
+        owl:Thing ;
+    skos:definition "Faktor tekstur tanah."@id ;
+    skos:prefLabel "Tekstur Tanah"@id .
 
 ns1:bagianDari a owl:ObjectProperty,
         owl:Thing,
@@ -13522,7 +13519,60 @@ ns1:BuktiGejalaTanamanKerdilStuntUbiKayu a ns1:BuktiGejala,
     skos:prefLabel "Bukti gejala Tanaman kerdil (stunt) (Ubi kayu)"@id ;
     prov:wasDerivedFrom ns1:BukuDOC002 .
 
+ns1:BuktiLingkunganLayuFusariumUbiJalar a ns1:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan layu fusarium (Ubi jalar)"@id ;
+    ns1:dokumenSumber "DOC002"^^xsd:string ;
+    ns1:halamanSumber "80"^^xsd:string ;
+    ns1:idChunkSumber "DOC002_C080_01"^^xsd:string ;
+    ns1:identifierSumber "SYM_159"^^xsd:string ;
+    ns1:kutipanNormalisasi "Gejala serangan Fusarium pada umbi ubi jalar berupa kanker melingkar permukaan yang minimal memengaruhi jaringan di bawahnya, berwarna coklat pucat sampai kehitaman kering, rerata diameter awalnya 2-4 mm, luka dapat tumbuh dan berkembang menghasilkan area gelap yang lebih luas (Gambar 2A)."@id ;
+    ns1:kutipanSumber "Gejala serangan Fusarium pada umbi ubi jalar berupa kanker melingkar permukaan yang minimal memengaruhi jaringan di bawahnya, berwarna coklat pucat sampai kehitaman kering, rerata diameter awalnya 2-4 mm, luka dapat tumbuh dan berkembang menghasilkan area gelap yang lebih luas (Gambar 2A)."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan layu fusarium (Ubi jalar)"@id ;
+    prov:wasDerivedFrom ns1:BukuDOC002 .
+
+ns1:BuktiLingkunganPenyakitBercakDaunKacangTanah a ns1:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Bercak Daun (Kacang tanah)"@id ;
+    ns1:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ns1:dokumenSumber "DOC002"^^xsd:string ;
+    ns1:halamanSumber "65"^^xsd:string ;
+    ns1:idChunkSumber "DOC002_C065_02"^^xsd:string ;
+    ns1:identifierSumber "SYM_131"^^xsd:string ;
+    ns1:kutipanNormalisasi "lebih lanjut Semangun, 2007 menyatakan bahwa pada gejala lanjut penyakit ini dapat menyebabkan daun berlubang kemudian kering dan mati."@id ;
+    ns1:kutipanSumber "lebih lanjut Semangun, 2007 menyatakan bahwa pada gejala lanjut penyakit ini dapat menyebabkan daun berlubang kemudian kering dan mati."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Bercak Daun (Kacang tanah)"@id ;
+    prov:wasDerivedFrom ns1:BukuDOC002 .
+
+ns1:BuktiLingkunganPenyakitBercakDaunKacangTanah2 a ns1:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Bercak Daun (Kacang tanah)"@id ;
+    ns1:dokumenSumber "DOC002"^^xsd:string ;
+    ns1:halamanSumber "70"^^xsd:string ;
+    ns1:idChunkSumber "DOC002_C070_01"^^xsd:string ;
+    ns1:identifierSumber "CTL_139"^^xsd:string ;
+    ns1:kutipanNormalisasi "Karat daun merupakan penyakit tular udara yang penyebarannya melalui angin dan percikan air hujan."@id ;
+    ns1:kutipanSumber "Karat daun merupakan penyakit tular udara yang penyebarannya melalui angin dan percikan air hujan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Bercak Daun (Kacang tanah)"@id ;
+    prov:wasDerivedFrom ns1:BukuDOC002 .
+
 ns1:BuktiLingkunganPenyakitBlasPadi a ns1:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Blas (Padi)"@id ;
+    ns1:dokumenSumber "DOC002"^^xsd:string ;
+    ns1:halamanSumber "30"^^xsd:string ;
+    ns1:idChunkSumber "DOC002_C030_02"^^xsd:string ;
+    ns1:identifierSumber "CTL_012"^^xsd:string ;
+    ns1:kutipanNormalisasi "Penggunaan benih sehat yang bebas penyakit, dapat pula dilakukan perlakuan benih dengan larutan amonium sulfat maupun larutan garam untuk memisahkan benih yang cukup matang kemudian dilanjutkan dengan desinfeksi benih dengan fungisida Praktik budidaya diperhatikan untuk mencegah padi terinfeksi blas seperti pengaturan pengairan supaya tidak terjadi kekeringan karena padi rentan blas saat kekeringan."@id ;
+    ns1:kutipanSumber "Penggunaan benih sehat yang bebas penyakit, dapat pula dilakukan perlakuan benih dengan larutan amonium sulfat maupun larutan garam untuk memisahkan benih yang cukup matang kemudian dilanjutkan dengan desinfeksi benih dengan fungisida Praktik budidaya diperhatikan untuk mencegah padi terinfeksi blas seperti pengaturan pengairan supaya tidak terjadi kekeringan karena padi rentan blas saat kekeringan."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Blas (Padi)"@id ;
+    prov:wasDerivedFrom ns1:BukuDOC002 .
+
+ns1:BuktiLingkunganPenyakitBlasPadi2 a ns1:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti faktor lingkungan Penyakit Blas (Padi)"@id ;
     ns1:dokumenSumber "DOC002"^^xsd:string ;
@@ -13535,7 +13585,34 @@ ns1:BuktiLingkunganPenyakitBlasPadi a ns1:BuktiSumber,
     skos:prefLabel "Bukti faktor lingkungan Penyakit Blas (Padi)"@id ;
     prov:wasDerivedFrom ns1:BukuDOC002 .
 
+ns1:BuktiLingkunganPenyakitHawarDaunBakteriPadi2 a ns1:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    ns1:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ns1:dokumenSumber "DOC002"^^xsd:string ;
+    ns1:halamanSumber "28"^^xsd:string ;
+    ns1:idChunkSumber "DOC002_C028_01"^^xsd:string ;
+    ns1:identifierSumber "CTL_005"^^xsd:string ;
+    ns1:kutipanNormalisasi "Selain itu perlakuan panas kering juga dapat menjadi alternatif lainnya, seperti perlakuan panas kering pada suhu 55°C yang dapat mengeliminasi Pantoea stewartii pada benih jagung (Nalis et al."@id ;
+    ns1:kutipanSumber "Selain itu perlakuan panas kering juga dapat menjadi alternatif lainnya, seperti perlakuan panas kering pada suhu 55°C yang dapat mengeliminasi Pantoea stewartii pada benih jagung (Nalis et al."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    prov:wasDerivedFrom ns1:BukuDOC002 .
+
 ns1:BuktiLingkunganPenyakitKaratDaunJagung a ns1:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Karat Daun (Jagung)"@id ;
+    ns1:dokumenSumber "DOC002"^^xsd:string ;
+    ns1:halamanSumber "103"^^xsd:string ;
+    ns1:idChunkSumber "DOC002_C103_03"^^xsd:string ;
+    ns1:identifierSumber "SYM_183"^^xsd:string ;
+    ns1:kutipanNormalisasi "Jika bintil pecah, spora akan keluar dan terbawa angin maupun percikan air hujan sehingga menjadi sumber inokulum baru dan dapat menginfeksi tanaman lain."@id ;
+    ns1:kutipanSumber "Jika bintil pecah, spora akan keluar dan terbawa angin maupun percikan air hujan sehingga menjadi sumber inokulum baru dan dapat menginfeksi tanaman lain."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Karat Daun (Jagung)"@id ;
+    prov:wasDerivedFrom ns1:BukuDOC002 .
+
+ns1:BuktiLingkunganPenyakitKaratDaunJagung2 a ns1:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti faktor lingkungan Penyakit Karat Daun (Jagung)"@id ;
     ns1:dokumenSumber "DOC002"^^xsd:string ;
@@ -13548,7 +13625,7 @@ ns1:BuktiLingkunganPenyakitKaratDaunJagung a ns1:BuktiSumber,
     skos:prefLabel "Bukti faktor lingkungan Penyakit Karat Daun (Jagung)"@id ;
     prov:wasDerivedFrom ns1:BukuDOC002 .
 
-ns1:BuktiLingkunganPenyakitKaratDaunJagung2 a ns1:BuktiSumber,
+ns1:BuktiLingkunganPenyakitKaratDaunJagung3 a ns1:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti faktor lingkungan Penyakit Karat Daun (Jagung)"@id ;
     ns1:dokumenSumber "DOC002"^^xsd:string ;
@@ -13574,6 +13651,19 @@ ns1:BuktiLingkunganPenyakitKaratDaunKedelai a ns1:BuktiSumber,
     skos:prefLabel "Bukti faktor lingkungan Penyakit Karat Daun (Kedelai)"@id ;
     prov:wasDerivedFrom ns1:BukuDOC005 .
 
+ns1:BuktiLingkunganPenyakitKaratDaunKedelai2 a ns1:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Karat Daun (Kedelai)"@id ;
+    ns1:dokumenSumber "DOC005"^^xsd:string ;
+    ns1:halamanSumber "18"^^xsd:string ;
+    ns1:idChunkSumber "DOC005_C018_01"^^xsd:string ;
+    ns1:identifierSumber "SYM_611"^^xsd:string ;
+    ns1:kutipanNormalisasi "Penyakit karat menyebabkan daun kedelai menjadi kering dan rontok sebelum waktunya."@id ;
+    ns1:kutipanSumber "Penyakit karat menyebabkan daun kedelai menjadi kering dan rontok sebelum waktunya."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Karat Daun (Kedelai)"@id ;
+    prov:wasDerivedFrom ns1:BukuDOC005 .
+
 ns1:BuktiLingkunganPenyakitKudisUbiJalar a ns1:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti faktor lingkungan Penyakit kudis (Ubi jalar)"@id ;
@@ -13585,6 +13675,20 @@ ns1:BuktiLingkunganPenyakitKudisUbiJalar a ns1:BuktiSumber,
     ns1:kutipanSumber "Sumber inokulum penyakit kudis biasanya berasal dari bahan tanam (setek) yang terinfeksi jamur, penyakit ini menyebar lebih cepat ke tanaman yang sehat percikan air hujan yang disertai angin, lebih banyak terjadi serangan pada musim hujan (Saleh and Rahayuningsih, 2013)."@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti faktor lingkungan Penyakit kudis (Ubi jalar)"@id ;
+    prov:wasDerivedFrom ns1:BukuDOC002 .
+
+ns1:BuktiLingkunganPenyakitLayuFusariumKedelai a ns1:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Layu Fusarium (Kedelai)"@id ;
+    ns1:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ns1:dokumenSumber "DOC002"^^xsd:string ;
+    ns1:halamanSumber "43"^^xsd:string ;
+    ns1:idChunkSumber "DOC002_C043_02"^^xsd:string ;
+    ns1:identifierSumber "CTL_049"^^xsd:string ;
+    ns1:kutipanNormalisasi "dapat dilakukan dengan beberapa teknik pengendalian seperti memperbaiki saluran air yang buruk, mengatur waktu penanaman kedelai agar tidak pada musim penghujan dengan curah hujan yang tinggi, pengendalian dengan solarisasi pada lahan yang akan dibudidayakan, penggunaan sistem tanam dengan mulsa plastik, perlakuan seed treatment pada benih yang akan ditanam dengan fungisida berbahan aktif thiram dan karbendazim, secara hayati dengan jamur antagonis Trichoderma dan Gliocladium, dan penyemprotan fungisida berbahan aktif etridiazole dan tiofanat (Inayati and Yusnawan, 2017)."@id ;
+    ns1:kutipanSumber "dapat dilakukan dengan beberapa teknik pengendalian seperti memperbaiki saluran air yang buruk, mengatur waktu penanaman kedelai agar tidak pada musim penghujan dengan curah hujan yang tinggi, pengendalian dengan solarisasi pada lahan yang akan dibudidayakan, penggunaan sistem tanam dengan mulsa plastik, perlakuan seed treatment pada benih yang akan ditanam dengan fungisida berbahan aktif thiram dan karbendazim, secara hayati dengan jamur antagonis Trichoderma dan Gliocladium, dan penyemprotan fungisida berbahan aktif etridiazole dan tiofanat (Inayati and Yusnawan, 2017)."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Layu Fusarium (Kedelai)"@id ;
     prov:wasDerivedFrom ns1:BukuDOC002 .
 
 ns1:BuktiLingkunganPenyakitRebahKecambahKedelai a ns1:BuktiSumber,
@@ -17671,7 +17775,7 @@ ns1:ObservasiPenyakitKaratDaunJagungSuhu25Koma2Sampai28Koma8Celsius a ns1:Observ
         ns1:Suhu,
         owl:NamedIndividual ;
     rdfs:label "Suhu 25Koma2Sampai28Koma8Celsius pada Penyakit Karat Daun"@id ;
-    ns1:didukungOleh ns1:BuktiLingkunganPenyakitKaratDaunJagung ;
+    ns1:didukungOleh ns1:BuktiLingkunganPenyakitKaratDaunJagung2 ;
     ns1:klasifikasiTurunan "Optimum"@id ;
     ns1:kondisi "Optimum"@id ;
     ns1:memengaruhiPenyakit ns1:PenyakitKaratDaunJagung,
@@ -18279,15 +18383,6 @@ ns1:TanahTergenangPadaBusukUmbiUbiKayu a ns1:KelembapanTanah,
     dcterms:source "Turunan relasi ontology"@id ;
     skos:definition "Observasi lingkungan: Tanah tergenang pada Busuk Umbi."@id .
 
-ns1:TeksturTanah a owl:Class ;
-    rdfs:label "Tekstur Tanah"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor tekstur tanah."@id ;
-    rdfs:subClassOf ns1:FaktorLahan,
-        owl:Thing ;
-    skos:definition "Faktor tekstur tanah."@id ;
-    skos:prefLabel "Tekstur Tanah"@id .
-
 ns1:VarietasUnggul a owl:Class ;
     rdfs:label "Varietas Unggul"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -18575,6 +18670,32 @@ ns1:BuktiLingkunganPenyakitBulaiJagung a ns1:BuktiSumber,
     ns1:kutipanSumber "Kecepatan angin, kelembaban yang tinggi lebih dari 90% dan suhu di bawah 24°C dapat meningkatkan laju infeksi penyakit bulai."@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti faktor lingkungan Penyakit Bulai (Jagung)"@id ;
+    prov:wasDerivedFrom ns1:BukuDOC002 .
+
+ns1:BuktiLingkunganPenyakitHawarDaunBakteriPadi a ns1:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    ns1:dokumenSumber "DOC002"^^xsd:string ;
+    ns1:halamanSumber "27"^^xsd:string ;
+    ns1:idChunkSumber "DOC002_C027_01"^^xsd:string ;
+    ns1:identifierSumber "SYM_002"^^xsd:string ;
+    ns1:kutipanNormalisasi "Lesi yang muncul akan tampak berupa garis bercak kebasahan pada tepi daun (Gambar 1.2)."@id ;
+    ns1:kutipanSumber "Lesi yang muncul akan tampak berupa garis bercak kebasahan pada tepi daun (Gambar 1.2)."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Hawar Daun Bakteri (Padi)"@id ;
+    prov:wasDerivedFrom ns1:BukuDOC002 .
+
+ns1:BuktiLingkunganPenyakitHawarDaunJagung a ns1:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti faktor lingkungan Penyakit Hawar Daun (Jagung)"@id ;
+    ns1:dokumenSumber "DOC002"^^xsd:string ;
+    ns1:halamanSumber "101"^^xsd:string ;
+    ns1:idChunkSumber "DOC002_C101_02"^^xsd:string ;
+    ns1:identifierSumber "SYM_178"^^xsd:string ;
+    ns1:kutipanNormalisasi "Ditandai dengan adanya bercak kecil berwarna coklat kehijauan dan basah."@id ;
+    ns1:kutipanSumber "Ditandai dengan adanya bercak kecil berwarna coklat kehijauan dan basah."@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti faktor lingkungan Penyakit Hawar Daun (Jagung)"@id ;
     prov:wasDerivedFrom ns1:BukuDOC002 .
 
 ns1:BuktiMetadataPhasePenyakitBercakDaunKacangTanah a ns1:BuktiSumber,
@@ -21758,7 +21879,7 @@ ns1:KondisiDrainase a owl:Class ;
 ns1:KondisiSuhuRendah a ns1:Suhu,
         owl:NamedIndividual ;
     rdfs:label "Suhu rendah"@id ;
-    ns1:didukungOleh ns1:BuktiLingkunganPenyakitKaratDaunJagung2 ;
+    ns1:didukungOleh ns1:BuktiLingkunganPenyakitKaratDaunJagung3 ;
     ns1:memengaruhiPenyakit ns1:PenyakitEmbunPalsuDownyMildewKedelai,
         ns1:PenyakitKaratDaunJagung,
         ns1:PenyakitKaratDaunJagung,
@@ -21768,6 +21889,20 @@ ns1:KondisiSuhuRendah a ns1:Suhu,
         "Kondisi lingkungan kualitatif yang dinyatakan sumber."@id ;
     skos:definition "Suhu udara rendah yang dapat mendukung perkembangan patogen tertentu."@id ;
     skos:prefLabel "Suhu rendah"@id .
+
+ns1:KondisiTanahBasa a ns1:KondisiTanah,
+        owl:NamedIndividual ;
+    rdfs:label "Tanah basa"@id ;
+    ns1:didukungOleh ns1:BuktiLingkunganPenyakitHawarDaunBakteriPadi,
+        ns1:BuktiLingkunganPenyakitHawarDaunJagung ;
+    ns1:memengaruhiPenyakit ns1:PenyakitHawarDaunBakteriPadi,
+        ns1:PenyakitHawarDaunBakteriPadi,
+        ns1:PenyakitHawarDaunJagung,
+        ns1:PenyakitHawarDaunJagung ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Kondisi lingkungan kualitatif yang dinyatakan sumber."@id ;
+    skos:definition "Kondisi lingkungan tanah basa yang memengaruhi penyakit tanaman."@id ;
+    skos:prefLabel "Tanah basa"@id .
 
 ns1:Legum a owl:Class ;
     rdfs:label "Legum"@id ;
@@ -23510,15 +23645,6 @@ ns1:KondisiMusimKemarau a ns1:Musim,
     skos:definition "Musim kemarau dengan curah hujan rendah yang dapat menekan atau mengubah pola penyakit."@id ;
     skos:prefLabel "Musim kemarau"@id .
 
-ns1:KondisiTanah a owl:Class ;
-    rdfs:label "Kondisi Tanah"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor kondisi tanah."@id ;
-    rdfs:subClassOf ns1:FaktorLahan,
-        owl:Thing ;
-    skos:definition "Faktor kondisi tanah."@id ;
-    skos:prefLabel "Kondisi Tanah"@id .
-
 ns1:PengendalianMekanis a owl:Class ;
     rdfs:label "Pengendalian Mekanis"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -24490,6 +24616,15 @@ ns1:FasePemasakan a owl:Class ;
         "Tahap pengisian dan pematangan biji, buah, atau umbi."@id ;
     skos:prefLabel "ripening stage"@en,
         "Fase Pemasakan"@id .
+
+ns1:KondisiTanah a owl:Class ;
+    rdfs:label "Kondisi Tanah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor kondisi tanah."@id ;
+    rdfs:subClassOf ns1:FaktorLahan,
+        owl:Thing ;
+    skos:definition "Faktor kondisi tanah."@id ;
+    skos:prefLabel "Kondisi Tanah"@id .
 
 ns1:KondisiTanahNetral a ns1:KondisiTanah,
         owl:NamedIndividual ;
@@ -25474,11 +25609,28 @@ ns1:Bakteri a owl:Class ;
     skos:definition "Patogen kelompok bakteri."@id ;
     skos:prefLabel "Bakteri"@id .
 
-ns1:KondisiIklimBasah a ns1:Iklim,
+ns1:KondisiIklimKering a ns1:Iklim,
         owl:NamedIndividual ;
-    rdfs:label "Iklim basah"@id ;
+    rdfs:label "Iklim kering"@id ;
+    ns1:didukungOleh ns1:BuktiLingkunganLayuFusariumUbiJalar,
+        ns1:BuktiLingkunganPenyakitBercakDaunKacangTanah,
+        ns1:BuktiLingkunganPenyakitBlasPadi,
+        ns1:BuktiLingkunganPenyakitHawarDaunBakteriPadi2,
+        ns1:BuktiLingkunganPenyakitKaratDaunKedelai2 ;
+    ns1:memengaruhiPenyakit ns1:LayuFusariumUbiJalar,
+        ns1:LayuFusariumUbiJalar,
+        ns1:PenyakitBercakDaunKacangTanah,
+        ns1:PenyakitBercakDaunKacangTanah,
+        ns1:PenyakitBlasPadi,
+        ns1:PenyakitBlasPadi,
+        ns1:PenyakitHawarDaunBakteriPadi,
+        ns1:PenyakitHawarDaunBakteriPadi,
+        ns1:PenyakitKaratDaunKedelai,
+        ns1:PenyakitKaratDaunKedelai ;
     dcterms:source "Kurasi pakar"@id ;
-    skos:definition "Kondisi lingkungan iklim basah yang memengaruhi penyakit tanaman."@id .
+    rdfs:comment "Kondisi lingkungan kualitatif yang dinyatakan sumber."@id ;
+    skos:definition "Kondisi lingkungan iklim kering yang memengaruhi penyakit tanaman."@id ;
+    skos:prefLabel "Iklim kering"@id .
 
 ns1:PengendalianBiologis a owl:Class ;
     rdfs:label "Pengendalian Biologis"@id ;
@@ -25810,7 +25962,7 @@ ns1:KondisiMusimHujan a ns1:Musim,
         owl:NamedIndividual ;
     rdfs:label "Musim hujan"@id ;
     ns1:didukungOleh ns1:BuktiLingkunganPenyakitBelangMottleKacangTanah,
-        ns1:BuktiLingkunganPenyakitBlasPadi,
+        ns1:BuktiLingkunganPenyakitBlasPadi2,
         ns1:BuktiLingkunganPenyakitKudisUbiJalar,
         ns1:BuktiLingkunganPenyakitRebahKecambahKedelai ;
     ns1:memengaruhiPenyakit ns1:PenyakitBelangMottleKacangTanah,
@@ -26632,6 +26784,29 @@ ns1:JurnalIlmiah a owl:Class ;
         owl:Thing ;
     skos:definition "Referensi berbentuk artikel jurnal."@id ;
     skos:prefLabel "Jurnal Ilmiah"@id .
+
+ns1:KondisiIklimBasah a ns1:Iklim,
+        owl:NamedIndividual ;
+    rdfs:label "Iklim basah"@id ;
+    ns1:didukungOleh ns1:BuktiLingkunganPenyakitBercakDaunKacangTanah2,
+        ns1:BuktiLingkunganPenyakitHawarDaunBakteriPadi,
+        ns1:BuktiLingkunganPenyakitHawarDaunJagung,
+        ns1:BuktiLingkunganPenyakitKaratDaunJagung,
+        ns1:BuktiLingkunganPenyakitLayuFusariumKedelai ;
+    ns1:memengaruhiPenyakit ns1:PenyakitBercakDaunKacangTanah,
+        ns1:PenyakitBercakDaunKacangTanah,
+        ns1:PenyakitHawarDaunBakteriPadi,
+        ns1:PenyakitHawarDaunBakteriPadi,
+        ns1:PenyakitHawarDaunJagung,
+        ns1:PenyakitHawarDaunJagung,
+        ns1:PenyakitKaratDaunJagung,
+        ns1:PenyakitKaratDaunJagung,
+        ns1:PenyakitLayuFusariumKedelai,
+        ns1:PenyakitLayuFusariumKedelai ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Kondisi lingkungan kualitatif yang dinyatakan sumber."@id ;
+    skos:definition "Kondisi lingkungan iklim basah yang memengaruhi penyakit tanaman."@id ;
+    skos:prefLabel "Iklim basah"@id .
 
 ns1:KondisiSuhuHangat a ns1:Suhu,
         owl:NamedIndividual ;
@@ -28498,69 +28673,6 @@ ns1:UbiJalar a ns1:TanamanPangan,
     skos:definition "Tanaman pangan umbi-umbian penghasil umbi akar yang kaya karbohidrat."@id ;
     skos:prefLabel "Ubi jalar"@id .
 
-ns1:PenyakitHawarDaunJagung a ns1:Penyakit,
-        ns1:PenyakitJamur,
-        owl:NamedIndividual,
-        ns3:Fungal_Disease ;
-    rdfs:label "Penyakit Hawar Daun"@id ;
-    ns1:berkaitanPengendalian ns1:PengelolaanGulma,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanTrichoderma,
-        ns1:PenggunaanVarietasTahan,
-        ns1:SanitasiLahan ;
-    ns1:deskripsiPenyakit "Penyakit hawar daun pada jagung disebabkan oleh jamur patogen Helminthosporium maydis Y. Nisik & C.Miyake (Kuilya et al., 2018; Hamidson, Suwandi and Effendy, 2019) atau Helminthosporium turticum (Pass.) Leonard et Suggs (Faizah, 2017). Koloni Helinthosporium maydis yang ditumbuhkan pada media PDA awalnya berwarna keputihan kusam, coklat pucat, selanjutnya menjadi berwarna coklat agak gelap. Hifanya bersekat dengan sekat agak longgar. Konidia berdinding tipis dan mempunyai 7-10 sekat. Setelah 8 hari ditumbuhkan pada media PDA, panjang diameter mencapai 8.75 cm."@id ;
-    ns1:didukungOleh ns1:BuktiMetadataPhasePenyakitHawarDaunJagung,
-        ns1:BuktiMetadataSeverityPenyakitHawarDaunJagung,
-        ns1:BuktiPatogenPenyakitHawarDaunJagung,
-        ns1:BuktiPengendalianPenyakitHawarDaunJagung,
-        ns1:BuktiPengendalianPenyakitHawarDaunJagung2,
-        ns1:BuktiPengendalianPenyakitHawarDaunJagung3,
-        ns1:BuktiPengendalianPenyakitHawarDaunJagung4,
-        ns1:BuktiPengendalianPenyakitHawarDaunJagung5,
-        ns1:BuktiPengendalianPenyakitHawarDaunJagung6,
-        ns1:BuktiPengendalianPenyakitHawarDaunJagung7,
-        ns1:BuktiPengendalianPenyakitHawarDaunJagung8,
-        ns1:BuktiPenyakitPenyakitHawarDaunJagung ;
-    ns1:dikendalikanDengan ns1:PengelolaanGulma,
-        ns1:PengelolaanGulma,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanTrichoderma,
-        ns1:PenggunaanTrichoderma,
-        ns1:PenggunaanVarietasTahan,
-        ns1:PenggunaanVarietasTahan,
-        ns1:SanitasiLahan,
-        ns1:SanitasiLahan ;
-    ns1:dipengaruhiOleh ns1:DaunBasahPadaPenyakitHawarDaunJagung,
-        ns1:DaunBasahPadaPenyakitHawarDaunJagung,
-        ns1:SuhuPadaPenyakitHawarDaunJagung,
-        ns1:SuhuPadaPenyakitHawarDaunJagung ;
-    ns1:disebabkanOleh ns1:HelminthosporiumMaydis,
-        ns1:HelminthosporiumMaydis ;
-    ns1:identifierSumber "DIS_044"^^xsd:string ;
-    ns1:memilikiGejala ns1:GejalaPenyakitHawarDaunJagungBercakDaun,
-        ns1:GejalaPenyakitHawarDaunJagungBercakDaun,
-        ns1:GejalaPenyakitHawarDaunJagungBercakTanaman,
-        ns1:GejalaPenyakitHawarDaunJagungBercakTanaman,
-        ns1:GejalaPenyakitHawarDaunJagungHawarDaun,
-        ns1:GejalaPenyakitHawarDaunJagungHawarDaun,
-        ns1:GejalaPenyakitHawarDaunJagungNekrosisDaun,
-        ns1:GejalaPenyakitHawarDaunJagungNekrosisDaun ;
-    ns1:memilikiReferensi ns1:BukuDOC002,
-        ns1:BukuDOC002 ;
-    ns1:menyerangBagian ns1:Daun ;
-    ns1:menyerangFase ns1:FaseGeneratifUmum ;
-    ns1:menyerangTanaman ns1:Jagung,
-        ns1:Jagung ;
-    ns1:tingkatKeparahan "Keparahan penyakit hawar jagung terus meningkat pada setiap pengamatan dari 40.83% hingga 83.78%."@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Leaf blight"@en ;
-    skos:definition "Penyakit Hawar Daun pada tanaman Jagung, disebabkan oleh Helminthosporium maydis, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Hawar daun, Nekrosis daun."@id ;
-    skos:prefLabel "Leaf blight"@en,
-        "Penyakit Hawar Daun"@id ;
-    ns3:caused_by ns1:HelminthosporiumMaydis .
-
 ns1:TidakSpesifik a ns1:BagianTanaman,
         owl:NamedIndividual ;
     rdfs:label "Tidak spesifik"@id ;
@@ -28570,68 +28682,6 @@ ns1:TidakSpesifik a ns1:BagianTanaman,
     skos:definition "Bagian tanaman yang tidak dapat ditentukan secara spesifik dari sumber."@id ;
     skos:prefLabel "unspecified plant part"@en,
         "Tidak spesifik"@id .
-
-ns1:PenyakitLayuFusariumKedelai a ns1:Penyakit,
-        ns1:PenyakitJamur,
-        owl:NamedIndividual,
-        ns3:Fungal_Disease ;
-    rdfs:label "Penyakit Layu Fusarium"@id ;
-    ns1:berkaitanPengendalian ns1:PemupukanBerimbang,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanFungisida,
-        ns1:PenggunaanMulsa,
-        ns1:PenggunaanTrichoderma,
-        ns1:PerlakuanBenih,
-        ns1:SolarisasiTanah ;
-    ns1:deskripsiPenyakit "Penyakit layu Fusarium dikenal dengan penyakit busuk akar yang menginfeksi tanaman kedelai dan menyebabkan kematian (Bawa et al., 2018). Penyakit disebabkan oleh patogen Fusarium spp. Beberapa spesies dari patogen yang menginfeksi tanaman kedelai seperti F. solani (Bawa et al., 2018), F. virgulivorme (Baetsen-Young et al., 2020), F. sporotrichioides, F. graminearum, F. proliferatum (Okello et al., 2020). F. proliferatum juga menjadi masalah penting pada kedelai di Kanada (Chang et al., 2015)."@id ;
-    ns1:didukungOleh ns1:BuktiPatogenPenyakitLayuFusariumKedelai,
-        ns1:BuktiPengendalianPenyakitLayuFusariumKedelai,
-        ns1:BuktiPengendalianPenyakitLayuFusariumKedelai2,
-        ns1:BuktiPengendalianPenyakitLayuFusariumKedelai3,
-        ns1:BuktiPengendalianPenyakitLayuFusariumKedelai4,
-        ns1:BuktiPenyakitPenyakitLayuFusariumKedelai ;
-    ns1:dikendalikanDengan ns1:PemupukanBerimbang,
-        ns1:PemupukanBerimbang,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanFungisida,
-        ns1:PenggunaanFungisida,
-        ns1:PenggunaanMulsa,
-        ns1:PenggunaanMulsa,
-        ns1:PenggunaanTrichoderma,
-        ns1:PenggunaanTrichoderma,
-        ns1:PerlakuanBenih,
-        ns1:PerlakuanBenih,
-        ns1:SolarisasiTanah,
-        ns1:SolarisasiTanah ;
-    ns1:dipengaruhiOleh ns1:CuacaSejukDanBasahPadaPenyakitLayuFusariumKedelai,
-        ns1:CuacaSejukDanBasahPadaPenyakitLayuFusariumKedelai ;
-    ns1:disebabkanOleh ns1:FusariumSpp,
-        ns1:FusariumSpp ;
-    ns1:identifierSumber "DIS_008"^^xsd:string ;
-    ns1:memilikiGejala ns1:GejalaPenyakitLayuFusariumKedelaiBusukAkar,
-        ns1:GejalaPenyakitLayuFusariumKedelaiBusukAkar,
-        ns1:GejalaPenyakitLayuFusariumKedelaiKematianTanaman,
-        ns1:GejalaPenyakitLayuFusariumKedelaiKematianTanaman,
-        ns1:GejalaPenyakitLayuFusariumKedelaiLayuDaun,
-        ns1:GejalaPenyakitLayuFusariumKedelaiLayuDaun,
-        ns1:GejalaPenyakitLayuFusariumKedelaiNekrosisTanaman,
-        ns1:GejalaPenyakitLayuFusariumKedelaiNekrosisTanaman ;
-    ns1:memilikiReferensi ns1:BukuDOC002,
-        ns1:BukuDOC002 ;
-    ns1:menyerangBagian ns1:Akar,
-        ns1:Daun ;
-    ns1:menyerangFase ns1:FasePembibitanTanaman,
-        ns1:FaseVegetatifUmum ;
-    ns1:menyerangTanaman ns1:Kedelai,
-        ns1:Kedelai ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Fusarium wilt"@en ;
-    skos:definition "Penyakit Layu Fusarium pada tanaman Kedelai, disebabkan oleh Fusarium spp, dengan gejala antara lain Busuk akar, Kematian tanaman, Layu daun, Nekrosis pada tanaman."@id ;
-    skos:prefLabel "Fusarium wilt"@en,
-        "Penyakit Layu Fusarium"@id ;
-    ns3:caused_by ns1:FusariumSpp .
 
 ns1:PenyakitJamur a owl:Class ;
     rdfs:label "Penyakit Jamur"@id ;
@@ -28780,6 +28830,71 @@ ns1:PanenTepatWaktu a ns1:PengendalianKulturTeknis,
     skos:definition "Melakukan panen pada waktu yang dianjurkan untuk mengurangi kehilangan hasil dan infeksi pascapanen."@id ;
     skos:prefLabel "Panen tepat waktu"@id .
 
+ns1:PenyakitLayuFusariumKedelai a ns1:Penyakit,
+        ns1:PenyakitJamur,
+        owl:NamedIndividual,
+        ns3:Fungal_Disease ;
+    rdfs:label "Penyakit Layu Fusarium"@id ;
+    ns1:berkaitanPengendalian ns1:PemupukanBerimbang,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanFungisida,
+        ns1:PenggunaanMulsa,
+        ns1:PenggunaanTrichoderma,
+        ns1:PerlakuanBenih,
+        ns1:SolarisasiTanah ;
+    ns1:deskripsiPenyakit "Penyakit layu Fusarium dikenal dengan penyakit busuk akar yang menginfeksi tanaman kedelai dan menyebabkan kematian (Bawa et al., 2018). Penyakit disebabkan oleh patogen Fusarium spp. Beberapa spesies dari patogen yang menginfeksi tanaman kedelai seperti F. solani (Bawa et al., 2018), F. virgulivorme (Baetsen-Young et al., 2020), F. sporotrichioides, F. graminearum, F. proliferatum (Okello et al., 2020). F. proliferatum juga menjadi masalah penting pada kedelai di Kanada (Chang et al., 2015)."@id ;
+    ns1:didukungOleh ns1:BuktiLingkunganPenyakitLayuFusariumKedelai,
+        ns1:BuktiPatogenPenyakitLayuFusariumKedelai,
+        ns1:BuktiPengendalianPenyakitLayuFusariumKedelai,
+        ns1:BuktiPengendalianPenyakitLayuFusariumKedelai2,
+        ns1:BuktiPengendalianPenyakitLayuFusariumKedelai3,
+        ns1:BuktiPengendalianPenyakitLayuFusariumKedelai4,
+        ns1:BuktiPenyakitPenyakitLayuFusariumKedelai ;
+    ns1:dikendalikanDengan ns1:PemupukanBerimbang,
+        ns1:PemupukanBerimbang,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanFungisida,
+        ns1:PenggunaanFungisida,
+        ns1:PenggunaanMulsa,
+        ns1:PenggunaanMulsa,
+        ns1:PenggunaanTrichoderma,
+        ns1:PenggunaanTrichoderma,
+        ns1:PerlakuanBenih,
+        ns1:PerlakuanBenih,
+        ns1:SolarisasiTanah,
+        ns1:SolarisasiTanah ;
+    ns1:dipengaruhiOleh ns1:CuacaSejukDanBasahPadaPenyakitLayuFusariumKedelai,
+        ns1:CuacaSejukDanBasahPadaPenyakitLayuFusariumKedelai,
+        ns1:KondisiIklimBasah,
+        ns1:KondisiIklimBasah ;
+    ns1:disebabkanOleh ns1:FusariumSpp,
+        ns1:FusariumSpp ;
+    ns1:identifierSumber "DIS_008"^^xsd:string ;
+    ns1:memilikiGejala ns1:GejalaPenyakitLayuFusariumKedelaiBusukAkar,
+        ns1:GejalaPenyakitLayuFusariumKedelaiBusukAkar,
+        ns1:GejalaPenyakitLayuFusariumKedelaiKematianTanaman,
+        ns1:GejalaPenyakitLayuFusariumKedelaiKematianTanaman,
+        ns1:GejalaPenyakitLayuFusariumKedelaiLayuDaun,
+        ns1:GejalaPenyakitLayuFusariumKedelaiLayuDaun,
+        ns1:GejalaPenyakitLayuFusariumKedelaiNekrosisTanaman,
+        ns1:GejalaPenyakitLayuFusariumKedelaiNekrosisTanaman ;
+    ns1:memilikiReferensi ns1:BukuDOC002,
+        ns1:BukuDOC002 ;
+    ns1:menyerangBagian ns1:Akar,
+        ns1:Daun ;
+    ns1:menyerangFase ns1:FasePembibitanTanaman,
+        ns1:FaseVegetatifUmum ;
+    ns1:menyerangTanaman ns1:Kedelai,
+        ns1:Kedelai ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Fusarium wilt"@en ;
+    skos:definition "Penyakit Layu Fusarium pada tanaman Kedelai, disebabkan oleh Fusarium spp, dengan gejala antara lain Busuk akar, Kematian tanaman, Layu daun, Nekrosis pada tanaman."@id ;
+    skos:prefLabel "Fusarium wilt"@en,
+        "Penyakit Layu Fusarium"@id ;
+    ns3:caused_by ns1:FusariumSpp .
+
 ns1:GejalaBatang a owl:Class ;
     rdfs:label "Gejala Batang"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -28840,6 +28955,74 @@ ns1:KlorosisDaun a ns1:GejalaKanonik,
     skos:prefLabel "chlorosis"@en,
         "Klorosis daun"@id ;
     prov:wasDerivedFrom ns1:BukuDOC006 .
+
+ns1:PenyakitHawarDaunJagung a ns1:Penyakit,
+        ns1:PenyakitJamur,
+        owl:NamedIndividual,
+        ns3:Fungal_Disease ;
+    rdfs:label "Penyakit Hawar Daun"@id ;
+    ns1:berkaitanPengendalian ns1:PengelolaanGulma,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanTrichoderma,
+        ns1:PenggunaanVarietasTahan,
+        ns1:SanitasiLahan ;
+    ns1:deskripsiPenyakit "Penyakit hawar daun pada jagung disebabkan oleh jamur patogen Helminthosporium maydis Y. Nisik & C.Miyake (Kuilya et al., 2018; Hamidson, Suwandi and Effendy, 2019) atau Helminthosporium turticum (Pass.) Leonard et Suggs (Faizah, 2017). Koloni Helinthosporium maydis yang ditumbuhkan pada media PDA awalnya berwarna keputihan kusam, coklat pucat, selanjutnya menjadi berwarna coklat agak gelap. Hifanya bersekat dengan sekat agak longgar. Konidia berdinding tipis dan mempunyai 7-10 sekat. Setelah 8 hari ditumbuhkan pada media PDA, panjang diameter mencapai 8.75 cm."@id ;
+    ns1:didukungOleh ns1:BuktiLingkunganPenyakitHawarDaunJagung,
+        ns1:BuktiMetadataPhasePenyakitHawarDaunJagung,
+        ns1:BuktiMetadataSeverityPenyakitHawarDaunJagung,
+        ns1:BuktiPatogenPenyakitHawarDaunJagung,
+        ns1:BuktiPengendalianPenyakitHawarDaunJagung,
+        ns1:BuktiPengendalianPenyakitHawarDaunJagung2,
+        ns1:BuktiPengendalianPenyakitHawarDaunJagung3,
+        ns1:BuktiPengendalianPenyakitHawarDaunJagung4,
+        ns1:BuktiPengendalianPenyakitHawarDaunJagung5,
+        ns1:BuktiPengendalianPenyakitHawarDaunJagung6,
+        ns1:BuktiPengendalianPenyakitHawarDaunJagung7,
+        ns1:BuktiPengendalianPenyakitHawarDaunJagung8,
+        ns1:BuktiPenyakitPenyakitHawarDaunJagung ;
+    ns1:dikendalikanDengan ns1:PengelolaanGulma,
+        ns1:PengelolaanGulma,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanTrichoderma,
+        ns1:PenggunaanTrichoderma,
+        ns1:PenggunaanVarietasTahan,
+        ns1:PenggunaanVarietasTahan,
+        ns1:SanitasiLahan,
+        ns1:SanitasiLahan ;
+    ns1:dipengaruhiOleh ns1:DaunBasahPadaPenyakitHawarDaunJagung,
+        ns1:DaunBasahPadaPenyakitHawarDaunJagung,
+        ns1:KondisiIklimBasah,
+        ns1:KondisiIklimBasah,
+        ns1:KondisiTanahBasa,
+        ns1:KondisiTanahBasa,
+        ns1:SuhuPadaPenyakitHawarDaunJagung,
+        ns1:SuhuPadaPenyakitHawarDaunJagung ;
+    ns1:disebabkanOleh ns1:HelminthosporiumMaydis,
+        ns1:HelminthosporiumMaydis ;
+    ns1:identifierSumber "DIS_044"^^xsd:string ;
+    ns1:memilikiGejala ns1:GejalaPenyakitHawarDaunJagungBercakDaun,
+        ns1:GejalaPenyakitHawarDaunJagungBercakDaun,
+        ns1:GejalaPenyakitHawarDaunJagungBercakTanaman,
+        ns1:GejalaPenyakitHawarDaunJagungBercakTanaman,
+        ns1:GejalaPenyakitHawarDaunJagungHawarDaun,
+        ns1:GejalaPenyakitHawarDaunJagungHawarDaun,
+        ns1:GejalaPenyakitHawarDaunJagungNekrosisDaun,
+        ns1:GejalaPenyakitHawarDaunJagungNekrosisDaun ;
+    ns1:memilikiReferensi ns1:BukuDOC002,
+        ns1:BukuDOC002 ;
+    ns1:menyerangBagian ns1:Daun ;
+    ns1:menyerangFase ns1:FaseGeneratifUmum ;
+    ns1:menyerangTanaman ns1:Jagung,
+        ns1:Jagung ;
+    ns1:tingkatKeparahan "Keparahan penyakit hawar jagung terus meningkat pada setiap pengamatan dari 40.83% hingga 83.78%."@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Leaf blight"@en ;
+    skos:definition "Penyakit Hawar Daun pada tanaman Jagung, disebabkan oleh Helminthosporium maydis, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Hawar daun, Nekrosis daun."@id ;
+    skos:prefLabel "Leaf blight"@en,
+        "Penyakit Hawar Daun"@id ;
+    ns3:caused_by ns1:HelminthosporiumMaydis .
 
 ns1:PublikasiInstansi a owl:Class ;
     rdfs:label "Publikasi Instansi"@id ;
@@ -29042,71 +29225,6 @@ ns1:TanamanPangan a owl:Class ;
         ns1:Varietas ;
     skos:definition "Tanaman pangan dalam ruang lingkup knowledge base."@id ;
     skos:prefLabel "Tanaman Pangan"@id .
-
-ns1:LayuFusariumUbiJalar a ns1:Penyakit,
-        ns1:PenyakitJamur,
-        owl:NamedIndividual,
-        ns3:Fungal_Disease ;
-    rdfs:label "layu fusarium"@id ;
-    ns1:berkaitanPengendalian ns1:PengaturanSuhuPenyimpanan,
-        ns1:PenggunaanFungisida,
-        ns1:PenggunaanVarietasTahan,
-        ns1:SanitasiLahan ;
-    ns1:deskripsiPenyakit "Banyak dilaporkan bahwa Fusarium spp. menginfeksi ubi jalar di antaranya F. solani, F. proliferatum (Scruggs and Quesada-Ocampo, 2016), F. oxysporum (Scattolini, Hernandez and Gonzales, 2020), F. circinatum (Mousa et al., 2018), F. graminearum (Gaffoor et al., 2005). Genus Fusarium terkenal karena kemampuannya menghasilkan metabolit sekunder, beberapa di antaranya bersifat toksik pada manusia dan hewan (Desjardins, 2006). Berikut ini akan diuraikan F. oxysporum yang merupakan patogen penting pada ubi jalar."@id ;
-    ns1:didukungOleh ns1:BuktiPatogenLayuFusariumUbiJalar,
-        ns1:BuktiPengendalianLayuFusariumUbiJalar,
-        ns1:BuktiPengendalianLayuFusariumUbiJalar2,
-        ns1:BuktiPengendalianLayuFusariumUbiJalar3,
-        ns1:BuktiPengendalianLayuFusariumUbiJalar4,
-        ns1:BuktiPengendalianLayuFusariumUbiJalar5,
-        ns1:BuktiPenyakitLayuFusariumUbiJalar ;
-    ns1:dikendalikanDengan ns1:PengaturanSuhuPenyimpanan,
-        ns1:PengaturanSuhuPenyimpanan,
-        ns1:PenggunaanFungisida,
-        ns1:PenggunaanFungisida,
-        ns1:PenggunaanVarietasTahan,
-        ns1:PenggunaanVarietasTahan,
-        ns1:SanitasiLahan,
-        ns1:SanitasiLahan ;
-    ns1:dipengaruhiOleh ns1:KelembapanTanah2875PersenPadaLayuFusariumUbiJalar,
-        ns1:KelembapanTanah2875PersenPadaLayuFusariumUbiJalar,
-        ns1:SuhuInfeksiOptimalPadaLayuFusariumUbiJalar,
-        ns1:SuhuInfeksiOptimalPadaLayuFusariumUbiJalar ;
-    ns1:disebabkanOleh ns1:FusariumOxysporum,
-        ns1:FusariumOxysporum ;
-    ns1:identifierSumber "DIS_024"^^xsd:string ;
-    ns1:memilikiGejala ns1:GejalaLayuFusariumUbiJalarBercakTanaman,
-        ns1:GejalaLayuFusariumUbiJalarBercakTanaman,
-        ns1:GejalaLayuFusariumUbiJalarBusukTanaman,
-        ns1:GejalaLayuFusariumUbiJalarBusukTanaman,
-        ns1:GejalaLayuFusariumUbiJalarKematianTanaman,
-        ns1:GejalaLayuFusariumUbiJalarKematianTanaman,
-        ns1:GejalaLayuFusariumUbiJalarKerdilTanaman,
-        ns1:GejalaLayuFusariumUbiJalarKerdilTanaman,
-        ns1:GejalaLayuFusariumUbiJalarKlorosisDaun,
-        ns1:GejalaLayuFusariumUbiJalarKlorosisDaun,
-        ns1:GejalaLayuFusariumUbiJalarLayuDaun,
-        ns1:GejalaLayuFusariumUbiJalarLayuDaun,
-        ns1:GejalaLayuFusariumUbiJalarMiseliumPadaTanaman,
-        ns1:GejalaLayuFusariumUbiJalarMiseliumPadaTanaman,
-        ns1:GejalaLayuFusariumUbiJalarNekrosisTanaman,
-        ns1:GejalaLayuFusariumUbiJalarNekrosisTanaman ;
-    ns1:memilikiReferensi ns1:BukuDOC002,
-        ns1:BukuDOC002 ;
-    ns1:menyerangBagian ns1:Batang,
-        ns1:Daun,
-        ns1:Umbi ;
-    ns1:menyerangFase ns1:FasePembibitanTanaman,
-        ns1:FaseVegetatifUmum ;
-    ns1:menyerangTanaman ns1:UbiJalar,
-        ns1:UbiJalar ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Fusarium wilt"@en ;
-    skos:definition "Penyakit layu fusarium pada tanaman Ubi jalar, disebabkan oleh Fusarium oxysporum, dengan gejala antara lain Bercak pada tanaman, Busuk pada tanaman, Kematian tanaman, Kerdil tanaman."@id ;
-    skos:prefLabel "Fusarium wilt"@en,
-        "layu fusarium"@id ;
-    ns3:caused_by ns1:FusariumOxysporum .
 
 ns1:PencabutanTanaman a ns1:PengendalianMekanis,
         owl:NamedIndividual ;
@@ -29448,6 +29566,74 @@ ns1:PenyakitLayuStewartJagung a ns1:Penyakit,
     skos:prefLabel "Stewart's wilt"@en,
         "Penyakit Layu Stewart"@id ;
     ns3:caused_by ns1:PantoeaStewartii .
+
+ns1:LayuFusariumUbiJalar a ns1:Penyakit,
+        ns1:PenyakitJamur,
+        owl:NamedIndividual,
+        ns3:Fungal_Disease ;
+    rdfs:label "layu fusarium"@id ;
+    ns1:berkaitanPengendalian ns1:PengaturanSuhuPenyimpanan,
+        ns1:PenggunaanFungisida,
+        ns1:PenggunaanVarietasTahan,
+        ns1:SanitasiLahan ;
+    ns1:deskripsiPenyakit "Banyak dilaporkan bahwa Fusarium spp. menginfeksi ubi jalar di antaranya F. solani, F. proliferatum (Scruggs and Quesada-Ocampo, 2016), F. oxysporum (Scattolini, Hernandez and Gonzales, 2020), F. circinatum (Mousa et al., 2018), F. graminearum (Gaffoor et al., 2005). Genus Fusarium terkenal karena kemampuannya menghasilkan metabolit sekunder, beberapa di antaranya bersifat toksik pada manusia dan hewan (Desjardins, 2006). Berikut ini akan diuraikan F. oxysporum yang merupakan patogen penting pada ubi jalar."@id ;
+    ns1:didukungOleh ns1:BuktiLingkunganLayuFusariumUbiJalar,
+        ns1:BuktiPatogenLayuFusariumUbiJalar,
+        ns1:BuktiPengendalianLayuFusariumUbiJalar,
+        ns1:BuktiPengendalianLayuFusariumUbiJalar2,
+        ns1:BuktiPengendalianLayuFusariumUbiJalar3,
+        ns1:BuktiPengendalianLayuFusariumUbiJalar4,
+        ns1:BuktiPengendalianLayuFusariumUbiJalar5,
+        ns1:BuktiPenyakitLayuFusariumUbiJalar ;
+    ns1:dikendalikanDengan ns1:PengaturanSuhuPenyimpanan,
+        ns1:PengaturanSuhuPenyimpanan,
+        ns1:PenggunaanFungisida,
+        ns1:PenggunaanFungisida,
+        ns1:PenggunaanVarietasTahan,
+        ns1:PenggunaanVarietasTahan,
+        ns1:SanitasiLahan,
+        ns1:SanitasiLahan ;
+    ns1:dipengaruhiOleh ns1:KelembapanTanah2875PersenPadaLayuFusariumUbiJalar,
+        ns1:KelembapanTanah2875PersenPadaLayuFusariumUbiJalar,
+        ns1:KondisiIklimKering,
+        ns1:KondisiIklimKering,
+        ns1:SuhuInfeksiOptimalPadaLayuFusariumUbiJalar,
+        ns1:SuhuInfeksiOptimalPadaLayuFusariumUbiJalar ;
+    ns1:disebabkanOleh ns1:FusariumOxysporum,
+        ns1:FusariumOxysporum ;
+    ns1:identifierSumber "DIS_024"^^xsd:string ;
+    ns1:memilikiGejala ns1:GejalaLayuFusariumUbiJalarBercakTanaman,
+        ns1:GejalaLayuFusariumUbiJalarBercakTanaman,
+        ns1:GejalaLayuFusariumUbiJalarBusukTanaman,
+        ns1:GejalaLayuFusariumUbiJalarBusukTanaman,
+        ns1:GejalaLayuFusariumUbiJalarKematianTanaman,
+        ns1:GejalaLayuFusariumUbiJalarKematianTanaman,
+        ns1:GejalaLayuFusariumUbiJalarKerdilTanaman,
+        ns1:GejalaLayuFusariumUbiJalarKerdilTanaman,
+        ns1:GejalaLayuFusariumUbiJalarKlorosisDaun,
+        ns1:GejalaLayuFusariumUbiJalarKlorosisDaun,
+        ns1:GejalaLayuFusariumUbiJalarLayuDaun,
+        ns1:GejalaLayuFusariumUbiJalarLayuDaun,
+        ns1:GejalaLayuFusariumUbiJalarMiseliumPadaTanaman,
+        ns1:GejalaLayuFusariumUbiJalarMiseliumPadaTanaman,
+        ns1:GejalaLayuFusariumUbiJalarNekrosisTanaman,
+        ns1:GejalaLayuFusariumUbiJalarNekrosisTanaman ;
+    ns1:memilikiReferensi ns1:BukuDOC002,
+        ns1:BukuDOC002 ;
+    ns1:menyerangBagian ns1:Batang,
+        ns1:Daun,
+        ns1:Umbi ;
+    ns1:menyerangFase ns1:FasePembibitanTanaman,
+        ns1:FaseVegetatifUmum ;
+    ns1:menyerangTanaman ns1:UbiJalar,
+        ns1:UbiJalar ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Fusarium wilt"@en ;
+    skos:definition "Penyakit layu fusarium pada tanaman Ubi jalar, disebabkan oleh Fusarium oxysporum, dengan gejala antara lain Bercak pada tanaman, Busuk pada tanaman, Kematian tanaman, Kerdil tanaman."@id ;
+    skos:prefLabel "Fusarium wilt"@en,
+        "layu fusarium"@id ;
+    ns3:caused_by ns1:FusariumOxysporum .
 
 ns1:PengendalianVektor a ns1:PengendalianKimiawi,
         owl:NamedIndividual,
@@ -30443,102 +30629,6 @@ ns1:FaseGeneratifUmum a ns1:FaseGeneratif,
     skos:prefLabel "generative stage"@en,
         "Fase generatif"@id .
 
-ns1:PenyakitBlasPadi a ns1:Penyakit,
-        ns1:PenyakitJamur,
-        owl:NamedIndividual,
-        ns3:Fungal_Disease ;
-    rdfs:label "Penyakit Blas"@id ;
-    ns1:berkaitanPengendalian ns1:PemupukanBerimbang,
-        ns1:PengairanDanDrainase,
-        ns1:PengaturanWaktuTanam,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanBacillus,
-        ns1:PenggunaanBakterisida,
-        ns1:PenggunaanBenihSehat,
-        ns1:PenggunaanFungisida,
-        ns1:PenggunaanPseudomonas,
-        ns1:PenggunaanTrichoderma,
-        ns1:PengumpulanDanPemusnahan,
-        ns1:PerlakuanBenih,
-        ns1:SanitasiLahan,
-        <https://gwsp.cs.ksu.edu/disease-management/management/Planting_Date_Adjustment> ;
-    ns1:deskripsiPenyakit "Penyakit blas menjadi salah satu penyakit utama tanaman padi karena dapat menyerang beberapa bagian tanaman seperti daun, buku batang, leher malai, bulir pada, bahkan kolar daun (BBPADI 2015). Serangan berat dapat menyebabkan kehilangan hasil padi mencapai 100%( Suganda et al. 2016)."@id ;
-    ns1:didukungOleh ns1:BuktiLingkunganPenyakitBlasPadi,
-        ns1:BuktiPatogenPenyakitBlasPadi,
-        ns1:BuktiPatogenPenyakitBlasPadi2,
-        ns1:BuktiPatogenPenyakitBlasPadi3,
-        ns1:BuktiPengendalianPenyakitBlasPadi,
-        ns1:BuktiPengendalianPenyakitBlasPadi2,
-        ns1:BuktiPengendalianPenyakitBlasPadi3,
-        ns1:BuktiPengendalianPenyakitBlasPadi4,
-        ns1:BuktiPengendalianPenyakitBlasPadi5,
-        ns1:BuktiPengendalianPenyakitBlasPadi6,
-        ns1:BuktiPengendalianPenyakitBlasPadi7,
-        ns1:BuktiPengendalianPenyakitBlasPadi8,
-        ns1:BuktiPenyakitPenyakitBlasPadi ;
-    ns1:dikendalikanDengan ns1:PemupukanBerimbang,
-        ns1:PemupukanBerimbang,
-        ns1:PengairanDanDrainase,
-        ns1:PengairanDanDrainase,
-        ns1:PengaturanWaktuTanam,
-        ns1:PengaturanWaktuTanam,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanBacillus,
-        ns1:PenggunaanBacillus,
-        ns1:PenggunaanBakterisida,
-        ns1:PenggunaanBakterisida,
-        ns1:PenggunaanBenihSehat,
-        ns1:PenggunaanBenihSehat,
-        ns1:PenggunaanFungisida,
-        ns1:PenggunaanFungisida,
-        ns1:PenggunaanPseudomonas,
-        ns1:PenggunaanPseudomonas,
-        ns1:PenggunaanTrichoderma,
-        ns1:PenggunaanTrichoderma,
-        ns1:PengumpulanDanPemusnahan,
-        ns1:PengumpulanDanPemusnahan,
-        ns1:PerlakuanBenih,
-        ns1:PerlakuanBenih,
-        ns1:SanitasiLahan,
-        ns1:SanitasiLahan,
-        <https://gwsp.cs.ksu.edu/disease-management/management/Planting_Date_Adjustment>,
-        <https://gwsp.cs.ksu.edu/disease-management/management/Planting_Date_Adjustment> ;
-    ns1:dipengaruhiOleh ns1:KondisiMusimHujan,
-        ns1:KondisiMusimHujan ;
-    ns1:disebabkanOleh ns1:MagnaportheGrisea,
-        ns1:MagnaportheGrisea,
-        ns1:PyriculariaGrisea,
-        ns1:PyriculariaGrisea,
-        ns1:PyriculariaOryzae,
-        ns1:PyriculariaOryzae ;
-    ns1:identifierSumber "DIS_002"^^xsd:string ;
-    ns1:memilikiGejala ns1:GejalaPenyakitBlasPadiBercakDaun,
-        ns1:GejalaPenyakitBlasPadiBercakDaun,
-        ns1:GejalaPenyakitBlasPadiBercakTanaman,
-        ns1:GejalaPenyakitBlasPadiBercakTanaman,
-        ns1:GejalaPenyakitBlasPadiMalaiPatah,
-        ns1:GejalaPenyakitBlasPadiMalaiPatah ;
-    ns1:memilikiReferensi ns1:BukuDOC002,
-        ns1:BukuDOC002 ;
-    ns1:menyerangBagian ns1:Daun,
-        ns1:Malai ;
-    ns1:menyerangFase ns1:FaseGeneratifUmum,
-        ns1:FaseVegetatifUmum ;
-    ns1:menyerangTanaman ns1:Padi,
-        ns1:Padi ;
-    ns1:tingkatKeparahan "Serangan berat dapat menyebabkan kehilangan hasil padi mencapai 100%( Suganda et al. 2016)."@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Rice blast"@en ;
-    skos:closeMatch <http://purl.obolibrary.org/obo/RiceBlastFungalDisease> ;
-    skos:definition "Penyakit Blas pada tanaman Padi, disebabkan oleh Magnaporthe grisea, Pyricularia grisea, Pyricularia oryzae, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Malai patah."@id ;
-    skos:prefLabel "Rice blast"@en,
-        "Penyakit Blas"@id ;
-    ns3:caused_by ns1:MagnaportheGrisea,
-        ns1:PyriculariaGrisea,
-        ns1:PyriculariaOryzae .
-
 ns1:PenyakitEmbunPalsuDownyMildewKedelai a ns1:Penyakit,
         ns1:PenyakitOomycete,
         owl:NamedIndividual ;
@@ -30786,6 +30876,105 @@ ns1:PengumpulanDanPemusnahan a ns1:PengendalianMekanis,
     skos:definition "Mengumpulkan dan memusnahkan bagian tanaman terserang untuk mengurangi sumber inokulum."@id ;
     skos:prefLabel "Pengumpulan dan pemusnahan"@id .
 
+ns1:PenyakitBlasPadi a ns1:Penyakit,
+        ns1:PenyakitJamur,
+        owl:NamedIndividual,
+        ns3:Fungal_Disease ;
+    rdfs:label "Penyakit Blas"@id ;
+    ns1:berkaitanPengendalian ns1:PemupukanBerimbang,
+        ns1:PengairanDanDrainase,
+        ns1:PengaturanWaktuTanam,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanBacillus,
+        ns1:PenggunaanBakterisida,
+        ns1:PenggunaanBenihSehat,
+        ns1:PenggunaanFungisida,
+        ns1:PenggunaanPseudomonas,
+        ns1:PenggunaanTrichoderma,
+        ns1:PengumpulanDanPemusnahan,
+        ns1:PerlakuanBenih,
+        ns1:SanitasiLahan,
+        <https://gwsp.cs.ksu.edu/disease-management/management/Planting_Date_Adjustment> ;
+    ns1:deskripsiPenyakit "Penyakit blas menjadi salah satu penyakit utama tanaman padi karena dapat menyerang beberapa bagian tanaman seperti daun, buku batang, leher malai, bulir pada, bahkan kolar daun (BBPADI 2015). Serangan berat dapat menyebabkan kehilangan hasil padi mencapai 100%( Suganda et al. 2016)."@id ;
+    ns1:didukungOleh ns1:BuktiLingkunganPenyakitBlasPadi,
+        ns1:BuktiLingkunganPenyakitBlasPadi2,
+        ns1:BuktiPatogenPenyakitBlasPadi,
+        ns1:BuktiPatogenPenyakitBlasPadi2,
+        ns1:BuktiPatogenPenyakitBlasPadi3,
+        ns1:BuktiPengendalianPenyakitBlasPadi,
+        ns1:BuktiPengendalianPenyakitBlasPadi2,
+        ns1:BuktiPengendalianPenyakitBlasPadi3,
+        ns1:BuktiPengendalianPenyakitBlasPadi4,
+        ns1:BuktiPengendalianPenyakitBlasPadi5,
+        ns1:BuktiPengendalianPenyakitBlasPadi6,
+        ns1:BuktiPengendalianPenyakitBlasPadi7,
+        ns1:BuktiPengendalianPenyakitBlasPadi8,
+        ns1:BuktiPenyakitPenyakitBlasPadi ;
+    ns1:dikendalikanDengan ns1:PemupukanBerimbang,
+        ns1:PemupukanBerimbang,
+        ns1:PengairanDanDrainase,
+        ns1:PengairanDanDrainase,
+        ns1:PengaturanWaktuTanam,
+        ns1:PengaturanWaktuTanam,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanBacillus,
+        ns1:PenggunaanBacillus,
+        ns1:PenggunaanBakterisida,
+        ns1:PenggunaanBakterisida,
+        ns1:PenggunaanBenihSehat,
+        ns1:PenggunaanBenihSehat,
+        ns1:PenggunaanFungisida,
+        ns1:PenggunaanFungisida,
+        ns1:PenggunaanPseudomonas,
+        ns1:PenggunaanPseudomonas,
+        ns1:PenggunaanTrichoderma,
+        ns1:PenggunaanTrichoderma,
+        ns1:PengumpulanDanPemusnahan,
+        ns1:PengumpulanDanPemusnahan,
+        ns1:PerlakuanBenih,
+        ns1:PerlakuanBenih,
+        ns1:SanitasiLahan,
+        ns1:SanitasiLahan,
+        <https://gwsp.cs.ksu.edu/disease-management/management/Planting_Date_Adjustment>,
+        <https://gwsp.cs.ksu.edu/disease-management/management/Planting_Date_Adjustment> ;
+    ns1:dipengaruhiOleh ns1:KondisiIklimKering,
+        ns1:KondisiIklimKering,
+        ns1:KondisiMusimHujan,
+        ns1:KondisiMusimHujan ;
+    ns1:disebabkanOleh ns1:MagnaportheGrisea,
+        ns1:MagnaportheGrisea,
+        ns1:PyriculariaGrisea,
+        ns1:PyriculariaGrisea,
+        ns1:PyriculariaOryzae,
+        ns1:PyriculariaOryzae ;
+    ns1:identifierSumber "DIS_002"^^xsd:string ;
+    ns1:memilikiGejala ns1:GejalaPenyakitBlasPadiBercakDaun,
+        ns1:GejalaPenyakitBlasPadiBercakDaun,
+        ns1:GejalaPenyakitBlasPadiBercakTanaman,
+        ns1:GejalaPenyakitBlasPadiBercakTanaman,
+        ns1:GejalaPenyakitBlasPadiMalaiPatah,
+        ns1:GejalaPenyakitBlasPadiMalaiPatah ;
+    ns1:memilikiReferensi ns1:BukuDOC002,
+        ns1:BukuDOC002 ;
+    ns1:menyerangBagian ns1:Daun,
+        ns1:Malai ;
+    ns1:menyerangFase ns1:FaseGeneratifUmum,
+        ns1:FaseVegetatifUmum ;
+    ns1:menyerangTanaman ns1:Padi,
+        ns1:Padi ;
+    ns1:tingkatKeparahan "Serangan berat dapat menyebabkan kehilangan hasil padi mencapai 100%( Suganda et al. 2016)."@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Rice blast"@en ;
+    skos:closeMatch <http://purl.obolibrary.org/obo/RiceBlastFungalDisease> ;
+    skos:definition "Penyakit Blas pada tanaman Padi, disebabkan oleh Magnaporthe grisea, Pyricularia grisea, Pyricularia oryzae, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Malai patah."@id ;
+    skos:prefLabel "Rice blast"@en,
+        "Penyakit Blas"@id ;
+    ns3:caused_by ns1:MagnaportheGrisea,
+        ns1:PyriculariaGrisea,
+        ns1:PyriculariaOryzae .
+
 ns1:PenyakitKudisUbiJalar a ns1:Penyakit,
         ns1:PenyakitJamur,
         owl:NamedIndividual,
@@ -30861,6 +31050,17 @@ ns1:PenyakitKudisUbiJalar a ns1:Penyakit,
     ns3:caused_by ns1:ElsinoeBatatas,
         ns1:SpacelomaBatatas .
 
+ns1:f a ns2:Variable .
+
+ns1:BuktiPenyakit a owl:Class ;
+    rdfs:label "Bukti Penyakit"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Bukti untuk pernyataan penyakit."@id ;
+    rdfs:subClassOf ns1:BuktiSumber,
+        owl:Thing ;
+    skos:definition "Bukti untuk pernyataan penyakit."@id ;
+    skos:prefLabel "Bukti Penyakit"@id .
+
 ns1:PenyakitKaratDaunJagung a ns1:Penyakit,
         ns1:PenyakitJamur,
         owl:NamedIndividual,
@@ -30874,6 +31074,7 @@ ns1:PenyakitKaratDaunJagung a ns1:Penyakit,
     ns1:deskripsiPenyakit "Penyakit karat daun pada tanaman jagung disebabkan oleh Puccinia polysora Underw. Jamur patogen ini biasanya menimbulkan gejala pada bagian permukaan daun bagian atas, tidak pada bagian bawah daun. Keparahan lebih lanjut menyebabkan jaringan tanaman mengering dan nekrosis (Debnath et al., 2019)."@id ;
     ns1:didukungOleh ns1:BuktiLingkunganPenyakitKaratDaunJagung,
         ns1:BuktiLingkunganPenyakitKaratDaunJagung2,
+        ns1:BuktiLingkunganPenyakitKaratDaunJagung3,
         ns1:BuktiMetadataPhasePenyakitKaratDaunJagung,
         ns1:BuktiMetadataSeverityPenyakitKaratDaunJagung,
         ns1:BuktiPatogenPenyakitKaratDaunJagung,
@@ -30891,7 +31092,9 @@ ns1:PenyakitKaratDaunJagung a ns1:Penyakit,
         ns1:PenggunaanVarietasTahan,
         ns1:SanitasiLahan,
         ns1:SanitasiLahan ;
-    ns1:dipengaruhiOleh ns1:KondisiSuhuRendah,
+    ns1:dipengaruhiOleh ns1:KondisiIklimBasah,
+        ns1:KondisiIklimBasah,
+        ns1:KondisiSuhuRendah,
         ns1:KondisiSuhuRendah,
         ns1:ObservasiPenyakitKaratDaunJagungSuhu25Koma2Sampai28Koma8Celsius,
         ns1:ObservasiPenyakitKaratDaunJagungSuhu25Koma2Sampai28Koma8Celsius ;
@@ -30916,17 +31119,6 @@ ns1:PenyakitKaratDaunJagung a ns1:Penyakit,
     skos:prefLabel "Rust"@en,
         "Penyakit Karat Daun"@id ;
     ns3:caused_by ns1:PucciniaPolysora .
-
-ns1:f a ns2:Variable .
-
-ns1:BuktiPenyakit a owl:Class ;
-    rdfs:label "Bukti Penyakit"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Bukti untuk pernyataan penyakit."@id ;
-    rdfs:subClassOf ns1:BuktiSumber,
-        owl:Thing ;
-    skos:definition "Bukti untuk pernyataan penyakit."@id ;
-    skos:prefLabel "Bukti Penyakit"@id .
 
 ns1:PenggunaanTanamanBukanInang a ns1:PengendalianKulturTeknis,
         owl:NamedIndividual,
@@ -31110,106 +31302,6 @@ ns1:UbiKayu a ns1:TanamanPangan,
     skos:definition "Tanaman pangan umbi-umbian penghasil umbi akar yang digunakan sebagai bahan pangan dan industri."@id ;
     skos:prefLabel "Ubi kayu"@id .
 
-ns1:PenyakitHawarDaunBakteriPadi a ns1:Penyakit,
-        ns1:PenyakitBakteri,
-        owl:NamedIndividual,
-        ns3:Bacterial_Disease ;
-    rdfs:label "Penyakit Hawar Daun Bakteri"@id ;
-    ns1:berkaitanPengendalian ns1:PemupukanBerimbang,
-        ns1:PencabutanTanaman,
-        ns1:PenerapanPengendalianFisik,
-        ns1:PengairanDanDrainase,
-        ns1:PengelolaanGulma,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanBacillus,
-        ns1:PenggunaanBakterisida,
-        ns1:PenggunaanBenihSehat,
-        ns1:PenggunaanPseudomonas,
-        ns1:PenggunaanVarietasTahan,
-        ns1:PerlakuanAirPanas,
-        ns1:PerlakuanBenih ;
-    ns1:deskripsiPenyakit "Penyakit hawar daun bakteri (HDB) atau dikenal dengan nama penyakit kresek dalam bahasa lokal dan bacterial leaf blight dalam bahasa internasional menjadi salah satu penyakit penting pada padi. Kehilangan hasil yang disebabkan oleh penyakit ini dapat beragam dari 15-80% tergantung kondisi tanaman maupun lingkungannya (BBPOPT 2007; Lalitha et al. 2010)."@id ;
-    ns1:didukungOleh ns1:BuktiPatogenPenyakitHawarDaunBakteriPadi,
-        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi,
-        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi2,
-        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi3,
-        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi4,
-        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi5,
-        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi6,
-        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi7,
-        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi8,
-        ns1:BuktiPenyakitPenyakitHawarDaunBakteriPadi ;
-    ns1:dikendalikanDengan ns1:PemupukanBerimbang,
-        ns1:PemupukanBerimbang,
-        ns1:PencabutanTanaman,
-        ns1:PencabutanTanaman,
-        ns1:PenerapanPengendalianFisik,
-        ns1:PenerapanPengendalianFisik,
-        ns1:PengairanDanDrainase,
-        ns1:PengairanDanDrainase,
-        ns1:PengelolaanGulma,
-        ns1:PengelolaanGulma,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanBacillus,
-        ns1:PenggunaanBacillus,
-        ns1:PenggunaanBakterisida,
-        ns1:PenggunaanBakterisida,
-        ns1:PenggunaanBenihSehat,
-        ns1:PenggunaanBenihSehat,
-        ns1:PenggunaanPseudomonas,
-        ns1:PenggunaanPseudomonas,
-        ns1:PenggunaanVarietasTahan,
-        ns1:PenggunaanVarietasTahan,
-        ns1:PerlakuanAirPanas,
-        ns1:PerlakuanAirPanas,
-        ns1:PerlakuanBenih,
-        ns1:PerlakuanBenih ;
-    ns1:dipengaruhiOleh ns1:HujanLebatDanAnginKencangPadaPenyakitHawarDaunBakteriPadi,
-        ns1:HujanLebatDanAnginKencangPadaPenyakitHawarDaunBakteriPadi,
-        ns1:KelembapanRelatifDiAtas70PersenPadaPenyakitHawarDaunBakteriPadi,
-        ns1:KelembapanRelatifDiAtas70PersenPadaPenyakitHawarDaunBakteriPadi,
-        ns1:Suhu2534CPadaPenyakitHawarDaunBakteriPadi,
-        ns1:Suhu2534CPadaPenyakitHawarDaunBakteriPadi ;
-    ns1:disebabkanOleh ns1:XanthomonasOryzae,
-        ns1:XanthomonasOryzae ;
-    ns1:identifierSumber "DIS_001"^^xsd:string ;
-    ns1:memilikiGejala ns1:GejalaPenyakitHawarDaunBakteriPadiBercakDaun,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiBercakDaun,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiHawarDaun,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiHawarDaun,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiKlorosisTanaman,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiKlorosisTanaman,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiKresek,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiKresek,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiLayuDaun,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiLayuDaun,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiNekrosisTanaman,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiNekrosisTanaman,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiPertumbuhanAbnormal,
-        ns1:GejalaPenyakitHawarDaunBakteriPadiPertumbuhanAbnormal ;
-    ns1:memilikiReferensi ns1:BukuDOC002,
-        ns1:BukuDOC002 ;
-    ns1:menyerangBagian ns1:Daun ;
-    ns1:menyerangFase ns1:FaseAnakanTanaman,
-        ns1:FaseGeneratifUmum,
-        ns1:FaseMatangSusu,
-        ns1:FasePembibitanTanaman,
-        ns1:FaseVegetatifUmum ;
-    ns1:menyerangTanaman ns1:Padi,
-        ns1:Padi ;
-    ns1:tingkatKeparahan "Kehilangan hasil yang disebabkan oleh penyakit ini dapat beragam dari 15-80% tergantung kondisi tanaman maupun lingkungannya (BBPOPT 2007; Lalitha et al. 2010)."@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Bacterial leaf blight"@en ;
-    skos:closeMatch <http://purl.obolibrary.org/obo/RiceBacterialBlightDisease> ;
-    skos:definition "Penyakit Hawar Daun Bakteri pada tanaman Padi, disebabkan oleh Xanthomonas oryzae, dengan gejala antara lain Bercak daun, Hawar daun, Klorosis daun, Klorosis pada tanaman."@id ;
-    skos:prefLabel "Bacterial leaf blight"@en,
-        "Penyakit Hawar Daun Bakteri"@id ;
-    ns3:caused_by ns1:XanthomonasOryzae .
-
 ns1:Batang a ns1:BagianTanaman,
         owl:NamedIndividual ;
     rdfs:label "Batang"@id ;
@@ -31344,6 +31436,114 @@ ns1:PenyakitAntraknosaKedelai a ns1:Penyakit,
     ns3:caused_by ns1:Colletotrichum,
         ns1:ColletotrichumTruncatum .
 
+ns1:PenyakitHawarDaunBakteriPadi a ns1:Penyakit,
+        ns1:PenyakitBakteri,
+        owl:NamedIndividual,
+        ns3:Bacterial_Disease ;
+    rdfs:label "Penyakit Hawar Daun Bakteri"@id ;
+    ns1:berkaitanPengendalian ns1:PemupukanBerimbang,
+        ns1:PencabutanTanaman,
+        ns1:PenerapanPengendalianFisik,
+        ns1:PengairanDanDrainase,
+        ns1:PengelolaanGulma,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanBacillus,
+        ns1:PenggunaanBakterisida,
+        ns1:PenggunaanBenihSehat,
+        ns1:PenggunaanPseudomonas,
+        ns1:PenggunaanVarietasTahan,
+        ns1:PerlakuanAirPanas,
+        ns1:PerlakuanBenih ;
+    ns1:deskripsiPenyakit "Penyakit hawar daun bakteri (HDB) atau dikenal dengan nama penyakit kresek dalam bahasa lokal dan bacterial leaf blight dalam bahasa internasional menjadi salah satu penyakit penting pada padi. Kehilangan hasil yang disebabkan oleh penyakit ini dapat beragam dari 15-80% tergantung kondisi tanaman maupun lingkungannya (BBPOPT 2007; Lalitha et al. 2010)."@id ;
+    ns1:didukungOleh ns1:BuktiLingkunganPenyakitHawarDaunBakteriPadi,
+        ns1:BuktiLingkunganPenyakitHawarDaunBakteriPadi2,
+        ns1:BuktiPatogenPenyakitHawarDaunBakteriPadi,
+        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi,
+        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi2,
+        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi3,
+        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi4,
+        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi5,
+        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi6,
+        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi7,
+        ns1:BuktiPengendalianPenyakitHawarDaunBakteriPadi8,
+        ns1:BuktiPenyakitPenyakitHawarDaunBakteriPadi ;
+    ns1:dikendalikanDengan ns1:PemupukanBerimbang,
+        ns1:PemupukanBerimbang,
+        ns1:PencabutanTanaman,
+        ns1:PencabutanTanaman,
+        ns1:PenerapanPengendalianFisik,
+        ns1:PenerapanPengendalianFisik,
+        ns1:PengairanDanDrainase,
+        ns1:PengairanDanDrainase,
+        ns1:PengelolaanGulma,
+        ns1:PengelolaanGulma,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanBacillus,
+        ns1:PenggunaanBacillus,
+        ns1:PenggunaanBakterisida,
+        ns1:PenggunaanBakterisida,
+        ns1:PenggunaanBenihSehat,
+        ns1:PenggunaanBenihSehat,
+        ns1:PenggunaanPseudomonas,
+        ns1:PenggunaanPseudomonas,
+        ns1:PenggunaanVarietasTahan,
+        ns1:PenggunaanVarietasTahan,
+        ns1:PerlakuanAirPanas,
+        ns1:PerlakuanAirPanas,
+        ns1:PerlakuanBenih,
+        ns1:PerlakuanBenih ;
+    ns1:dipengaruhiOleh ns1:HujanLebatDanAnginKencangPadaPenyakitHawarDaunBakteriPadi,
+        ns1:HujanLebatDanAnginKencangPadaPenyakitHawarDaunBakteriPadi,
+        ns1:KelembapanRelatifDiAtas70PersenPadaPenyakitHawarDaunBakteriPadi,
+        ns1:KelembapanRelatifDiAtas70PersenPadaPenyakitHawarDaunBakteriPadi,
+        ns1:KondisiIklimBasah,
+        ns1:KondisiIklimBasah,
+        ns1:KondisiIklimKering,
+        ns1:KondisiIklimKering,
+        ns1:KondisiTanahBasa,
+        ns1:KondisiTanahBasa,
+        ns1:Suhu2534CPadaPenyakitHawarDaunBakteriPadi,
+        ns1:Suhu2534CPadaPenyakitHawarDaunBakteriPadi ;
+    ns1:disebabkanOleh ns1:XanthomonasOryzae,
+        ns1:XanthomonasOryzae ;
+    ns1:identifierSumber "DIS_001"^^xsd:string ;
+    ns1:memilikiGejala ns1:GejalaPenyakitHawarDaunBakteriPadiBercakDaun,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiBercakDaun,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiHawarDaun,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiHawarDaun,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiKlorosisDaun,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiKlorosisTanaman,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiKlorosisTanaman,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiKresek,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiKresek,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiLayuDaun,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiLayuDaun,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiNekrosisTanaman,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiNekrosisTanaman,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiPertumbuhanAbnormal,
+        ns1:GejalaPenyakitHawarDaunBakteriPadiPertumbuhanAbnormal ;
+    ns1:memilikiReferensi ns1:BukuDOC002,
+        ns1:BukuDOC002 ;
+    ns1:menyerangBagian ns1:Daun ;
+    ns1:menyerangFase ns1:FaseAnakanTanaman,
+        ns1:FaseGeneratifUmum,
+        ns1:FaseMatangSusu,
+        ns1:FasePembibitanTanaman,
+        ns1:FaseVegetatifUmum ;
+    ns1:menyerangTanaman ns1:Padi,
+        ns1:Padi ;
+    ns1:tingkatKeparahan "Kehilangan hasil yang disebabkan oleh penyakit ini dapat beragam dari 15-80% tergantung kondisi tanaman maupun lingkungannya (BBPOPT 2007; Lalitha et al. 2010)."@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Bacterial leaf blight"@en ;
+    skos:closeMatch <http://purl.obolibrary.org/obo/RiceBacterialBlightDisease> ;
+    skos:definition "Penyakit Hawar Daun Bakteri pada tanaman Padi, disebabkan oleh Xanthomonas oryzae, dengan gejala antara lain Bercak daun, Hawar daun, Klorosis daun, Klorosis pada tanaman."@id ;
+    skos:prefLabel "Bacterial leaf blight"@en,
+        "Penyakit Hawar Daun Bakteri"@id ;
+    ns3:caused_by ns1:XanthomonasOryzae .
+
 ns1:PenyakitKaratDaunKedelai a ns1:Penyakit,
         ns1:PenyakitJamur,
         owl:NamedIndividual,
@@ -31357,6 +31557,7 @@ ns1:PenyakitKaratDaunKedelai a ns1:Penyakit,
         ns1:PenggunaanVarietasTahan ;
     ns1:deskripsiPenyakit "Penyakit karat daun yang disebabkan oleh patogen Phakopspora pachyrhizi merupakan penyakit penting pada tanaman kedelai. Akibat serangan oleh patogen ini menyebabkan penurunan produksi polong kedelai mencapai 30- 60%. Patogen bersifat parasit obligat. Kondisi lingkungan yang mendukung untuk perkembangan patogen ini adalah pada suhu 27,50C. Perkembangan penyakit tidak akan terjadi apabila suhu yang ada di lahan lebih dari 27,50C. Faktor curah hujan yang tinggi sangat memengaruhi perkembangan penyakit menjadi lebih tinggi (Utama and Sjamsijah, 2019). Inayati and Yusnawan, (2017) menyatakan bahwa perkembangan penyakit karat daun tinggi pada"@id ;
     ns1:didukungOleh ns1:BuktiLingkunganPenyakitKaratDaunKedelai,
+        ns1:BuktiLingkunganPenyakitKaratDaunKedelai2,
         ns1:BuktiPatogenPenyakitKaratDaunKedelai,
         ns1:BuktiPatogenPenyakitKaratDaunKedelai2,
         ns1:BuktiPatogenPenyakitKaratDaunKedelai3,
@@ -31389,6 +31590,8 @@ ns1:PenyakitKaratDaunKedelai a ns1:Penyakit,
         ns1:PenggunaanVarietasTahan,
         ns1:PenggunaanVarietasTahan ;
     ns1:dipengaruhiOleh ns1:KondisiCurahHujanTinggi,
+        ns1:KondisiIklimKering,
+        ns1:KondisiIklimKering,
         ns1:KondisiMusimKemarau,
         ns1:KondisiMusimKemarau ;
     ns1:disebabkanOleh ns1:PhakopsoraMeibomiae,
@@ -31639,150 +31842,6 @@ ns1:PraktikPemupukanBerimbang a owl:Class ;
     skos:definition "Pemupukan tepat jenis, dosis, waktu, dan cara."@id ;
     skos:prefLabel "Pemupukan Berimbang"@id .
 
-ns1:PenyakitBercakDaunKacangTanah a ns1:Penyakit,
-        ns1:PenyakitJamur,
-        owl:NamedIndividual,
-        ns3:Fungal_Disease ;
-    rdfs:label "Penyakit Bercak Daun"@id ;
-    ns1:berkaitanPengendalian ns1:PenerapanPengendalianKimiawi,
-        ns1:PengelolaanTerpadu,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanBakterisida,
-        ns1:PenggunaanEkstrakTanaman,
-        ns1:PenggunaanFungisida,
-        ns1:PenggunaanHerbisida,
-        ns1:PenggunaanInsektisida,
-        ns1:PenggunaanPestisidaNabati,
-        ns1:PenggunaanTrichoderma,
-        ns1:PenggunaanVarietasTahan,
-        ns1:RotasiTanaman,
-        ns1:SanitasiLahan,
-        <https://gwsp.cs.ksu.edu/disease-management/management/Crop_Rotation> ;
-    ns1:deskripsiPenyakit "Penyakit bercak daun merupakan penyakit tular udara yang disebabkan oleh patogen (Cercospora arachidicola dan C. Personata). Gejala pertama muncul 10 hari setelah inokulasi berupa lesio kecil klorotik, selanjutnya lesio semakin meluas hingga diameter 1 – 10 mm berwarna semakin gelap. Sporulasi patogen terjadi pada bercak yang telah berkembang penuh biasanya 15 hari setelah inokulasi. Gejala berbeda-beda tergantung dari spesies patogennya (Cercospora arachidicola dan C. Personata). Inang kedua patogen ini hanya kacang tanah, Cercospora personata bercak relatif lambat muncul, berukuran lebih kecil, berwarna coklat gelap sampai hitam, sporulasi cendawan lebih banyak di permukaan bawah daun. C personata membentuk konidia lebih pendek dan gemuk bersekat 1 – 7, C arachidicola bercak relatif lebih dulu muncul, berukuran lebih besar, berwarna kekuningan, sporulasi cendawan lebih banyak di permukaan atas daun. C arachidicola membentuk konidia lebih panjang dan ramping bersekat 2 – 12."@id ;
-    ns1:didukungOleh ns1:BuktiMetadataPhasePenyakitBercakDaunKacangTanah,
-        ns1:BuktiPatogenPenyakitBercakDaunKacangTanah,
-        ns1:BuktiPatogenPenyakitBercakDaunKacangTanah2,
-        ns1:BuktiPatogenPenyakitBercakDaunKacangTanah3,
-        ns1:BuktiPatogenPenyakitBercakDaunKacangTanah4,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah10,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah11,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah12,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah13,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah14,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah15,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah16,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah17,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah18,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah19,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah2,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah20,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah21,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah22,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah23,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah24,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah25,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah26,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah27,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah28,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah29,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah3,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah30,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah31,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah32,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah33,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah34,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah35,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah36,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah37,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah38,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah39,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah4,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah40,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah41,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah5,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah6,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah7,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah8,
-        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah9,
-        ns1:BuktiPenyakitPenyakitBercakDaunKacangTanah,
-        ns1:BuktiPenyakitPenyakitBercakDaunKacangTanah2 ;
-    ns1:dikendalikanDengan ns1:PenerapanPengendalianKimiawi,
-        ns1:PenerapanPengendalianKimiawi,
-        ns1:PengelolaanTerpadu,
-        ns1:PengelolaanTerpadu,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanAgensHayati,
-        ns1:PenggunaanBakterisida,
-        ns1:PenggunaanBakterisida,
-        ns1:PenggunaanEkstrakTanaman,
-        ns1:PenggunaanEkstrakTanaman,
-        ns1:PenggunaanFungisida,
-        ns1:PenggunaanFungisida,
-        ns1:PenggunaanHerbisida,
-        ns1:PenggunaanHerbisida,
-        ns1:PenggunaanInsektisida,
-        ns1:PenggunaanInsektisida,
-        ns1:PenggunaanPestisidaNabati,
-        ns1:PenggunaanPestisidaNabati,
-        ns1:PenggunaanTrichoderma,
-        ns1:PenggunaanTrichoderma,
-        ns1:PenggunaanVarietasTahan,
-        ns1:PenggunaanVarietasTahan,
-        ns1:RotasiTanaman,
-        ns1:RotasiTanaman,
-        ns1:SanitasiLahan,
-        ns1:SanitasiLahan,
-        <https://gwsp.cs.ksu.edu/disease-management/management/Crop_Rotation>,
-        <https://gwsp.cs.ksu.edu/disease-management/management/Crop_Rotation> ;
-    ns1:dipengaruhiOleh ns1:KelembapanRelatifDiAtas90PersenPadaPenyakitBercakDaunKacangTanah,
-        ns1:KelembapanRelatifDiAtas90PersenPadaPenyakitBercakDaunKacangTanah,
-        ns1:SuhuPadaPenyakitBercakDaunKacangTanah,
-        ns1:SuhuPadaPenyakitBercakDaunKacangTanah ;
-    ns1:disebabkanOleh ns1:CercosporaArachidicola,
-        ns1:CercosporaArachidicola,
-        ns1:CercosporaPersonata,
-        ns1:CercosporaPersonata,
-        ns1:PucciniaArachidis,
-        ns1:PucciniaArachidis ;
-    ns1:identifierSumber "DIS_021"^^xsd:string,
-        "DIS_122"^^xsd:string ;
-    ns1:memilikiGejala ns1:GejalaPenyakitBercakDaunKacangTanahBercakDaun,
-        ns1:GejalaPenyakitBercakDaunKacangTanahBercakDaun,
-        ns1:GejalaPenyakitBercakDaunKacangTanahBercakTanaman,
-        ns1:GejalaPenyakitBercakDaunKacangTanahBercakTanaman,
-        ns1:GejalaPenyakitBercakDaunKacangTanahDaunBerlubang,
-        ns1:GejalaPenyakitBercakDaunKacangTanahDaunBerlubang,
-        ns1:GejalaPenyakitBercakDaunKacangTanahDaunKering,
-        ns1:GejalaPenyakitBercakDaunKacangTanahDaunKering,
-        ns1:GejalaPenyakitBercakDaunKacangTanahDaunRontok,
-        ns1:GejalaPenyakitBercakDaunKacangTanahDaunRontok,
-        ns1:GejalaPenyakitBercakDaunKacangTanahKlorosisDaun,
-        ns1:GejalaPenyakitBercakDaunKacangTanahKlorosisDaun,
-        ns1:GejalaPenyakitBercakDaunKacangTanahKlorosisTanaman,
-        ns1:GejalaPenyakitBercakDaunKacangTanahKlorosisTanaman ;
-    ns1:memilikiReferensi ns1:BukuDOC002,
-        ns1:BukuDOC002,
-        ns1:BukuDOC005,
-        ns1:BukuDOC005 ;
-    ns1:menyerangBagian ns1:Daun ;
-    ns1:menyerangFase ns1:FaseGeneratifUmum,
-        ns1:FaseMatangSusu,
-        ns1:FasePengisianPolong ;
-    ns1:menyerangTanaman ns1:KacangTanah,
-        ns1:KacangTanah ;
-    ns1:tingkatKeparahan "Serangan penyakit berdampak pada pengurangan jumlah polong dan berat biji per tanaman sehingga dapat mengakibatkan penurunan hasil dan produksi sebesar 50%."@id ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
-    skos:altLabel "Leaf spot"@en,
-        "BERCAK DAUN"@id ;
-    skos:definition "Penyakit Bercak Daun pada tanaman Kacang tanah, disebabkan oleh Cercospora arachidicola, Cercospora personata, Puccinia arachidis, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Daun berlubang, Daun kering."@id ;
-    skos:prefLabel "Leaf spot"@en,
-        "Penyakit Bercak Daun"@id ;
-    ns3:caused_by ns1:CercosporaArachidicola,
-        ns1:CercosporaPersonata,
-        ns1:PucciniaArachidis .
-
 ns1:Jagung a ns1:Serealia,
         ns1:TanamanPangan,
         owl:NamedIndividual ;
@@ -31982,6 +32041,156 @@ ns1:PenggunaanPseudomonas a ns1:PengendalianBiologis,
     skos:altLabel "penggunaan pseudomonas"@id ;
     skos:definition "Memanfaatkan bakteri Pseudomonas sebagai agens hayati pengendali patogen."@id ;
     skos:prefLabel "Penggunaan Pseudomonas"@id .
+
+ns1:PenyakitBercakDaunKacangTanah a ns1:Penyakit,
+        ns1:PenyakitJamur,
+        owl:NamedIndividual,
+        ns3:Fungal_Disease ;
+    rdfs:label "Penyakit Bercak Daun"@id ;
+    ns1:berkaitanPengendalian ns1:PenerapanPengendalianKimiawi,
+        ns1:PengelolaanTerpadu,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanBakterisida,
+        ns1:PenggunaanEkstrakTanaman,
+        ns1:PenggunaanFungisida,
+        ns1:PenggunaanHerbisida,
+        ns1:PenggunaanInsektisida,
+        ns1:PenggunaanPestisidaNabati,
+        ns1:PenggunaanTrichoderma,
+        ns1:PenggunaanVarietasTahan,
+        ns1:RotasiTanaman,
+        ns1:SanitasiLahan,
+        <https://gwsp.cs.ksu.edu/disease-management/management/Crop_Rotation> ;
+    ns1:deskripsiPenyakit "Penyakit bercak daun merupakan penyakit tular udara yang disebabkan oleh patogen (Cercospora arachidicola dan C. Personata). Gejala pertama muncul 10 hari setelah inokulasi berupa lesio kecil klorotik, selanjutnya lesio semakin meluas hingga diameter 1 – 10 mm berwarna semakin gelap. Sporulasi patogen terjadi pada bercak yang telah berkembang penuh biasanya 15 hari setelah inokulasi. Gejala berbeda-beda tergantung dari spesies patogennya (Cercospora arachidicola dan C. Personata). Inang kedua patogen ini hanya kacang tanah, Cercospora personata bercak relatif lambat muncul, berukuran lebih kecil, berwarna coklat gelap sampai hitam, sporulasi cendawan lebih banyak di permukaan bawah daun. C personata membentuk konidia lebih pendek dan gemuk bersekat 1 – 7, C arachidicola bercak relatif lebih dulu muncul, berukuran lebih besar, berwarna kekuningan, sporulasi cendawan lebih banyak di permukaan atas daun. C arachidicola membentuk konidia lebih panjang dan ramping bersekat 2 – 12."@id ;
+    ns1:didukungOleh ns1:BuktiLingkunganPenyakitBercakDaunKacangTanah,
+        ns1:BuktiLingkunganPenyakitBercakDaunKacangTanah2,
+        ns1:BuktiMetadataPhasePenyakitBercakDaunKacangTanah,
+        ns1:BuktiPatogenPenyakitBercakDaunKacangTanah,
+        ns1:BuktiPatogenPenyakitBercakDaunKacangTanah2,
+        ns1:BuktiPatogenPenyakitBercakDaunKacangTanah3,
+        ns1:BuktiPatogenPenyakitBercakDaunKacangTanah4,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah10,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah11,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah12,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah13,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah14,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah15,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah16,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah17,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah18,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah19,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah2,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah20,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah21,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah22,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah23,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah24,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah25,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah26,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah27,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah28,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah29,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah3,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah30,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah31,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah32,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah33,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah34,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah35,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah36,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah37,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah38,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah39,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah4,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah40,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah41,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah5,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah6,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah7,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah8,
+        ns1:BuktiPengendalianPenyakitBercakDaunKacangTanah9,
+        ns1:BuktiPenyakitPenyakitBercakDaunKacangTanah,
+        ns1:BuktiPenyakitPenyakitBercakDaunKacangTanah2 ;
+    ns1:dikendalikanDengan ns1:PenerapanPengendalianKimiawi,
+        ns1:PenerapanPengendalianKimiawi,
+        ns1:PengelolaanTerpadu,
+        ns1:PengelolaanTerpadu,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanAgensHayati,
+        ns1:PenggunaanBakterisida,
+        ns1:PenggunaanBakterisida,
+        ns1:PenggunaanEkstrakTanaman,
+        ns1:PenggunaanEkstrakTanaman,
+        ns1:PenggunaanFungisida,
+        ns1:PenggunaanFungisida,
+        ns1:PenggunaanHerbisida,
+        ns1:PenggunaanHerbisida,
+        ns1:PenggunaanInsektisida,
+        ns1:PenggunaanInsektisida,
+        ns1:PenggunaanPestisidaNabati,
+        ns1:PenggunaanPestisidaNabati,
+        ns1:PenggunaanTrichoderma,
+        ns1:PenggunaanTrichoderma,
+        ns1:PenggunaanVarietasTahan,
+        ns1:PenggunaanVarietasTahan,
+        ns1:RotasiTanaman,
+        ns1:RotasiTanaman,
+        ns1:SanitasiLahan,
+        ns1:SanitasiLahan,
+        <https://gwsp.cs.ksu.edu/disease-management/management/Crop_Rotation>,
+        <https://gwsp.cs.ksu.edu/disease-management/management/Crop_Rotation> ;
+    ns1:dipengaruhiOleh ns1:KelembapanRelatifDiAtas90PersenPadaPenyakitBercakDaunKacangTanah,
+        ns1:KelembapanRelatifDiAtas90PersenPadaPenyakitBercakDaunKacangTanah,
+        ns1:KondisiIklimBasah,
+        ns1:KondisiIklimBasah,
+        ns1:KondisiIklimKering,
+        ns1:KondisiIklimKering,
+        ns1:SuhuPadaPenyakitBercakDaunKacangTanah,
+        ns1:SuhuPadaPenyakitBercakDaunKacangTanah ;
+    ns1:disebabkanOleh ns1:CercosporaArachidicola,
+        ns1:CercosporaArachidicola,
+        ns1:CercosporaPersonata,
+        ns1:CercosporaPersonata,
+        ns1:PucciniaArachidis,
+        ns1:PucciniaArachidis ;
+    ns1:identifierSumber "DIS_021"^^xsd:string,
+        "DIS_122"^^xsd:string ;
+    ns1:memilikiGejala ns1:GejalaPenyakitBercakDaunKacangTanahBercakDaun,
+        ns1:GejalaPenyakitBercakDaunKacangTanahBercakDaun,
+        ns1:GejalaPenyakitBercakDaunKacangTanahBercakTanaman,
+        ns1:GejalaPenyakitBercakDaunKacangTanahBercakTanaman,
+        ns1:GejalaPenyakitBercakDaunKacangTanahDaunBerlubang,
+        ns1:GejalaPenyakitBercakDaunKacangTanahDaunBerlubang,
+        ns1:GejalaPenyakitBercakDaunKacangTanahDaunKering,
+        ns1:GejalaPenyakitBercakDaunKacangTanahDaunKering,
+        ns1:GejalaPenyakitBercakDaunKacangTanahDaunRontok,
+        ns1:GejalaPenyakitBercakDaunKacangTanahDaunRontok,
+        ns1:GejalaPenyakitBercakDaunKacangTanahKlorosisDaun,
+        ns1:GejalaPenyakitBercakDaunKacangTanahKlorosisDaun,
+        ns1:GejalaPenyakitBercakDaunKacangTanahKlorosisTanaman,
+        ns1:GejalaPenyakitBercakDaunKacangTanahKlorosisTanaman ;
+    ns1:memilikiReferensi ns1:BukuDOC002,
+        ns1:BukuDOC002,
+        ns1:BukuDOC005,
+        ns1:BukuDOC005 ;
+    ns1:menyerangBagian ns1:Daun ;
+    ns1:menyerangFase ns1:FaseGeneratifUmum,
+        ns1:FaseMatangSusu,
+        ns1:FasePengisianPolong ;
+    ns1:menyerangTanaman ns1:KacangTanah,
+        ns1:KacangTanah ;
+    ns1:tingkatKeparahan "Serangan penyakit berdampak pada pengurangan jumlah polong dan berat biji per tanaman sehingga dapat mengakibatkan penurunan hasil dan produksi sebesar 50%."@id ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
+    skos:altLabel "Leaf spot"@en,
+        "BERCAK DAUN"@id ;
+    skos:definition "Penyakit Bercak Daun pada tanaman Kacang tanah, disebabkan oleh Cercospora arachidicola, Cercospora personata, Puccinia arachidis, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Daun berlubang, Daun kering."@id ;
+    skos:prefLabel "Leaf spot"@en,
+        "Penyakit Bercak Daun"@id ;
+    ns3:caused_by ns1:CercosporaArachidicola,
+        ns1:CercosporaPersonata,
+        ns1:PucciniaArachidis .
 
 ns1:PenggunaanTrichoderma a ns1:PengendalianBiologis,
         owl:NamedIndividual ;
@@ -32346,14 +32555,14 @@ ns1:Penyakit a owl:Class ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Penyakit tanaman pangan yang dicatat dalam sumber."@id ;
     rdfs:subClassOf [ a owl:Restriction ;
-            owl:onProperty ns1:memilikiGejala ;
-            owl:someValuesFrom ns1:Gejala ],
-        [ a owl:Restriction ;
             owl:allValuesFrom ns1:Patogen ;
             owl:onProperty ns1:disebabkanOleh ],
         [ a owl:Restriction ;
             owl:onProperty ns1:menyerangTanaman ;
             owl:someValuesFrom ns1:TanamanPangan ],
+        [ a owl:Restriction ;
+            owl:onProperty ns1:memilikiGejala ;
+            owl:someValuesFrom ns1:Gejala ],
         [ a owl:Restriction ;
             owl:minCardinality "1"^^xsd:nonNegativeInteger ;
             owl:onClass ns1:Referensi ;
@@ -33084,33 +33293,9 @@ ns1:BukuDOC002 a ns1:Buku,
     skos:prefLabel "Penyakit Tanaman dan Pengendaliannya"@id .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleKelembapanUdaraRendah"^^xsd:string ;
+    rdfs:label "RuleKandidatLingkungan"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan udara rendah"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanUdara ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 60.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanUdaraRendah ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleRekomendasiVarietasTahan"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Rekomendasi varietas tahan"@id ;
+    rdfs:comment "Kandidat penyakit dari faktor lingkungan"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:d ;
@@ -33118,63 +33303,52 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:rest [ a ns2:AtomList ;
                     rdf:first [ a ns2:IndividualPropertyAtom ;
                             ns2:argument1 ns1:d ;
-                            ns2:argument2 ns1:p ;
-                            ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
+                            ns2:argument2 ns1:t ;
+                            ns2:propertyPredicate ns1:memilikiTanaman ] ;
                     rdf:rest [ a ns2:AtomList ;
                             rdf:first [ a ns2:IndividualPropertyAtom ;
-                                    ns2:argument1 ns1:p ;
-                                    ns2:argument2 ns1:t ;
-                                    ns2:propertyPredicate ns1:menyerangTanaman ] ;
+                                    ns2:argument1 ns1:d ;
+                                    ns2:argument2 ns1:o ;
+                                    ns2:propertyPredicate ns1:memilikiObservasi ] ;
                             rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                                            ns2:argument1 ns1:t ;
-                                            ns2:argument2 ns1:v ;
-                                            ns2:propertyPredicate ns1:memilikiVarietas ] ;
+                                    rdf:first [ a ns2:ClassAtom ;
+                                            ns2:argument1 ns1:o ;
+                                            ns2:classPredicate ns1:ObservasiLingkungan ] ;
                                     rdf:rest [ a ns2:AtomList ;
-                                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                    ns2:argument1 ns1:v ;
-                                                    ns2:argument2 ns1:p ;
-                                                    ns2:propertyPredicate ns1:tahanTerhadap ] ;
-                                            rdf:rest () ] ] ] ] ] ;
+                                            rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                                                    ns2:argument1 ns1:o ;
+                                                    ns2:argument2 ns1:f ;
+                                                    ns2:propertyPredicate ns1:klasifikasiTurunan ] ;
+                                            rdf:rest [ a ns2:AtomList ;
+                                                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                                                            ns2:argument1 ns1:p ;
+                                                            ns2:argument2 ns1:eo ;
+                                                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                                                    rdf:rest [ a ns2:AtomList ;
+                                                            rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                                                                    ns2:argument1 ns1:eo ;
+                                                                    ns2:argument2 ns1:f ;
+                                                                    ns2:propertyPredicate ns1:klasifikasiTurunan ] ;
+                                                            rdf:rest [ a ns2:AtomList ;
+                                                                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                                                                            ns2:argument1 ns1:p ;
+                                                                            ns2:argument2 ns1:t ;
+                                                                            ns2:propertyPredicate ns1:menyerangTanaman ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:IndividualPropertyAtom ;
                     ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:v ;
-                    ns2:propertyPredicate ns1:merekomendasikanVarietas ] ;
+                    ns2:argument2 ns1:p ;
+                    ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
             rdf:rest () ] .
 
-[] a ns2:Imp ;
-    rdfs:label "RulePHNetral"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi pH tanah netral"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:DerajatKeasamanTanah ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 5.5 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:BuiltinAtom ;
-                                            ns2:arguments ( ns1:n 7.0 ) ;
-                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:pHNetral ] ;
-            rdf:rest () ] .
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns1:Buku ns1:JurnalIlmiah ns1:PublikasiInstansi ns1:BasisData ns1:RepositoriAkademik ns1:OntologiRujukan ns1:KurasiPakar ) .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleKelembapanTanahTinggi"^^xsd:string ;
+    rdfs:label "RuleKelembapanTanahRendah"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan tanah tinggi"@id ;
+    rdfs:comment "Klasifikasi kelembapan tanah rendah"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:f ;
@@ -33186,116 +33360,13 @@ ns1:BukuDOC002 a ns1:Buku,
                             ns2:propertyPredicate ns1:nilaiTunggal ] ;
                     rdf:rest [ a ns2:AtomList ;
                             rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 70.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                    ns2:arguments ( ns1:n 40.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
                             rdf:rest () ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanTanahTinggi ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleRisikoSuhuTinggi"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit suhu tinggi"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:Penyakit ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:p ;
-                            ns2:argument2 ns1:f ;
-                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:ClassAtom ;
-                                    ns2:argument1 ns1:f ;
-                                    ns2:classPredicate ns1:SuhuTinggi ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoSuhuTinggi ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleSuhuTinggi"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi suhu tinggi"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:Suhu ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 30.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:SuhuTinggi ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleRisikoTanahLembap"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit tanah lembap"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:Penyakit ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:p ;
-                            ns2:argument2 ns1:f ;
-                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:ClassAtom ;
-                                    ns2:argument1 ns1:f ;
-                                    ns2:classPredicate ns1:TanahLembap ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoTanahLembap ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleFaseRentan"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Penyakit rentan pada fase pertumbuhan terpilih"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:classPredicate ns1:Diagnosis ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:d ;
-                            ns2:argument2 ns1:p ;
-                            ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                    ns2:argument1 ns1:d ;
-                                    ns2:argument2 ns1:f ;
-                                    ns2:propertyPredicate ns1:memilikiFase ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                                            ns2:argument1 ns1:p ;
-                                            ns2:argument2 ns1:f ;
-                                            ns2:propertyPredicate ns1:menyerangFase ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:IndividualPropertyAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:p ;
-                    ns2:propertyPredicate ns1:rentanPadaFase ] ;
+                    ns2:classPredicate ns1:KelembapanTanahRendah ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
@@ -33327,33 +33398,60 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleRisikoKelembapanTinggi"^^xsd:string ;
+    rdfs:label "RulePHRendah"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit kelembapan tinggi"@id ;
+    rdfs:comment "Klasifikasi pH tanah masam"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:Penyakit ] ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:DerajatKeasamanTanah ] ;
             rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:p ;
-                            ns2:argument2 ns1:f ;
-                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
                     rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:ClassAtom ;
-                                    ns2:argument1 ns1:f ;
-                                    ns2:classPredicate ns1:KelembapanUdaraTinggi ] ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 5.5 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
                             rdf:rest () ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoKelembapanTinggi ] ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:pHMasam ] ;
+            rdf:rest () ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns1:PengendalianKulturTeknis ns1:PengendalianMekanis ns1:PengendalianBiologis ns1:PengendalianKimiawi ns1:PengendalianFisik ns1:PengendalianTerpadu ) .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleKelembapanUdaraRendah"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi kelembapan udara rendah"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanUdara ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 60.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanUdaraRendah ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RulePenyakitPadaFase"^^xsd:string ;
+    rdfs:label "RuleRekomendasiSpesifik"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Penyakit pada fase pertumbuhan terpilih"@id ;
+    rdfs:comment "Rekomendasi pengendalian spesifik penyakit"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:d ;
@@ -33361,29 +33459,69 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:rest [ a ns2:AtomList ;
                     rdf:first [ a ns2:IndividualPropertyAtom ;
                             ns2:argument1 ns1:d ;
-                            ns2:argument2 ns1:t ;
-                            ns2:propertyPredicate ns1:memilikiTanaman ] ;
+                            ns2:argument2 ns1:p ;
+                            ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
                     rdf:rest [ a ns2:AtomList ;
                             rdf:first [ a ns2:IndividualPropertyAtom ;
-                                    ns2:argument1 ns1:d ;
-                                    ns2:argument2 ns1:f ;
-                                    ns2:propertyPredicate ns1:memilikiFase ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                                            ns2:argument1 ns1:p ;
-                                            ns2:argument2 ns1:t ;
-                                            ns2:propertyPredicate ns1:menyerangTanaman ] ;
-                                    rdf:rest [ a ns2:AtomList ;
-                                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                    ns2:argument1 ns1:p ;
-                                                    ns2:argument2 ns1:f ;
-                                                    ns2:propertyPredicate ns1:menyerangFase ] ;
-                                            rdf:rest () ] ] ] ] ] ;
+                                    ns2:argument1 ns1:p ;
+                                    ns2:argument2 ns1:c ;
+                                    ns2:propertyPredicate ns1:dikendalikanDengan ] ;
+                            rdf:rest () ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:IndividualPropertyAtom ;
                     ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:p ;
-                    ns2:propertyPredicate ns1:penyakitPadaFase ] ;
+                    ns2:argument2 ns1:c ;
+                    ns2:propertyPredicate ns1:merekomendasikanPengendalian ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleSuhuTinggi"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi suhu tinggi"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:Suhu ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 30.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:SuhuTinggi ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RulePatogenKandidat"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Patogen kandidat dari penyakit hasil diagnosis"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:classPredicate ns1:Diagnosis ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:d ;
+                            ns2:argument2 ns1:p ;
+                            ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                    ns2:argument1 ns1:p ;
+                                    ns2:argument2 ns1:pat ;
+                                    ns2:propertyPredicate ns1:disebabkanOleh ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:IndividualPropertyAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:argument2 ns1:pat ;
+                    ns2:propertyPredicate ns1:mengidentifikasiPatogen ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
@@ -33418,27 +33556,51 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RulePHRendah"^^xsd:string ;
+    rdfs:label "RuleRisikoKelembapanTinggi"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi pH tanah masam"@id ;
+    rdfs:comment "Risiko penyakit kelembapan tinggi"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:DerajatKeasamanTanah ] ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:Penyakit ] ;
             rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:p ;
+                            ns2:argument2 ns1:f ;
+                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
                     rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 5.5 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:first [ a ns2:ClassAtom ;
+                                    ns2:argument1 ns1:f ;
+                                    ns2:classPredicate ns1:KelembapanUdaraTinggi ] ;
                             rdf:rest () ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:pHMasam ] ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:PenyakitRisikoKelembapanTinggi ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleRisikoTanahMasam"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Risiko penyakit tanah masam"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:Penyakit ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:p ;
+                            ns2:argument2 ns1:f ;
+                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:ClassAtom ;
+                                    ns2:argument1 ns1:f ;
+                                    ns2:classPredicate ns1:pHMasam ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:PenyakitRisikoTanahMasam ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
@@ -33522,9 +33684,119 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleKandidatLingkungan"^^xsd:string ;
+    rdfs:label "RuleRisikoDrainaseBuruk"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Kandidat penyakit dari faktor lingkungan"@id ;
+    rdfs:comment "Risiko penyakit drainase buruk"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:Penyakit ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:p ;
+                            ns2:argument2 ns1:f ;
+                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:ClassAtom ;
+                                    ns2:argument1 ns1:f ;
+                                    ns2:classPredicate ns1:DrainaseBuruk ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:PenyakitRisikoDrainaseBuruk ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleFaseRentan"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Penyakit rentan pada fase pertumbuhan terpilih"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:classPredicate ns1:Diagnosis ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:d ;
+                            ns2:argument2 ns1:p ;
+                            ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                    ns2:argument1 ns1:d ;
+                                    ns2:argument2 ns1:f ;
+                                    ns2:propertyPredicate ns1:memilikiFase ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                                            ns2:argument1 ns1:p ;
+                                            ns2:argument2 ns1:f ;
+                                            ns2:propertyPredicate ns1:menyerangFase ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:IndividualPropertyAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:argument2 ns1:p ;
+                    ns2:propertyPredicate ns1:rentanPadaFase ] ;
+            rdf:rest () ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns1:FaktorLingkungan ns1:FaktorLahan ) .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleKelembapanUdaraTinggi"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi kelembapan udara tinggi"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanUdara ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 80.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanUdaraTinggi ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleSuhuSedang"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi suhu sedang"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:Suhu ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 20.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:BuiltinAtom ;
+                                            ns2:arguments ( ns1:n 30.0 ) ;
+                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:SuhuSedang ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleVarietasRentan"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Varietas rentan terhadap penyakit kandidat"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:d ;
@@ -33537,32 +33809,71 @@ ns1:BukuDOC002 a ns1:Buku,
                     rdf:rest [ a ns2:AtomList ;
                             rdf:first [ a ns2:IndividualPropertyAtom ;
                                     ns2:argument1 ns1:d ;
-                                    ns2:argument2 ns1:o ;
-                                    ns2:propertyPredicate ns1:memilikiObservasi ] ;
+                                    ns2:argument2 ns1:p ;
+                                    ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
                             rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:ClassAtom ;
-                                            ns2:argument1 ns1:o ;
-                                            ns2:classPredicate ns1:ObservasiLingkungan ] ;
+                                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                                            ns2:argument1 ns1:t ;
+                                            ns2:argument2 ns1:v ;
+                                            ns2:propertyPredicate ns1:memilikiVarietas ] ;
                                     rdf:rest [ a ns2:AtomList ;
-                                            rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                                    ns2:argument1 ns1:v ;
+                                                    ns2:argument2 ns1:p ;
+                                                    ns2:propertyPredicate ns1:rentanTerhadap ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:IndividualPropertyAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:argument2 ns1:v ;
+                    ns2:propertyPredicate ns1:menandaiVarietasRentan ] ;
+            rdf:rest () ] .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns1:Serealia ns1:Legum ns1:UmbiUmbian ) .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleKandidatGejala"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Kandidat penyakit dari gejala kanonik"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:classPredicate ns1:Diagnosis ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:d ;
+                            ns2:argument2 ns1:t ;
+                            ns2:propertyPredicate ns1:memilikiTanaman ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:ClassAtom ;
+                                    ns2:argument1 ns1:t ;
+                                    ns2:classPredicate ns1:TanamanPangan ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                                            ns2:argument1 ns1:d ;
+                                            ns2:argument2 ns1:o ;
+                                            ns2:propertyPredicate ns1:memilikiObservasi ] ;
+                                    rdf:rest [ a ns2:AtomList ;
+                                            rdf:first [ a ns2:IndividualPropertyAtom ;
                                                     ns2:argument1 ns1:o ;
-                                                    ns2:argument2 ns1:f ;
-                                                    ns2:propertyPredicate ns1:klasifikasiTurunan ] ;
+                                                    ns2:argument2 ns1:g ;
+                                                    ns2:propertyPredicate ns1:memilikiGejalaKanonik ] ;
                                             rdf:rest [ a ns2:AtomList ;
                                                     rdf:first [ a ns2:IndividualPropertyAtom ;
                                                             ns2:argument1 ns1:p ;
-                                                            ns2:argument2 ns1:eo ;
-                                                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                                                            ns2:argument2 ns1:t ;
+                                                            ns2:propertyPredicate ns1:menyerangTanaman ] ;
                                                     rdf:rest [ a ns2:AtomList ;
-                                                            rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                                                                    ns2:argument1 ns1:eo ;
-                                                                    ns2:argument2 ns1:f ;
-                                                                    ns2:propertyPredicate ns1:klasifikasiTurunan ] ;
+                                                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                                                    ns2:argument1 ns1:p ;
+                                                                    ns2:argument2 ns1:gp ;
+                                                                    ns2:propertyPredicate ns1:memilikiGejala ] ;
                                                             rdf:rest [ a ns2:AtomList ;
                                                                     rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                                            ns2:argument1 ns1:p ;
-                                                                            ns2:argument2 ns1:t ;
-                                                                            ns2:propertyPredicate ns1:menyerangTanaman ] ;
+                                                                            ns2:argument1 ns1:gp ;
+                                                                            ns2:argument2 ns1:g ;
+                                                                            ns2:propertyPredicate ns1:memilikiGejalaKanonik ] ;
                                                                     rdf:rest () ] ] ] ] ] ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:IndividualPropertyAtom ;
@@ -33572,9 +33883,145 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RulePatogenKandidat"^^xsd:string ;
+    rdfs:label "RuleRisikoSuhuTinggi"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Patogen kandidat dari penyakit hasil diagnosis"@id ;
+    rdfs:comment "Risiko penyakit suhu tinggi"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:Penyakit ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:p ;
+                            ns2:argument2 ns1:f ;
+                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:ClassAtom ;
+                                    ns2:argument1 ns1:f ;
+                                    ns2:classPredicate ns1:SuhuTinggi ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:PenyakitRisikoSuhuTinggi ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RulePHBasa"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi pH tanah basa"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:DerajatKeasamanTanah ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 7.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:pHBasa ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleRisikoPemupukanNBerlebih"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Risiko penyakit pemupukan nitrogen berlebih"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:Penyakit ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:p ;
+                            ns2:argument2 ns1:f ;
+                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:ClassAtom ;
+                                    ns2:argument1 ns1:f ;
+                                    ns2:classPredicate ns1:PemupukanNitrogenBerlebih ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:p ;
+                    ns2:classPredicate ns1:PenyakitRisikoPemupukanNBerlebih ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RulePHNetral"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi pH tanah netral"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:DerajatKeasamanTanah ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 5.5 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:BuiltinAtom ;
+                                            ns2:arguments ( ns1:n 7.0 ) ;
+                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:pHNetral ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RulePenyakitPadaFase"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Penyakit pada fase pertumbuhan terpilih"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:classPredicate ns1:Diagnosis ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                            ns2:argument1 ns1:d ;
+                            ns2:argument2 ns1:t ;
+                            ns2:propertyPredicate ns1:memilikiTanaman ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                    ns2:argument1 ns1:d ;
+                                    ns2:argument2 ns1:f ;
+                                    ns2:propertyPredicate ns1:memilikiFase ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                                            ns2:argument1 ns1:p ;
+                                            ns2:argument2 ns1:t ;
+                                            ns2:propertyPredicate ns1:menyerangTanaman ] ;
+                                    rdf:rest [ a ns2:AtomList ;
+                                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                                    ns2:argument1 ns1:p ;
+                                                    ns2:argument2 ns1:f ;
+                                                    ns2:propertyPredicate ns1:menyerangFase ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:IndividualPropertyAtom ;
+                    ns2:argument1 ns1:d ;
+                    ns2:argument2 ns1:p ;
+                    ns2:propertyPredicate ns1:penyakitPadaFase ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleRekomendasiVarietasTahan"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Rekomendasi varietas tahan"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:d ;
@@ -33587,24 +34034,40 @@ ns1:BukuDOC002 a ns1:Buku,
                     rdf:rest [ a ns2:AtomList ;
                             rdf:first [ a ns2:IndividualPropertyAtom ;
                                     ns2:argument1 ns1:p ;
-                                    ns2:argument2 ns1:pat ;
-                                    ns2:propertyPredicate ns1:disebabkanOleh ] ;
-                            rdf:rest () ] ] ] ;
+                                    ns2:argument2 ns1:t ;
+                                    ns2:propertyPredicate ns1:menyerangTanaman ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:IndividualPropertyAtom ;
+                                            ns2:argument1 ns1:t ;
+                                            ns2:argument2 ns1:v ;
+                                            ns2:propertyPredicate ns1:memilikiVarietas ] ;
+                                    rdf:rest [ a ns2:AtomList ;
+                                            rdf:first [ a ns2:IndividualPropertyAtom ;
+                                                    ns2:argument1 ns1:v ;
+                                                    ns2:argument2 ns1:p ;
+                                                    ns2:propertyPredicate ns1:tahanTerhadap ] ;
+                                            rdf:rest () ] ] ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:IndividualPropertyAtom ;
                     ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:pat ;
-                    ns2:propertyPredicate ns1:mengidentifikasiPatogen ] ;
+                    ns2:argument2 ns1:v ;
+                    ns2:propertyPredicate ns1:merekomendasikanVarietas ] ;
             rdf:rest () ] .
 
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns1:FaseVegetatif ns1:FaseGeneratif ns1:FasePembibitan ns1:FaseAnakan ns1:FasePemasakan ns1:FasePanen ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( ns1:Jamur ns1:Bakteri ns1:Virus ns1:Oomycete ns1:Fitoplasma ) .
+
 [] a ns2:Imp ;
-    rdfs:label "RuleKelembapanTanahRendah"^^xsd:string ;
+    rdfs:label "RuleKelembapanUdaraSedang"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan tanah rendah"@id ;
+    rdfs:comment "Klasifikasi kelembapan udara sedang"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanTanah ] ;
+                    ns2:classPredicate ns1:KelembapanUdara ] ;
             rdf:rest [ a ns2:AtomList ;
                     rdf:first [ a ns2:DatavaluedPropertyAtom ;
                             ns2:argument1 ns1:f ;
@@ -33612,13 +34075,17 @@ ns1:BukuDOC002 a ns1:Buku,
                             ns2:propertyPredicate ns1:nilaiTunggal ] ;
                     rdf:rest [ a ns2:AtomList ;
                             rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 40.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
-                            rdf:rest () ] ] ] ;
+                                    ns2:arguments ( ns1:n 60.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:rest [ a ns2:AtomList ;
+                                    rdf:first [ a ns2:BuiltinAtom ;
+                                            ns2:arguments ( ns1:n 80.0 ) ;
+                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanTanahRendah ] ;
+                    ns2:classPredicate ns1:KelembapanUdaraSedang ] ;
             rdf:rest () ] .
 
 [] a ns2:Imp ;
@@ -33672,252 +34139,6 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleSuhuSedang"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi suhu sedang"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:Suhu ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 20.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:BuiltinAtom ;
-                                            ns2:arguments ( ns1:n 30.0 ) ;
-                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:SuhuSedang ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleKelembapanUdaraSedang"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan udara sedang"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanUdara ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 60.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:BuiltinAtom ;
-                                            ns2:arguments ( ns1:n 80.0 ) ;
-                                            ns2:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanUdaraSedang ] ;
-            rdf:rest () ] .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( ns1:PengendalianKulturTeknis ns1:PengendalianMekanis ns1:PengendalianBiologis ns1:PengendalianKimiawi ns1:PengendalianFisik ns1:PengendalianTerpadu ) .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleRekomendasiSpesifik"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Rekomendasi pengendalian spesifik penyakit"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:classPredicate ns1:Diagnosis ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:d ;
-                            ns2:argument2 ns1:p ;
-                            ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                    ns2:argument1 ns1:p ;
-                                    ns2:argument2 ns1:c ;
-                                    ns2:propertyPredicate ns1:dikendalikanDengan ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:IndividualPropertyAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:c ;
-                    ns2:propertyPredicate ns1:merekomendasikanPengendalian ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleKelembapanUdaraTinggi"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan udara tinggi"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanUdara ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 80.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:KelembapanUdaraTinggi ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleKandidatGejala"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Kandidat penyakit dari gejala kanonik"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:classPredicate ns1:Diagnosis ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:d ;
-                            ns2:argument2 ns1:t ;
-                            ns2:propertyPredicate ns1:memilikiTanaman ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:ClassAtom ;
-                                    ns2:argument1 ns1:t ;
-                                    ns2:classPredicate ns1:TanamanPangan ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                                            ns2:argument1 ns1:d ;
-                                            ns2:argument2 ns1:o ;
-                                            ns2:propertyPredicate ns1:memilikiObservasi ] ;
-                                    rdf:rest [ a ns2:AtomList ;
-                                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                    ns2:argument1 ns1:o ;
-                                                    ns2:argument2 ns1:g ;
-                                                    ns2:propertyPredicate ns1:memilikiGejalaKanonik ] ;
-                                            rdf:rest [ a ns2:AtomList ;
-                                                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                            ns2:argument1 ns1:p ;
-                                                            ns2:argument2 ns1:t ;
-                                                            ns2:propertyPredicate ns1:menyerangTanaman ] ;
-                                                    rdf:rest [ a ns2:AtomList ;
-                                                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                                    ns2:argument1 ns1:p ;
-                                                                    ns2:argument2 ns1:gp ;
-                                                                    ns2:propertyPredicate ns1:memilikiGejala ] ;
-                                                            rdf:rest [ a ns2:AtomList ;
-                                                                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                                            ns2:argument1 ns1:gp ;
-                                                                            ns2:argument2 ns1:g ;
-                                                                            ns2:propertyPredicate ns1:memilikiGejalaKanonik ] ;
-                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:IndividualPropertyAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:p ;
-                    ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleRisikoTanahMasam"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit tanah masam"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:Penyakit ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:p ;
-                            ns2:argument2 ns1:f ;
-                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:ClassAtom ;
-                                    ns2:argument1 ns1:f ;
-                                    ns2:classPredicate ns1:pHMasam ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoTanahMasam ] ;
-            rdf:rest () ] .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( ns1:FaktorLingkungan ns1:FaktorLahan ) .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( ns1:Buku ns1:JurnalIlmiah ns1:PublikasiInstansi ns1:BasisData ns1:RepositoriAkademik ns1:OntologiRujukan ns1:KurasiPakar ) .
-
-[] a ns2:Imp ;
-    rdfs:label "RulePHBasa"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi pH tanah basa"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:DerajatKeasamanTanah ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
-                            ns2:argument1 ns1:f ;
-                            ns2:argument2 ns1:n ;
-                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:BuiltinAtom ;
-                                    ns2:arguments ( ns1:n 7.0 ) ;
-                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:f ;
-                    ns2:classPredicate ns1:pHBasa ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleRisikoPemupukanNBerlebih"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit pemupukan nitrogen berlebih"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:Penyakit ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:p ;
-                            ns2:argument2 ns1:f ;
-                            ns2:propertyPredicate ns1:dipengaruhiOleh ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:ClassAtom ;
-                                    ns2:argument1 ns1:f ;
-                                    ns2:classPredicate ns1:PemupukanNitrogenBerlebih ] ;
-                            rdf:rest () ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoPemupukanNBerlebih ] ;
-            rdf:rest () ] .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( ns1:FaseVegetatif ns1:FaseGeneratif ns1:FasePembibitan ns1:FaseAnakan ns1:FasePemasakan ns1:FasePanen ) .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( ns1:Jamur ns1:Bakteri ns1:Virus ns1:Oomycete ns1:Fitoplasma ) .
-
-[] a owl:AllDisjointClasses ;
-    owl:members ( ns1:Serealia ns1:Legum ns1:UmbiUmbian ) .
-
-[] a ns2:Imp ;
     rdfs:label "RuleSuhuRendah"^^xsd:string ;
     ns4:isRuleEnabled true ;
     rdfs:comment "Klasifikasi suhu rendah"@id ;
@@ -33942,9 +34163,33 @@ ns1:BukuDOC002 a ns1:Buku,
             rdf:rest () ] .
 
 [] a ns2:Imp ;
-    rdfs:label "RuleRisikoDrainaseBuruk"^^xsd:string ;
+    rdfs:label "RuleKelembapanTanahTinggi"^^xsd:string ;
     ns4:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit drainase buruk"@id ;
+    rdfs:comment "Klasifikasi kelembapan tanah tinggi"@id ;
+    ns2:body [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanTanah ] ;
+            rdf:rest [ a ns2:AtomList ;
+                    rdf:first [ a ns2:DatavaluedPropertyAtom ;
+                            ns2:argument1 ns1:f ;
+                            ns2:argument2 ns1:n ;
+                            ns2:propertyPredicate ns1:nilaiTunggal ] ;
+                    rdf:rest [ a ns2:AtomList ;
+                            rdf:first [ a ns2:BuiltinAtom ;
+                                    ns2:arguments ( ns1:n 70.0 ) ;
+                                    ns2:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns2:head [ a ns2:AtomList ;
+            rdf:first [ a ns2:ClassAtom ;
+                    ns2:argument1 ns1:f ;
+                    ns2:classPredicate ns1:KelembapanTanahTinggi ] ;
+            rdf:rest () ] .
+
+[] a ns2:Imp ;
+    rdfs:label "RuleRisikoTanahLembap"^^xsd:string ;
+    ns4:isRuleEnabled true ;
+    rdfs:comment "Risiko penyakit tanah lembap"@id ;
     ns2:body [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:p ;
@@ -33957,47 +34202,11 @@ ns1:BukuDOC002 a ns1:Buku,
                     rdf:rest [ a ns2:AtomList ;
                             rdf:first [ a ns2:ClassAtom ;
                                     ns2:argument1 ns1:f ;
-                                    ns2:classPredicate ns1:DrainaseBuruk ] ;
+                                    ns2:classPredicate ns1:TanahLembap ] ;
                             rdf:rest () ] ] ] ;
     ns2:head [ a ns2:AtomList ;
             rdf:first [ a ns2:ClassAtom ;
                     ns2:argument1 ns1:p ;
-                    ns2:classPredicate ns1:PenyakitRisikoDrainaseBuruk ] ;
-            rdf:rest () ] .
-
-[] a ns2:Imp ;
-    rdfs:label "RuleVarietasRentan"^^xsd:string ;
-    ns4:isRuleEnabled true ;
-    rdfs:comment "Varietas rentan terhadap penyakit kandidat"@id ;
-    ns2:body [ a ns2:AtomList ;
-            rdf:first [ a ns2:ClassAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:classPredicate ns1:Diagnosis ] ;
-            rdf:rest [ a ns2:AtomList ;
-                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                            ns2:argument1 ns1:d ;
-                            ns2:argument2 ns1:t ;
-                            ns2:propertyPredicate ns1:memilikiTanaman ] ;
-                    rdf:rest [ a ns2:AtomList ;
-                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                    ns2:argument1 ns1:d ;
-                                    ns2:argument2 ns1:p ;
-                                    ns2:propertyPredicate ns1:menghasilkanPenyakit ] ;
-                            rdf:rest [ a ns2:AtomList ;
-                                    rdf:first [ a ns2:IndividualPropertyAtom ;
-                                            ns2:argument1 ns1:t ;
-                                            ns2:argument2 ns1:v ;
-                                            ns2:propertyPredicate ns1:memilikiVarietas ] ;
-                                    rdf:rest [ a ns2:AtomList ;
-                                            rdf:first [ a ns2:IndividualPropertyAtom ;
-                                                    ns2:argument1 ns1:v ;
-                                                    ns2:argument2 ns1:p ;
-                                                    ns2:propertyPredicate ns1:rentanTerhadap ] ;
-                                            rdf:rest () ] ] ] ] ] ;
-    ns2:head [ a ns2:AtomList ;
-            rdf:first [ a ns2:IndividualPropertyAtom ;
-                    ns2:argument1 ns1:d ;
-                    ns2:argument2 ns1:v ;
-                    ns2:propertyPredicate ns1:menandaiVarietasRentan ] ;
+                    ns2:classPredicate ns1:PenyakitRisikoTanahLembap ] ;
             rdf:rest () ] .
 
