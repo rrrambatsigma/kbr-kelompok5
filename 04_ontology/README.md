@@ -13,12 +13,12 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 | Artefak | Isi |
 |---|---|
-| `ontology.ttl` | Turtle kanonik, **20.601 triple**, **1.352 individu** |
+| `ontology.ttl` | Turtle kanonik, **20.791 triple**, **1.365 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk ProtAcgAc dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **26.700 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **27.229 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **30.356 triple** |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **30.885 triple** |
 | `swrl_rules.ttl` | 29 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |

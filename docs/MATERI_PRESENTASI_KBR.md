@@ -467,17 +467,17 @@ Angka yang sering ditanyakan:
 - 145 kelas bernama.
 - 46 object property.
 - 46 data property.
-- 1.352 individu kanonik.
-- 20.601 triple kanonik.
-- 1.882 individu enrichment.
-- 26.700 triple enrichment.
-- 30.356 triple inferred.
+- 1.365 individu kanonik.
+- 20.791 triple kanonik.
+- 1.951 individu enrichment.
+- 27.229 triple enrichment.
+- 30.885 triple inferred.
 - 53 demo diagnosis.
 - 29 aturan SWRL.
 - 53 penyakit.
 - 7 tanaman.
 - 78 tautan penyakit-patogen.
-- 190 baris praktik budidaya.
+- 249 baris praktik budidaya.
 - 68 sumber terdaftar (59 dipakai).
 - 114 test ontology lulus.
 
