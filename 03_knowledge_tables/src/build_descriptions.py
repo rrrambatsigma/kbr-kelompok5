@@ -78,28 +78,14 @@ MIRROR_CANONICAL = {
 }
 MIRROR_CLASSES = {"Penyakit", "TanamanPangan", "Gejala", "Pengendalian"}
 
-DERIVED_CONDITION_COMMENTS = {
-    "KondisiIklimBasah": "Kategori faktor lingkungan untuk iklim basah.",
-    "KondisiKelembapanTanahRendah": "Kategori faktor lingkungan untuk kelembapan tanah rendah.",
-    "KondisiKelembapanTanahSedang": "Kategori faktor lingkungan untuk kelembapan tanah sedang.",
-    "KondisiKelembapanTanahTinggi": "Kategori faktor lingkungan untuk kelembapan tanah tinggi.",
-    "KondisiKelembapanUdaraRendah": "Kategori faktor lingkungan untuk kelembapan udara rendah.",
-    "KondisiKelembapanUdaraSedang": "Kategori faktor lingkungan untuk kelembapan udara sedang.",
-    "KondisiKelembapanUdaraTinggi": "Kategori faktor lingkungan untuk kelembapan udara tinggi.",
-    "KondisiTanahBasa": "Kategori faktor lingkungan untuk tanah basa.",
-    "KondisiTanahBerpasir": "Kategori faktor lingkungan untuk tanah berpasir.",
-    "KondisiTanahLiat": "Kategori faktor lingkungan untuk tanah liat.",
-    "KondisiTanahNetral": "Kategori faktor lingkungan untuk tanah netral.",
-}
-
 EXTRACT_CLASSES = (
     "Patogen",
     "Varietas",
     "BagianTanaman",
     "FasePertumbuhan",
     "Referensi",
-    "FaktorLingkungan",
-    "FaktorRisiko",
+    ef.knowledge.DEFAULT_ENV_CLASS,
+    ef.knowledge.DEFAULT_RISK_CLASS,
 )
 
 CLASS_PRIORITY = [
@@ -109,8 +95,8 @@ CLASS_PRIORITY = [
     "Gejala",
     "Pengendalian",
     "Patogen",
-    "FaktorLingkungan",
-    "FaktorRisiko",
+    ef.knowledge.DEFAULT_ENV_CLASS,
+    ef.knowledge.DEFAULT_RISK_CLASS,
     "BagianTanaman",
     "FasePertumbuhan",
     "Referensi",
@@ -268,7 +254,9 @@ def load_targets() -> tuple[dict[str, Target], list[tuple[str, str]]]:
 
     for local, label in ef.CONDITION_LABELS.items():
         if local not in targets:
-            targets[local] = Target(local, ("FaktorLingkungan",), label, label)
+            targets[local] = Target(
+                local, (ef.knowledge.DEFAULT_ENV_CLASS,), label, label
+            )
 
     return targets, classes
 
@@ -611,9 +599,9 @@ def extract_rows(
             }
         if match is None:
             match = table_row_match(target.phrase, document_units)
-        if match is None and target.local in DERIVED_CONDITION_COMMENTS:
+        if match is None and target.local in ef.knowledge.CONDITION_COMMENTS:
             match = {
-                "literal_value": DERIVED_CONDITION_COMMENTS[target.local],
+                "literal_value": ef.knowledge.CONDITION_COMMENTS[target.local],
                 "source_document": "derived",
                 "source_type": "controlled_vocabulary",
                 "source_id": "",

@@ -9,6 +9,7 @@ bisa ditinjau.
 from __future__ import annotations
 
 import json
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -18,6 +19,9 @@ from rdflib.namespace import RDF
 TABLE_DIR = Path(__file__).resolve().parents[1]
 PROJECT_ROOT = TABLE_DIR.parent
 ONTO_DIR = PROJECT_ROOT / "04_ontology"
+sys.path.insert(0, str(ONTO_DIR))
+import knowledge  # noqa: E402
+
 ONTOLOGY_TTL = ONTO_DIR / "ontology_md.ttl"
 REPORT_MD = TABLE_DIR / "reports" / "ENV_PRACTICE_GAP_AUDIT.md"
 REPORT_JSON = TABLE_DIR / "reports" / "ENV_PRACTICE_GAP_AUDIT.json"
@@ -80,7 +84,7 @@ RISK_CLASSES = (
     "PenyakitRisikoMusimHujan",
 )
 
-PLANTS = ("Padi", "Kedelai", "Jagung", "UbiJalar", "UbiKayu", "KacangTanah", "KacangHijau")
+PLANTS = tuple(knowledge.PLANT_ORDER)
 
 
 def local(uri) -> str:

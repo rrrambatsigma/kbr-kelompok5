@@ -35,7 +35,7 @@ EXT_FACTS = TABLE_DIR / "auto" / "EXTERNAL_ENV" / "EXTERNAL_ENV_facts.csv"
 EXT_ENTITIES = TABLE_DIR / "auto" / "EXTERNAL_ENV" / "EXTERNAL_ENV_entities.csv"
 EXT_DESCRIPTIONS = TABLE_DIR / "auto" / "EXTERNAL_ENV" / "EXTERNAL_ENV_descriptions.csv"
 
-SCOPE_PLANTS = {"Padi", "Kedelai", "Jagung", "UbiJalar", "UbiKayu", "KacangTanah", "KacangHijau"}
+SCOPE_PLANTS = set(kb.PLANT_ORDER)
 
 COMMENT_GAPS: set[str] = set()
 

@@ -24,6 +24,7 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 ONTO_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ONTO_DIR))
+import knowledge  # noqa: E402
 
 import build_ontology as bo  # noqa: E402
 import definitions as defs  # noqa: E402
@@ -34,7 +35,7 @@ ARTIFACT = ONTO_DIR / "ontology.ttl"
 OWL_ARTIFACT = ONTO_DIR / "ontology.owl"
 REPORT = ONTO_DIR / "extraction_report.json"
 
-SCOPE_PLANTS = {"Padi", "Kedelai", "Jagung", "UbiJalar", "UbiKayu", "KacangTanah", "KacangHijau"}
+SCOPE_PLANTS = set(knowledge.PLANT_ORDER)
 FORBIDDEN_PLANTS = {"Kentang", "Kubis", "Cabai", "Tomat", "KacangPanjang", "Apel", "Lada", "Kopi", "KelapaSawit"}
 LOCAL_NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9]*$")
 RAW_ID_RE = re.compile(r"^(?:DIS|PAT|GEJ|PEN|VAR|FASE)\d")

@@ -158,8 +158,12 @@ def practice_rows() -> list[dict[str, str]]:
             practice_class = knowledge.PRACTICE_MAP.get(subject.lower())
             if not practice_class:
                 continue
-            specific = subject.lower() == "urea"
-            plants = ["Padi"] if specific else knowledge.PLANT_ORDER
+            scope = [
+                item.strip()
+                for item in (row.get("plant_scope") or "").split(";")
+                if item.strip()
+            ]
+            plants = scope or knowledge.PLANT_ORDER
             for plant in plants:
                 counter += 1
                 prefix = "Pupuk" if practice_class.startswith(("Pupuk", "Kompos")) else "Praktik"
@@ -171,7 +175,7 @@ def practice_rows() -> list[dict[str, str]]:
                         "practice_label": subject,
                         "practice_class": practice_class,
                         **base_row(row),
-                        "berlaku_umum": "false" if specific else "true",
+                        "berlaku_umum": "false" if scope else "true",
                     }
                 )
 

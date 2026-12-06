@@ -75,6 +75,10 @@ DOC005_PLANT_MAP: dict[str, str] = {}
 CONDITION_LABELS: dict[str, str] = {}
 NUMERIC_THRESHOLDS: dict[str, dict] = {}
 PRACTICE_MAP: dict[str, str] = {}
+CONDITION_WORDS: list[dict[str, str]] = []
+CONDITION_COMMENTS: dict[str, str] = {}
+DEFAULT_CLASSES: dict[str, str] = {}
+ENV_CONTEXT_PATTERNS: dict[str, re.Pattern[str]] = {}
 
 _plant_order_items: list[tuple[int, str]] = []
 for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
@@ -200,6 +204,16 @@ for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
         cls = _local(CATALOG.value(node, KBR["practiceClass"]))
         if label and cls:
             PRACTICE_MAP[label] = cls
+    elif kind == "default_class":
+        key = _literal(CATALOG, node, KBR["defaultClassFor"]).strip().lower()
+        target = CATALOG.value(node, KBR["defaultClass"])
+        if key and target is not None:
+            DEFAULT_CLASSES[key] = _local(target)
+    elif kind == "env_pattern_context":
+        local = _literal(CATALOG, node, KBR["targetLocal"]).strip()
+        pattern = _literal(CATALOG, node, KBR["pattern"])
+        if local and pattern:
+            ENV_CONTEXT_PATTERNS[local] = re.compile(pattern, re.I)
 
 # Node kondisi bisa punya lebih dari satu knowledgeType (mis. qualitative_rule
 # + condition_label); _kind() hanya mengembalikan satu nilai, jadi label
@@ -207,10 +221,17 @@ for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
 for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
     kinds = {str(value) for value in CATALOG.objects(node, KBR["knowledgeType"])}
     if "condition_label" in kinds:
-        CONDITION_LABELS[_local(node)] = _literal(CATALOG, node, RDFS.label) or _local(node)
+        local = _local(node)
+        CONDITION_LABELS[local] = _literal(CATALOG, node, RDFS.label) or local
+        comment = _literal(CATALOG, node, RDFS.comment)
+        if comment:
+            CONDITION_COMMENTS[local] = comment
 
 for _group in NUMERIC_THRESHOLDS.values():
     _group["rules"].sort(key=lambda item: item["value"])
+
+DEFAULT_ENV_CLASS = DEFAULT_CLASSES.get("env") or "FaktorLingkungan"
+DEFAULT_RISK_CLASS = DEFAULT_CLASSES.get("risk") or "FaktorRisiko"
 
 PLANT_ORDER = [local for _order, local in sorted(_plant_order_items)]
 ENV_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
@@ -293,6 +314,33 @@ for node in set(MAPPINGS.subjects(KBR["knowledgeType"], None)):
                     _literal(MAPPINGS, node, KBR["conditionLabel"]),
                 ),
             )
+
+
+for node in set(MAPPINGS.subjects(KBR["conditionKeyword"], None)):
+    text = _norm(_literal(MAPPINGS, node, KBR["sourceText"]))
+    condition = MAPPINGS.value(node, KBR["condition"])
+    if not text or condition is None:
+        continue
+    CONDITION_WORDS.append(
+        {
+            "text": text,
+            "context": _norm(_literal(MAPPINGS, node, KBR["contextWord"])),
+            "local": _local(condition),
+            "class": _literal(MAPPINGS, node, KBR["conditionClass"]),
+            "label": _literal(MAPPINGS, node, KBR["conditionLabel"]),
+        }
+    )
+
+
+def condition_hits(text: str) -> list[dict[str, str]]:
+    """Cocokkan kata kunci kondisi dari mappings.ttl pada teks."""
+    key = _norm(text)
+    hits: dict[str, dict[str, str]] = {}
+    for item in CONDITION_WORDS:
+        context = item["context"]
+        if item["text"] in key and (not context or context in key):
+            hits.setdefault(item["local"], item)
+    return list(hits.values())
 
 
 def _strip_parenthetical(text: str) -> str:

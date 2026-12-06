@@ -113,9 +113,6 @@ def build() -> list[dict[str, str]]:
                 notes = "baseline internal saja"
             else:
                 notes = "baseline ontology"
-        elif plant == "Kedelai":
-            status = "pending_3c"
-            notes = "belum diverifikasi"
         else:
             status = "no_verified_source"
             notes = "belum ada sumber spesifik"

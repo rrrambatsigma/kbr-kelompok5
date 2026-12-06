@@ -216,7 +216,9 @@ def growth_condition_facts() -> list[dict[str, str]]:
                 "subject_class": "TanamanPangan",
                 "predicate": "memilikiKondisiTumbuh",
                 "object_local": condition,
-                "object_class": "FaktorLingkungan",
+                "object_class": knowledge.condition_class(
+                    condition, knowledge.DEFAULT_ENV_CLASS
+                ),
                 "literal_value": "",
                 "literal_lang": "",
                 "source_document": source_id,

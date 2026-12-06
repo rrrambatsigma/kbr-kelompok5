@@ -480,11 +480,6 @@ def condition_locals(text: str) -> list[str]:
         if local not in found:
             found.append(local)
 
-    if "dataran rendah" in value:
-        add("KondisiDataranRendah")
-    if "dataran tinggi" in value:
-        add("KondisiDataranTinggi")
-
     temp_matches = list(
         re.finditer(r"suhu[^.]{0,100}?(\d{1,2})\s*[-–—]\s*(\d{1,3})\s*(?:°?\s*c|0c)", value)
     )
@@ -524,19 +519,6 @@ def condition_locals(text: str) -> list[str]:
             total = float(match.group(1).replace(".", ""))
             add(_classify("CurahHujan", total, total))
 
-    for word, local in (
-        ("subur", "KondisiTanahSubur"),
-        ("gembur", "KondisiTanahGembur"),
-        ("berpasir", "KondisiTanahBerpasir"),
-        ("tanah liat", "KondisiTanahLiat"),
-        ("liat", "KondisiTanahLiat"),
-        ("asam", "KondisiTanahAsam"),
-        ("netral", "KondisiTanahNetral"),
-        ("basa", "KondisiTanahBasa"),
-    ):
-        if "tanah" in value and word in value:
-            add(local)
-
     match = re.search(r"ph[^.]{0,40}?(\d{1,2}(?:[.,]\d+)?)\s*[-–—]\s*(\d{1,2}(?:[.,]\d+)?)", value)
     if match:
         low = float(match.group(1).replace(",", "."))
@@ -548,17 +530,8 @@ def condition_locals(text: str) -> list[str]:
             value_ph = float(match.group(1).replace(",", "."))
             add(_classify("pH", value_ph, value_ph))
 
-    if "drainase" in value:
-        if re.search(r"drainase[^.]{0,40}(?:baik|lancar)", value):
-            add("KondisiDrainaseBaik")
-        if re.search(r"drainase[^.]{0,40}(?:buruk|jelek|terganggu)", value):
-            add("KondisiDrainaseBuruk")
-
-    if "iklim" in value:
-        if "kering" in value:
-            add("KondisiIklimKering")
-        if "basah" in value or "hujan" in value:
-            add("KondisiIklimBasah")
+    for hit in knowledge.condition_hits(text):
+        add(hit["local"])
 
     return found
 
@@ -579,7 +552,7 @@ def extract_conditions(units: list[Unit], facts: dict[tuple, Fact]) -> None:
                     unit,
                     sentence,
                     object_local=local,
-                    object_class=knowledge.condition_class(local, "FaktorLingkungan"),
+                    object_class=knowledge.condition_class(local, knowledge.DEFAULT_ENV_CLASS),
                     confidence="high" if re.search(r"\d", sentence) else "medium",
                 )
 
@@ -743,9 +716,9 @@ def extract_risk_factors(units: list[Unit], facts: dict[tuple, Fact]) -> None:
             if not RISK_POSITIVE_RE.search(sentence):
                 continue
             for local, _cls, pattern in bo.ENV_PATTERNS:
-                if local == "KondisiSuhu":
-                    if not re.search(r"suhu[^.]{0,80}(?:\d|optimum|tinggi|rendah|dingin|hangat)", low):
-                        continue
+                context = knowledge.ENV_CONTEXT_PATTERNS.get(local)
+                if context and not context.search(low):
+                    continue
                 if pattern.search(sentence):
                     add_fact(
                         facts,
@@ -755,7 +728,7 @@ def extract_risk_factors(units: list[Unit], facts: dict[tuple, Fact]) -> None:
                         unit,
                         sentence,
                         object_local=local,
-                        object_class=knowledge.condition_class(local, "FaktorRisiko"),
+                        object_class=knowledge.condition_class(local, knowledge.DEFAULT_RISK_CLASS),
                         confidence="medium",
                     )
 
@@ -895,7 +868,7 @@ def entity_rows(facts: dict[tuple, Fact], entries: list[dict[str, str]]) -> list
             "notes": "",
         }
     for local, label in CONDITION_LABELS.items():
-        cls = knowledge.condition_class(local, "FaktorLingkungan")
+        cls = knowledge.condition_class(local, knowledge.DEFAULT_ENV_CLASS)
         rows[(local, cls)] = {
             "entity_local": local,
             "entity_class": cls,
@@ -906,7 +879,7 @@ def entity_rows(facts: dict[tuple, Fact], entries: list[dict[str, str]]) -> list
         }
     for fact in facts.values():
         if fact.predicate == "memilikiKondisiTumbuh":
-            cls = knowledge.condition_class(fact.object_local, "FaktorLingkungan")
+            cls = knowledge.condition_class(fact.object_local, knowledge.DEFAULT_ENV_CLASS)
             rows[(fact.object_local, cls)] = {
                 "entity_local": fact.object_local,
                 "entity_class": cls,
@@ -916,7 +889,7 @@ def entity_rows(facts: dict[tuple, Fact], entries: list[dict[str, str]]) -> list
                 "notes": "kondisi tumbuh terkontrol",
             }
         if fact.predicate == "dipengaruhiOleh":
-            cls = knowledge.condition_class(fact.object_local, "FaktorRisiko")
+            cls = knowledge.condition_class(fact.object_local, knowledge.DEFAULT_RISK_CLASS)
             rows[(fact.object_local, cls)] = {
                 "entity_local": fact.object_local,
                 "entity_class": cls,

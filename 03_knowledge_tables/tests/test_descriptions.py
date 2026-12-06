@@ -285,7 +285,7 @@ class TestDescriptionsCsv(unittest.TestCase):
             self.assertNotIn(local, self.by_subject)
 
     def test_derived_condition_definitions_are_explicit(self) -> None:
-        for local, comment in bd.DERIVED_CONDITION_COMMENTS.items():
+        for local, comment in ef.knowledge.CONDITION_COMMENTS.items():
             self.assertIn(local, self.by_subject)
             self.assertEqual(self.by_subject[local]["literal_value"], comment)
             self.assertEqual(self.by_subject[local]["source_type"], "controlled_vocabulary")

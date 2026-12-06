@@ -435,7 +435,9 @@ def build() -> tuple[
                 entities.append(
                     {
                         "entity_local": condition_local,
-                        "entity_class": "FaktorLingkungan",
+                        "entity_class": knowledge.condition_class(
+                            condition_local, knowledge.DEFAULT_ENV_CLASS
+                        ),
                         "label": condition_label,
                         "source_document": "derived",
                         "source_id": "",
@@ -446,7 +448,9 @@ def build() -> tuple[
                 obs_local,
                 "menggambarkanKondisi",
                 object_local=condition_local,
-                object_class="FaktorLingkungan",
+                object_class=knowledge.condition_class(
+                    condition_local, knowledge.DEFAULT_ENV_CLASS
+                ),
             )
             condition_links += 1
             conditions_used.add(condition_local)

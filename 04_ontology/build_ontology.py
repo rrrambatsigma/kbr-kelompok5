@@ -1957,46 +1957,11 @@ def build() -> tuple[Graph, dict, list[str], Builder]:
     build_disease_phases(builder, entries, report)
     build_lingkungan(builder, entries, all_context_records(symptom_rows, control_rows), report)
 
-    definition_types = [
-        "GejalaKanonik",
-        "FasePembibitan",
-        "FaseVegetatif",
-        "FaseGeneratif",
-        "FaseAnakan",
-        "FasePemasakan",
-        "FasePanen",
-        "BagianTanaman",
-        "Serealia",
-        "Legum",
-        "UmbiUmbian",
-        "Jamur",
-        "Bakteri",
-        "Virus",
-        "Oomycete",
-        "Fitoplasma",
-        "Nematoda",
-        "PengendalianKulturTeknis",
-        "PengendalianMekanis",
-        "PengendalianBiologis",
-        "PengendalianKimiawi",
-        "PengendalianFisik",
-        "PengendalianTerpadu",
-        "Varietas",
-        "Penyakit",
-        "ObservasiLingkungan",
-        "FaktorRisiko",
-        "Suhu",
-        "KelembapanUdara",
-        "KelembapanTanah",
-        "CurahHujan",
-        "Musim",
-        "Iklim",
-        "KondisiTanah",
-        "TeksturTanah",
-        "IntensitasCahaya",
-        "KetinggianTempat",
-        "KondisiDrainase",
-    ]
+    definition_types = sorted(
+        str(cls).split("#")[-1]
+        for cls in builder.graph.subjects(RDF.type, OWL.Class)
+        if isinstance(cls, URIRef)
+    )
     for type_name in definition_types:
         nodes = set(builder.graph.subjects(RDF.type, KBR[type_name]))
         filled = sum(1 for node in nodes if any(builder.graph.objects(node, SKOS.definition)))

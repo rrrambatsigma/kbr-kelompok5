@@ -964,26 +964,26 @@ kbr:KondisiSuhuHangat rdfs:label "Suhu hangat"@id ; kbr:knowledgeType "condition
 kbr:KondisiCurahHujanRendah rdfs:label "Curah hujan rendah"@id ; kbr:knowledgeType "condition_label" .
 kbr:KondisiCurahHujanSedang rdfs:label "Curah hujan sedang"@id ; kbr:knowledgeType "condition_label" .
 kbr:KondisiCurahHujanTinggi rdfs:label "Curah hujan tinggi"@id ; kbr:knowledgeType "condition_label" .
-kbr:KondisiKelembapanUdaraRendah rdfs:label "Kelembapan udara rendah"@id ; kbr:knowledgeType "condition_label" .
-kbr:KondisiKelembapanUdaraSedang rdfs:label "Kelembapan udara sedang"@id ; kbr:knowledgeType "condition_label" .
-kbr:KondisiKelembapanUdaraTinggi rdfs:label "Kelembapan udara tinggi"@id ; kbr:knowledgeType "condition_label" .
-kbr:KondisiKelembapanTanahRendah rdfs:label "Kelembapan tanah rendah"@id ; kbr:knowledgeType "condition_label" .
-kbr:KondisiKelembapanTanahSedang rdfs:label "Kelembapan tanah sedang"@id ; kbr:knowledgeType "condition_label" .
-kbr:KondisiKelembapanTanahTinggi rdfs:label "Kelembapan tanah tinggi"@id ; kbr:knowledgeType "condition_label" .
+kbr:KondisiKelembapanUdaraRendah rdfs:label "Kelembapan udara rendah"@id ; rdfs:comment "Kategori faktor lingkungan untuk kelembapan udara rendah."@id ; kbr:knowledgeType "condition_label" .
+kbr:KondisiKelembapanUdaraSedang rdfs:label "Kelembapan udara sedang"@id ; rdfs:comment "Kategori faktor lingkungan untuk kelembapan udara sedang."@id ; kbr:knowledgeType "condition_label" .
+kbr:KondisiKelembapanUdaraTinggi rdfs:label "Kelembapan udara tinggi"@id ; rdfs:comment "Kategori faktor lingkungan untuk kelembapan udara tinggi."@id ; kbr:knowledgeType "condition_label" .
+kbr:KondisiKelembapanTanahRendah rdfs:label "Kelembapan tanah rendah"@id ; rdfs:comment "Kategori faktor lingkungan untuk kelembapan tanah rendah."@id ; kbr:knowledgeType "condition_label" .
+kbr:KondisiKelembapanTanahSedang rdfs:label "Kelembapan tanah sedang"@id ; rdfs:comment "Kategori faktor lingkungan untuk kelembapan tanah sedang."@id ; kbr:knowledgeType "condition_label" .
+kbr:KondisiKelembapanTanahTinggi rdfs:label "Kelembapan tanah tinggi"@id ; rdfs:comment "Kategori faktor lingkungan untuk kelembapan tanah tinggi."@id ; kbr:knowledgeType "condition_label" .
 kbr:KondisiCahayaRendah rdfs:label "Cahaya rendah"@id ; kbr:knowledgeType "condition_label" .
 kbr:KondisiCahayaSedang rdfs:label "Cahaya sedang"@id ; kbr:knowledgeType "condition_label" .
 kbr:KondisiCahayaTinggi rdfs:label "Cahaya tinggi"@id ; kbr:knowledgeType "condition_label" .
 kbr:KondisiTanahSubur rdfs:label "Tanah subur"@id ; kbr:knowledgeType "condition_label" .
 kbr:KondisiTanahGembur rdfs:label "Tanah gembur"@id ; kbr:knowledgeType "condition_label" .
-kbr:KondisiTanahBerpasir rdfs:label "Tanah berpasir"@id ; kbr:knowledgeType "condition_label" .
-kbr:KondisiTanahLiat rdfs:label "Tanah liat"@id ; kbr:knowledgeType "condition_label" .
+kbr:KondisiTanahBerpasir rdfs:label "Tanah berpasir"@id ; rdfs:comment "Kategori faktor lingkungan untuk tanah berpasir."@id ; kbr:knowledgeType "condition_label" .
+kbr:KondisiTanahLiat rdfs:label "Tanah liat"@id ; rdfs:comment "Kategori faktor lingkungan untuk tanah liat."@id ; kbr:knowledgeType "condition_label" .
 kbr:KondisiTanahAsam rdfs:label "Tanah asam"@id ; kbr:knowledgeType "condition_label" .
-kbr:KondisiTanahNetral rdfs:label "Tanah netral"@id ; kbr:knowledgeType "condition_label" .
-kbr:KondisiTanahBasa rdfs:label "Tanah basa"@id ; kbr:knowledgeType "condition_label" .
+kbr:KondisiTanahNetral rdfs:label "Tanah netral"@id ; rdfs:comment "Kategori faktor lingkungan untuk tanah netral."@id ; kbr:knowledgeType "condition_label" .
+kbr:KondisiTanahBasa rdfs:label "Tanah basa"@id ; rdfs:comment "Kategori faktor lingkungan untuk tanah basa."@id ; kbr:knowledgeType "condition_label" .
 kbr:KondisiDrainaseBaik rdfs:label "Drainase baik"@id ; kbr:knowledgeType "condition_label" .
 kbr:KondisiDrainaseBuruk rdfs:label "Drainase buruk"@id ; kbr:knowledgeType "condition_label" .
 kbr:KondisiIklimKering rdfs:label "Iklim kering"@id ; kbr:knowledgeType "condition_label" .
-kbr:KondisiIklimBasah rdfs:label "Iklim basah"@id ; kbr:knowledgeType "condition_label" .
+kbr:KondisiIklimBasah rdfs:label "Iklim basah"@id ; rdfs:comment "Kategori faktor lingkungan untuk iklim basah."@id ; kbr:knowledgeType "condition_label" .
 
 
 # ---------------------------------------------------------------- ambang numerik
@@ -1123,3 +1123,8 @@ kbr:PracticeMapKomposCronobio kbr:knowledgeType "practice_mapping" ; kbr:sourceL
 kbr:PracticeMapKomposChromolaena kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "kompos chromolaena odorata dan guano" ; kbr:practiceClass kbr:Kompos .
 kbr:PracticeMapEM4 kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "em4" ; kbr:practiceClass kbr:PupukHayati .
 kbr:PracticeMapPOC kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pupuk organik cair (poc)" ; kbr:practiceClass kbr:PupukOrganikCair .
+
+# ---------------------------------------------------------------- kelas default
+kbr:DefaultClassLingkungan kbr:knowledgeType "default_class" ; kbr:defaultClassFor "env" ; kbr:defaultClass kbr:FaktorLingkungan .
+kbr:DefaultClassRisiko kbr:knowledgeType "default_class" ; kbr:defaultClassFor "risk" ; kbr:defaultClass kbr:FaktorRisiko .
+kbr:EnvContextSuhu kbr:knowledgeType "env_pattern_context" ; kbr:targetLocal "KondisiSuhu" ; kbr:pattern "suhu[^.]{0,80}(?:\\d|optimum|tinggi|rendah|dingin|hangat)" .

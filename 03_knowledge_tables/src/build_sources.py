@@ -190,7 +190,7 @@ def source_rows() -> list[dict[str, str]]:
 
     rows: list[dict[str, str]] = []
 
-    for doc_id in ("DOC002", "DOC003", "DOC004", "DOC005"):
+    for doc_id in manual:
         info = manual[doc_id]
         man = manifest.get(doc_id, {})
         path = artifact_path(doc_id, man)
