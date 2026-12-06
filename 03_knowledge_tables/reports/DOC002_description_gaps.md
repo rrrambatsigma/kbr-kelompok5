@@ -27,19 +27,19 @@ Sumber baris: `DOC002_descriptions.csv`; seluruh literal verbatim dari sumber.
 | Serealia | 2 |
 | UmbiUmbian | 2 |
 | Varietas | 47 |
-| owl:Class | 54 |
-| **Total baris** | **425** |
+| owl:Class | 86 |
+| **Total baris** | **457** |
 
 | Status verifikasi | Jumlah |
 |---|---:|
 | auto_ok | 291 |
-| needs_review | 134 |
+| needs_review | 166 |
 
 | Asal baris | Jumlah |
 |---|---:|
 | disalin dari deskripsi kanonik | 229 |
+| kalimat terkait istilah kelas, bukan definisi | 83 |
 | disalin dari fakta enrichment | 60 |
-| kalimat terkait istilah kelas, bukan definisi | 51 |
 | frasa kunci pada kalimat sumber | 49 |
 | fallback korpus dokumen penuh (di luar filter 7 tanaman) | 11 |
 | definisi kategori turunan | 11 |
@@ -48,7 +48,7 @@ Sumber baris: `DOC002_descriptions.csv`; seluruh literal verbatim dari sumber.
 | bukti tautan kondisi | 1 |
 
 Individu sasaran: 175, terisi: 156, kosong: 19.
-Kelas: 70, terisi: 54, kosong: 16.
+Kelas: 141, terisi: 86, kosong: 55.
 
 ## Individu tanpa deskripsi
 
@@ -78,21 +78,60 @@ Kelas: 70, terisi: 54, kosong: 16.
 
 | Kelas | Label |
 |---|---|
+| BahanOrganikRendah | Bahan Organik Rendah |
+| BahanOrganikTinggi | Bahan Organik Tinggi |
 | BuktiGejala | Bukti Gejala |
 | BuktiPatogen | Bukti Patogen |
 | BuktiPengendalian | Bukti Pengendalian |
 | BuktiSumber | Bukti Sumber |
+| DerajatKeasamanTanah | Derajat Keasaman Tanah |
 | FaktorRisiko | Faktor Risiko |
 | GejalaKanonik | Gejala Kanonik |
+| HaraKRendah | Hara K Rendah |
+| HaraKSedang | Hara K Sedang |
+| HaraKTinggi | Hara K Tinggi |
+| HaraNRendah | Hara N Rendah |
+| HaraNSedang | Hara N Sedang |
+| HaraNTinggi | Hara N Tinggi |
+| HaraPRendah | Hara P Rendah |
+| HaraPSedang | Hara P Sedang |
+| HaraPTinggi | Hara P Tinggi |
 | JurnalIlmiah | Jurnal Ilmiah |
+| KelembapanTanahRendah | Kelembapan Tanah Rendah |
+| KelembapanTanahSedang | Kelembapan Tanah Sedang |
+| KelembapanTanahTinggi | Kelembapan Tanah Tinggi |
+| KelembapanUdaraRendah | Kelembapan Udara Rendah |
+| KelembapanUdaraSedang | Kelembapan Udara Sedang |
+| KelembapanUdaraTinggi | Kelembapan Udara Tinggi |
 | KetinggianTempat | Ketinggian Tempat |
 | KondisiDrainase | Kondisi Drainase |
 | Observasi | Observasi |
 | ObservasiLingkungan | Observasi Lingkungan |
 | Oomycete | Oomycete |
+| PemupukanOrganik | Pemupukan Organik |
+| PemupukanPresisi | Pemupukan Presisi |
 | PengendalianBiologis | Pengendalian Biologis |
 | PengendalianFisik | Pengendalian Fisik |
 | PenyakitOomycete | Penyakit Oomycete |
+| PenyakitRisikoCurahHujanTinggi | Penyakit Risiko Curah Hujan Tinggi |
+| PenyakitRisikoDrainaseBuruk | Penyakit Risiko Drainase Buruk |
+| PenyakitRisikoKelembapanTinggi | Penyakit Risiko Kelembapan Tinggi |
+| PenyakitRisikoMusimHujan | Penyakit Risiko Musim Hujan |
+| PenyakitRisikoPemupukanNBerlebih | Penyakit Risiko Pemupukan N Berlebih |
+| PenyakitRisikoSuhuTinggi | Penyakit Risiko Suhu Tinggi |
+| PenyakitRisikoTanahLembap | Penyakit Risiko Tanah Lembap |
+| PenyakitRisikoTanahMasam | Penyakit Risiko Tanah Masam |
+| PraktikRotasiTanaman | Praktik Rotasi Tanaman |
 | PublikasiInstansi | Publikasi Instansi |
+| PupukSP36 | Pupuk SP-36 |
+| PupukUrea | Pupuk Urea |
+| StatusHara | Status Hara |
+| TanahBerpasir | Tanah Berpasir |
+| TanahHumus | Tanah Humus |
+| TanahJenuhAir | Tanah Jenuh Air |
+| TanahLempung | Tanah Lempung |
+| TanahLiat | Tanah Liat |
+| pHMasam | pH Masam |
+| pHNetral | pH Netral |
 
 Subjek kosong tidak diisi teks karangan: istilahnya memang tidak muncul di DOC002/DOC005 maupun di korpus terfilter.
