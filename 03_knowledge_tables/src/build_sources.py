@@ -304,6 +304,8 @@ def usage() -> dict[str, dict[str, object]]:
             entry["files"].add(path.relative_to(ROOT).as_posix())
 
     for path in sorted(EXTERNAL_ENV_DIR.glob("*.csv")):
+        if path.name == "disease_factor_details.csv":
+            continue
         categories = (CURATED_CATEGORY.get(path.name) or "").split(";")
         for row in read_csv(path):
             sid = (row.get("source_id") or "").strip()

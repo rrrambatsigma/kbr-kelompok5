@@ -61,6 +61,15 @@ class TestPracticeFacts(unittest.TestCase):
             with self.subTest(plant=plant):
                 self.assertTrue(any(row["plant"] == plant for row in general))
 
+    def test_factor_details_have_provenance(self) -> None:
+        rows = read_csv(TABLE_DIR / "curated" / "EXTERNAL_ENV" / "disease_factor_details.csv")
+        self.assertEqual(len(rows), 68)
+        self.assertEqual({row["plant"] for row in rows}, set(knowledge.PLANT_ORDER))
+        for row in rows:
+            with self.subTest(factor=row["factor_id"]):
+                self.assertTrue(row["source_id"].startswith("SRC_EXT_"))
+                self.assertTrue(row["quote"].strip())
+
 
 if __name__ == "__main__":
     unittest.main()

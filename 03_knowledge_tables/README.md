@@ -84,6 +84,7 @@ Alur: `auto` → `review` → `curated`. Baris `auto` tidak pernah ditimpa kuras
 | `reports/EXTERNAL_ENV/coverage_matrix.csv` | status, jumlah observasi, dan sumber per penyakit |
 | `curated/EXTERNAL_ENV/plant_growth_conditions.csv` | kondisi tumbuh 7 tanaman dari sumber eksternal + pernyataan umum DOC004 |
 | `curated/EXTERNAL_ENV/plant_practices.csv` | 190 baris praktik budidaya DOC004 untuk 7 tanaman + provenance |
+| `curated/EXTERNAL_ENV/disease_factor_details.csv` | 68 baris detail faktor risiko (suhu, musim, RH) + provenance |
 | `curated/EXTERNAL_ENV/variety_suitability.csv` | kesesuaian varietas eksplisit (kosong bila sumber tidak menyatakan) |
 | `src/build_practice_facts.py` | builder tabel praktik dari DOC004 |
 | `src/build_sources.py` | builder registry sumber, `DAFTAR_SUMBER.md`, dan audit provenance |

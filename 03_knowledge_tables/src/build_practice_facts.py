@@ -22,7 +22,29 @@ import knowledge  # noqa: E402
 
 DOC004_DIR = TABLE_DIR / "curated" / "DOC004"
 OUT_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "plant_practices.csv"
+FACTOR_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "disease_factor_details.csv"
 VARIETY_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "variety_suitability.csv"
+
+FACTOR_COLUMNS = [
+    "factor_id",
+    "plant",
+    "disease_local",
+    "factor_local",
+    "factor_class",
+    "min_value",
+    "max_value",
+    "unit",
+    "condition",
+    "relation_type",
+    "source_id",
+    "locator",
+    "quote",
+    "confidence",
+    "review_status",
+    "notes",
+]
+
+ENV_DIR = TABLE_DIR / "curated" / "EXTERNAL_ENV"
 
 COLUMNS = [
     "practice_id",
@@ -156,6 +178,43 @@ def practice_rows() -> list[dict[str, str]]:
     return rows
 
 
+def factor_rows() -> list[dict[str, str]]:
+    cards = {
+        (row.get("card_id") or "").strip(): row
+        for row in read_csv(ENV_DIR / "evidence_cards.csv")
+    }
+    rows: list[dict[str, str]] = []
+    for row in read_csv(ENV_DIR / "environment_observations.csv"):
+        source_id = (row.get("source_id") or "").strip()
+        quote = (row.get("quote") or "").strip()
+        disease = (row.get("disease_local") or "").strip()
+        factor = (row.get("factor_local") or "").strip()
+        if not (source_id and quote and disease and factor):
+            continue
+        card = cards.get((row.get("card_id") or "").strip(), {})
+        rows.append(
+            {
+                "factor_id": (row.get("obs_id") or "").strip(),
+                "plant": (row.get("plant") or "").strip(),
+                "disease_local": disease,
+                "factor_local": factor,
+                "factor_class": (row.get("factor_class") or "").strip(),
+                "min_value": (row.get("min_value") or "").strip(),
+                "max_value": (row.get("max_value") or "").strip(),
+                "unit": (row.get("unit") or "").strip(),
+                "condition": (row.get("condition") or "").strip(),
+                "relation_type": "environment",
+                "source_id": source_id,
+                "locator": (card.get("locator") or "").strip(),
+                "quote": quote,
+                "confidence": (row.get("confidence") or "medium").strip(),
+                "review_status": (row.get("review_status") or "verified").strip(),
+                "notes": (row.get("note") or "").strip(),
+            }
+        )
+    return rows
+
+
 def write_csv(path: Path, columns: list[str], rows: list[dict[str, str]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="") as handle:
@@ -167,9 +226,12 @@ def write_csv(path: Path, columns: list[str], rows: list[dict[str, str]]) -> Non
 def main() -> int:
     rows = practice_rows()
     write_csv(OUT_CSV, COLUMNS, rows)
+    factors = factor_rows()
+    write_csv(FACTOR_CSV, FACTOR_COLUMNS, factors)
     if not VARIETY_CSV.exists():
         write_csv(VARIETY_CSV, VARIETY_COLUMNS, [])
     print(f"praktik: {len(rows)} baris -> {OUT_CSV.relative_to(PROJECT_ROOT)}")
+    print(f"faktor risiko: {len(factors)} baris -> {FACTOR_CSV.relative_to(PROJECT_ROOT)}")
     print(f"kelas: {len({row['practice_class'] for row in rows})}")
     print(f"tanaman: {len({row['plant'] for row in rows})}")
     return 0
