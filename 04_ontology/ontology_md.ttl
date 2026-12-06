@@ -37,6 +37,34 @@ kbr:BahanOrganikTinggi a owl:Class ;
     skos:definition "Kandungan bahan organik tinggi."@id ;
     skos:prefLabel "Bahan Organik Tinggi"@id .
 
+kbr:BukuDOC003 a kbr:Buku,
+        owl:NamedIndividual ;
+    rdfs:label "Tanaman Porang: Pengenalan, Budidaya, dan Pemanfaatannya"@id ;
+    kbr:identifierSumber "DOC003" ;
+    kbr:judulReferensi "Tanaman Porang: Pengenalan, Budidaya, dan Pemanfaatannya"@id ;
+    kbr:jumlahBukti 0 ;
+    kbr:namaPenulis "Nasir Saleh; St. A. Rahayuningsih; Budhi Santoso Radjit; Erliana Ginting; Didik Harnowo; I Made Jana Mejaya" ;
+    kbr:penerbitReferensi "Pusat Penelitian dan Pengembangan Tanaman Pangan" ;
+    kbr:statusVerifikasi "excluded" ;
+    kbr:tahunTerbit 2015 ;
+    kbr:tanggalAkses "2026-10-31" ;
+    rdfs:comment "Referensi buku dari registry sumber."@id ;
+    skos:prefLabel "Tanaman Porang: Pengenalan, Budidaya, dan Pemanfaatannya"@id .
+
+kbr:BukuDOC004 a kbr:Buku,
+        owl:NamedIndividual ;
+    rdfs:label "Teknologi Produksi Tanaman Pangan"@id ;
+    kbr:identifierSumber "DOC004" ;
+    kbr:judulReferensi "Teknologi Produksi Tanaman Pangan"@id ;
+    kbr:jumlahBukti 39 ;
+    kbr:namaPenulis "Andi Adriani Wahditiya; Ari Kurniawan; Jeanne Ivonne Nendissa; Aulia Meyuliana; Muharama Yora; Jamilah; Dewi Jayagma Ilham; Iid Mufaidah; Ali Zainal Abidin Alaydrus; Filya Hidayati; Alex Copernikus Andaria" ;
+    kbr:penerbitReferensi "Yayasan Tri Edukasi Ilmiah" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tahunTerbit 2024 ;
+    kbr:tanggalAkses "2026-10-31" ;
+    rdfs:comment "Referensi buku dari registry sumber."@id ;
+    skos:prefLabel "Teknologi Produksi Tanaman Pangan"@id .
+
 kbr:CurahHujanRendah a owl:Class ;
     rdfs:label "Curah Hujan Rendah"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -617,12 +645,18 @@ kbr:JarakTanam a owl:Class ;
 kbr:JurnalSRCEXT006 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Influence of Cassava Morphological Traits and Environmental Conditions on Field Populations of Bemisia tabaci"@id ;
+    kbr:doiReferensi "10.3390/insects12070604" ;
     kbr:identifierSumber "SRC_EXT_006" ;
     kbr:judulReferensi "Influence of Cassava Morphological Traits and Environmental Conditions on Field Populations of Bemisia tabaci"@id ;
+    kbr:jumlahBukti 0 ;
+    kbr:lisensiReferensi "CC BY 4.0" ;
     kbr:namaPenulis "Katono K; et al." ;
+    kbr:penerbitReferensi "Insects / MDPI" ;
+    kbr:statusVerifikasi "verified_access_vector_only" ;
     kbr:tahunTerbit 2021 ;
+    kbr:tanggalAkses "2026-11-14" ;
     kbr:urlReferensi "https://pmc.ncbi.nlm.nih.gov/articles/PMC8306399/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Influence of Cassava Morphological Traits and Environmental Conditions on Field Populations of Bemisia tabaci"@id .
 
 kbr:JurnalSRCEXT052 a kbr:JurnalIlmiah,
@@ -630,10 +664,15 @@ kbr:JurnalSRCEXT052 a kbr:JurnalIlmiah,
     rdfs:label "Dukungan Teknologi Pengembangan Ubi Kayu di Sumatera Barat"@id ;
     kbr:identifierSumber "SRC_EXT_052" ;
     kbr:judulReferensi "Dukungan Teknologi Pengembangan Ubi Kayu di Sumatera Barat"@id ;
+    kbr:jumlahBukti 7 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Atman" ;
+    kbr:penerbitReferensi "Jurnal Penelitian Pertanian Terapan" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2011 ;
+    kbr:tanggalAkses "2026-11-25" ;
     kbr:urlReferensi "https://jurnal.polinela.ac.id/jppt/article/download/224/189/432"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Dukungan Teknologi Pengembangan Ubi Kayu di Sumatera Barat"@id .
 
 kbr:JurnalSRCEXT053 a kbr:JurnalIlmiah,
@@ -641,21 +680,32 @@ kbr:JurnalSRCEXT053 a kbr:JurnalIlmiah,
     rdfs:label "Ketersediaan Teknologi dan Potensi Pengembangan Ubi Jalar di Papua"@id ;
     kbr:identifierSumber "SRC_EXT_053" ;
     kbr:judulReferensi "Ketersediaan Teknologi dan Potensi Pengembangan Ubi Jalar di Papua"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Jermia Limbongan; Alberth Soplanit" ;
+    kbr:penerbitReferensi "Jurnal Litbang Pertanian" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2007 ;
+    kbr:tanggalAkses "2026-11-25" ;
     kbr:urlReferensi "https://repository.pertanian.go.id/bitstreams/df1126df-d63b-4ef0-8913-315af6f825c0/download"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Ketersediaan Teknologi dan Potensi Pengembangan Ubi Jalar di Papua"@id .
 
 kbr:JurnalSRCEXT055 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Seleksi ubi kayu berdasarkan perbedaan waktu panen dan inisiasi kultur in vitro"@id ;
+    kbr:doiReferensi "10.13057/psnmbi/m010803" ;
     kbr:identifierSumber "SRC_EXT_055" ;
     kbr:judulReferensi "Seleksi ubi kayu berdasarkan perbedaan waktu panen dan inisiasi kultur in vitro"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Nurhamidar Rahman; Hani Fitriani; Hartati; N. Sri Hartati" ;
+    kbr:penerbitReferensi "Pros Sem Nas Masy Biodiv Indon" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2015 ;
+    kbr:tanggalAkses "2026-11-25" ;
     kbr:urlReferensi "https://www.smujo.id/psnmbi/article/download/1365/1321/1293"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Seleksi ubi kayu berdasarkan perbedaan waktu panen dan inisiasi kultur in vitro"@id .
 
 kbr:Kompos a owl:Class ;
@@ -736,7 +786,7 @@ kbr:KondisiTanahBerpasir a kbr:TeksturTanah,
     dcterms:source "Kurasi pakar"@id ;
     skos:definition "Kondisi lingkungan tanah berpasir yang memengaruhi penyakit tanaman."@id .
 
-kbr:KondisiTanahLiat a kbr:KondisiTanah,
+kbr:KondisiTanahLiat a kbr:TeksturTanah,
         owl:NamedIndividual ;
     rdfs:label "Tanah liat"@id ;
     dcterms:source "Kurasi pakar"@id ;
@@ -755,6 +805,47 @@ kbr:Mulsa a owl:Class ;
     rdfs:subClassOf kbr:FaktorBudidaya ;
     skos:definition "Penggunaan mulsa."@id ;
     skos:prefLabel "Mulsa"@id .
+
+kbr:OntologiSRCONTOGRIP a kbr:OntologiRujukan,
+        owl:NamedIndividual ;
+    rdfs:label "GRIP Disease Management Ontology"@id ;
+    kbr:identifierSumber "SRC_ONTO_GRIP" ;
+    kbr:judulReferensi "GRIP Disease Management Ontology"@id ;
+    kbr:jumlahBukti 0 ;
+    kbr:lisensiReferensi "CC BY 4.0" ;
+    kbr:penerbitReferensi "Kansas State University" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-26" ;
+    kbr:urlReferensi "https://gwsp.cs.ksu.edu/disease-management/"^^xsd:anyURI ;
+    rdfs:comment "Referensi ontologi dari registry sumber."@id ;
+    skos:prefLabel "GRIP Disease Management Ontology"@id .
+
+kbr:OntologiSRCONTOPSO a kbr:OntologiRujukan,
+        owl:NamedIndividual ;
+    rdfs:label "Plant Stress Ontology (PSO)"@id ;
+    kbr:identifierSumber "SRC_ONTO_PSO" ;
+    kbr:judulReferensi "Plant Stress Ontology (PSO)"@id ;
+    kbr:jumlahBukti 0 ;
+    kbr:lisensiReferensi "CC BY 4.0" ;
+    kbr:penerbitReferensi "OBO Foundry" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-26" ;
+    kbr:urlReferensi "http://purl.obolibrary.org/obo/pso.owl"^^xsd:anyURI ;
+    rdfs:comment "Referensi ontologi dari registry sumber."@id ;
+    skos:prefLabel "Plant Stress Ontology (PSO)"@id .
+
+kbr:OntologiSRCONTORICEDO a kbr:OntologiRujukan,
+        owl:NamedIndividual ;
+    rdfs:label "Rice Disease Ontology (RiceDO) v1.2"@id ;
+    kbr:identifierSumber "SRC_ONTO_RICEDO" ;
+    kbr:judulReferensi "Rice Disease Ontology (RiceDO) v1.2"@id ;
+    kbr:jumlahBukti 0 ;
+    kbr:penerbitReferensi "AIT" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-26" ;
+    kbr:urlReferensi "http://www.ait.ac.th/riceman/RiceDO/v1.2"^^xsd:anyURI ;
+    rdfs:comment "Referensi ontologi dari registry sumber."@id ;
+    skos:prefLabel "Rice Disease Ontology (RiceDO) v1.2"@id .
 
 kbr:PemangkasanTanaman a kbr:PengendalianKulturTeknis,
         owl:NamedIndividual ;
@@ -976,10 +1067,15 @@ kbr:PublikasiSRCEXT004 a kbr:PublikasiInstansi,
     rdfs:label "Northern Corn Leaf Blight"@id ;
     kbr:identifierSumber "SRC_EXT_004" ;
     kbr:judulReferensi "Northern Corn Leaf Blight"@id ;
+    kbr:jumlahBukti 0 ;
+    kbr:lisensiReferensi "Copyright CFAES" ;
     kbr:namaPenulis "Salgado JD; Schoenhals J; Paul PA" ;
+    kbr:penerbitReferensi "Ohioline / Ohio State University Extension" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2016 ;
+    kbr:tanggalAkses "2026-11-14" ;
     kbr:urlReferensi "https://ohioline.osu.edu/factsheet/plpath-cer-10"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Northern Corn Leaf Blight"@id .
 
 kbr:PublikasiSRCEXT007 a kbr:PublikasiInstansi,
@@ -987,8 +1083,12 @@ kbr:PublikasiSRCEXT007 a kbr:PublikasiInstansi,
     rdfs:label "Stewart's Wilt of Corn"@id ;
     kbr:identifierSumber "SRC_EXT_007" ;
     kbr:judulReferensi "Stewart's Wilt of Corn"@id ;
+    kbr:jumlahBukti 0 ;
+    kbr:penerbitReferensi "UMass Extension" ;
+    kbr:statusVerifikasi "blocked_403" ;
+    kbr:tanggalAkses "2026-11-14" ;
     kbr:urlReferensi "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/corn-stewarts-wilt"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Stewart's Wilt of Corn"@id .
 
 kbr:PublikasiSRCEXT008 a kbr:PublikasiInstansi,
@@ -996,8 +1096,12 @@ kbr:PublikasiSRCEXT008 a kbr:PublikasiInstansi,
     rdfs:label "Corn Diseases"@id ;
     kbr:identifierSumber "SRC_EXT_008" ;
     kbr:judulReferensi "Corn Diseases"@id ;
+    kbr:jumlahBukti 0 ;
+    kbr:penerbitReferensi "University of Missouri Extension" ;
+    kbr:statusVerifikasi "blocked_403" ;
+    kbr:tanggalAkses "2026-11-14" ;
     kbr:urlReferensi "https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pub/pdf/agguides/pests/ipm1002.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Corn Diseases"@id .
 
 kbr:PublikasiSRCEXT040 a kbr:PublikasiInstansi,
@@ -1005,9 +1109,14 @@ kbr:PublikasiSRCEXT040 a kbr:PublikasiInstansi,
     rdfs:label "Rice crop production guide"@id ;
     kbr:identifierSumber "SRC_EXT_040" ;
     kbr:judulReferensi "Rice crop production guide"@id ;
+    kbr:jumlahBukti 1 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Tamil Nadu Agricultural University" ;
+    kbr:penerbitReferensi "Tamil Nadu Agricultural University" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://tnagriculture.in/dashboard/CPG/01_Rice.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Rice crop production guide"@id .
 
 kbr:PublikasiSRCEXT041 a kbr:PublikasiInstansi,
@@ -1015,9 +1124,14 @@ kbr:PublikasiSRCEXT041 a kbr:PublikasiInstansi,
     rdfs:label "NCH-40 Corn Production"@id ;
     kbr:identifierSumber "SRC_EXT_041" ;
     kbr:judulReferensi "NCH-40 Corn Production"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Purdue University Cooperative Extension Service" ;
+    kbr:penerbitReferensi "Purdue Extension" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://www.extension.purdue.edu/extmedia/NCh/NCH-40.html"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "NCH-40 Corn Production"@id .
 
 kbr:PublikasiSRCEXT042 a kbr:PublikasiInstansi,
@@ -1025,10 +1139,15 @@ kbr:PublikasiSRCEXT042 a kbr:PublikasiInstansi,
     rdfs:label "Sweetpotato"@id ;
     kbr:identifierSumber "SRC_EXT_042" ;
     kbr:judulReferensi "Sweetpotato"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "James S; Polomski RF; Williamson J" ;
+    kbr:penerbitReferensi "Clemson Home and Garden Information Center" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2022 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://hgic.clemson.edu/factsheet/sweet-potato/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Sweetpotato"@id .
 
 kbr:PublikasiSRCEXT043 a kbr:PublikasiInstansi,
@@ -1036,8 +1155,13 @@ kbr:PublikasiSRCEXT043 a kbr:PublikasiInstansi,
     rdfs:label "Groundnut cropping guide"@id ;
     kbr:identifierSumber "SRC_EXT_043" ;
     kbr:judulReferensi "Groundnut cropping guide"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "ICRISAT / African Soil Health Consortium" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://oar.icrisat.org/10832/1/562-ASHC-English-Groundnut-A4-bw-lowres.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Groundnut cropping guide"@id .
 
 kbr:PublikasiSRCEXT044 a kbr:PublikasiInstansi,
@@ -1045,8 +1169,13 @@ kbr:PublikasiSRCEXT044 a kbr:PublikasiInstansi,
     rdfs:label "Mungbean seed production training manual"@id ;
     kbr:identifierSumber "SRC_EXT_044" ;
     kbr:judulReferensi "Mungbean seed production training manual"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "LIFT / USAID" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://lift-fund.org/sites/lift-fund.org/files/publication/Mungbean_seed%20production%20training%20manual.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Mungbean seed production training manual"@id .
 
 kbr:PublikasiSRCEXT045 a kbr:PublikasiInstansi,
@@ -1054,10 +1183,15 @@ kbr:PublikasiSRCEXT045 a kbr:PublikasiInstansi,
     rdfs:label "Pertumbuhan Tanaman Padi"@id ;
     kbr:identifierSumber "SRC_EXT_045" ;
     kbr:judulReferensi "Pertumbuhan Tanaman Padi"@id ;
+    kbr:jumlahBukti 3 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Dinas Pertanian Kabupaten Buleleng" ;
+    kbr:penerbitReferensi "Dinas Pertanian Kabupaten Buleleng" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2019 ;
+    kbr:tanggalAkses "2026-11-25" ;
     kbr:urlReferensi "https://distan.bulelengkab.go.id/informasi/detail/artikel/pertumbuhan-tanaman-padi-78"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Pertumbuhan Tanaman Padi"@id .
 
 kbr:PublikasiSRCEXT047 a kbr:PublikasiInstansi,
@@ -1065,8 +1199,13 @@ kbr:PublikasiSRCEXT047 a kbr:PublikasiInstansi,
     rdfs:label "Perakitan Varietas Unggul Jagung Fungsional"@id ;
     kbr:identifierSumber "SRC_EXT_047" ;
     kbr:judulReferensi "Perakitan Varietas Unggul Jagung Fungsional"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "Pusat Standardisasi Instrumen Tanaman Pangan" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-25" ;
     kbr:urlReferensi "https://repository.pertanian.go.id/bitstreams/c34ce5be-0269-4039-9ecf-991f3cae2134/download"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Perakitan Varietas Unggul Jagung Fungsional"@id .
 
 kbr:PublikasiSRCEXT048 a kbr:PublikasiInstansi,
@@ -1074,9 +1213,14 @@ kbr:PublikasiSRCEXT048 a kbr:PublikasiInstansi,
     rdfs:label "Budidaya dan Aneka Olahan Singkong"@id ;
     kbr:identifierSumber "SRC_EXT_048" ;
     kbr:judulReferensi "Budidaya dan Aneka Olahan Singkong"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Endah Wahyurini; Dyah Sugandini" ;
+    kbr:penerbitReferensi "UPN Veteran Yogyakarta" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-25" ;
     kbr:urlReferensi "http://eprints.upnyk.ac.id/34905/1/BUKU%20Budidaya%20dan%20Aneka%20Olahan%20Singkong.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Budidaya dan Aneka Olahan Singkong"@id .
 
 kbr:PublikasiSRCEXT049 a kbr:PublikasiInstansi,
@@ -1084,10 +1228,15 @@ kbr:PublikasiSRCEXT049 a kbr:PublikasiInstansi,
     rdfs:label "Budidaya Ubi Jalar Lokal Unggulan di Dataran Tinggi Rejang Lebong"@id ;
     kbr:identifierSumber "SRC_EXT_049" ;
     kbr:judulReferensi "Budidaya Ubi Jalar Lokal Unggulan di Dataran Tinggi Rejang Lebong"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Haryuni; Dodi Aprianto; Hefri Oktoyoki; Fitri Lestari" ;
+    kbr:penerbitReferensi "Universitas Bengkulu" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2021 ;
+    kbr:tanggalAkses "2026-11-25" ;
     kbr:urlReferensi "https://agriculture.unib.ac.id/wp-content/uploads/2024/03/Buku-Budidaya-Ubi-Jalar-Lokal-Unggulan-Haryuni-dkk.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Budidaya Ubi Jalar Lokal Unggulan di Dataran Tinggi Rejang Lebong"@id .
 
 kbr:PublikasiSRCEXT050 a kbr:PublikasiInstansi,
@@ -1095,8 +1244,13 @@ kbr:PublikasiSRCEXT050 a kbr:PublikasiInstansi,
     rdfs:label "Teknologi Budidaya Kacang Tanah"@id ;
     kbr:identifierSumber "SRC_EXT_050" ;
     kbr:judulReferensi "Teknologi Budidaya Kacang Tanah"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "BRMP Banten" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-25" ;
     kbr:urlReferensi "https://banten.brmp.pertanian.go.id/storage/assets/uploads/file/m9AONBGRCC0Tb8erW2BakeVg1NbfF7TDsT6KIkX1.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Teknologi Budidaya Kacang Tanah"@id .
 
 kbr:PublikasiSRCEXT051 a kbr:PublikasiInstansi,
@@ -1104,9 +1258,14 @@ kbr:PublikasiSRCEXT051 a kbr:PublikasiInstansi,
     rdfs:label "Teknologi Budidaya Tanaman Kacang Hijau"@id ;
     kbr:identifierSumber "SRC_EXT_051" ;
     kbr:judulReferensi "Teknologi Budidaya Tanaman Kacang Hijau"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Yulia Pradana" ;
+    kbr:penerbitReferensi "BRMP Banten" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-25" ;
     kbr:urlReferensi "https://banten.brmp.pertanian.go.id/storage/assets/uploads/file/sLkrvxddp5lydn26EqiVW8XVyLkF23GPpjDCgr7T.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Teknologi Budidaya Tanaman Kacang Hijau"@id .
 
 kbr:PublikasiSRCEXT054 a kbr:PublikasiInstansi,
@@ -1114,8 +1273,13 @@ kbr:PublikasiSRCEXT054 a kbr:PublikasiInstansi,
     rdfs:label "38 Varietas Unggul: Ubi Jalar"@id ;
     kbr:identifierSumber "SRC_EXT_054" ;
     kbr:judulReferensi "38 Varietas Unggul: Ubi Jalar"@id ;
+    kbr:jumlahBukti 3 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "Ayosebar" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-25" ;
     kbr:urlReferensi "https://www.ayosebar.com/38-varietas-unggul/308-ubi-jalar"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "38 Varietas Unggul: Ubi Jalar"@id .
 
 kbr:PublikasiSRCEXT057 a kbr:PublikasiInstansi,
@@ -1123,8 +1287,13 @@ kbr:PublikasiSRCEXT057 a kbr:PublikasiInstansi,
     rdfs:label "Weather and Rice"@id ;
     kbr:identifierSumber "SRC_EXT_057" ;
     kbr:judulReferensi "Weather and Rice"@id ;
+    kbr:jumlahBukti 1 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "International Rice Research Institute" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-12-04" ;
     kbr:urlReferensi "http://books.irri.org/9711041782_content.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Weather and Rice"@id .
 
 kbr:PublikasiSRCEXT058 a kbr:PublikasiInstansi,
@@ -1132,8 +1301,13 @@ kbr:PublikasiSRCEXT058 a kbr:PublikasiInstansi,
     rdfs:label "Karakteristik Tanaman Kedelai"@id ;
     kbr:identifierSumber "SRC_EXT_058" ;
     kbr:judulReferensi "Karakteristik Tanaman Kedelai"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "Universitas Muhammadiyah Yogyakarta" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-12-04" ;
     kbr:urlReferensi "http://repository.umy.ac.id/bitstream/handle/123456789/30357/6.%20BAB%20II.pdf?sequence=6"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Karakteristik Tanaman Kedelai"@id .
 
 kbr:PublikasiSRCEXT059 a kbr:PublikasiInstansi,
@@ -1141,8 +1315,13 @@ kbr:PublikasiSRCEXT059 a kbr:PublikasiInstansi,
     rdfs:label "Karakteristik Tanaman Ubi Kayu"@id ;
     kbr:identifierSumber "SRC_EXT_059" ;
     kbr:judulReferensi "Karakteristik Tanaman Ubi Kayu"@id ;
+    kbr:jumlahBukti 3 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "Universitas Muhammadiyah Yogyakarta" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-12-04" ;
     kbr:urlReferensi "http://repository.umy.ac.id/bitstream/handle/123456789/30385/6.%20Bab%20II.pdf?sequence=6&isAllowed=y"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Karakteristik Tanaman Ubi Kayu"@id .
 
 kbr:PupukHayati a owl:Class ;
@@ -1200,6 +1379,33 @@ kbr:PupukUrea a owl:Class ;
     rdfs:subClassOf kbr:Pupuk ;
     skos:definition "Pupuk sumber nitrogen urea."@id ;
     skos:prefLabel "Pupuk Urea"@id .
+
+kbr:ReferensiSRCEXT009 a kbr:Referensi,
+        owl:NamedIndividual ;
+    rdfs:label "Cassava anthracnose review (PDF)"@id ;
+    kbr:identifierSumber "SRC_EXT_009" ;
+    kbr:judulReferensi "Cassava anthracnose review (PDF)"@id ;
+    kbr:jumlahBukti 0 ;
+    kbr:penerbitReferensi "International Scholars Journals" ;
+    kbr:statusVerifikasi "binary_pdf" ;
+    kbr:tanggalAkses "2026-11-14" ;
+    kbr:urlReferensi "https://internationalscholarsjournals.org/articles/pdf/8013541306012012"^^xsd:anyURI ;
+    rdfs:comment "Referensi lainnya dari registry sumber."@id ;
+    skos:prefLabel "Cassava anthracnose review (PDF)"@id .
+
+kbr:RepositoriSRCEXT046 a kbr:RepositoriAkademik,
+        owl:NamedIndividual ;
+    rdfs:label "Karakteristik Tanaman Kedelai"@id ;
+    kbr:identifierSumber "SRC_EXT_046" ;
+    kbr:judulReferensi "Karakteristik Tanaman Kedelai"@id ;
+    kbr:jumlahBukti 6 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "Universitas Brawijaya Repository" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-25" ;
+    kbr:urlReferensi "https://repository.ub.ac.id/id/eprint/4874/2/BAB%20II.pdf"^^xsd:anyURI ;
+    rdfs:comment "Referensi repositori_akademik dari registry sumber."@id ;
+    skos:prefLabel "Karakteristik Tanaman Kedelai"@id .
 
 kbr:Sanitasi a owl:Class ;
     rdfs:label "Sanitasi"@id ;
@@ -1336,6 +1542,15 @@ kbr:didukungOleh a owl:ObjectProperty ;
     skos:definition "Entitas didukung oleh node bukti sumber."@id ;
     skos:prefLabel "didukung oleh"@id .
 
+kbr:doiReferensi a owl:DatatypeProperty ;
+    rdfs:label "DOI referensi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Digital Object Identifier sumber referensi bila tersedia."@id ;
+    rdfs:domain kbr:Referensi ;
+    rdfs:range xsd:string ;
+    skos:definition "Digital Object Identifier sumber referensi bila tersedia."@id ;
+    skos:prefLabel "DOI referensi"@id .
+
 kbr:dokumenSumber a owl:DatatypeProperty ;
     rdfs:label "dokumen sumber"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1405,6 +1620,15 @@ kbr:judulReferensi a owl:DatatypeProperty ;
     skos:definition "Judul sumber referensi."@id ;
     skos:prefLabel "judul referensi"@id .
 
+kbr:jumlahBukti a owl:DatatypeProperty ;
+    rdfs:label "jumlah bukti"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Jumlah baris/fakta yang merujuk sumber ini."@id ;
+    rdfs:domain kbr:Referensi ;
+    rdfs:range xsd:integer ;
+    skos:definition "Jumlah baris/fakta yang merujuk sumber ini."@id ;
+    skos:prefLabel "jumlah bukti"@id .
+
 kbr:kandunganHara a owl:DatatypeProperty ;
     rdfs:label "kandungan hara"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1447,6 +1671,15 @@ kbr:kutipanSumber a owl:DatatypeProperty ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Kutipan verbatim dari sumber."@id ;
     skos:prefLabel "kutipan sumber"@id .
+
+kbr:lisensiReferensi a owl:DatatypeProperty ;
+    rdfs:label "lisensi referensi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Lisensi sumber referensi bila tercantum."@id ;
+    rdfs:domain kbr:Referensi ;
+    rdfs:range xsd:string ;
+    skos:definition "Lisensi sumber referensi bila tercantum."@id ;
+    skos:prefLabel "lisensi referensi"@id .
 
 kbr:memilikiFasePertumbuhan a owl:ObjectProperty ;
     rdfs:label "memiliki fase pertumbuhan"@id ;
@@ -1598,6 +1831,15 @@ kbr:operatorNilai a owl:DatatypeProperty ;
     skos:definition "Operator pembanding pada observasi lingkungan."@id ;
     skos:prefLabel "operator nilai"@id .
 
+kbr:penerbitReferensi a owl:DatatypeProperty ;
+    rdfs:label "penerbit referensi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Nama penerbit sumber referensi."@id ;
+    rdfs:domain kbr:Referensi ;
+    rdfs:range xsd:string ;
+    skos:definition "Nama penerbit sumber referensi."@id ;
+    skos:prefLabel "penerbit referensi"@id .
+
 kbr:satuan a owl:DatatypeProperty ;
     rdfs:label "satuan"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1650,6 +1892,24 @@ kbr:sesuaiLingkungan a owl:ObjectProperty ;
     rdfs:range kbr:FaktorLingkungan ;
     skos:definition "Varietas sesuai untuk faktor lingkungan tertentu."@id ;
     skos:prefLabel "sesuai lingkungan"@id .
+
+kbr:statusVerifikasi a owl:DatatypeProperty ;
+    rdfs:label "status verifikasi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Status verifikasi sumber pada registry."@id ;
+    rdfs:domain kbr:Referensi ;
+    rdfs:range xsd:string ;
+    skos:definition "Status verifikasi sumber pada registry."@id ;
+    skos:prefLabel "status verifikasi"@id .
+
+kbr:tanggalAkses a owl:DatatypeProperty ;
+    rdfs:label "tanggal akses"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanggal sumber diakses atau diproses."@id ;
+    rdfs:domain kbr:Referensi ;
+    rdfs:range xsd:string ;
+    skos:definition "Tanggal sumber diakses atau diproses."@id ;
+    skos:prefLabel "tanggal akses"@id .
 
 kbr:tingkatKeparahan a owl:DatatypeProperty ;
     rdfs:label "tingkat keparahan"@id ;
@@ -4687,7 +4947,8 @@ kbr:BuktiHujanLebatDanAnginKencangPadaPenyakitHawarDaunBakteriPadi a kbr:BuktiSu
     kbr:identifierSumber "BIOLOGY section, paragraph 1" ;
     kbr:kutipanNormalisasi "Bacterial leaf blight occurs in both temperate and tropical rice-growing climate zones, with temperatures between 25°- 34°C and over 70% relative humidity. Conditions of strong wind and frequent, heavy rains (e.g., typhoons) are conducive for disease development (Mew et al., 1993)." ;
     kbr:kutipanSumber "Bacterial leaf blight occurs in both temperate and tropical rice-growing climate zones, with temperatures between 25°- 34°C and over 70% relative humidity. Conditions of strong wind and frequent, heavy rains (e.g., typhoons) are conducive for disease development (Mew et al., 1993)." ;
-    rdfs:comment "Bukti sumber: Hujan lebat dan angin kencang pada Penyakit Hawar Daun Bakteri; SRC_EXT_018."@id .
+    rdfs:comment "Bukti sumber: Hujan lebat dan angin kencang pada Penyakit Hawar Daun Bakteri; SRC_EXT_018."@id ;
+    prov:wasDerivedFrom kbr:BasisDataSRCEXT018 .
 
 kbr:BuktiIklimLembapDanHangatPadaBercakDaunBaurUbiKayu a kbr:BuktiSumber,
         owl:NamedIndividual ;
@@ -4741,7 +5002,8 @@ kbr:BuktiKelembapanRelatifDiAtas70PersenPadaPenyakitHawarDaunBakteriPadi a kbr:B
     kbr:identifierSumber "BIOLOGY section, paragraph 1" ;
     kbr:kutipanNormalisasi "Bacterial leaf blight occurs in both temperate and tropical rice-growing climate zones, with temperatures between 25°- 34°C and over 70% relative humidity. Conditions of strong wind and frequent, heavy rains (e.g., typhoons) are conducive for disease development (Mew et al., 1993)." ;
     kbr:kutipanSumber "Bacterial leaf blight occurs in both temperate and tropical rice-growing climate zones, with temperatures between 25°- 34°C and over 70% relative humidity. Conditions of strong wind and frequent, heavy rains (e.g., typhoons) are conducive for disease development (Mew et al., 1993)." ;
-    rdfs:comment "Bukti sumber: Kelembapan relatif >70% pada Penyakit Hawar Daun Bakteri; SRC_EXT_018."@id .
+    rdfs:comment "Bukti sumber: Kelembapan relatif >70% pada Penyakit Hawar Daun Bakteri; SRC_EXT_018."@id ;
+    prov:wasDerivedFrom kbr:BasisDataSRCEXT018 .
 
 kbr:BuktiKelembapanRelatifDiAtas78PersenPadaPenyakitKaratDaunKacangTanah a kbr:BuktiSumber,
         owl:NamedIndividual ;
@@ -6460,7 +6722,8 @@ kbr:BuktiSuhu2534CPadaPenyakitHawarDaunBakteriPadi a kbr:BuktiSumber,
     kbr:identifierSumber "BIOLOGY section, paragraph 1" ;
     kbr:kutipanNormalisasi "Bacterial leaf blight occurs in both temperate and tropical rice-growing climate zones, with temperatures between 25°- 34°C and over 70% relative humidity. Conditions of strong wind and frequent, heavy rains (e.g., typhoons) are conducive for disease development (Mew et al., 1993)." ;
     kbr:kutipanSumber "Bacterial leaf blight occurs in both temperate and tropical rice-growing climate zones, with temperatures between 25°- 34°C and over 70% relative humidity. Conditions of strong wind and frequent, heavy rains (e.g., typhoons) are conducive for disease development (Mew et al., 1993)." ;
-    rdfs:comment "Bukti sumber: Suhu 25–34°C pada Penyakit Hawar Daun Bakteri; SRC_EXT_018."@id .
+    rdfs:comment "Bukti sumber: Suhu 25–34°C pada Penyakit Hawar Daun Bakteri; SRC_EXT_018."@id ;
+    prov:wasDerivedFrom kbr:BasisDataSRCEXT018 .
 
 kbr:BuktiSuhu2537CPadaPenyakitLayuBakteriKacangTanah a kbr:BuktiSumber,
         owl:NamedIndividual ;
@@ -7597,10 +7860,15 @@ kbr:JurnalSRCEXT019 a kbr:JurnalIlmiah,
     rdfs:label "A Review of Rice Tungro Virus in Nepal"@id ;
     kbr:identifierSumber "SRC_EXT_019" ;
     kbr:judulReferensi "A Review of Rice Tungro Virus in Nepal"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "CC BY 4.0" ;
     kbr:namaPenulis "Bhusal K; Sagar GC; Bhattarai K" ;
+    kbr:penerbitReferensi "Journal of Plant Sciences and Crop Protection / Annex Publishers" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2019 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://annexpublishers.co/full-text/JPSCP/2101/A-Review-of-Rice-Tungro-Virus-in-Nepal.php"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "A Review of Rice Tungro Virus in Nepal"@id .
 
 kbr:JurnalSRCEXT025 a kbr:JurnalIlmiah,
@@ -7608,43 +7876,66 @@ kbr:JurnalSRCEXT025 a kbr:JurnalIlmiah,
     rdfs:label "Effect of temperature on sweet potato virus disease symptom expression"@id ;
     kbr:identifierSumber "SRC_EXT_025" ;
     kbr:judulReferensi "Effect of temperature on sweet potato virus disease symptom expression"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "CC BY 4.0" ;
     kbr:namaPenulis "Sseremba G; Mukasa S; Kyamanywa S" ;
+    kbr:penerbitReferensi "African Journal of Agricultural Research" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2017 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://academicjournals.org/journal/AJAR/article-full-text/2EE2FF565086"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Effect of temperature on sweet potato virus disease symptom expression"@id .
 
 kbr:JurnalSRCEXT032 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Characterization of the Cassava Mycobiome in Symptomatic Leaf Tissues Displaying Cassava Superelongation Disease"@id ;
+    kbr:doiReferensi "10.3390/jof9121130" ;
     kbr:identifierSumber "SRC_EXT_032" ;
     kbr:judulReferensi "Characterization of the Cassava Mycobiome in Symptomatic Leaf Tissues Displaying Cassava Superelongation Disease"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "CC BY 4.0" ;
     kbr:namaPenulis "Alleyne A; Mason S; Vallès Y" ;
+    kbr:penerbitReferensi "Journal of Fungi / MDPI" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2023 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://pmc.ncbi.nlm.nih.gov/articles/PMC10743849/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Characterization of the Cassava Mycobiome in Symptomatic Leaf Tissues Displaying Cassava Superelongation Disease"@id .
 
 kbr:JurnalSRCEXT035 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Status of Cassava Witches’ Broom Disease in the Philippines and Identification of Potential Pathogens by Metagenomic Analysis"@id ;
+    kbr:doiReferensi "10.3390/biology13070522" ;
     kbr:identifierSumber "SRC_EXT_035" ;
     kbr:judulReferensi "Status of Cassava Witches’ Broom Disease in the Philippines and Identification of Potential Pathogens by Metagenomic Analysis"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "CC BY 4.0" ;
     kbr:namaPenulis "Landicho DM; Montañez RJM; Camagna M; Neang S; Bulasag AS; Magdaraog PM; Sato I; Takemoto D; Maejima K; Pinili MS; Chiba S" ;
+    kbr:penerbitReferensi "Biology (Basel) / MDPI" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2024 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://pmc.ncbi.nlm.nih.gov/articles/PMC11273669/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Status of Cassava Witches’ Broom Disease in the Philippines and Identification of Potential Pathogens by Metagenomic Analysis"@id .
 
 kbr:JurnalSRCEXT039 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Exploring Bemisia tabaci Middle East-Asia Minor I and Mediterranean Cryptic Species Relationship with Cowpea Mild Mottle Virus and Their Dynamics in Soybean Fields"@id ;
+    kbr:doiReferensi "10.3390/insects15080624" ;
     kbr:identifierSumber "SRC_EXT_039" ;
     kbr:judulReferensi "Exploring Bemisia tabaci Middle East-Asia Minor I and Mediterranean Cryptic Species Relationship with Cowpea Mild Mottle Virus and Their Dynamics in Soybean Fields"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "CC BY 4.0" ;
     kbr:namaPenulis "Barreto da Silva F; Raposo RS; Campos SF; Uzan J; Marubayashi JM; Ribeiro-Junior MR; Nogueira AM; Martines CC; Bello VH; Muller C; Sartori MMP; Krause-Sakate R" ;
+    kbr:penerbitReferensi "Insects / MDPI" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2024 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://pmc.ncbi.nlm.nih.gov/articles/PMC11354603/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Exploring Bemisia tabaci Middle East-Asia Minor I and Mediterranean Cryptic Species Relationship with Cowpea Mild Mottle Virus and Their Dynamics in Soybean Fields"@id .
 
 kbr:KategoriKelainanBentuk a owl:NamedIndividual,
@@ -8721,10 +9012,15 @@ kbr:PublikasiSRCEXT011 a kbr:PublikasiInstansi,
     rdfs:label "Target Spot of Soybean"@id ;
     kbr:identifierSumber "SRC_EXT_011" ;
     kbr:judulReferensi "Target Spot of Soybean"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Andrew Ernst; Lindsey Thiessen" ;
+    kbr:penerbitReferensi "NC State Extension" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2020 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://content.ces.ncsu.edu/target-spot-of-soybean"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Target Spot of Soybean"@id .
 
 kbr:PublikasiSRCEXT014 a kbr:PublikasiInstansi,
@@ -8732,10 +9028,15 @@ kbr:PublikasiSRCEXT014 a kbr:PublikasiInstansi,
     rdfs:label "Cassava brown leaf spot (095)"@id ;
     kbr:identifierSumber "SRC_EXT_014" ;
     kbr:judulReferensi "Cassava brown leaf spot (095)"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Helen Tsatsia; Grahame Jackson" ;
+    kbr:penerbitReferensi "Pacific Pests & Pathogens" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2019 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://apps.lucidcentral.org/ppp/text/web_full/entities/cassava_brown_leaf_spot_095.htm"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Cassava brown leaf spot (095)"@id .
 
 kbr:PublikasiSRCEXT020 a kbr:PublikasiInstansi,
@@ -8743,10 +9044,15 @@ kbr:PublikasiSRCEXT020 a kbr:PublikasiInstansi,
     rdfs:label "Ragged stunt (Rice Ragged Stunt Virus)"@id ;
     kbr:identifierSumber "SRC_EXT_020" ;
     kbr:judulReferensi "Ragged stunt (Rice Ragged Stunt Virus)"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "IRRI; ACIAR; University of Queensland" ;
+    kbr:penerbitReferensi "IRRI Rice Knowledge Bank / Lucidcentral" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2014 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://keyserver.lucidcentral.org/key-server/data/0e090d01-0209-460e-810c-0d060708030c/media/Html/Ragged_stunt_(Rice_Ragged_Stunt_Virus).htm"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Ragged stunt (Rice Ragged Stunt Virus)"@id .
 
 kbr:PublikasiSRCEXT021 a kbr:PublikasiInstansi,
@@ -8754,10 +9060,15 @@ kbr:PublikasiSRCEXT021 a kbr:PublikasiInstansi,
     rdfs:label "Sweet Corn Diseases and Control Measures"@id ;
     kbr:identifierSumber "SRC_EXT_021" ;
     kbr:judulReferensi "Sweet Corn Diseases and Control Measures"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "McGrath MT" ;
+    kbr:penerbitReferensi "Cornell University" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2021 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/sweet-corn-diseases-and-control-measures/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Sweet Corn Diseases and Control Measures"@id .
 
 kbr:PublikasiSRCEXT022 a kbr:PublikasiInstansi,
@@ -8765,10 +9076,15 @@ kbr:PublikasiSRCEXT022 a kbr:PublikasiInstansi,
     rdfs:label "Black Rot of Sweetpotato"@id ;
     kbr:identifierSumber "SRC_EXT_022" ;
     kbr:judulReferensi "Black Rot of Sweetpotato"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Quesada-Ocampo L" ;
+    kbr:penerbitReferensi "NC State Extension" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2023 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://content.ces.ncsu.edu/black-rot-of-sweetpotato"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Black Rot of Sweetpotato"@id .
 
 kbr:PublikasiSRCEXT034 a kbr:PublikasiInstansi,
@@ -8776,8 +9092,13 @@ kbr:PublikasiSRCEXT034 a kbr:PublikasiInstansi,
     rdfs:label "Cassava (manioc)"@id ;
     kbr:identifierSumber "SRC_EXT_034" ;
     kbr:judulReferensi "Cassava (manioc)"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "PlantVillage / Penn State" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://plantvillage.psu.edu/topics/cassava-manioc/infos"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Cassava (manioc)"@id .
 
 kbr:PublikasiSRCEXT038 a kbr:PublikasiInstansi,
@@ -8785,9 +9106,14 @@ kbr:PublikasiSRCEXT038 a kbr:PublikasiInstansi,
     rdfs:label "Fusarium Wilt of Soybean"@id ;
     kbr:identifierSumber "SRC_EXT_038" ;
     kbr:judulReferensi "Fusarium Wilt of Soybean"@id ;
+    kbr:jumlahBukti 2 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Rodriguez RG; Thiessen L" ;
+    kbr:penerbitReferensi "NC State Extension" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://content.ces.ncsu.edu/fusarium-wilt-of-soybean"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Fusarium Wilt of Soybean"@id .
 
 kbr:PucciniaPolysora a kbr:Jamur,
@@ -10497,6 +10823,14 @@ kbr:BahanOrganik a owl:Class ;
     rdfs:subClassOf kbr:FaktorLahan ;
     skos:definition "Kandungan bahan organik tanah."@id ;
     skos:prefLabel "Bahan Organik"@id .
+
+kbr:BasisData a owl:Class ;
+    rdfs:label "Basis Data"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Sumber berupa basis data atau datasheet."@id ;
+    rdfs:subClassOf kbr:Referensi ;
+    skos:definition "Sumber berupa basis data atau datasheet."@id ;
+    skos:prefLabel "Basis Data"@id .
 
 kbr:Begomovirus a kbr:Virus,
         owl:NamedIndividual ;
@@ -16502,78 +16836,120 @@ kbr:GejalaSuperelongasiUbiKayuNekrosisTanaman a kbr:GejalaBatang,
 kbr:JurnalSRCEXT002 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "A Review: Bacterial Pustule of Soybean Caused by Xanthomonas Axonopodis Pv. Glycines: Epidemiology Economic Impact and Status in Indonesia"@id ;
+    kbr:doiReferensi "10.20961/jbb.v5i2.112954" ;
     kbr:identifierSumber "SRC_EXT_002" ;
     kbr:judulReferensi "A Review: Bacterial Pustule of Soybean Caused by Xanthomonas Axonopodis Pv. Glycines: Epidemiology Economic Impact and Status in Indonesia"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "CC BY-NC 4.0" ;
     kbr:namaPenulis "Haqiki ZT; Hadiwiyono H" ;
+    kbr:penerbitReferensi "Journal of Biodiversity and Biotechnology UNS" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2025 ;
+    kbr:tanggalAkses "2026-11-14" ;
     kbr:urlReferensi "https://jurnal.uns.ac.id/jbb/article/view/112954"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "A Review: Bacterial Pustule of Soybean Caused by Xanthomonas Axonopodis Pv. Glycines: Epidemiology Economic Impact and Status in Indonesia"@id .
 
 kbr:JurnalSRCEXT005 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Penyakit Hawar Pelepah (Rhizoctonia solani) pada Padi dan Taktik Pengelolaannya"@id ;
+    kbr:doiReferensi "10.22146/jpti.22494" ;
     kbr:identifierSumber "SRC_EXT_005" ;
     kbr:judulReferensi "Penyakit Hawar Pelepah (Rhizoctonia solani) pada Padi dan Taktik Pengelolaannya"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "CC BY-SA 4.0" ;
     kbr:namaPenulis "Nuryanto B" ;
+    kbr:penerbitReferensi "Jurnal Perlindungan Tanaman Indonesia / UGM" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2017 ;
+    kbr:tanggalAkses "2026-11-14" ;
     kbr:urlReferensi "https://journal.ugm.ac.id/jpti/article/view/22494"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Penyakit Hawar Pelepah (Rhizoctonia solani) pada Padi dan Taktik Pengelolaannya"@id .
 
 kbr:JurnalSRCEXT013 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Anthracnose: An Economic Disease of Cassava in Africa"@id ;
+    kbr:doiReferensi "10.3923/pjbs.2001.920.925" ;
     kbr:identifierSumber "SRC_EXT_013" ;
     kbr:judulReferensi "Anthracnose: An Economic Disease of Cassava in Africa"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "C. N. Fokunang; A. G. O. Dixon; T. Ikotun; E. A. Tembe; C. N. Akem; R. Asiedu" ;
+    kbr:penerbitReferensi "Pakistan Journal of Biological Sciences" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2001 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://scialert.net/fulltext/?doi=pjbs.2001.920.925"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Anthracnose: An Economic Disease of Cassava in Africa"@id .
 
 kbr:JurnalSRCEXT015 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Effects of Peanut Rust Disease (Puccinia arachidis Speg.) on Agricultural Production: Current Control Strategies and Progress in Breeding for Resistance"@id ;
+    kbr:doiReferensi "10.3390/genes15010102" ;
     kbr:identifierSumber "SRC_EXT_015" ;
     kbr:judulReferensi "Effects of Peanut Rust Disease (Puccinia arachidis Speg.) on Agricultural Production: Current Control Strategies and Progress in Breeding for Resistance"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "CC BY 4.0" ;
     kbr:namaPenulis "Yu You; Junhua Liao; Zemin He; Muhammad Khurshid; Chaohuan Wang; Zhenzhen Zhang; Jinxiong Mao; Youlin Xia" ;
+    kbr:penerbitReferensi "Genes / MDPI" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2024 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://pmc.ncbi.nlm.nih.gov/articles/PMC10815183/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Effects of Peanut Rust Disease (Puccinia arachidis Speg.) on Agricultural Production: Current Control Strategies and Progress in Breeding for Resistance"@id .
 
 kbr:JurnalSRCEXT027 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Effect of relative humidity temperature and fungicide on germination of conidia of Cercospora canescens caused the Cercospora leaf spot disease in mungbean"@id ;
+    kbr:doiReferensi "10.1080/03235408.2010.548968" ;
     kbr:identifierSumber "SRC_EXT_027" ;
     kbr:judulReferensi "Effect of relative humidity temperature and fungicide on germination of conidia of Cercospora canescens caused the Cercospora leaf spot disease in mungbean"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Kumar R; Pandey M; Chandra R" ;
+    kbr:penerbitReferensi "Archives of Phytopathology and Plant Protection / Taylor & Francis" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2011 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://www.livivo.de/app/search/search?RELATED=AGRICOLAIND500754911"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Effect of relative humidity temperature and fungicide on germination of conidia of Cercospora canescens caused the Cercospora leaf spot disease in mungbean"@id .
 
 kbr:JurnalSRCEXT031 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Cassava mosaic disease in South and Southeast Asia: current status and prospects"@id ;
+    kbr:doiReferensi "10.3389/fsufs.2023.1086660" ;
     kbr:identifierSumber "SRC_EXT_031" ;
     kbr:judulReferensi "Cassava mosaic disease in South and Southeast Asia: current status and prospects"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "CC BY 4.0" ;
     kbr:namaPenulis "Hareesh PS; Resmi TR; Sheela MN; Makeshkumar T" ;
+    kbr:penerbitReferensi "Frontiers in Sustainable Food Systems" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2023 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2023.1086660/full"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Cassava mosaic disease in South and Southeast Asia: current status and prospects"@id .
 
 kbr:JurnalSRCEXT033 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Expansion and impact of cassava brown streak and cassava mosaic diseases in Africa: A review"@id ;
+    kbr:doiReferensi "10.3389/fsufs.2022.1076364" ;
     kbr:identifierSumber "SRC_EXT_033" ;
     kbr:judulReferensi "Expansion and impact of cassava brown streak and cassava mosaic diseases in Africa: A review"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "CC BY 4.0" ;
     kbr:namaPenulis "Chikoti PC; Tembo M" ;
+    kbr:penerbitReferensi "Frontiers in Sustainable Food Systems" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2022 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2022.1076364/full"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Expansion and impact of cassava brown streak and cassava mosaic diseases in Africa: A review"@id .
 
 kbr:JurnalSRCEXT036 a kbr:JurnalIlmiah,
@@ -16581,21 +16957,32 @@ kbr:JurnalSRCEXT036 a kbr:JurnalIlmiah,
     rdfs:label "PENYAKIT ”LELES” PADA TANAMAN UBIKAYU BIOEKOLOGI DAN CARA PENGENDALIANNYA"@id ;
     kbr:identifierSumber "SRC_EXT_036" ;
     kbr:judulReferensi "PENYAKIT ”LELES” PADA TANAMAN UBIKAYU BIOEKOLOGI DAN CARA PENGENDALIANNYA"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "Copyrights © 2013" ;
     kbr:namaPenulis "Rahayu M; Saleh N" ;
+    kbr:penerbitReferensi "Buletin Palawija / Kementerian Pertanian" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2013 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://garuda.kemdiktisaintek.go.id/documents/detail/621267"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "PENYAKIT ”LELES” PADA TANAMAN UBIKAYU BIOEKOLOGI DAN CARA PENGENDALIANNYA"@id .
 
 kbr:JurnalSRCEXT037 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Deteksi dan Sebaran Soybean Mosaic Virus (SMV) dan Soybean Stunt Virus (SSV) di Berbagai Sentra Produksi Kedelai di Indonesia"@id ;
+    kbr:doiReferensi "10.22146/jpti.15606" ;
     kbr:identifierSumber "SRC_EXT_037" ;
     kbr:judulReferensi "Deteksi dan Sebaran Soybean Mosaic Virus (SMV) dan Soybean Stunt Virus (SSV) di Berbagai Sentra Produksi Kedelai di Indonesia"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "CC BY-SA 4.0" ;
     kbr:namaPenulis "Sulandari S; Hartono S; Maryudani YMS; Paradisa YB" ;
+    kbr:penerbitReferensi "Jurnal Perlindungan Tanaman Indonesia / UGM" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2014 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://journal.ugm.ac.id/jpti/article/view/15606"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Deteksi dan Sebaran Soybean Mosaic Virus (SMV) dan Soybean Stunt Virus (SSV) di Berbagai Sentra Produksi Kedelai di Indonesia"@id .
 
 kbr:KarantinaTanaman a kbr:PengendalianKulturTeknis,
@@ -16663,6 +17050,14 @@ kbr:Kresek a kbr:GejalaKanonik,
     skos:definition "Gejala kresek pada daun padi berupa daun menguning, menggulung, dan mengering akibat hawar daun bakteri."@id ;
     skos:prefLabel "kresek"@en,
         "Kresek"@id .
+
+kbr:KurasiPakar a owl:Class ;
+    rdfs:label "Kurasi Pakar"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Sumber berupa kurasi pakar tim, bukan klaim dokumen."@id ;
+    rdfs:subClassOf kbr:Referensi ;
+    skos:definition "Sumber berupa kurasi pakar tim, bukan klaim dokumen."@id ;
+    skos:prefLabel "Kurasi Pakar"@id .
 
 kbr:LekukanPangkalAkar a kbr:GejalaKanonik,
         owl:NamedIndividual,
@@ -16801,12 +17196,18 @@ kbr:PhytophthoraSpp a kbr:Oomycete,
 kbr:PublikasiSRCEXT003 a kbr:PublikasiInstansi,
         owl:NamedIndividual ;
     rdfs:label "An Overview of Northern Corn Leaf Blight"@id ;
+    kbr:doiReferensi "10.31274/cpn-20230425-0" ;
     kbr:identifierSumber "SRC_EXT_003" ;
     kbr:judulReferensi "An Overview of Northern Corn Leaf Blight"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Wise K; Bergstrom G; Price T; Robertson A; Tenuta A" ;
+    kbr:penerbitReferensi "Crop Protection Network" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2023 ;
+    kbr:tanggalAkses "2026-11-14" ;
     kbr:urlReferensi "https://cropprotectionnetwork.org/publications/an-overview-of-northern-corn-leaf-blight"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "An Overview of Northern Corn Leaf Blight"@id .
 
 kbr:PublikasiSRCEXT010 a kbr:PublikasiInstansi,
@@ -16814,10 +17215,15 @@ kbr:PublikasiSRCEXT010 a kbr:PublikasiInstansi,
     rdfs:label "Frogeye Leaf Spot of Soybean"@id ;
     kbr:identifierSumber "SRC_EXT_010" ;
     kbr:judulReferensi "Frogeye Leaf Spot of Soybean"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Abdullah Nahiyan; Lindsey Thiessen" ;
+    kbr:penerbitReferensi "NC State Extension" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2020 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://content.ces.ncsu.edu/frogeye-leaf-spot-of-soybean-1"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Frogeye Leaf Spot of Soybean"@id .
 
 kbr:PublikasiSRCEXT016 a kbr:PublikasiInstansi,
@@ -16825,10 +17231,15 @@ kbr:PublikasiSRCEXT016 a kbr:PublikasiInstansi,
     rdfs:label "Peanut Leaf Spots"@id ;
     kbr:identifierSumber "SRC_EXT_016" ;
     kbr:judulReferensi "Peanut Leaf Spots"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Barbara Shew" ;
+    kbr:penerbitReferensi "NC State Extension" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2020 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://content.ces.ncsu.edu/early-leaf-spot-of-peanut-1"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Peanut Leaf Spots"@id .
 
 kbr:PublikasiSRCEXT017 a kbr:PublikasiInstansi,
@@ -16836,10 +17247,15 @@ kbr:PublikasiSRCEXT017 a kbr:PublikasiInstansi,
     rdfs:label "How to best manage powdery mildew in your mungbeans"@id ;
     kbr:identifierSumber "SRC_EXT_017" ;
     kbr:judulReferensi "How to best manage powdery mildew in your mungbeans"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Lisa Kelly; Levente Kiss; Kirsty Owen; Neil Robinson" ;
+    kbr:penerbitReferensi "The Beatsheet / Queensland DPI" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2025 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://thebeatsheet.com.au/how-to-best-manage-powdery-mildew-in-your-mungbeans/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "How to best manage powdery mildew in your mungbeans"@id .
 
 kbr:PublikasiSRCEXT023 a kbr:PublikasiInstansi,
@@ -16847,9 +17263,14 @@ kbr:PublikasiSRCEXT023 a kbr:PublikasiInstansi,
     rdfs:label "Fusarium wilt"@id ;
     kbr:identifierSumber "SRC_EXT_023" ;
     kbr:judulReferensi "Fusarium wilt"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Ames T" ;
+    kbr:penerbitReferensi "Lucidcentral / Sweetpotato Diagnotes" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://keys.lucidcentral.org/keys/sweetpotato/key/Sweetpotato%20Diagnotes/Media/Html/TheProblems/DiseasesFungal/FusariumWilt/fusarium%20wilt.htm"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Fusarium wilt"@id .
 
 kbr:PublikasiSRCEXT024 a kbr:PublikasiInstansi,
@@ -16857,8 +17278,13 @@ kbr:PublikasiSRCEXT024 a kbr:PublikasiInstansi,
     rdfs:label "Diseases of Forage Crops"@id ;
     kbr:identifierSumber "SRC_EXT_024" ;
     kbr:judulReferensi "Diseases of Forage Crops"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "National Agriculture and Food Research Organization (NARO)" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://www.naro.go.jp/org/nilgs/diseases/contents/de3.htm"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Diseases of Forage Crops"@id .
 
 kbr:PublikasiSRCEXT026 a kbr:PublikasiInstansi,
@@ -16866,9 +17292,14 @@ kbr:PublikasiSRCEXT026 a kbr:PublikasiInstansi,
     rdfs:label "Bacterial wilt of potatoes"@id ;
     kbr:identifierSumber "SRC_EXT_026" ;
     kbr:judulReferensi "Bacterial wilt of potatoes"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Department of Energy Environment and Climate Action" ;
+    kbr:penerbitReferensi "Agriculture Victoria" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://agriculture.vic.gov.au/biosecurity/plant-diseases/vegetable-diseases/bacterial-wilt-of-potatoes"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Bacterial wilt of potatoes"@id .
 
 kbr:PublikasiSRCEXT030 a kbr:PublikasiInstansi,
@@ -16876,8 +17307,13 @@ kbr:PublikasiSRCEXT030 a kbr:PublikasiInstansi,
     rdfs:label "White Leaf Spot of Cassava"@id ;
     kbr:identifierSumber "SRC_EXT_030" ;
     kbr:judulReferensi "White Leaf Spot of Cassava"@id ;
+    kbr:jumlahBukti 4 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "Plantix" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://plantix.net/en/library/plant-diseases/100218/white-leaf-spot-of-cassava/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "White Leaf Spot of Cassava"@id .
 
 kbr:PucciniaArachidis a kbr:Jamur,
@@ -16894,6 +17330,14 @@ kbr:PucciniaArachidis a kbr:Jamur,
     skos:definition "Jamur Puccinia arachidis yang menyebabkan penyakit Penyakit Bercak Daun, Penyakit Karat Daun pada tanaman Kacang tanah."@id ;
     skos:prefLabel "Puccinia arachidis"@id .
 
+kbr:RepositoriAkademik a owl:Class ;
+    rdfs:label "Repositori Akademik"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Sumber berupa repositori atau laporan akademik."@id ;
+    rdfs:subClassOf kbr:Referensi ;
+    skos:definition "Sumber berupa repositori atau laporan akademik."@id ;
+    skos:prefLabel "Repositori Akademik"@id .
+
 kbr:SuhuTinggi a owl:Class ;
     rdfs:label "Suhu Tinggi"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -16901,14 +17345,6 @@ kbr:SuhuTinggi a owl:Class ;
     rdfs:subClassOf kbr:Suhu ;
     skos:definition "Suhu tergolong tinggi."@id ;
     skos:prefLabel "Suhu Tinggi"@id .
-
-kbr:TeksturTanah a owl:Class ;
-    rdfs:label "Tekstur Tanah"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor tekstur tanah."@id ;
-    rdfs:subClassOf kbr:FaktorLahan ;
-    skos:definition "Faktor tekstur tanah."@id ;
-    skos:prefLabel "Tekstur Tanah"@id .
 
 kbr:VarietasUnggul a owl:Class ;
     rdfs:label "Varietas Unggul"@id ;
@@ -17019,6 +17455,21 @@ kbr:pHMasam a owl:Class ;
     skos:prefLabel "pH Masam"@id .
 
 kbr:pat a ns1:Variable .
+
+kbr:BasisDataSRCEXT018 a kbr:BasisData,
+        owl:NamedIndividual ;
+    rdfs:label "Xanthomonas oryzae pv. oryzae (XANTOR) datasheet"@id ;
+    kbr:identifierSumber "SRC_EXT_018" ;
+    kbr:judulReferensi "Xanthomonas oryzae pv. oryzae (XANTOR) datasheet"@id ;
+    kbr:jumlahBukti 6 ;
+    kbr:lisensiReferensi "All rights reserved" ;
+    kbr:penerbitReferensi "EPPO Global Database" ;
+    kbr:statusVerifikasi "verified" ;
+    kbr:tahunTerbit 2022 ;
+    kbr:tanggalAkses "2026-11-15" ;
+    kbr:urlReferensi "https://gd.eppo.int/taxon/XANTOR/datasheet"^^xsd:anyURI ;
+    rdfs:comment "Referensi basis_data dari registry sumber."@id ;
+    skos:prefLabel "Xanthomonas oryzae pv. oryzae (XANTOR) datasheet"@id .
 
 kbr:BuktiGejalaAntraknosaUbiKayuDaun a kbr:BuktiGejala,
         owl:NamedIndividual ;
@@ -19529,12 +19980,18 @@ kbr:PengendalianTerpadu a owl:Class ;
 kbr:PublikasiSRCEXT028 a kbr:PublikasiInstansi,
         owl:NamedIndividual ;
     rdfs:label "Southern blight, southern stem blight, white mold"@id ;
+    kbr:doiReferensi "10.1094/PHI-I-2001-0104-01" ;
     kbr:identifierSumber "SRC_EXT_028" ;
     kbr:judulReferensi "Southern blight, southern stem blight, white mold"@id ;
+    kbr:jumlahBukti 6 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Mullen J" ;
+    kbr:penerbitReferensi "The American Phytopathological Society" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2001 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://www.apsnet.org/edcenter/pdlessons/Pages/SouthernBlight.aspx"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Southern blight, southern stem blight, white mold"@id .
 
 kbr:RhizoctoniaSolani a kbr:Jamur,
@@ -19562,6 +20019,14 @@ kbr:Serealia a owl:Class ;
             owl:oneOf ( kbr:Padi kbr:Jagung ) ] ;
     skos:definition "Kelompok tanaman pangan serealia dalam ruang lingkup."@id ;
     skos:prefLabel "Serealia"@id .
+
+kbr:TeksturTanah a owl:Class ;
+    rdfs:label "Tekstur Tanah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor tekstur tanah."@id ;
+    rdfs:subClassOf kbr:FaktorLahan ;
+    skos:definition "Faktor tekstur tanah."@id ;
+    skos:prefLabel "Tekstur Tanah"@id .
 
 kbr:UmbiUmbian a owl:Class ;
     rdfs:label "Umbi-Umbian"@id ;
@@ -19982,6 +20447,14 @@ kbr:KondisiDrainase a owl:Class ;
     skos:definition "Faktor kondisi drainase lahan."@id ;
     skos:prefLabel "Kondisi Drainase"@id .
 
+kbr:KondisiTanah a owl:Class ;
+    rdfs:label "Kondisi Tanah"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Faktor kondisi tanah."@id ;
+    rdfs:subClassOf kbr:FaktorLahan ;
+    skos:definition "Faktor kondisi tanah."@id ;
+    skos:prefLabel "Kondisi Tanah"@id .
+
 kbr:KulturMeristem a kbr:PengendalianKulturTeknis,
         owl:NamedIndividual ;
     rdfs:label "Kultur meristem"@id ;
@@ -20007,6 +20480,14 @@ kbr:Legum a owl:Class ;
             owl:oneOf ( kbr:Kedelai kbr:KacangTanah kbr:KacangHijau ) ] ;
     skos:definition "Kelompok tanaman pangan legum dalam ruang lingkup."@id ;
     skos:prefLabel "Legum"@id .
+
+kbr:OntologiRujukan a owl:Class ;
+    rdfs:label "Ontologi Rujukan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Sumber berupa ontologi atau kosakata rujukan."@id ;
+    rdfs:subClassOf kbr:Referensi ;
+    skos:definition "Sumber berupa ontologi atau kosakata rujukan."@id ;
+    skos:prefLabel "Ontologi Rujukan"@id .
 
 kbr:Oomycete a owl:Class ;
     rdfs:label "Oomycete"@id ;
@@ -20305,14 +20786,6 @@ kbr:KondisiCurahHujanTinggi a kbr:CurahHujan,
     skos:definition "Curah hujan tinggi yang meningkatkan percikan air dan penyebaran patogen."@id ;
     skos:prefLabel "Curah hujan tinggi"@id .
 
-kbr:KondisiTanah a owl:Class ;
-    rdfs:label "Kondisi Tanah"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Faktor kondisi tanah."@id ;
-    rdfs:subClassOf kbr:FaktorLahan ;
-    skos:definition "Faktor kondisi tanah."@id ;
-    skos:prefLabel "Kondisi Tanah"@id .
-
 kbr:MiseliumPadaTanaman a kbr:GejalaKanonik,
         owl:NamedIndividual,
         skos:Concept ;
@@ -20360,10 +20833,15 @@ kbr:PublikasiSRCEXT012 a kbr:PublikasiInstansi,
     rdfs:label "Soybean Disease Diagnostic Series (PP1867)"@id ;
     kbr:identifierSumber "SRC_EXT_012" ;
     kbr:judulReferensi "Soybean Disease Diagnostic Series (PP1867)"@id ;
+    kbr:jumlahBukti 10 ;
+    kbr:lisensiReferensi "All rights reserved" ;
     kbr:namaPenulis "Samuel Markell; Richard Wade Webster; Dean Malvick" ;
+    kbr:penerbitReferensi "North Dakota State University Extension" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2024 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://www.ndsu.edu/agriculture/extension/publications/soybean-disease-diagnostic-series"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Soybean Disease Diagnostic Series (PP1867)"@id .
 
 kbr:TepungDaun a kbr:GejalaKanonik,
@@ -20568,27 +21046,20 @@ kbr:BuktiVarietasUbiJalar a kbr:BuktiSumber,
     skos:prefLabel "Bukti varietas Penyakit kudis (Ubi jalar)"@id ;
     prov:wasDerivedFrom kbr:BukuDOC002 .
 
-kbr:Buku a owl:Class ;
-    rdfs:label "Buku"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Referensi berbentuk buku."@id ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:cardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onDatatype xsd:integer ;
-            owl:onProperty kbr:tahunTerbit ],
-        kbr:Referensi ;
-    skos:definition "Referensi berbentuk buku."@id ;
-    skos:prefLabel "Buku"@id .
-
 kbr:BukuSRCEXT056 a kbr:Buku,
         owl:NamedIndividual ;
     rdfs:label "Cassava Superelongation Disease in the Caribbean"@id ;
     kbr:identifierSumber "SRC_EXT_056" ;
     kbr:judulReferensi "Cassava Superelongation Disease in the Caribbean"@id ;
+    kbr:jumlahBukti 6 ;
+    kbr:lisensiReferensi "CC BY 3.0" ;
     kbr:namaPenulis "Angela T. Alleyne" ;
+    kbr:penerbitReferensi "IntechOpen" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2017 ;
+    kbr:tanggalAkses "2026-12-04" ;
     kbr:urlReferensi "https://www.intechopen.com/chapters/57611"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal buku dari registry sumber."@id ;
+    rdfs:comment "Referensi buku dari registry sumber."@id ;
     skos:prefLabel "Cassava Superelongation Disease in the Caribbean"@id .
 
 kbr:BusukAkar a kbr:GejalaKanonik,
@@ -20676,12 +21147,18 @@ kbr:GejalaUmbi a owl:Class ;
 kbr:JurnalSRCEXT001 a kbr:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Cassava diseases caused by Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae"@id ;
+    kbr:doiReferensi "10.1111/mpp.13094" ;
     kbr:identifierSumber "SRC_EXT_001" ;
     kbr:judulReferensi "Cassava diseases caused by Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae"@id ;
+    kbr:jumlahBukti 12 ;
+    kbr:lisensiReferensi "CC BY-NC-ND 4.0" ;
     kbr:namaPenulis "Zárate-Chaves CA; Gómez de la Cruz D; Verdier V; López CE; Bernal A; Szurek B" ;
+    kbr:penerbitReferensi "Molecular Plant Pathology / Wiley" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2021 ;
+    kbr:tanggalAkses "2026-11-14" ;
     kbr:urlReferensi "https://pmc.ncbi.nlm.nih.gov/articles/PMC8578842/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Cassava diseases caused by Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae"@id .
 
 kbr:KategoriPertumbuhan a owl:NamedIndividual,
@@ -21024,14 +21501,29 @@ kbr:BuktiPengendalianPenyakitBercakKuningUbiJalar a kbr:BuktiPengendalian,
     skos:prefLabel "Bukti pengendalian Penyakit bercak kuning (Ubi jalar)"@id ;
     prov:wasDerivedFrom kbr:BukuDOC002 .
 
+kbr:Buku a owl:Class ;
+    rdfs:label "Buku"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Referensi berbentuk buku."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDatatype xsd:integer ;
+            owl:onProperty kbr:tahunTerbit ],
+        kbr:Referensi ;
+    skos:definition "Referensi berbentuk buku."@id ;
+    skos:prefLabel "Buku"@id .
+
 kbr:BukuDOC006 a kbr:Buku,
         owl:NamedIndividual ;
     rdfs:label "Penyakit-Penyakit Tanaman Hortikultura di Indonesia"@id ;
     kbr:identifierSumber "DOC006" ;
     kbr:judulReferensi "Penyakit-Penyakit Tanaman Hortikultura di Indonesia"@id ;
+    kbr:jumlahBukti 7 ;
     kbr:namaPenulis "Haryono Semangun" ;
+    kbr:penerbitReferensi "Gadjah Mada University Press" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 1994 ;
-    rdfs:comment "Referensi glosarium istilah penyakit tanaman (DOC006)."@id ;
+    rdfs:comment "Referensi buku dari registry sumber."@id ;
     skos:prefLabel "Penyakit-Penyakit Tanaman Hortikultura di Indonesia"@id .
 
 kbr:BusukBatang a kbr:GejalaKanonik,
@@ -24203,26 +24695,6 @@ kbr:Patogen a owl:Class ;
     skos:definition "Organisme penyebab penyakit tanaman, seperti jamur, bakteri, virus, atau oomycete."@id ;
     skos:prefLabel "Patogen"@id .
 
-kbr:Referensi a owl:Class ;
-    rdfs:label "Referensi"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Sumber bibliografis yang mendukung data."@id ;
-    owl:disjointWith kbr:BagianTanaman,
-        kbr:BuktiSumber,
-        kbr:Diagnosis,
-        kbr:FaktorRisiko,
-        kbr:FasePertumbuhan,
-        kbr:Gejala,
-        kbr:GejalaKanonik,
-        kbr:Observasi,
-        kbr:Patogen,
-        kbr:Pengendalian,
-        kbr:Penyakit,
-        kbr:TanamanPangan,
-        kbr:Varietas ;
-    skos:definition "Sumber bibliografis yang mendukung data."@id ;
-    skos:prefLabel "Referensi"@id .
-
 kbr:BercakDaun a kbr:GejalaKanonik,
         owl:NamedIndividual,
         skos:Concept ;
@@ -24797,6 +25269,26 @@ kbr:PenyakitBercakDaunKacangTanah a kbr:Penyakit,
     skos:prefLabel "Leaf spot"@en,
         "Penyakit Bercak Daun"@id .
 
+kbr:Referensi a owl:Class ;
+    rdfs:label "Referensi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Sumber bibliografis yang mendukung data."@id ;
+    owl:disjointWith kbr:BagianTanaman,
+        kbr:BuktiSumber,
+        kbr:Diagnosis,
+        kbr:FaktorRisiko,
+        kbr:FasePertumbuhan,
+        kbr:Gejala,
+        kbr:GejalaKanonik,
+        kbr:Observasi,
+        kbr:Patogen,
+        kbr:Pengendalian,
+        kbr:Penyakit,
+        kbr:TanamanPangan,
+        kbr:Varietas ;
+    skos:definition "Sumber bibliografis yang mendukung data."@id ;
+    skos:prefLabel "Referensi"@id .
+
 kbr:UbiKayu a kbr:TanamanPangan,
         kbr:UmbiUmbian,
         owl:NamedIndividual ;
@@ -24931,10 +25423,15 @@ kbr:PublikasiSRCEXT029 a kbr:PublikasiInstansi,
     rdfs:label "Guide to Identification and Control of Cassava Diseases"@id ;
     kbr:identifierSumber "SRC_EXT_029" ;
     kbr:judulReferensi "Guide to Identification and Control of Cassava Diseases"@id ;
+    kbr:jumlahBukti 42 ;
+    kbr:lisensiReferensi "Copyright CSIR-Crops Research Institute" ;
     kbr:namaPenulis "Moses E; Asafu-Agyei JN; Adubofour K; Adusei A" ;
+    kbr:penerbitReferensi "International Society for Plant Pathology (ISPP)" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2007 ;
+    kbr:tanggalAkses "2026-11-15" ;
     kbr:urlReferensi "https://www.isppweb.org/foodsecurity_casava_diseases.asp"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Guide to Identification and Control of Cassava Diseases"@id .
 
 kbr:PenggunaanAgensHayati a kbr:PengendalianBiologis,
@@ -25518,9 +26015,13 @@ kbr:BukuDOC005 a kbr:Buku,
         kbr:PenyakitLayuKacangHijau ;
     kbr:identifierSumber "DOC005" ;
     kbr:judulReferensi "Penyakit Utama Pada Tanaman: Kedelai, Kacang Tanah Dan Kacang Hijau"@id ;
-    kbr:namaPenulis "Sumartini, Emerensiana Uge, Yuliantoro Baliadi" ;
+    kbr:jumlahBukti 88 ;
+    kbr:namaPenulis "Sumartini; Emerensiana Uge; Yuliantoro Baliadi" ;
+    kbr:penerbitReferensi "Balai Penelitian Tanaman Aneka Kacang dan Umbi" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2020 ;
-    rdfs:comment "Referensi buku yang menjadi sumber data."@id ;
+    kbr:tanggalAkses "2026-10-31" ;
+    rdfs:comment "Referensi buku dari registry sumber."@id ;
     skos:prefLabel "Penyakit Utama Pada Tanaman: Kedelai, Kacang Tanah Dan Kacang Hijau"@id .
 
 kbr:Diagnosis a owl:Class ;
@@ -25598,14 +26099,17 @@ kbr:Penyakit a owl:Class ;
     skos:definition "Penyakit tanaman pangan yang tercatat pada sumber."@id ;
     skos:prefLabel "Penyakit"@id .
 
-kbr:ReferensiKurasiPakar a kbr:Buku,
+kbr:ReferensiKurasiPakar a kbr:KurasiPakar,
         owl:NamedIndividual ;
     rdfs:label "Kurasi pakar tim TaniCare"@id ;
     kbr:identifierSumber "KURASI_PAKAR" ;
     kbr:judulReferensi "Kurasi pakar tim TaniCare"@id ;
+    kbr:jumlahBukti 116 ;
     kbr:namaPenulis "Tim TaniCare Kelompok 5" ;
+    kbr:penerbitReferensi "Tim TaniCare Kelompok 5" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2026 ;
-    rdfs:comment "Rujukan kurasi pakar untuk pemetaan fase penyakit."@id ;
+    rdfs:comment "Referensi kurasi_pakar dari registry sumber."@id ;
     skos:prefLabel "Kurasi pakar tim TaniCare"@id .
 
 kbr:GejalaDaun a owl:Class ;
@@ -25728,86 +26232,14 @@ kbr:BukuDOC002 a kbr:Buku,
         kbr:TanamanKerdilStuntUbiKayu ;
     kbr:identifierSumber "DOC002" ;
     kbr:judulReferensi "Penyakit Tanaman dan Pengendaliannya"@id ;
-    kbr:namaPenulis "Evan Purnama Ramdan, Lina Budiarti, Nur Kholida Wulansari, Resti Fajarfika, Riana Murti Handayani, Ratna Dwi Hirma Windriyati, Junairiah, Dwiwiyati Nurul Septariani, Arsi, Muzayyanah Rahmiyah, Wenni Tania Defriyanti, Muh. Adiwena, Akhmad Faisal Malik, Ankardiansyah Pandu Pradana, Muhammad Asril" ;
+    kbr:jumlahBukti 1573 ;
+    kbr:namaPenulis "Evan Purnama Ramdan; Lina Budiarti; Nur Kholida Wulansari; Resti Fajarfika; Riana Murti Handayani; Ratna Dwi Hirma Windriyati; Junairiah; Dwiwiyati Nurul Septariani; Arsi; Muzayyanah Rahmiyah; Wenni Tania Defriyanti; Muh. Adiwena; Akhmad Faisal Malik; Ankardiansyah Pandu Pradana; Muhammad Asril" ;
+    kbr:penerbitReferensi "Yayasan Kita Menulis" ;
+    kbr:statusVerifikasi "verified" ;
     kbr:tahunTerbit 2021 ;
-    rdfs:comment "Referensi buku yang menjadi sumber data."@id ;
+    kbr:tanggalAkses "2026-10-31" ;
+    rdfs:comment "Referensi buku dari registry sumber."@id ;
     skos:prefLabel "Penyakit Tanaman dan Pengendaliannya"@id .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleRisikoTanahLembap" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit tanah lembap"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:p ;
-                    ns1:classPredicate kbr:Penyakit ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                            ns1:argument1 kbr:p ;
-                            ns1:argument2 kbr:f ;
-                            ns1:propertyPredicate kbr:dipengaruhiOleh ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:ClassAtom ;
-                                    ns1:argument1 kbr:f ;
-                                    ns1:classPredicate kbr:TanahLembap ] ;
-                            rdf:rest () ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:p ;
-                    ns1:classPredicate kbr:PenyakitRisikoTanahLembap ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleSuhuTinggi" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi suhu tinggi"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:Suhu ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                            ns1:argument1 kbr:f ;
-                            ns1:argument2 kbr:n ;
-                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:BuiltinAtom ;
-                                    ns1:arguments ( kbr:n 30.0 ) ;
-                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:SuhuTinggi ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleKelembapanTanahSedang" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan tanah sedang"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:KelembapanTanah ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                            ns1:argument1 kbr:f ;
-                            ns1:argument2 kbr:n ;
-                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:BuiltinAtom ;
-                                    ns1:arguments ( kbr:n 40.0 ) ;
-                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
-                            rdf:rest [ a ns1:AtomList ;
-                                    rdf:first [ a ns1:BuiltinAtom ;
-                                            ns1:arguments ( kbr:n 70.0 ) ;
-                                            ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:KelembapanTanahSedang ] ;
-            rdf:rest () ] .
 
 [] a ns1:Imp ;
     rdfs:label "RuleKandidatGejala" ;
@@ -25860,6 +26292,143 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest () ] .
 
 [] a ns1:Imp ;
+    rdfs:label "RuleFaseRentan" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Penyakit rentan pada fase pertumbuhan terpilih"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:classPredicate kbr:Diagnosis ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:d ;
+                            ns1:argument2 kbr:p ;
+                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 kbr:d ;
+                                    ns1:argument2 kbr:f ;
+                                    ns1:propertyPredicate kbr:memilikiFase ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 kbr:p ;
+                                            ns1:argument2 kbr:f ;
+                                            ns1:propertyPredicate kbr:menyerangFase ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:argument2 kbr:p ;
+                    ns1:propertyPredicate kbr:rentanPadaFase ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleSuhuSedang" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi suhu sedang"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:Suhu ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                            ns1:argument1 kbr:f ;
+                            ns1:argument2 kbr:n ;
+                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:BuiltinAtom ;
+                                    ns1:arguments ( kbr:n 20.0 ) ;
+                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:BuiltinAtom ;
+                                            ns1:arguments ( kbr:n 30.0 ) ;
+                                            ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:SuhuSedang ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleKandidatLingkungan" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Kandidat penyakit dari faktor lingkungan"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:classPredicate kbr:Diagnosis ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:d ;
+                            ns1:argument2 kbr:t ;
+                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 kbr:d ;
+                                    ns1:argument2 kbr:o ;
+                                    ns1:propertyPredicate kbr:memilikiObservasi ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:ClassAtom ;
+                                            ns1:argument1 kbr:o ;
+                                            ns1:classPredicate kbr:ObservasiLingkungan ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                                                    ns1:argument1 kbr:o ;
+                                                    ns1:argument2 kbr:f ;
+                                                    ns1:propertyPredicate kbr:klasifikasiTurunan ] ;
+                                            rdf:rest [ a ns1:AtomList ;
+                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                            ns1:argument1 kbr:p ;
+                                                            ns1:argument2 kbr:eo ;
+                                                            ns1:propertyPredicate kbr:dipengaruhiOleh ] ;
+                                                    rdf:rest [ a ns1:AtomList ;
+                                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                                                                    ns1:argument1 kbr:eo ;
+                                                                    ns1:argument2 kbr:f ;
+                                                                    ns1:propertyPredicate kbr:klasifikasiTurunan ] ;
+                                                            rdf:rest [ a ns1:AtomList ;
+                                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                                            ns1:argument1 kbr:p ;
+                                                                            ns1:argument2 kbr:t ;
+                                                                            ns1:propertyPredicate kbr:menyerangTanaman ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:argument2 kbr:p ;
+                    ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RulePHNetral" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi pH tanah netral"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:DerajatKeasamanTanah ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                            ns1:argument1 kbr:f ;
+                            ns1:argument2 kbr:n ;
+                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:BuiltinAtom ;
+                                    ns1:arguments ( kbr:n 5.5 ) ;
+                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:BuiltinAtom ;
+                                            ns1:arguments ( kbr:n 7.0 ) ;
+                                            ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:pHNetral ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
     rdfs:label "RulePenyakitPadaFase" ;
     ns2:isRuleEnabled true ;
     rdfs:comment "Penyakit pada fase pertumbuhan terpilih"@id ;
@@ -25896,37 +26465,59 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest () ] .
 
 [] a ns1:Imp ;
-    rdfs:label "RulePHNetral" ;
+    rdfs:label "RuleRisikoLingkungan" ;
     ns2:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi pH tanah netral"@id ;
+    rdfs:comment "Risiko lingkungan"@id ;
     ns1:body [ a ns1:AtomList ;
             rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:DerajatKeasamanTanah ] ;
+                    ns1:argument1 kbr:d ;
+                    ns1:classPredicate kbr:Diagnosis ] ;
             rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                            ns1:argument1 kbr:f ;
-                            ns1:argument2 kbr:n ;
-                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:d ;
+                            ns1:argument2 kbr:t ;
+                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
                     rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:BuiltinAtom ;
-                                    ns1:arguments ( kbr:n 5.5 ) ;
-                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 kbr:d ;
+                                    ns1:argument2 kbr:o ;
+                                    ns1:propertyPredicate kbr:memilikiObservasi ] ;
                             rdf:rest [ a ns1:AtomList ;
-                                    rdf:first [ a ns1:BuiltinAtom ;
-                                            ns1:arguments ( kbr:n 7.0 ) ;
-                                            ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
-                                    rdf:rest () ] ] ] ] ;
+                                    rdf:first [ a ns1:ClassAtom ;
+                                            ns1:argument1 kbr:o ;
+                                            ns1:classPredicate kbr:ObservasiLingkungan ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                                                    ns1:argument1 kbr:o ;
+                                                    ns1:argument2 kbr:f ;
+                                                    ns1:propertyPredicate kbr:klasifikasiTurunan ] ;
+                                            rdf:rest [ a ns1:AtomList ;
+                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                            ns1:argument1 kbr:p ;
+                                                            ns1:argument2 kbr:eo ;
+                                                            ns1:propertyPredicate kbr:dipengaruhiOleh ] ;
+                                                    rdf:rest [ a ns1:AtomList ;
+                                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                                                                    ns1:argument1 kbr:eo ;
+                                                                    ns1:argument2 kbr:f ;
+                                                                    ns1:propertyPredicate kbr:klasifikasiTurunan ] ;
+                                                            rdf:rest [ a ns1:AtomList ;
+                                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                                            ns1:argument1 kbr:p ;
+                                                                            ns1:argument2 kbr:t ;
+                                                                            ns1:propertyPredicate kbr:menyerangTanaman ] ;
+                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
     ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:pHNetral ] ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:argument2 kbr:p ;
+                    ns1:propertyPredicate kbr:menandaiRisikoLingkungan ] ;
             rdf:rest () ] .
 
 [] a ns1:Imp ;
-    rdfs:label "RuleRisikoPemupukanNBerlebih" ;
+    rdfs:label "RuleRisikoTanahLembap" ;
     ns2:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit pemupukan nitrogen berlebih"@id ;
+    rdfs:comment "Risiko penyakit tanah lembap"@id ;
     ns1:body [ a ns1:AtomList ;
             rdf:first [ a ns1:ClassAtom ;
                     ns1:argument1 kbr:p ;
@@ -25939,36 +26530,12 @@ kbr:BukuDOC002 a kbr:Buku,
                     rdf:rest [ a ns1:AtomList ;
                             rdf:first [ a ns1:ClassAtom ;
                                     ns1:argument1 kbr:f ;
-                                    ns1:classPredicate kbr:PemupukanNitrogenBerlebih ] ;
+                                    ns1:classPredicate kbr:TanahLembap ] ;
                             rdf:rest () ] ] ] ;
     ns1:head [ a ns1:AtomList ;
             rdf:first [ a ns1:ClassAtom ;
                     ns1:argument1 kbr:p ;
-                    ns1:classPredicate kbr:PenyakitRisikoPemupukanNBerlebih ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleRisikoSuhuTinggi" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit suhu tinggi"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:p ;
-                    ns1:classPredicate kbr:Penyakit ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                            ns1:argument1 kbr:p ;
-                            ns1:argument2 kbr:f ;
-                            ns1:propertyPredicate kbr:dipengaruhiOleh ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:ClassAtom ;
-                                    ns1:argument1 kbr:f ;
-                                    ns1:classPredicate kbr:SuhuTinggi ] ;
-                            rdf:rest () ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:p ;
-                    ns1:classPredicate kbr:PenyakitRisikoSuhuTinggi ] ;
+                    ns1:classPredicate kbr:PenyakitRisikoTanahLembap ] ;
             rdf:rest () ] .
 
 [] a ns1:Imp ;
@@ -26000,33 +26567,33 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest () ] .
 
 [] a ns1:Imp ;
-    rdfs:label "RulePHRendah" ;
+    rdfs:label "RuleRisikoPemupukanNBerlebih" ;
     ns2:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi pH tanah masam"@id ;
+    rdfs:comment "Risiko penyakit pemupukan nitrogen berlebih"@id ;
     ns1:body [ a ns1:AtomList ;
             rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:DerajatKeasamanTanah ] ;
+                    ns1:argument1 kbr:p ;
+                    ns1:classPredicate kbr:Penyakit ] ;
             rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                            ns1:argument1 kbr:f ;
-                            ns1:argument2 kbr:n ;
-                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:p ;
+                            ns1:argument2 kbr:f ;
+                            ns1:propertyPredicate kbr:dipengaruhiOleh ] ;
                     rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:BuiltinAtom ;
-                                    ns1:arguments ( kbr:n 5.5 ) ;
-                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 kbr:f ;
+                                    ns1:classPredicate kbr:PemupukanNitrogenBerlebih ] ;
                             rdf:rest () ] ] ] ;
     ns1:head [ a ns1:AtomList ;
             rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:pHMasam ] ;
+                    ns1:argument1 kbr:p ;
+                    ns1:classPredicate kbr:PenyakitRisikoPemupukanNBerlebih ] ;
             rdf:rest () ] .
 
 [] a ns1:Imp ;
-    rdfs:label "RuleVarietasRentan" ;
+    rdfs:label "RulePatogenKandidat" ;
     ns2:isRuleEnabled true ;
-    rdfs:comment "Varietas rentan terhadap penyakit kandidat"@id ;
+    rdfs:comment "Patogen kandidat dari penyakit hasil diagnosis"@id ;
     ns1:body [ a ns1:AtomList ;
             rdf:first [ a ns1:ClassAtom ;
                     ns1:argument1 kbr:d ;
@@ -26034,77 +26601,19 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest [ a ns1:AtomList ;
                     rdf:first [ a ns1:IndividualPropertyAtom ;
                             ns1:argument1 kbr:d ;
-                            ns1:argument2 kbr:t ;
-                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
+                            ns1:argument2 kbr:p ;
+                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
                     rdf:rest [ a ns1:AtomList ;
                             rdf:first [ a ns1:IndividualPropertyAtom ;
-                                    ns1:argument1 kbr:d ;
-                                    ns1:argument2 kbr:p ;
-                                    ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
-                            rdf:rest [ a ns1:AtomList ;
-                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                            ns1:argument1 kbr:t ;
-                                            ns1:argument2 kbr:v ;
-                                            ns1:propertyPredicate kbr:memilikiVarietas ] ;
-                                    rdf:rest [ a ns1:AtomList ;
-                                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                    ns1:argument1 kbr:v ;
-                                                    ns1:argument2 kbr:p ;
-                                                    ns1:propertyPredicate kbr:rentanTerhadap ] ;
-                                            rdf:rest () ] ] ] ] ] ;
+                                    ns1:argument1 kbr:p ;
+                                    ns1:argument2 kbr:pat ;
+                                    ns1:propertyPredicate kbr:disebabkanOleh ] ;
+                            rdf:rest () ] ] ] ;
     ns1:head [ a ns1:AtomList ;
             rdf:first [ a ns1:IndividualPropertyAtom ;
                     ns1:argument1 kbr:d ;
-                    ns1:argument2 kbr:v ;
-                    ns1:propertyPredicate kbr:menandaiVarietasRentan ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleKelembapanUdaraRendah" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan udara rendah"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:KelembapanUdara ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                            ns1:argument1 kbr:f ;
-                            ns1:argument2 kbr:n ;
-                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:BuiltinAtom ;
-                                    ns1:arguments ( kbr:n 60.0 ) ;
-                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:KelembapanUdaraRendah ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleKelembapanTanahRendah" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan tanah rendah"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:KelembapanTanah ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                            ns1:argument1 kbr:f ;
-                            ns1:argument2 kbr:n ;
-                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:BuiltinAtom ;
-                                    ns1:arguments ( kbr:n 40.0 ) ;
-                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:KelembapanTanahRendah ] ;
+                    ns1:argument2 kbr:pat ;
+                    ns1:propertyPredicate kbr:mengidentifikasiPatogen ] ;
             rdf:rest () ] .
 
 [] a ns1:Imp ;
@@ -26188,9 +26697,33 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest () ] .
 
 [] a ns1:Imp ;
-    rdfs:label "RulePHBasa" ;
+    rdfs:label "RuleRisikoSuhuTinggi" ;
     ns2:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi pH tanah basa"@id ;
+    rdfs:comment "Risiko penyakit suhu tinggi"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:p ;
+                    ns1:classPredicate kbr:Penyakit ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:p ;
+                            ns1:argument2 kbr:f ;
+                            ns1:propertyPredicate kbr:dipengaruhiOleh ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 kbr:f ;
+                                    ns1:classPredicate kbr:SuhuTinggi ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:p ;
+                    ns1:classPredicate kbr:PenyakitRisikoSuhuTinggi ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RulePHRendah" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi pH tanah masam"@id ;
     ns1:body [ a ns1:AtomList ;
             rdf:first [ a ns1:ClassAtom ;
                     ns1:argument1 kbr:f ;
@@ -26202,67 +26735,13 @@ kbr:BukuDOC002 a kbr:Buku,
                             ns1:propertyPredicate kbr:nilaiTunggal ] ;
                     rdf:rest [ a ns1:AtomList ;
                             rdf:first [ a ns1:BuiltinAtom ;
-                                    ns1:arguments ( kbr:n 7.0 ) ;
-                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                                    ns1:arguments ( kbr:n 5.5 ) ;
+                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
                             rdf:rest () ] ] ] ;
     ns1:head [ a ns1:AtomList ;
             rdf:first [ a ns1:ClassAtom ;
                     ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:pHBasa ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RulePatogenKandidat" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Patogen kandidat dari penyakit hasil diagnosis"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:classPredicate kbr:Diagnosis ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                            ns1:argument1 kbr:d ;
-                            ns1:argument2 kbr:p ;
-                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                    ns1:argument1 kbr:p ;
-                                    ns1:argument2 kbr:pat ;
-                                    ns1:propertyPredicate kbr:disebabkanOleh ] ;
-                            rdf:rest () ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:IndividualPropertyAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:argument2 kbr:pat ;
-                    ns1:propertyPredicate kbr:mengidentifikasiPatogen ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleSuhuSedang" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi suhu sedang"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:Suhu ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                            ns1:argument1 kbr:f ;
-                            ns1:argument2 kbr:n ;
-                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:BuiltinAtom ;
-                                    ns1:arguments ( kbr:n 20.0 ) ;
-                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
-                            rdf:rest [ a ns1:AtomList ;
-                                    rdf:first [ a ns1:BuiltinAtom ;
-                                            ns1:arguments ( kbr:n 30.0 ) ;
-                                            ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:SuhuSedang ] ;
+                    ns1:classPredicate kbr:pHMasam ] ;
             rdf:rest () ] .
 
 [] a ns1:Imp ;
@@ -26287,233 +26766,6 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:first [ a ns1:ClassAtom ;
                     ns1:argument1 kbr:p ;
                     ns1:classPredicate kbr:PenyakitRisikoDrainaseBuruk ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleRisikoKelembapanTinggi" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Risiko penyakit kelembapan tinggi"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:p ;
-                    ns1:classPredicate kbr:Penyakit ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                            ns1:argument1 kbr:p ;
-                            ns1:argument2 kbr:f ;
-                            ns1:propertyPredicate kbr:dipengaruhiOleh ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:ClassAtom ;
-                                    ns1:argument1 kbr:f ;
-                                    ns1:classPredicate kbr:KelembapanUdaraTinggi ] ;
-                            rdf:rest () ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:p ;
-                    ns1:classPredicate kbr:PenyakitRisikoKelembapanTinggi ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleRekomendasiUmum" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Rekomendasi pengendalian umum tanaman"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:classPredicate kbr:Diagnosis ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                            ns1:argument1 kbr:d ;
-                            ns1:argument2 kbr:p ;
-                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                    ns1:argument1 kbr:p ;
-                                    ns1:argument2 kbr:t ;
-                                    ns1:propertyPredicate kbr:menyerangTanaman ] ;
-                            rdf:rest [ a ns1:AtomList ;
-                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                            ns1:argument1 kbr:t ;
-                                            ns1:argument2 kbr:c ;
-                                            ns1:propertyPredicate kbr:pengendalianUmum ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:IndividualPropertyAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:argument2 kbr:c ;
-                    ns1:propertyPredicate kbr:merekomendasikanPengendalian ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleKelembapanUdaraTinggi" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan udara tinggi"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:KelembapanUdara ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                            ns1:argument1 kbr:f ;
-                            ns1:argument2 kbr:n ;
-                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:BuiltinAtom ;
-                                    ns1:arguments ( kbr:n 80.0 ) ;
-                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:KelembapanUdaraTinggi ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleKandidatLingkungan" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Kandidat penyakit dari faktor lingkungan"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:classPredicate kbr:Diagnosis ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                            ns1:argument1 kbr:d ;
-                            ns1:argument2 kbr:t ;
-                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                    ns1:argument1 kbr:d ;
-                                    ns1:argument2 kbr:o ;
-                                    ns1:propertyPredicate kbr:memilikiObservasi ] ;
-                            rdf:rest [ a ns1:AtomList ;
-                                    rdf:first [ a ns1:ClassAtom ;
-                                            ns1:argument1 kbr:o ;
-                                            ns1:classPredicate kbr:ObservasiLingkungan ] ;
-                                    rdf:rest [ a ns1:AtomList ;
-                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                                                    ns1:argument1 kbr:o ;
-                                                    ns1:argument2 kbr:f ;
-                                                    ns1:propertyPredicate kbr:klasifikasiTurunan ] ;
-                                            rdf:rest [ a ns1:AtomList ;
-                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                            ns1:argument1 kbr:p ;
-                                                            ns1:argument2 kbr:eo ;
-                                                            ns1:propertyPredicate kbr:dipengaruhiOleh ] ;
-                                                    rdf:rest [ a ns1:AtomList ;
-                                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                                                                    ns1:argument1 kbr:eo ;
-                                                                    ns1:argument2 kbr:f ;
-                                                                    ns1:propertyPredicate kbr:klasifikasiTurunan ] ;
-                                                            rdf:rest [ a ns1:AtomList ;
-                                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                                            ns1:argument1 kbr:p ;
-                                                                            ns1:argument2 kbr:t ;
-                                                                            ns1:propertyPredicate kbr:menyerangTanaman ] ;
-                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:IndividualPropertyAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:argument2 kbr:p ;
-                    ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleRisikoLingkungan" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Risiko lingkungan"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:classPredicate kbr:Diagnosis ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                            ns1:argument1 kbr:d ;
-                            ns1:argument2 kbr:t ;
-                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                    ns1:argument1 kbr:d ;
-                                    ns1:argument2 kbr:o ;
-                                    ns1:propertyPredicate kbr:memilikiObservasi ] ;
-                            rdf:rest [ a ns1:AtomList ;
-                                    rdf:first [ a ns1:ClassAtom ;
-                                            ns1:argument1 kbr:o ;
-                                            ns1:classPredicate kbr:ObservasiLingkungan ] ;
-                                    rdf:rest [ a ns1:AtomList ;
-                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                                                    ns1:argument1 kbr:o ;
-                                                    ns1:argument2 kbr:f ;
-                                                    ns1:propertyPredicate kbr:klasifikasiTurunan ] ;
-                                            rdf:rest [ a ns1:AtomList ;
-                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                            ns1:argument1 kbr:p ;
-                                                            ns1:argument2 kbr:eo ;
-                                                            ns1:propertyPredicate kbr:dipengaruhiOleh ] ;
-                                                    rdf:rest [ a ns1:AtomList ;
-                                                            rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                                                                    ns1:argument1 kbr:eo ;
-                                                                    ns1:argument2 kbr:f ;
-                                                                    ns1:propertyPredicate kbr:klasifikasiTurunan ] ;
-                                                            rdf:rest [ a ns1:AtomList ;
-                                                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                                                            ns1:argument1 kbr:p ;
-                                                                            ns1:argument2 kbr:t ;
-                                                                            ns1:propertyPredicate kbr:menyerangTanaman ] ;
-                                                                    rdf:rest () ] ] ] ] ] ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:IndividualPropertyAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:argument2 kbr:p ;
-                    ns1:propertyPredicate kbr:menandaiRisikoLingkungan ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleSuhuRendah" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi suhu rendah"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:Suhu ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                            ns1:argument1 kbr:f ;
-                            ns1:argument2 kbr:n ;
-                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:BuiltinAtom ;
-                                    ns1:arguments ( kbr:n 20.0 ) ;
-                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:SuhuRendah ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
-    rdfs:label "RuleKelembapanTanahTinggi" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Klasifikasi kelembapan tanah tinggi"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:KelembapanTanah ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
-                            ns1:argument1 kbr:f ;
-                            ns1:argument2 kbr:n ;
-                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:BuiltinAtom ;
-                                    ns1:arguments ( kbr:n 70.0 ) ;
-                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
-                            rdf:rest () ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:f ;
-                    ns1:classPredicate kbr:KelembapanTanahTinggi ] ;
             rdf:rest () ] .
 
 [] a ns1:Imp ;
@@ -26553,37 +26805,6 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:rest () ] .
 
 [] a ns1:Imp ;
-    rdfs:label "RuleFaseRentan" ;
-    ns2:isRuleEnabled true ;
-    rdfs:comment "Penyakit rentan pada fase pertumbuhan terpilih"@id ;
-    ns1:body [ a ns1:AtomList ;
-            rdf:first [ a ns1:ClassAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:classPredicate kbr:Diagnosis ] ;
-            rdf:rest [ a ns1:AtomList ;
-                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                            ns1:argument1 kbr:d ;
-                            ns1:argument2 kbr:p ;
-                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
-                    rdf:rest [ a ns1:AtomList ;
-                            rdf:first [ a ns1:IndividualPropertyAtom ;
-                                    ns1:argument1 kbr:d ;
-                                    ns1:argument2 kbr:f ;
-                                    ns1:propertyPredicate kbr:memilikiFase ] ;
-                            rdf:rest [ a ns1:AtomList ;
-                                    rdf:first [ a ns1:IndividualPropertyAtom ;
-                                            ns1:argument1 kbr:p ;
-                                            ns1:argument2 kbr:f ;
-                                            ns1:propertyPredicate kbr:menyerangFase ] ;
-                                    rdf:rest () ] ] ] ] ;
-    ns1:head [ a ns1:AtomList ;
-            rdf:first [ a ns1:IndividualPropertyAtom ;
-                    ns1:argument1 kbr:d ;
-                    ns1:argument2 kbr:p ;
-                    ns1:propertyPredicate kbr:rentanPadaFase ] ;
-            rdf:rest () ] .
-
-[] a ns1:Imp ;
     rdfs:label "RuleRisikoTanahMasam" ;
     ns2:isRuleEnabled true ;
     rdfs:comment "Risiko penyakit tanah masam"@id ;
@@ -26605,6 +26826,241 @@ kbr:BukuDOC002 a kbr:Buku,
             rdf:first [ a ns1:ClassAtom ;
                     ns1:argument1 kbr:p ;
                     ns1:classPredicate kbr:PenyakitRisikoTanahMasam ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleKelembapanUdaraRendah" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi kelembapan udara rendah"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:KelembapanUdara ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                            ns1:argument1 kbr:f ;
+                            ns1:argument2 kbr:n ;
+                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:BuiltinAtom ;
+                                    ns1:arguments ( kbr:n 60.0 ) ;
+                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:KelembapanUdaraRendah ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleKelembapanTanahRendah" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi kelembapan tanah rendah"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:KelembapanTanah ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                            ns1:argument1 kbr:f ;
+                            ns1:argument2 kbr:n ;
+                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:BuiltinAtom ;
+                                    ns1:arguments ( kbr:n 40.0 ) ;
+                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:KelembapanTanahRendah ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleVarietasRentan" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Varietas rentan terhadap penyakit kandidat"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:classPredicate kbr:Diagnosis ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:d ;
+                            ns1:argument2 kbr:t ;
+                            ns1:propertyPredicate kbr:memilikiTanaman ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 kbr:d ;
+                                    ns1:argument2 kbr:p ;
+                                    ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 kbr:t ;
+                                            ns1:argument2 kbr:v ;
+                                            ns1:propertyPredicate kbr:memilikiVarietas ] ;
+                                    rdf:rest [ a ns1:AtomList ;
+                                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                                    ns1:argument1 kbr:v ;
+                                                    ns1:argument2 kbr:p ;
+                                                    ns1:propertyPredicate kbr:rentanTerhadap ] ;
+                                            rdf:rest () ] ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:argument2 kbr:v ;
+                    ns1:propertyPredicate kbr:menandaiVarietasRentan ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleSuhuRendah" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi suhu rendah"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:Suhu ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                            ns1:argument1 kbr:f ;
+                            ns1:argument2 kbr:n ;
+                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:BuiltinAtom ;
+                                    ns1:arguments ( kbr:n 20.0 ) ;
+                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:SuhuRendah ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleRekomendasiUmum" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Rekomendasi pengendalian umum tanaman"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:classPredicate kbr:Diagnosis ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:d ;
+                            ns1:argument2 kbr:p ;
+                            ns1:propertyPredicate kbr:menghasilkanPenyakit ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:IndividualPropertyAtom ;
+                                    ns1:argument1 kbr:p ;
+                                    ns1:argument2 kbr:t ;
+                                    ns1:propertyPredicate kbr:menyerangTanaman ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                                            ns1:argument1 kbr:t ;
+                                            ns1:argument2 kbr:c ;
+                                            ns1:propertyPredicate kbr:pengendalianUmum ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:IndividualPropertyAtom ;
+                    ns1:argument1 kbr:d ;
+                    ns1:argument2 kbr:c ;
+                    ns1:propertyPredicate kbr:merekomendasikanPengendalian ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RulePHBasa" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi pH tanah basa"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:DerajatKeasamanTanah ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                            ns1:argument1 kbr:f ;
+                            ns1:argument2 kbr:n ;
+                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:BuiltinAtom ;
+                                    ns1:arguments ( kbr:n 7.0 ) ;
+                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:pHBasa ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleKelembapanUdaraTinggi" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi kelembapan udara tinggi"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:KelembapanUdara ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                            ns1:argument1 kbr:f ;
+                            ns1:argument2 kbr:n ;
+                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:BuiltinAtom ;
+                                    ns1:arguments ( kbr:n 80.0 ) ;
+                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:KelembapanUdaraTinggi ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleKelembapanTanahTinggi" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi kelembapan tanah tinggi"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:KelembapanTanah ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                            ns1:argument1 kbr:f ;
+                            ns1:argument2 kbr:n ;
+                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:BuiltinAtom ;
+                                    ns1:arguments ( kbr:n 70.0 ) ;
+                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:KelembapanTanahTinggi ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleSuhuTinggi" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi suhu tinggi"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:Suhu ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                            ns1:argument1 kbr:f ;
+                            ns1:argument2 kbr:n ;
+                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:BuiltinAtom ;
+                                    ns1:arguments ( kbr:n 30.0 ) ;
+                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThan> ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:SuhuTinggi ] ;
             rdf:rest () ] .
 
 [] a ns1:Imp ;
@@ -26633,8 +27089,60 @@ kbr:BukuDOC002 a kbr:Buku,
                     ns1:propertyPredicate kbr:merekomendasikanPengendalian ] ;
             rdf:rest () ] .
 
+[] a ns1:Imp ;
+    rdfs:label "RuleRisikoKelembapanTinggi" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Risiko penyakit kelembapan tinggi"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:p ;
+                    ns1:classPredicate kbr:Penyakit ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:IndividualPropertyAtom ;
+                            ns1:argument1 kbr:p ;
+                            ns1:argument2 kbr:f ;
+                            ns1:propertyPredicate kbr:dipengaruhiOleh ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:ClassAtom ;
+                                    ns1:argument1 kbr:f ;
+                                    ns1:classPredicate kbr:KelembapanUdaraTinggi ] ;
+                            rdf:rest () ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:p ;
+                    ns1:classPredicate kbr:PenyakitRisikoKelembapanTinggi ] ;
+            rdf:rest () ] .
+
+[] a ns1:Imp ;
+    rdfs:label "RuleKelembapanTanahSedang" ;
+    ns2:isRuleEnabled true ;
+    rdfs:comment "Klasifikasi kelembapan tanah sedang"@id ;
+    ns1:body [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:KelembapanTanah ] ;
+            rdf:rest [ a ns1:AtomList ;
+                    rdf:first [ a ns1:DatavaluedPropertyAtom ;
+                            ns1:argument1 kbr:f ;
+                            ns1:argument2 kbr:n ;
+                            ns1:propertyPredicate kbr:nilaiTunggal ] ;
+                    rdf:rest [ a ns1:AtomList ;
+                            rdf:first [ a ns1:BuiltinAtom ;
+                                    ns1:arguments ( kbr:n 40.0 ) ;
+                                    ns1:builtin <http://www.w3.org/2003/11/swrlb#greaterThanOrEqual> ] ;
+                            rdf:rest [ a ns1:AtomList ;
+                                    rdf:first [ a ns1:BuiltinAtom ;
+                                            ns1:arguments ( kbr:n 70.0 ) ;
+                                            ns1:builtin <http://www.w3.org/2003/11/swrlb#lessThanOrEqual> ] ;
+                                    rdf:rest () ] ] ] ] ;
+    ns1:head [ a ns1:AtomList ;
+            rdf:first [ a ns1:ClassAtom ;
+                    ns1:argument1 kbr:f ;
+                    ns1:classPredicate kbr:KelembapanTanahSedang ] ;
+            rdf:rest () ] .
+
 [] a owl:AllDisjointClasses ;
-    owl:members ( kbr:Buku kbr:JurnalIlmiah kbr:PublikasiInstansi ) .
+    owl:members ( kbr:Buku kbr:JurnalIlmiah kbr:PublikasiInstansi kbr:BasisData kbr:RepositoriAkademik kbr:OntologiRujukan kbr:KurasiPakar ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( kbr:Jamur kbr:Bakteri kbr:Virus kbr:Oomycete kbr:Fitoplasma ) .

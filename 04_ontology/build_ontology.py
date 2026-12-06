@@ -37,8 +37,7 @@ CURATED5 = TABLE_DIR / "curated" / "DOC005"
 METADATA_CSV = TABLE_DIR / "curated" / "metadata.csv"
 DISEASE_PHASE_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "disease_phases.csv"
 AUTO_DIR = TABLE_DIR / "auto"
-META_PATH = PROJECT_ROOT / "01_knowledge_sources" / "source_metadata" / "manual_metadata.json"
-SOURCE_REGISTRY_CSV = PROJECT_ROOT / "01_knowledge_sources" / "external" / "source_registry.csv"
+SOURCES_CSV = PROJECT_ROOT / "01_knowledge_sources" / "sources.csv"
 DEFAULT_TTL = ONTO_DIR / "ontology.ttl"
 DEFAULT_OWL = ONTO_DIR / "ontology.owl"
 REPORT_PATH = ONTO_DIR / "extraction_report.json"
@@ -979,63 +978,61 @@ def build_disease_phases(
 
 
 def build_referensi(builder: Builder) -> None:
-    kuri = builder.individual("ReferensiKurasiPakar", "Buku")
-    builder.label(kuri, "Kurasi pakar tim TaniCare")
-    builder.comment(kuri, "Rujukan kurasi pakar untuk pemetaan fase penyakit.")
-    builder.lang(kuri, "judulReferensi", "Kurasi pakar tim TaniCare")
-    builder.integer(kuri, "tahunTerbit", 2026)
-    builder.plain(kuri, "namaPenulis", "Tim TaniCare Kelompok 5")
-    builder.plain(kuri, "identifierSumber", "KURASI_PAKAR")
-
-    meta = json.loads(META_PATH.read_text(encoding="utf-8"))
-    for doc_id in ("DOC002", "DOC005"):
-        info = meta["documents"][doc_id]
-        local = f"Buku{doc_id}"
-        uri = builder.individual(local, "Buku")
-        builder.label(uri, info.get("title"))
-        builder.comment(uri, "Referensi buku yang menjadi sumber data.")
-        builder.lang(uri, "judulReferensi", info.get("title"))
-        builder.integer(uri, "tahunTerbit", info.get("publication_year"))
-        builder.plain(uri, "namaPenulis", ", ".join(info.get("authors") or []))
-        builder.plain(uri, "identifierSumber", doc_id)
-
-    doc006 = builder.individual("BukuDOC006", "Buku")
-    builder.label(doc006, "Penyakit-Penyakit Tanaman Hortikultura di Indonesia")
-    builder.comment(doc006, "Referensi glosarium istilah penyakit tanaman (DOC006).")
-    builder.lang(doc006, "judulReferensi", "Penyakit-Penyakit Tanaman Hortikultura di Indonesia")
-    builder.integer(doc006, "tahunTerbit", 1994)
-    builder.plain(doc006, "namaPenulis", "Haryono Semangun")
-    builder.plain(doc006, "identifierSumber", "DOC006")
-
-    if not SOURCE_REGISTRY_CSV.exists():
+    """Bangun individu sumber dari registry tunggal ``sources.csv``."""
+    if not SOURCES_CSV.exists():
         return
-    for row in read_csv(SOURCE_REGISTRY_CSV):
-        source_type = (row.get("source_type") or "").strip()
-        if source_type == "journal_article":
-            cls_name, prefix = "JurnalIlmiah", "Jurnal"
-        elif source_type == "book_chapter":
-            cls_name, prefix = "Buku", "Buku"
-        elif source_type in {"extension_publication", "extension_factsheet", "extension_article"}:
-            cls_name, prefix = "PublikasiInstansi", "Publikasi"
-        else:
-            continue
+
+    source_class = {
+        "buku": ("Buku", "Buku"),
+        "jurnal": ("JurnalIlmiah", "Jurnal"),
+        "publikasi_instansi": ("PublikasiInstansi", "Publikasi"),
+        "basis_data": ("BasisData", "BasisData"),
+        "repositori_akademik": ("RepositoriAkademik", "Repositori"),
+        "ontologi": ("OntologiRujukan", "Ontologi"),
+        "kurasi_pakar": ("KurasiPakar", "Referensi"),
+        "lainnya": ("Referensi", "Referensi"),
+    }
+    internal_local = {
+        "DOC002": "BukuDOC002",
+        "DOC003": "BukuDOC003",
+        "DOC004": "BukuDOC004",
+        "DOC005": "BukuDOC005",
+        "DOC006": "BukuDOC006",
+        "KURASI_PAKAR": "ReferensiKurasiPakar",
+    }
+
+    for row in read_csv(SOURCES_CSV):
         source_id = (row.get("source_id") or "").strip()
         if not source_id:
             continue
-        local = prefix + pascal(source_id)
-        uri = builder.ensure_individual(local, cls_name)
-        title = (row.get("title") or "").strip()
+        kelompok = (row.get("kelompok") or "lainnya").strip()
+        cls_name, prefix = source_class.get(kelompok, source_class["lainnya"])
+        if source_id in internal_local:
+            local = internal_local[source_id]
+            cls_name = "Buku" if source_id.startswith("DOC") else "KurasiPakar"
+        else:
+            local = prefix + pascal(source_id)
+
+        title = (row.get("judul") or "").strip()
         if not title:
             continue
+        uri = builder.ensure_individual(local, cls_name)
         builder.label(uri, title)
-        builder.comment(uri, f"Referensi eksternal {cls_name.lower()} dari registry sumber.")
+        builder.comment(uri, f"Referensi {kelompok} dari registry sumber.")
         builder.lang(uri, "judulReferensi", title)
-        builder.integer(uri, "tahunTerbit", (row.get("year") or "").strip())
-        builder.plain(uri, "namaPenulis", (row.get("authors") or "").strip())
+        builder.integer(uri, "tahunTerbit", (row.get("tahun") or "").strip())
+        builder.plain(uri, "namaPenulis", (row.get("penulis") or "").strip())
         builder.plain(uri, "identifierSumber", source_id)
+        builder.plain(uri, "penerbitReferensi", (row.get("penerbit") or "").strip())
+        builder.plain(uri, "doiReferensi", (row.get("doi") or "").strip())
+        builder.plain(uri, "lisensiReferensi", (row.get("lisensi") or "").strip())
+        builder.plain(uri, "tanggalAkses", (row.get("tanggal_akses") or "").strip())
+        builder.plain(uri, "statusVerifikasi", (row.get("status_verifikasi") or "").strip())
+        builder.integer(uri, "jumlahBukti", (row.get("jumlah_fakta") or "").strip())
         url = (row.get("url") or "").strip()
         if url:
             builder.graph.add((uri, KBR["urlReferensi"], Literal(url, datatype=XSD.anyURI)))
+
 
 
 def add_equivalences(builder: Builder) -> None:

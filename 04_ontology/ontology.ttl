@@ -35,15 +35,63 @@ ptp:BahanOrganikTinggi a owl:Class ;
     skos:definition "Kandungan bahan organik tinggi."@id ;
     skos:prefLabel "Bahan Organik Tinggi"@id .
 
+ptp:BasisDataSRCEXT018 a ptp:BasisData,
+        owl:NamedIndividual ;
+    rdfs:label "Xanthomonas oryzae pv. oryzae (XANTOR) datasheet"@id ;
+    ptp:identifierSumber "SRC_EXT_018" ;
+    ptp:judulReferensi "Xanthomonas oryzae pv. oryzae (XANTOR) datasheet"@id ;
+    ptp:jumlahBukti 6 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "EPPO Global Database" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tahunTerbit 2022 ;
+    ptp:tanggalAkses "2026-11-15" ;
+    ptp:urlReferensi "https://gd.eppo.int/taxon/XANTOR/datasheet"^^xsd:anyURI ;
+    rdfs:comment "Referensi basis_data dari registry sumber."@id ;
+    skos:prefLabel "Xanthomonas oryzae pv. oryzae (XANTOR) datasheet"@id .
+
+ptp:BukuDOC003 a ptp:Buku,
+        owl:NamedIndividual ;
+    rdfs:label "Tanaman Porang: Pengenalan, Budidaya, dan Pemanfaatannya"@id ;
+    ptp:identifierSumber "DOC003" ;
+    ptp:judulReferensi "Tanaman Porang: Pengenalan, Budidaya, dan Pemanfaatannya"@id ;
+    ptp:jumlahBukti 0 ;
+    ptp:namaPenulis "Nasir Saleh; St. A. Rahayuningsih; Budhi Santoso Radjit; Erliana Ginting; Didik Harnowo; I Made Jana Mejaya" ;
+    ptp:penerbitReferensi "Pusat Penelitian dan Pengembangan Tanaman Pangan" ;
+    ptp:statusVerifikasi "excluded" ;
+    ptp:tahunTerbit 2015 ;
+    ptp:tanggalAkses "2026-10-31" ;
+    rdfs:comment "Referensi buku dari registry sumber."@id ;
+    skos:prefLabel "Tanaman Porang: Pengenalan, Budidaya, dan Pemanfaatannya"@id .
+
+ptp:BukuDOC004 a ptp:Buku,
+        owl:NamedIndividual ;
+    rdfs:label "Teknologi Produksi Tanaman Pangan"@id ;
+    ptp:identifierSumber "DOC004" ;
+    ptp:judulReferensi "Teknologi Produksi Tanaman Pangan"@id ;
+    ptp:jumlahBukti 39 ;
+    ptp:namaPenulis "Andi Adriani Wahditiya; Ari Kurniawan; Jeanne Ivonne Nendissa; Aulia Meyuliana; Muharama Yora; Jamilah; Dewi Jayagma Ilham; Iid Mufaidah; Ali Zainal Abidin Alaydrus; Filya Hidayati; Alex Copernikus Andaria" ;
+    ptp:penerbitReferensi "Yayasan Tri Edukasi Ilmiah" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tahunTerbit 2024 ;
+    ptp:tanggalAkses "2026-10-31" ;
+    rdfs:comment "Referensi buku dari registry sumber."@id ;
+    skos:prefLabel "Teknologi Produksi Tanaman Pangan"@id .
+
 ptp:BukuSRCEXT056 a ptp:Buku,
         owl:NamedIndividual ;
     rdfs:label "Cassava Superelongation Disease in the Caribbean"@id ;
     ptp:identifierSumber "SRC_EXT_056" ;
     ptp:judulReferensi "Cassava Superelongation Disease in the Caribbean"@id ;
+    ptp:jumlahBukti 6 ;
+    ptp:lisensiReferensi "CC BY 3.0" ;
     ptp:namaPenulis "Angela T. Alleyne" ;
+    ptp:penerbitReferensi "IntechOpen" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2017 ;
+    ptp:tanggalAkses "2026-12-04" ;
     ptp:urlReferensi "https://www.intechopen.com/chapters/57611"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal buku dari registry sumber."@id ;
+    rdfs:comment "Referensi buku dari registry sumber."@id ;
     skos:prefLabel "Cassava Superelongation Disease in the Caribbean"@id .
 
 ptp:CurahHujanRendah a owl:Class ;
@@ -185,67 +233,103 @@ ptp:JarakTanam a owl:Class ;
 ptp:JurnalSRCEXT001 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Cassava diseases caused by Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae"@id ;
+    ptp:doiReferensi "10.1111/mpp.13094" ;
     ptp:identifierSumber "SRC_EXT_001" ;
     ptp:judulReferensi "Cassava diseases caused by Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae"@id ;
+    ptp:jumlahBukti 12 ;
+    ptp:lisensiReferensi "CC BY-NC-ND 4.0" ;
     ptp:namaPenulis "Zárate-Chaves CA; Gómez de la Cruz D; Verdier V; López CE; Bernal A; Szurek B" ;
+    ptp:penerbitReferensi "Molecular Plant Pathology / Wiley" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2021 ;
+    ptp:tanggalAkses "2026-11-14" ;
     ptp:urlReferensi "https://pmc.ncbi.nlm.nih.gov/articles/PMC8578842/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Cassava diseases caused by Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae"@id .
 
 ptp:JurnalSRCEXT002 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "A Review: Bacterial Pustule of Soybean Caused by Xanthomonas Axonopodis Pv. Glycines: Epidemiology Economic Impact and Status in Indonesia"@id ;
+    ptp:doiReferensi "10.20961/jbb.v5i2.112954" ;
     ptp:identifierSumber "SRC_EXT_002" ;
     ptp:judulReferensi "A Review: Bacterial Pustule of Soybean Caused by Xanthomonas Axonopodis Pv. Glycines: Epidemiology Economic Impact and Status in Indonesia"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "CC BY-NC 4.0" ;
     ptp:namaPenulis "Haqiki ZT; Hadiwiyono H" ;
+    ptp:penerbitReferensi "Journal of Biodiversity and Biotechnology UNS" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2025 ;
+    ptp:tanggalAkses "2026-11-14" ;
     ptp:urlReferensi "https://jurnal.uns.ac.id/jbb/article/view/112954"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "A Review: Bacterial Pustule of Soybean Caused by Xanthomonas Axonopodis Pv. Glycines: Epidemiology Economic Impact and Status in Indonesia"@id .
 
 ptp:JurnalSRCEXT005 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Penyakit Hawar Pelepah (Rhizoctonia solani) pada Padi dan Taktik Pengelolaannya"@id ;
+    ptp:doiReferensi "10.22146/jpti.22494" ;
     ptp:identifierSumber "SRC_EXT_005" ;
     ptp:judulReferensi "Penyakit Hawar Pelepah (Rhizoctonia solani) pada Padi dan Taktik Pengelolaannya"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "CC BY-SA 4.0" ;
     ptp:namaPenulis "Nuryanto B" ;
+    ptp:penerbitReferensi "Jurnal Perlindungan Tanaman Indonesia / UGM" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2017 ;
+    ptp:tanggalAkses "2026-11-14" ;
     ptp:urlReferensi "https://journal.ugm.ac.id/jpti/article/view/22494"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Penyakit Hawar Pelepah (Rhizoctonia solani) pada Padi dan Taktik Pengelolaannya"@id .
 
 ptp:JurnalSRCEXT006 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Influence of Cassava Morphological Traits and Environmental Conditions on Field Populations of Bemisia tabaci"@id ;
+    ptp:doiReferensi "10.3390/insects12070604" ;
     ptp:identifierSumber "SRC_EXT_006" ;
     ptp:judulReferensi "Influence of Cassava Morphological Traits and Environmental Conditions on Field Populations of Bemisia tabaci"@id ;
+    ptp:jumlahBukti 0 ;
+    ptp:lisensiReferensi "CC BY 4.0" ;
     ptp:namaPenulis "Katono K; et al." ;
+    ptp:penerbitReferensi "Insects / MDPI" ;
+    ptp:statusVerifikasi "verified_access_vector_only" ;
     ptp:tahunTerbit 2021 ;
+    ptp:tanggalAkses "2026-11-14" ;
     ptp:urlReferensi "https://pmc.ncbi.nlm.nih.gov/articles/PMC8306399/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Influence of Cassava Morphological Traits and Environmental Conditions on Field Populations of Bemisia tabaci"@id .
 
 ptp:JurnalSRCEXT013 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Anthracnose: An Economic Disease of Cassava in Africa"@id ;
+    ptp:doiReferensi "10.3923/pjbs.2001.920.925" ;
     ptp:identifierSumber "SRC_EXT_013" ;
     ptp:judulReferensi "Anthracnose: An Economic Disease of Cassava in Africa"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "C. N. Fokunang; A. G. O. Dixon; T. Ikotun; E. A. Tembe; C. N. Akem; R. Asiedu" ;
+    ptp:penerbitReferensi "Pakistan Journal of Biological Sciences" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2001 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://scialert.net/fulltext/?doi=pjbs.2001.920.925"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Anthracnose: An Economic Disease of Cassava in Africa"@id .
 
 ptp:JurnalSRCEXT015 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Effects of Peanut Rust Disease (Puccinia arachidis Speg.) on Agricultural Production: Current Control Strategies and Progress in Breeding for Resistance"@id ;
+    ptp:doiReferensi "10.3390/genes15010102" ;
     ptp:identifierSumber "SRC_EXT_015" ;
     ptp:judulReferensi "Effects of Peanut Rust Disease (Puccinia arachidis Speg.) on Agricultural Production: Current Control Strategies and Progress in Breeding for Resistance"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "CC BY 4.0" ;
     ptp:namaPenulis "Yu You; Junhua Liao; Zemin He; Muhammad Khurshid; Chaohuan Wang; Zhenzhen Zhang; Jinxiong Mao; Youlin Xia" ;
+    ptp:penerbitReferensi "Genes / MDPI" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2024 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://pmc.ncbi.nlm.nih.gov/articles/PMC10815183/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Effects of Peanut Rust Disease (Puccinia arachidis Speg.) on Agricultural Production: Current Control Strategies and Progress in Breeding for Resistance"@id .
 
 ptp:JurnalSRCEXT019 a ptp:JurnalIlmiah,
@@ -253,10 +337,15 @@ ptp:JurnalSRCEXT019 a ptp:JurnalIlmiah,
     rdfs:label "A Review of Rice Tungro Virus in Nepal"@id ;
     ptp:identifierSumber "SRC_EXT_019" ;
     ptp:judulReferensi "A Review of Rice Tungro Virus in Nepal"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "CC BY 4.0" ;
     ptp:namaPenulis "Bhusal K; Sagar GC; Bhattarai K" ;
+    ptp:penerbitReferensi "Journal of Plant Sciences and Crop Protection / Annex Publishers" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2019 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://annexpublishers.co/full-text/JPSCP/2101/A-Review-of-Rice-Tungro-Virus-in-Nepal.php"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "A Review of Rice Tungro Virus in Nepal"@id .
 
 ptp:JurnalSRCEXT025 a ptp:JurnalIlmiah,
@@ -264,65 +353,100 @@ ptp:JurnalSRCEXT025 a ptp:JurnalIlmiah,
     rdfs:label "Effect of temperature on sweet potato virus disease symptom expression"@id ;
     ptp:identifierSumber "SRC_EXT_025" ;
     ptp:judulReferensi "Effect of temperature on sweet potato virus disease symptom expression"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "CC BY 4.0" ;
     ptp:namaPenulis "Sseremba G; Mukasa S; Kyamanywa S" ;
+    ptp:penerbitReferensi "African Journal of Agricultural Research" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2017 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://academicjournals.org/journal/AJAR/article-full-text/2EE2FF565086"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Effect of temperature on sweet potato virus disease symptom expression"@id .
 
 ptp:JurnalSRCEXT027 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Effect of relative humidity temperature and fungicide on germination of conidia of Cercospora canescens caused the Cercospora leaf spot disease in mungbean"@id ;
+    ptp:doiReferensi "10.1080/03235408.2010.548968" ;
     ptp:identifierSumber "SRC_EXT_027" ;
     ptp:judulReferensi "Effect of relative humidity temperature and fungicide on germination of conidia of Cercospora canescens caused the Cercospora leaf spot disease in mungbean"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Kumar R; Pandey M; Chandra R" ;
+    ptp:penerbitReferensi "Archives of Phytopathology and Plant Protection / Taylor & Francis" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2011 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://www.livivo.de/app/search/search?RELATED=AGRICOLAIND500754911"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Effect of relative humidity temperature and fungicide on germination of conidia of Cercospora canescens caused the Cercospora leaf spot disease in mungbean"@id .
 
 ptp:JurnalSRCEXT031 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Cassava mosaic disease in South and Southeast Asia: current status and prospects"@id ;
+    ptp:doiReferensi "10.3389/fsufs.2023.1086660" ;
     ptp:identifierSumber "SRC_EXT_031" ;
     ptp:judulReferensi "Cassava mosaic disease in South and Southeast Asia: current status and prospects"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "CC BY 4.0" ;
     ptp:namaPenulis "Hareesh PS; Resmi TR; Sheela MN; Makeshkumar T" ;
+    ptp:penerbitReferensi "Frontiers in Sustainable Food Systems" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2023 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2023.1086660/full"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Cassava mosaic disease in South and Southeast Asia: current status and prospects"@id .
 
 ptp:JurnalSRCEXT032 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Characterization of the Cassava Mycobiome in Symptomatic Leaf Tissues Displaying Cassava Superelongation Disease"@id ;
+    ptp:doiReferensi "10.3390/jof9121130" ;
     ptp:identifierSumber "SRC_EXT_032" ;
     ptp:judulReferensi "Characterization of the Cassava Mycobiome in Symptomatic Leaf Tissues Displaying Cassava Superelongation Disease"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "CC BY 4.0" ;
     ptp:namaPenulis "Alleyne A; Mason S; Vallès Y" ;
+    ptp:penerbitReferensi "Journal of Fungi / MDPI" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2023 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://pmc.ncbi.nlm.nih.gov/articles/PMC10743849/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Characterization of the Cassava Mycobiome in Symptomatic Leaf Tissues Displaying Cassava Superelongation Disease"@id .
 
 ptp:JurnalSRCEXT033 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Expansion and impact of cassava brown streak and cassava mosaic diseases in Africa: A review"@id ;
+    ptp:doiReferensi "10.3389/fsufs.2022.1076364" ;
     ptp:identifierSumber "SRC_EXT_033" ;
     ptp:judulReferensi "Expansion and impact of cassava brown streak and cassava mosaic diseases in Africa: A review"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "CC BY 4.0" ;
     ptp:namaPenulis "Chikoti PC; Tembo M" ;
+    ptp:penerbitReferensi "Frontiers in Sustainable Food Systems" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2022 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2022.1076364/full"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Expansion and impact of cassava brown streak and cassava mosaic diseases in Africa: A review"@id .
 
 ptp:JurnalSRCEXT035 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Status of Cassava Witches’ Broom Disease in the Philippines and Identification of Potential Pathogens by Metagenomic Analysis"@id ;
+    ptp:doiReferensi "10.3390/biology13070522" ;
     ptp:identifierSumber "SRC_EXT_035" ;
     ptp:judulReferensi "Status of Cassava Witches’ Broom Disease in the Philippines and Identification of Potential Pathogens by Metagenomic Analysis"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "CC BY 4.0" ;
     ptp:namaPenulis "Landicho DM; Montañez RJM; Camagna M; Neang S; Bulasag AS; Magdaraog PM; Sato I; Takemoto D; Maejima K; Pinili MS; Chiba S" ;
+    ptp:penerbitReferensi "Biology (Basel) / MDPI" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2024 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://pmc.ncbi.nlm.nih.gov/articles/PMC11273669/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Status of Cassava Witches’ Broom Disease in the Philippines and Identification of Potential Pathogens by Metagenomic Analysis"@id .
 
 ptp:JurnalSRCEXT036 a ptp:JurnalIlmiah,
@@ -330,32 +454,49 @@ ptp:JurnalSRCEXT036 a ptp:JurnalIlmiah,
     rdfs:label "PENYAKIT ”LELES” PADA TANAMAN UBIKAYU BIOEKOLOGI DAN CARA PENGENDALIANNYA"@id ;
     ptp:identifierSumber "SRC_EXT_036" ;
     ptp:judulReferensi "PENYAKIT ”LELES” PADA TANAMAN UBIKAYU BIOEKOLOGI DAN CARA PENGENDALIANNYA"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "Copyrights © 2013" ;
     ptp:namaPenulis "Rahayu M; Saleh N" ;
+    ptp:penerbitReferensi "Buletin Palawija / Kementerian Pertanian" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2013 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://garuda.kemdiktisaintek.go.id/documents/detail/621267"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "PENYAKIT ”LELES” PADA TANAMAN UBIKAYU BIOEKOLOGI DAN CARA PENGENDALIANNYA"@id .
 
 ptp:JurnalSRCEXT037 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Deteksi dan Sebaran Soybean Mosaic Virus (SMV) dan Soybean Stunt Virus (SSV) di Berbagai Sentra Produksi Kedelai di Indonesia"@id ;
+    ptp:doiReferensi "10.22146/jpti.15606" ;
     ptp:identifierSumber "SRC_EXT_037" ;
     ptp:judulReferensi "Deteksi dan Sebaran Soybean Mosaic Virus (SMV) dan Soybean Stunt Virus (SSV) di Berbagai Sentra Produksi Kedelai di Indonesia"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "CC BY-SA 4.0" ;
     ptp:namaPenulis "Sulandari S; Hartono S; Maryudani YMS; Paradisa YB" ;
+    ptp:penerbitReferensi "Jurnal Perlindungan Tanaman Indonesia / UGM" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2014 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://journal.ugm.ac.id/jpti/article/view/15606"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Deteksi dan Sebaran Soybean Mosaic Virus (SMV) dan Soybean Stunt Virus (SSV) di Berbagai Sentra Produksi Kedelai di Indonesia"@id .
 
 ptp:JurnalSRCEXT039 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Exploring Bemisia tabaci Middle East-Asia Minor I and Mediterranean Cryptic Species Relationship with Cowpea Mild Mottle Virus and Their Dynamics in Soybean Fields"@id ;
+    ptp:doiReferensi "10.3390/insects15080624" ;
     ptp:identifierSumber "SRC_EXT_039" ;
     ptp:judulReferensi "Exploring Bemisia tabaci Middle East-Asia Minor I and Mediterranean Cryptic Species Relationship with Cowpea Mild Mottle Virus and Their Dynamics in Soybean Fields"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "CC BY 4.0" ;
     ptp:namaPenulis "Barreto da Silva F; Raposo RS; Campos SF; Uzan J; Marubayashi JM; Ribeiro-Junior MR; Nogueira AM; Martines CC; Bello VH; Muller C; Sartori MMP; Krause-Sakate R" ;
+    ptp:penerbitReferensi "Insects / MDPI" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2024 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://pmc.ncbi.nlm.nih.gov/articles/PMC11354603/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Exploring Bemisia tabaci Middle East-Asia Minor I and Mediterranean Cryptic Species Relationship with Cowpea Mild Mottle Virus and Their Dynamics in Soybean Fields"@id .
 
 ptp:JurnalSRCEXT052 a ptp:JurnalIlmiah,
@@ -363,10 +504,15 @@ ptp:JurnalSRCEXT052 a ptp:JurnalIlmiah,
     rdfs:label "Dukungan Teknologi Pengembangan Ubi Kayu di Sumatera Barat"@id ;
     ptp:identifierSumber "SRC_EXT_052" ;
     ptp:judulReferensi "Dukungan Teknologi Pengembangan Ubi Kayu di Sumatera Barat"@id ;
+    ptp:jumlahBukti 7 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Atman" ;
+    ptp:penerbitReferensi "Jurnal Penelitian Pertanian Terapan" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2011 ;
+    ptp:tanggalAkses "2026-11-25" ;
     ptp:urlReferensi "https://jurnal.polinela.ac.id/jppt/article/download/224/189/432"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Dukungan Teknologi Pengembangan Ubi Kayu di Sumatera Barat"@id .
 
 ptp:JurnalSRCEXT053 a ptp:JurnalIlmiah,
@@ -374,21 +520,32 @@ ptp:JurnalSRCEXT053 a ptp:JurnalIlmiah,
     rdfs:label "Ketersediaan Teknologi dan Potensi Pengembangan Ubi Jalar di Papua"@id ;
     ptp:identifierSumber "SRC_EXT_053" ;
     ptp:judulReferensi "Ketersediaan Teknologi dan Potensi Pengembangan Ubi Jalar di Papua"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Jermia Limbongan; Alberth Soplanit" ;
+    ptp:penerbitReferensi "Jurnal Litbang Pertanian" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2007 ;
+    ptp:tanggalAkses "2026-11-25" ;
     ptp:urlReferensi "https://repository.pertanian.go.id/bitstreams/df1126df-d63b-4ef0-8913-315af6f825c0/download"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Ketersediaan Teknologi dan Potensi Pengembangan Ubi Jalar di Papua"@id .
 
 ptp:JurnalSRCEXT055 a ptp:JurnalIlmiah,
         owl:NamedIndividual ;
     rdfs:label "Seleksi ubi kayu berdasarkan perbedaan waktu panen dan inisiasi kultur in vitro"@id ;
+    ptp:doiReferensi "10.13057/psnmbi/m010803" ;
     ptp:identifierSumber "SRC_EXT_055" ;
     ptp:judulReferensi "Seleksi ubi kayu berdasarkan perbedaan waktu panen dan inisiasi kultur in vitro"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Nurhamidar Rahman; Hani Fitriani; Hartati; N. Sri Hartati" ;
+    ptp:penerbitReferensi "Pros Sem Nas Masy Biodiv Indon" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2015 ;
+    ptp:tanggalAkses "2026-11-25" ;
     ptp:urlReferensi "https://www.smujo.id/psnmbi/article/download/1365/1321/1293"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal jurnalilmiah dari registry sumber."@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
     skos:prefLabel "Seleksi ubi kayu berdasarkan perbedaan waktu panen dan inisiasi kultur in vitro"@id .
 
 ptp:KelembapanTanahRendah a owl:Class ;
@@ -510,6 +667,47 @@ ptp:Mulsa a owl:Class ;
     rdfs:subClassOf ptp:FaktorBudidaya ;
     skos:definition "Penggunaan mulsa."@id ;
     skos:prefLabel "Mulsa"@id .
+
+ptp:OntologiSRCONTOGRIP a ptp:OntologiRujukan,
+        owl:NamedIndividual ;
+    rdfs:label "GRIP Disease Management Ontology"@id ;
+    ptp:identifierSumber "SRC_ONTO_GRIP" ;
+    ptp:judulReferensi "GRIP Disease Management Ontology"@id ;
+    ptp:jumlahBukti 0 ;
+    ptp:lisensiReferensi "CC BY 4.0" ;
+    ptp:penerbitReferensi "Kansas State University" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-26" ;
+    ptp:urlReferensi "https://gwsp.cs.ksu.edu/disease-management/"^^xsd:anyURI ;
+    rdfs:comment "Referensi ontologi dari registry sumber."@id ;
+    skos:prefLabel "GRIP Disease Management Ontology"@id .
+
+ptp:OntologiSRCONTOPSO a ptp:OntologiRujukan,
+        owl:NamedIndividual ;
+    rdfs:label "Plant Stress Ontology (PSO)"@id ;
+    ptp:identifierSumber "SRC_ONTO_PSO" ;
+    ptp:judulReferensi "Plant Stress Ontology (PSO)"@id ;
+    ptp:jumlahBukti 0 ;
+    ptp:lisensiReferensi "CC BY 4.0" ;
+    ptp:penerbitReferensi "OBO Foundry" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-26" ;
+    ptp:urlReferensi "http://purl.obolibrary.org/obo/pso.owl"^^xsd:anyURI ;
+    rdfs:comment "Referensi ontologi dari registry sumber."@id ;
+    skos:prefLabel "Plant Stress Ontology (PSO)"@id .
+
+ptp:OntologiSRCONTORICEDO a ptp:OntologiRujukan,
+        owl:NamedIndividual ;
+    rdfs:label "Rice Disease Ontology (RiceDO) v1.2"@id ;
+    ptp:identifierSumber "SRC_ONTO_RICEDO" ;
+    ptp:judulReferensi "Rice Disease Ontology (RiceDO) v1.2"@id ;
+    ptp:jumlahBukti 0 ;
+    ptp:penerbitReferensi "AIT" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-26" ;
+    ptp:urlReferensi "http://www.ait.ac.th/riceman/RiceDO/v1.2"^^xsd:anyURI ;
+    rdfs:comment "Referensi ontologi dari registry sumber."@id ;
+    skos:prefLabel "Rice Disease Ontology (RiceDO) v1.2"@id .
 
 ptp:PemangkasanTanaman a ptp:PengendalianKulturTeknis,
         owl:NamedIndividual ;
@@ -782,12 +980,18 @@ ptp:PraktikRotasiTanaman a owl:Class ;
 ptp:PublikasiSRCEXT003 a ptp:PublikasiInstansi,
         owl:NamedIndividual ;
     rdfs:label "An Overview of Northern Corn Leaf Blight"@id ;
+    ptp:doiReferensi "10.31274/cpn-20230425-0" ;
     ptp:identifierSumber "SRC_EXT_003" ;
     ptp:judulReferensi "An Overview of Northern Corn Leaf Blight"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Wise K; Bergstrom G; Price T; Robertson A; Tenuta A" ;
+    ptp:penerbitReferensi "Crop Protection Network" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2023 ;
+    ptp:tanggalAkses "2026-11-14" ;
     ptp:urlReferensi "https://cropprotectionnetwork.org/publications/an-overview-of-northern-corn-leaf-blight"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "An Overview of Northern Corn Leaf Blight"@id .
 
 ptp:PublikasiSRCEXT004 a ptp:PublikasiInstansi,
@@ -795,10 +999,15 @@ ptp:PublikasiSRCEXT004 a ptp:PublikasiInstansi,
     rdfs:label "Northern Corn Leaf Blight"@id ;
     ptp:identifierSumber "SRC_EXT_004" ;
     ptp:judulReferensi "Northern Corn Leaf Blight"@id ;
+    ptp:jumlahBukti 0 ;
+    ptp:lisensiReferensi "Copyright CFAES" ;
     ptp:namaPenulis "Salgado JD; Schoenhals J; Paul PA" ;
+    ptp:penerbitReferensi "Ohioline / Ohio State University Extension" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2016 ;
+    ptp:tanggalAkses "2026-11-14" ;
     ptp:urlReferensi "https://ohioline.osu.edu/factsheet/plpath-cer-10"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Northern Corn Leaf Blight"@id .
 
 ptp:PublikasiSRCEXT007 a ptp:PublikasiInstansi,
@@ -806,8 +1015,12 @@ ptp:PublikasiSRCEXT007 a ptp:PublikasiInstansi,
     rdfs:label "Stewart's Wilt of Corn"@id ;
     ptp:identifierSumber "SRC_EXT_007" ;
     ptp:judulReferensi "Stewart's Wilt of Corn"@id ;
+    ptp:jumlahBukti 0 ;
+    ptp:penerbitReferensi "UMass Extension" ;
+    ptp:statusVerifikasi "blocked_403" ;
+    ptp:tanggalAkses "2026-11-14" ;
     ptp:urlReferensi "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/corn-stewarts-wilt"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Stewart's Wilt of Corn"@id .
 
 ptp:PublikasiSRCEXT008 a ptp:PublikasiInstansi,
@@ -815,8 +1028,12 @@ ptp:PublikasiSRCEXT008 a ptp:PublikasiInstansi,
     rdfs:label "Corn Diseases"@id ;
     ptp:identifierSumber "SRC_EXT_008" ;
     ptp:judulReferensi "Corn Diseases"@id ;
+    ptp:jumlahBukti 0 ;
+    ptp:penerbitReferensi "University of Missouri Extension" ;
+    ptp:statusVerifikasi "blocked_403" ;
+    ptp:tanggalAkses "2026-11-14" ;
     ptp:urlReferensi "https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pub/pdf/agguides/pests/ipm1002.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Corn Diseases"@id .
 
 ptp:PublikasiSRCEXT010 a ptp:PublikasiInstansi,
@@ -824,10 +1041,15 @@ ptp:PublikasiSRCEXT010 a ptp:PublikasiInstansi,
     rdfs:label "Frogeye Leaf Spot of Soybean"@id ;
     ptp:identifierSumber "SRC_EXT_010" ;
     ptp:judulReferensi "Frogeye Leaf Spot of Soybean"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Abdullah Nahiyan; Lindsey Thiessen" ;
+    ptp:penerbitReferensi "NC State Extension" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2020 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://content.ces.ncsu.edu/frogeye-leaf-spot-of-soybean-1"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Frogeye Leaf Spot of Soybean"@id .
 
 ptp:PublikasiSRCEXT011 a ptp:PublikasiInstansi,
@@ -835,10 +1057,15 @@ ptp:PublikasiSRCEXT011 a ptp:PublikasiInstansi,
     rdfs:label "Target Spot of Soybean"@id ;
     ptp:identifierSumber "SRC_EXT_011" ;
     ptp:judulReferensi "Target Spot of Soybean"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Andrew Ernst; Lindsey Thiessen" ;
+    ptp:penerbitReferensi "NC State Extension" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2020 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://content.ces.ncsu.edu/target-spot-of-soybean"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Target Spot of Soybean"@id .
 
 ptp:PublikasiSRCEXT012 a ptp:PublikasiInstansi,
@@ -846,10 +1073,15 @@ ptp:PublikasiSRCEXT012 a ptp:PublikasiInstansi,
     rdfs:label "Soybean Disease Diagnostic Series (PP1867)"@id ;
     ptp:identifierSumber "SRC_EXT_012" ;
     ptp:judulReferensi "Soybean Disease Diagnostic Series (PP1867)"@id ;
+    ptp:jumlahBukti 10 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Samuel Markell; Richard Wade Webster; Dean Malvick" ;
+    ptp:penerbitReferensi "North Dakota State University Extension" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2024 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://www.ndsu.edu/agriculture/extension/publications/soybean-disease-diagnostic-series"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Soybean Disease Diagnostic Series (PP1867)"@id .
 
 ptp:PublikasiSRCEXT014 a ptp:PublikasiInstansi,
@@ -857,10 +1089,15 @@ ptp:PublikasiSRCEXT014 a ptp:PublikasiInstansi,
     rdfs:label "Cassava brown leaf spot (095)"@id ;
     ptp:identifierSumber "SRC_EXT_014" ;
     ptp:judulReferensi "Cassava brown leaf spot (095)"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Helen Tsatsia; Grahame Jackson" ;
+    ptp:penerbitReferensi "Pacific Pests & Pathogens" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2019 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://apps.lucidcentral.org/ppp/text/web_full/entities/cassava_brown_leaf_spot_095.htm"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Cassava brown leaf spot (095)"@id .
 
 ptp:PublikasiSRCEXT016 a ptp:PublikasiInstansi,
@@ -868,10 +1105,15 @@ ptp:PublikasiSRCEXT016 a ptp:PublikasiInstansi,
     rdfs:label "Peanut Leaf Spots"@id ;
     ptp:identifierSumber "SRC_EXT_016" ;
     ptp:judulReferensi "Peanut Leaf Spots"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Barbara Shew" ;
+    ptp:penerbitReferensi "NC State Extension" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2020 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://content.ces.ncsu.edu/early-leaf-spot-of-peanut-1"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Peanut Leaf Spots"@id .
 
 ptp:PublikasiSRCEXT017 a ptp:PublikasiInstansi,
@@ -879,10 +1121,15 @@ ptp:PublikasiSRCEXT017 a ptp:PublikasiInstansi,
     rdfs:label "How to best manage powdery mildew in your mungbeans"@id ;
     ptp:identifierSumber "SRC_EXT_017" ;
     ptp:judulReferensi "How to best manage powdery mildew in your mungbeans"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Lisa Kelly; Levente Kiss; Kirsty Owen; Neil Robinson" ;
+    ptp:penerbitReferensi "The Beatsheet / Queensland DPI" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2025 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://thebeatsheet.com.au/how-to-best-manage-powdery-mildew-in-your-mungbeans/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "How to best manage powdery mildew in your mungbeans"@id .
 
 ptp:PublikasiSRCEXT020 a ptp:PublikasiInstansi,
@@ -890,10 +1137,15 @@ ptp:PublikasiSRCEXT020 a ptp:PublikasiInstansi,
     rdfs:label "Ragged stunt (Rice Ragged Stunt Virus)"@id ;
     ptp:identifierSumber "SRC_EXT_020" ;
     ptp:judulReferensi "Ragged stunt (Rice Ragged Stunt Virus)"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "IRRI; ACIAR; University of Queensland" ;
+    ptp:penerbitReferensi "IRRI Rice Knowledge Bank / Lucidcentral" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2014 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://keyserver.lucidcentral.org/key-server/data/0e090d01-0209-460e-810c-0d060708030c/media/Html/Ragged_stunt_(Rice_Ragged_Stunt_Virus).htm"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Ragged stunt (Rice Ragged Stunt Virus)"@id .
 
 ptp:PublikasiSRCEXT021 a ptp:PublikasiInstansi,
@@ -901,10 +1153,15 @@ ptp:PublikasiSRCEXT021 a ptp:PublikasiInstansi,
     rdfs:label "Sweet Corn Diseases and Control Measures"@id ;
     ptp:identifierSumber "SRC_EXT_021" ;
     ptp:judulReferensi "Sweet Corn Diseases and Control Measures"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "McGrath MT" ;
+    ptp:penerbitReferensi "Cornell University" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2021 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://www.vegetables.cornell.edu/pest-management/disease-factsheets/sweet-corn-diseases-and-control-measures/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Sweet Corn Diseases and Control Measures"@id .
 
 ptp:PublikasiSRCEXT022 a ptp:PublikasiInstansi,
@@ -912,10 +1169,15 @@ ptp:PublikasiSRCEXT022 a ptp:PublikasiInstansi,
     rdfs:label "Black Rot of Sweetpotato"@id ;
     ptp:identifierSumber "SRC_EXT_022" ;
     ptp:judulReferensi "Black Rot of Sweetpotato"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Quesada-Ocampo L" ;
+    ptp:penerbitReferensi "NC State Extension" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2023 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://content.ces.ncsu.edu/black-rot-of-sweetpotato"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Black Rot of Sweetpotato"@id .
 
 ptp:PublikasiSRCEXT023 a ptp:PublikasiInstansi,
@@ -923,9 +1185,14 @@ ptp:PublikasiSRCEXT023 a ptp:PublikasiInstansi,
     rdfs:label "Fusarium wilt"@id ;
     ptp:identifierSumber "SRC_EXT_023" ;
     ptp:judulReferensi "Fusarium wilt"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Ames T" ;
+    ptp:penerbitReferensi "Lucidcentral / Sweetpotato Diagnotes" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://keys.lucidcentral.org/keys/sweetpotato/key/Sweetpotato%20Diagnotes/Media/Html/TheProblems/DiseasesFungal/FusariumWilt/fusarium%20wilt.htm"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Fusarium wilt"@id .
 
 ptp:PublikasiSRCEXT024 a ptp:PublikasiInstansi,
@@ -933,8 +1200,13 @@ ptp:PublikasiSRCEXT024 a ptp:PublikasiInstansi,
     rdfs:label "Diseases of Forage Crops"@id ;
     ptp:identifierSumber "SRC_EXT_024" ;
     ptp:judulReferensi "Diseases of Forage Crops"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "National Agriculture and Food Research Organization (NARO)" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://www.naro.go.jp/org/nilgs/diseases/contents/de3.htm"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Diseases of Forage Crops"@id .
 
 ptp:PublikasiSRCEXT026 a ptp:PublikasiInstansi,
@@ -942,20 +1214,31 @@ ptp:PublikasiSRCEXT026 a ptp:PublikasiInstansi,
     rdfs:label "Bacterial wilt of potatoes"@id ;
     ptp:identifierSumber "SRC_EXT_026" ;
     ptp:judulReferensi "Bacterial wilt of potatoes"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Department of Energy Environment and Climate Action" ;
+    ptp:penerbitReferensi "Agriculture Victoria" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://agriculture.vic.gov.au/biosecurity/plant-diseases/vegetable-diseases/bacterial-wilt-of-potatoes"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Bacterial wilt of potatoes"@id .
 
 ptp:PublikasiSRCEXT028 a ptp:PublikasiInstansi,
         owl:NamedIndividual ;
     rdfs:label "Southern blight, southern stem blight, white mold"@id ;
+    ptp:doiReferensi "10.1094/PHI-I-2001-0104-01" ;
     ptp:identifierSumber "SRC_EXT_028" ;
     ptp:judulReferensi "Southern blight, southern stem blight, white mold"@id ;
+    ptp:jumlahBukti 6 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Mullen J" ;
+    ptp:penerbitReferensi "The American Phytopathological Society" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2001 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://www.apsnet.org/edcenter/pdlessons/Pages/SouthernBlight.aspx"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Southern blight, southern stem blight, white mold"@id .
 
 ptp:PublikasiSRCEXT029 a ptp:PublikasiInstansi,
@@ -963,10 +1246,15 @@ ptp:PublikasiSRCEXT029 a ptp:PublikasiInstansi,
     rdfs:label "Guide to Identification and Control of Cassava Diseases"@id ;
     ptp:identifierSumber "SRC_EXT_029" ;
     ptp:judulReferensi "Guide to Identification and Control of Cassava Diseases"@id ;
+    ptp:jumlahBukti 42 ;
+    ptp:lisensiReferensi "Copyright CSIR-Crops Research Institute" ;
     ptp:namaPenulis "Moses E; Asafu-Agyei JN; Adubofour K; Adusei A" ;
+    ptp:penerbitReferensi "International Society for Plant Pathology (ISPP)" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2007 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://www.isppweb.org/foodsecurity_casava_diseases.asp"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Guide to Identification and Control of Cassava Diseases"@id .
 
 ptp:PublikasiSRCEXT030 a ptp:PublikasiInstansi,
@@ -974,8 +1262,13 @@ ptp:PublikasiSRCEXT030 a ptp:PublikasiInstansi,
     rdfs:label "White Leaf Spot of Cassava"@id ;
     ptp:identifierSumber "SRC_EXT_030" ;
     ptp:judulReferensi "White Leaf Spot of Cassava"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "Plantix" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://plantix.net/en/library/plant-diseases/100218/white-leaf-spot-of-cassava/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "White Leaf Spot of Cassava"@id .
 
 ptp:PublikasiSRCEXT034 a ptp:PublikasiInstansi,
@@ -983,8 +1276,13 @@ ptp:PublikasiSRCEXT034 a ptp:PublikasiInstansi,
     rdfs:label "Cassava (manioc)"@id ;
     ptp:identifierSumber "SRC_EXT_034" ;
     ptp:judulReferensi "Cassava (manioc)"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "PlantVillage / Penn State" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://plantvillage.psu.edu/topics/cassava-manioc/infos"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Cassava (manioc)"@id .
 
 ptp:PublikasiSRCEXT038 a ptp:PublikasiInstansi,
@@ -992,9 +1290,14 @@ ptp:PublikasiSRCEXT038 a ptp:PublikasiInstansi,
     rdfs:label "Fusarium Wilt of Soybean"@id ;
     ptp:identifierSumber "SRC_EXT_038" ;
     ptp:judulReferensi "Fusarium Wilt of Soybean"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Rodriguez RG; Thiessen L" ;
+    ptp:penerbitReferensi "NC State Extension" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://content.ces.ncsu.edu/fusarium-wilt-of-soybean"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Fusarium Wilt of Soybean"@id .
 
 ptp:PublikasiSRCEXT040 a ptp:PublikasiInstansi,
@@ -1002,9 +1305,14 @@ ptp:PublikasiSRCEXT040 a ptp:PublikasiInstansi,
     rdfs:label "Rice crop production guide"@id ;
     ptp:identifierSumber "SRC_EXT_040" ;
     ptp:judulReferensi "Rice crop production guide"@id ;
+    ptp:jumlahBukti 1 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Tamil Nadu Agricultural University" ;
+    ptp:penerbitReferensi "Tamil Nadu Agricultural University" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://tnagriculture.in/dashboard/CPG/01_Rice.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Rice crop production guide"@id .
 
 ptp:PublikasiSRCEXT041 a ptp:PublikasiInstansi,
@@ -1012,9 +1320,14 @@ ptp:PublikasiSRCEXT041 a ptp:PublikasiInstansi,
     rdfs:label "NCH-40 Corn Production"@id ;
     ptp:identifierSumber "SRC_EXT_041" ;
     ptp:judulReferensi "NCH-40 Corn Production"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Purdue University Cooperative Extension Service" ;
+    ptp:penerbitReferensi "Purdue Extension" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://www.extension.purdue.edu/extmedia/NCh/NCH-40.html"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "NCH-40 Corn Production"@id .
 
 ptp:PublikasiSRCEXT042 a ptp:PublikasiInstansi,
@@ -1022,10 +1335,15 @@ ptp:PublikasiSRCEXT042 a ptp:PublikasiInstansi,
     rdfs:label "Sweetpotato"@id ;
     ptp:identifierSumber "SRC_EXT_042" ;
     ptp:judulReferensi "Sweetpotato"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "James S; Polomski RF; Williamson J" ;
+    ptp:penerbitReferensi "Clemson Home and Garden Information Center" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2022 ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://hgic.clemson.edu/factsheet/sweet-potato/"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Sweetpotato"@id .
 
 ptp:PublikasiSRCEXT043 a ptp:PublikasiInstansi,
@@ -1033,8 +1351,13 @@ ptp:PublikasiSRCEXT043 a ptp:PublikasiInstansi,
     rdfs:label "Groundnut cropping guide"@id ;
     ptp:identifierSumber "SRC_EXT_043" ;
     ptp:judulReferensi "Groundnut cropping guide"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "ICRISAT / African Soil Health Consortium" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://oar.icrisat.org/10832/1/562-ASHC-English-Groundnut-A4-bw-lowres.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Groundnut cropping guide"@id .
 
 ptp:PublikasiSRCEXT044 a ptp:PublikasiInstansi,
@@ -1042,8 +1365,13 @@ ptp:PublikasiSRCEXT044 a ptp:PublikasiInstansi,
     rdfs:label "Mungbean seed production training manual"@id ;
     ptp:identifierSumber "SRC_EXT_044" ;
     ptp:judulReferensi "Mungbean seed production training manual"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "LIFT / USAID" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-15" ;
     ptp:urlReferensi "https://lift-fund.org/sites/lift-fund.org/files/publication/Mungbean_seed%20production%20training%20manual.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Mungbean seed production training manual"@id .
 
 ptp:PublikasiSRCEXT045 a ptp:PublikasiInstansi,
@@ -1051,10 +1379,15 @@ ptp:PublikasiSRCEXT045 a ptp:PublikasiInstansi,
     rdfs:label "Pertumbuhan Tanaman Padi"@id ;
     ptp:identifierSumber "SRC_EXT_045" ;
     ptp:judulReferensi "Pertumbuhan Tanaman Padi"@id ;
+    ptp:jumlahBukti 3 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Dinas Pertanian Kabupaten Buleleng" ;
+    ptp:penerbitReferensi "Dinas Pertanian Kabupaten Buleleng" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2019 ;
+    ptp:tanggalAkses "2026-11-25" ;
     ptp:urlReferensi "https://distan.bulelengkab.go.id/informasi/detail/artikel/pertumbuhan-tanaman-padi-78"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Pertumbuhan Tanaman Padi"@id .
 
 ptp:PublikasiSRCEXT047 a ptp:PublikasiInstansi,
@@ -1062,8 +1395,13 @@ ptp:PublikasiSRCEXT047 a ptp:PublikasiInstansi,
     rdfs:label "Perakitan Varietas Unggul Jagung Fungsional"@id ;
     ptp:identifierSumber "SRC_EXT_047" ;
     ptp:judulReferensi "Perakitan Varietas Unggul Jagung Fungsional"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "Pusat Standardisasi Instrumen Tanaman Pangan" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-25" ;
     ptp:urlReferensi "https://repository.pertanian.go.id/bitstreams/c34ce5be-0269-4039-9ecf-991f3cae2134/download"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Perakitan Varietas Unggul Jagung Fungsional"@id .
 
 ptp:PublikasiSRCEXT048 a ptp:PublikasiInstansi,
@@ -1071,9 +1409,14 @@ ptp:PublikasiSRCEXT048 a ptp:PublikasiInstansi,
     rdfs:label "Budidaya dan Aneka Olahan Singkong"@id ;
     ptp:identifierSumber "SRC_EXT_048" ;
     ptp:judulReferensi "Budidaya dan Aneka Olahan Singkong"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Endah Wahyurini; Dyah Sugandini" ;
+    ptp:penerbitReferensi "UPN Veteran Yogyakarta" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-25" ;
     ptp:urlReferensi "http://eprints.upnyk.ac.id/34905/1/BUKU%20Budidaya%20dan%20Aneka%20Olahan%20Singkong.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Budidaya dan Aneka Olahan Singkong"@id .
 
 ptp:PublikasiSRCEXT049 a ptp:PublikasiInstansi,
@@ -1081,10 +1424,15 @@ ptp:PublikasiSRCEXT049 a ptp:PublikasiInstansi,
     rdfs:label "Budidaya Ubi Jalar Lokal Unggulan di Dataran Tinggi Rejang Lebong"@id ;
     ptp:identifierSumber "SRC_EXT_049" ;
     ptp:judulReferensi "Budidaya Ubi Jalar Lokal Unggulan di Dataran Tinggi Rejang Lebong"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Haryuni; Dodi Aprianto; Hefri Oktoyoki; Fitri Lestari" ;
+    ptp:penerbitReferensi "Universitas Bengkulu" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2021 ;
+    ptp:tanggalAkses "2026-11-25" ;
     ptp:urlReferensi "https://agriculture.unib.ac.id/wp-content/uploads/2024/03/Buku-Budidaya-Ubi-Jalar-Lokal-Unggulan-Haryuni-dkk.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Budidaya Ubi Jalar Lokal Unggulan di Dataran Tinggi Rejang Lebong"@id .
 
 ptp:PublikasiSRCEXT050 a ptp:PublikasiInstansi,
@@ -1092,8 +1440,13 @@ ptp:PublikasiSRCEXT050 a ptp:PublikasiInstansi,
     rdfs:label "Teknologi Budidaya Kacang Tanah"@id ;
     ptp:identifierSumber "SRC_EXT_050" ;
     ptp:judulReferensi "Teknologi Budidaya Kacang Tanah"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "BRMP Banten" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-25" ;
     ptp:urlReferensi "https://banten.brmp.pertanian.go.id/storage/assets/uploads/file/m9AONBGRCC0Tb8erW2BakeVg1NbfF7TDsT6KIkX1.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Teknologi Budidaya Kacang Tanah"@id .
 
 ptp:PublikasiSRCEXT051 a ptp:PublikasiInstansi,
@@ -1101,9 +1454,14 @@ ptp:PublikasiSRCEXT051 a ptp:PublikasiInstansi,
     rdfs:label "Teknologi Budidaya Tanaman Kacang Hijau"@id ;
     ptp:identifierSumber "SRC_EXT_051" ;
     ptp:judulReferensi "Teknologi Budidaya Tanaman Kacang Hijau"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Yulia Pradana" ;
+    ptp:penerbitReferensi "BRMP Banten" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-25" ;
     ptp:urlReferensi "https://banten.brmp.pertanian.go.id/storage/assets/uploads/file/sLkrvxddp5lydn26EqiVW8XVyLkF23GPpjDCgr7T.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Teknologi Budidaya Tanaman Kacang Hijau"@id .
 
 ptp:PublikasiSRCEXT054 a ptp:PublikasiInstansi,
@@ -1111,8 +1469,13 @@ ptp:PublikasiSRCEXT054 a ptp:PublikasiInstansi,
     rdfs:label "38 Varietas Unggul: Ubi Jalar"@id ;
     ptp:identifierSumber "SRC_EXT_054" ;
     ptp:judulReferensi "38 Varietas Unggul: Ubi Jalar"@id ;
+    ptp:jumlahBukti 3 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "Ayosebar" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-25" ;
     ptp:urlReferensi "https://www.ayosebar.com/38-varietas-unggul/308-ubi-jalar"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "38 Varietas Unggul: Ubi Jalar"@id .
 
 ptp:PublikasiSRCEXT057 a ptp:PublikasiInstansi,
@@ -1120,8 +1483,13 @@ ptp:PublikasiSRCEXT057 a ptp:PublikasiInstansi,
     rdfs:label "Weather and Rice"@id ;
     ptp:identifierSumber "SRC_EXT_057" ;
     ptp:judulReferensi "Weather and Rice"@id ;
+    ptp:jumlahBukti 1 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "International Rice Research Institute" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-12-04" ;
     ptp:urlReferensi "http://books.irri.org/9711041782_content.pdf"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Weather and Rice"@id .
 
 ptp:PublikasiSRCEXT058 a ptp:PublikasiInstansi,
@@ -1129,8 +1497,13 @@ ptp:PublikasiSRCEXT058 a ptp:PublikasiInstansi,
     rdfs:label "Karakteristik Tanaman Kedelai"@id ;
     ptp:identifierSumber "SRC_EXT_058" ;
     ptp:judulReferensi "Karakteristik Tanaman Kedelai"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "Universitas Muhammadiyah Yogyakarta" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-12-04" ;
     ptp:urlReferensi "http://repository.umy.ac.id/bitstream/handle/123456789/30357/6.%20BAB%20II.pdf?sequence=6"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Karakteristik Tanaman Kedelai"@id .
 
 ptp:PublikasiSRCEXT059 a ptp:PublikasiInstansi,
@@ -1138,8 +1511,13 @@ ptp:PublikasiSRCEXT059 a ptp:PublikasiInstansi,
     rdfs:label "Karakteristik Tanaman Ubi Kayu"@id ;
     ptp:identifierSumber "SRC_EXT_059" ;
     ptp:judulReferensi "Karakteristik Tanaman Ubi Kayu"@id ;
+    ptp:jumlahBukti 3 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "Universitas Muhammadiyah Yogyakarta" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-12-04" ;
     ptp:urlReferensi "http://repository.umy.ac.id/bitstream/handle/123456789/30385/6.%20Bab%20II.pdf?sequence=6&isAllowed=y"^^xsd:anyURI ;
-    rdfs:comment "Referensi eksternal publikasiinstansi dari registry sumber."@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:prefLabel "Karakteristik Tanaman Ubi Kayu"@id .
 
 ptp:PupukHayati a owl:Class ;
@@ -1197,6 +1575,33 @@ ptp:PupukUrea a owl:Class ;
     rdfs:subClassOf ptp:Pupuk ;
     skos:definition "Pupuk sumber nitrogen urea."@id ;
     skos:prefLabel "Pupuk Urea"@id .
+
+ptp:ReferensiSRCEXT009 a ptp:Referensi,
+        owl:NamedIndividual ;
+    rdfs:label "Cassava anthracnose review (PDF)"@id ;
+    ptp:identifierSumber "SRC_EXT_009" ;
+    ptp:judulReferensi "Cassava anthracnose review (PDF)"@id ;
+    ptp:jumlahBukti 0 ;
+    ptp:penerbitReferensi "International Scholars Journals" ;
+    ptp:statusVerifikasi "binary_pdf" ;
+    ptp:tanggalAkses "2026-11-14" ;
+    ptp:urlReferensi "https://internationalscholarsjournals.org/articles/pdf/8013541306012012"^^xsd:anyURI ;
+    rdfs:comment "Referensi lainnya dari registry sumber."@id ;
+    skos:prefLabel "Cassava anthracnose review (PDF)"@id .
+
+ptp:RepositoriSRCEXT046 a ptp:RepositoriAkademik,
+        owl:NamedIndividual ;
+    rdfs:label "Karakteristik Tanaman Kedelai"@id ;
+    ptp:identifierSumber "SRC_EXT_046" ;
+    ptp:judulReferensi "Karakteristik Tanaman Kedelai"@id ;
+    ptp:jumlahBukti 6 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:penerbitReferensi "Universitas Brawijaya Repository" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-25" ;
+    ptp:urlReferensi "https://repository.ub.ac.id/id/eprint/4874/2/BAB%20II.pdf"^^xsd:anyURI ;
+    rdfs:comment "Referensi repositori_akademik dari registry sumber."@id ;
+    skos:prefLabel "Karakteristik Tanaman Kedelai"@id .
 
 ptp:Sanitasi a owl:Class ;
     rdfs:label "Sanitasi"@id ;
@@ -1373,6 +1778,15 @@ ptp:didukungOleh a owl:ObjectProperty ;
     skos:definition "Entitas didukung oleh node bukti sumber."@id ;
     skos:prefLabel "didukung oleh"@id .
 
+ptp:doiReferensi a owl:DatatypeProperty ;
+    rdfs:label "DOI referensi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Digital Object Identifier sumber referensi bila tersedia."@id ;
+    rdfs:domain ptp:Referensi ;
+    rdfs:range xsd:string ;
+    skos:definition "Digital Object Identifier sumber referensi bila tersedia."@id ;
+    skos:prefLabel "DOI referensi"@id .
+
 ptp:dokumenSumber a owl:DatatypeProperty ;
     rdfs:label "dokumen sumber"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1441,6 +1855,15 @@ ptp:judulReferensi a owl:DatatypeProperty ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Judul sumber referensi."@id ;
     skos:prefLabel "judul referensi"@id .
+
+ptp:jumlahBukti a owl:DatatypeProperty ;
+    rdfs:label "jumlah bukti"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Jumlah baris/fakta yang merujuk sumber ini."@id ;
+    rdfs:domain ptp:Referensi ;
+    rdfs:range xsd:integer ;
+    skos:definition "Jumlah baris/fakta yang merujuk sumber ini."@id ;
+    skos:prefLabel "jumlah bukti"@id .
 
 ptp:kandidatKuat a owl:ObjectProperty ;
     rdfs:label "kandidat kuat"@id ;
@@ -1511,6 +1934,15 @@ ptp:kutipanSumber a owl:DatatypeProperty ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Kutipan verbatim dari sumber."@id ;
     skos:prefLabel "kutipan sumber"@id .
+
+ptp:lisensiReferensi a owl:DatatypeProperty ;
+    rdfs:label "lisensi referensi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Lisensi sumber referensi bila tercantum."@id ;
+    rdfs:domain ptp:Referensi ;
+    rdfs:range xsd:string ;
+    skos:definition "Lisensi sumber referensi bila tercantum."@id ;
+    skos:prefLabel "lisensi referensi"@id .
 
 ptp:memilikiFase a owl:ObjectProperty ;
     rdfs:label "memiliki fase"@id ;
@@ -1762,6 +2194,15 @@ ptp:pHNetral a owl:Class ;
     skos:definition "Tanah bereaksi netral."@id ;
     skos:prefLabel "pH Netral"@id .
 
+ptp:penerbitReferensi a owl:DatatypeProperty ;
+    rdfs:label "penerbit referensi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Nama penerbit sumber referensi."@id ;
+    rdfs:domain ptp:Referensi ;
+    rdfs:range xsd:string ;
+    skos:definition "Nama penerbit sumber referensi."@id ;
+    skos:prefLabel "penerbit referensi"@id .
+
 ptp:pengendalianUmum a owl:ObjectProperty ;
     rdfs:label "pengendalian umum"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1852,6 +2293,15 @@ ptp:sesuaiLingkungan a owl:ObjectProperty ;
     skos:definition "Varietas sesuai untuk faktor lingkungan tertentu."@id ;
     skos:prefLabel "sesuai lingkungan"@id .
 
+ptp:statusVerifikasi a owl:DatatypeProperty ;
+    rdfs:label "status verifikasi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Status verifikasi sumber pada registry."@id ;
+    rdfs:domain ptp:Referensi ;
+    rdfs:range xsd:string ;
+    skos:definition "Status verifikasi sumber pada registry."@id ;
+    skos:prefLabel "status verifikasi"@id .
+
 ptp:tahanTerhadap a owl:ObjectProperty ;
     rdfs:label "tahan terhadap"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1860,6 +2310,15 @@ ptp:tahanTerhadap a owl:ObjectProperty ;
     rdfs:range ptp:Penyakit ;
     skos:definition "Menyatakan varietas tahan atau toleran terhadap penyakit tertentu."@id ;
     skos:prefLabel "tahan terhadap"@id .
+
+ptp:tanggalAkses a owl:DatatypeProperty ;
+    rdfs:label "tanggal akses"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Tanggal sumber diakses atau diproses."@id ;
+    rdfs:domain ptp:Referensi ;
+    rdfs:range xsd:string ;
+    skos:definition "Tanggal sumber diakses atau diproses."@id ;
+    skos:prefLabel "tanggal akses"@id .
 
 ptp:tingkatKeparahan a owl:DatatypeProperty ;
     rdfs:label "tingkat keparahan"@id ;
@@ -7823,6 +8282,14 @@ ptp:BahanOrganik a owl:Class ;
     rdfs:subClassOf ptp:FaktorLahan ;
     skos:definition "Kandungan bahan organik tanah."@id ;
     skos:prefLabel "Bahan Organik"@id .
+
+ptp:BasisData a owl:Class ;
+    rdfs:label "Basis Data"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Sumber berupa basis data atau datasheet."@id ;
+    rdfs:subClassOf ptp:Referensi ;
+    skos:definition "Sumber berupa basis data atau datasheet."@id ;
+    skos:prefLabel "Basis Data"@id .
 
 ptp:Begomovirus a ptp:Virus,
         owl:NamedIndividual ;
@@ -14593,6 +15060,14 @@ ptp:Kresek a ptp:GejalaKanonik,
     skos:prefLabel "kresek"@en,
         "Kresek"@id .
 
+ptp:KurasiPakar a owl:Class ;
+    rdfs:label "Kurasi Pakar"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Sumber berupa kurasi pakar tim, bukan klaim dokumen."@id ;
+    rdfs:subClassOf ptp:Referensi ;
+    skos:definition "Sumber berupa kurasi pakar tim, bukan klaim dokumen."@id ;
+    skos:prefLabel "Kurasi Pakar"@id .
+
 ptp:LekukanPangkalAkar a ptp:GejalaKanonik,
         owl:NamedIndividual,
         skos:Concept ;
@@ -14760,6 +15235,14 @@ ptp:PucciniaArachidis a ptp:Jamur,
     rdfs:comment "Patogen yang tercatat pada sumber."@id ;
     skos:definition "Jamur Puccinia arachidis yang menyebabkan penyakit Penyakit Bercak Daun, Penyakit Karat Daun pada tanaman Kacang tanah."@id ;
     skos:prefLabel "Puccinia arachidis"@id .
+
+ptp:RepositoriAkademik a owl:Class ;
+    rdfs:label "Repositori Akademik"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Sumber berupa repositori atau laporan akademik."@id ;
+    rdfs:subClassOf ptp:Referensi ;
+    skos:definition "Sumber berupa repositori atau laporan akademik."@id ;
+    skos:prefLabel "Repositori Akademik"@id .
 
 ptp:VarietasUnggul a owl:Class ;
     rdfs:label "Varietas Unggul"@id ;
@@ -16486,6 +16969,14 @@ ptp:Legum a owl:Class ;
     skos:definition "Kelompok tanaman pangan legum dalam ruang lingkup."@id ;
     skos:prefLabel "Legum"@id .
 
+ptp:OntologiRujukan a owl:Class ;
+    rdfs:label "Ontologi Rujukan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Sumber berupa ontologi atau kosakata rujukan."@id ;
+    rdfs:subClassOf ptp:Referensi ;
+    skos:definition "Sumber berupa ontologi atau kosakata rujukan."@id ;
+    skos:prefLabel "Ontologi Rujukan"@id .
+
 ptp:Oomycete a owl:Class ;
     rdfs:label "Oomycete"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -17230,18 +17721,6 @@ ptp:BuktiVarietasUbiJalar a ptp:BuktiSumber,
     skos:prefLabel "Bukti varietas Penyakit kudis (Ubi jalar)"@id ;
     prov:wasDerivedFrom ptp:BukuDOC002 .
 
-ptp:Buku a owl:Class ;
-    rdfs:label "Buku"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Referensi berbentuk buku."@id ;
-    rdfs:subClassOf [ a owl:Restriction ;
-            owl:cardinality "1"^^xsd:nonNegativeInteger ;
-            owl:onDatatype xsd:integer ;
-            owl:onProperty ptp:tahunTerbit ],
-        ptp:Referensi ;
-    skos:definition "Referensi berbentuk buku."@id ;
-    skos:prefLabel "Buku"@id .
-
 ptp:BusukAkar a ptp:GejalaKanonik,
         owl:NamedIndividual,
         skos:Concept ;
@@ -17483,14 +17962,29 @@ ptp:BuktiPengendalianPenyakitBercakKuningUbiJalar a ptp:BuktiPengendalian,
     skos:prefLabel "Bukti pengendalian Penyakit bercak kuning (Ubi jalar)"@id ;
     prov:wasDerivedFrom ptp:BukuDOC002 .
 
+ptp:Buku a owl:Class ;
+    rdfs:label "Buku"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Referensi berbentuk buku."@id ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:cardinality "1"^^xsd:nonNegativeInteger ;
+            owl:onDatatype xsd:integer ;
+            owl:onProperty ptp:tahunTerbit ],
+        ptp:Referensi ;
+    skos:definition "Referensi berbentuk buku."@id ;
+    skos:prefLabel "Buku"@id .
+
 ptp:BukuDOC006 a ptp:Buku,
         owl:NamedIndividual ;
     rdfs:label "Penyakit-Penyakit Tanaman Hortikultura di Indonesia"@id ;
     ptp:identifierSumber "DOC006" ;
     ptp:judulReferensi "Penyakit-Penyakit Tanaman Hortikultura di Indonesia"@id ;
+    ptp:jumlahBukti 7 ;
     ptp:namaPenulis "Haryono Semangun" ;
+    ptp:penerbitReferensi "Gadjah Mada University Press" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 1994 ;
-    rdfs:comment "Referensi glosarium istilah penyakit tanaman (DOC006)."@id ;
+    rdfs:comment "Referensi buku dari registry sumber."@id ;
     skos:prefLabel "Penyakit-Penyakit Tanaman Hortikultura di Indonesia"@id .
 
 ptp:BusukAkarUbiKayu a ptp:Penyakit,
@@ -20332,26 +20826,6 @@ ptp:PenyakitHawarDaunBakteriPadi a ptp:Penyakit,
     skos:prefLabel "Bacterial leaf blight"@en,
         "Penyakit Hawar Daun Bakteri"@id .
 
-ptp:Referensi a owl:Class ;
-    rdfs:label "Referensi"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Sumber bibliografis yang mendukung data."@id ;
-    owl:disjointWith ptp:BagianTanaman,
-        ptp:BuktiSumber,
-        ptp:Diagnosis,
-        ptp:FaktorRisiko,
-        ptp:FasePertumbuhan,
-        ptp:Gejala,
-        ptp:GejalaKanonik,
-        ptp:Observasi,
-        ptp:Patogen,
-        ptp:Pengendalian,
-        ptp:Penyakit,
-        ptp:TanamanPangan,
-        ptp:Varietas ;
-    skos:definition "Sumber bibliografis yang mendukung data."@id ;
-    skos:prefLabel "Referensi"@id .
-
 ptp:BercakDaun a ptp:GejalaKanonik,
         owl:NamedIndividual,
         skos:Concept ;
@@ -20897,6 +21371,26 @@ ptp:Jagung a ptp:Serealia,
     skos:definition "Tanaman pangan serealia penghasil tongkol jagung yang digunakan sebagai bahan pangan dan pakan."@id ;
     skos:prefLabel "Jagung"@id .
 
+ptp:Referensi a owl:Class ;
+    rdfs:label "Referensi"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Sumber bibliografis yang mendukung data."@id ;
+    owl:disjointWith ptp:BagianTanaman,
+        ptp:BuktiSumber,
+        ptp:Diagnosis,
+        ptp:FaktorRisiko,
+        ptp:FasePertumbuhan,
+        ptp:Gejala,
+        ptp:GejalaKanonik,
+        ptp:Observasi,
+        ptp:Patogen,
+        ptp:Pengendalian,
+        ptp:Penyakit,
+        ptp:TanamanPangan,
+        ptp:Varietas ;
+    skos:definition "Sumber bibliografis yang mendukung data."@id ;
+    skos:prefLabel "Referensi"@id .
+
 ptp:GejalaBatang a owl:Class ;
     rdfs:label "Gejala Batang"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -21381,9 +21875,13 @@ ptp:BukuDOC005 a ptp:Buku,
         ptp:PenyakitLayuKacangHijau ;
     ptp:identifierSumber "DOC005" ;
     ptp:judulReferensi "Penyakit Utama Pada Tanaman: Kedelai, Kacang Tanah Dan Kacang Hijau"@id ;
-    ptp:namaPenulis "Sumartini, Emerensiana Uge, Yuliantoro Baliadi" ;
+    ptp:jumlahBukti 88 ;
+    ptp:namaPenulis "Sumartini; Emerensiana Uge; Yuliantoro Baliadi" ;
+    ptp:penerbitReferensi "Balai Penelitian Tanaman Aneka Kacang dan Umbi" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2020 ;
-    rdfs:comment "Referensi buku yang menjadi sumber data."@id ;
+    ptp:tanggalAkses "2026-10-31" ;
+    rdfs:comment "Referensi buku dari registry sumber."@id ;
     skos:prefLabel "Penyakit Utama Pada Tanaman: Kedelai, Kacang Tanah Dan Kacang Hijau"@id .
 
 ptp:Varietas a owl:Class ;
@@ -21439,14 +21937,17 @@ ptp:Penyakit a owl:Class ;
     skos:definition "Penyakit tanaman pangan yang tercatat pada sumber."@id ;
     skos:prefLabel "Penyakit"@id .
 
-ptp:ReferensiKurasiPakar a ptp:Buku,
+ptp:ReferensiKurasiPakar a ptp:KurasiPakar,
         owl:NamedIndividual ;
     rdfs:label "Kurasi pakar tim TaniCare"@id ;
     ptp:identifierSumber "KURASI_PAKAR" ;
     ptp:judulReferensi "Kurasi pakar tim TaniCare"@id ;
+    ptp:jumlahBukti 116 ;
     ptp:namaPenulis "Tim TaniCare Kelompok 5" ;
+    ptp:penerbitReferensi "Tim TaniCare Kelompok 5" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2026 ;
-    rdfs:comment "Rujukan kurasi pakar untuk pemetaan fase penyakit."@id ;
+    rdfs:comment "Referensi kurasi_pakar dari registry sumber."@id ;
     skos:prefLabel "Kurasi pakar tim TaniCare"@id .
 
 ptp:GejalaDaun a owl:Class ;
@@ -21561,13 +22062,17 @@ ptp:BukuDOC002 a ptp:Buku,
         ptp:TanamanKerdilStuntUbiKayu ;
     ptp:identifierSumber "DOC002" ;
     ptp:judulReferensi "Penyakit Tanaman dan Pengendaliannya"@id ;
-    ptp:namaPenulis "Evan Purnama Ramdan, Lina Budiarti, Nur Kholida Wulansari, Resti Fajarfika, Riana Murti Handayani, Ratna Dwi Hirma Windriyati, Junairiah, Dwiwiyati Nurul Septariani, Arsi, Muzayyanah Rahmiyah, Wenni Tania Defriyanti, Muh. Adiwena, Akhmad Faisal Malik, Ankardiansyah Pandu Pradana, Muhammad Asril" ;
+    ptp:jumlahBukti 1573 ;
+    ptp:namaPenulis "Evan Purnama Ramdan; Lina Budiarti; Nur Kholida Wulansari; Resti Fajarfika; Riana Murti Handayani; Ratna Dwi Hirma Windriyati; Junairiah; Dwiwiyati Nurul Septariani; Arsi; Muzayyanah Rahmiyah; Wenni Tania Defriyanti; Muh. Adiwena; Akhmad Faisal Malik; Ankardiansyah Pandu Pradana; Muhammad Asril" ;
+    ptp:penerbitReferensi "Yayasan Kita Menulis" ;
+    ptp:statusVerifikasi "verified" ;
     ptp:tahunTerbit 2021 ;
-    rdfs:comment "Referensi buku yang menjadi sumber data."@id ;
+    ptp:tanggalAkses "2026-10-31" ;
+    rdfs:comment "Referensi buku dari registry sumber."@id ;
     skos:prefLabel "Penyakit Tanaman dan Pengendaliannya"@id .
 
 [] a owl:AllDisjointClasses ;
-    owl:members ( ptp:Buku ptp:JurnalIlmiah ptp:PublikasiInstansi ) .
+    owl:members ( ptp:Buku ptp:JurnalIlmiah ptp:PublikasiInstansi ptp:BasisData ptp:RepositoriAkademik ptp:OntologiRujukan ptp:KurasiPakar ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( ptp:Jamur ptp:Bakteri ptp:Virus ptp:Oomycete ptp:Fitoplasma ) .

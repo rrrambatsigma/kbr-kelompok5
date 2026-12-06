@@ -257,9 +257,19 @@ class OntologyArtifactTest(unittest.TestCase):
         self.assertTrue(references)
         for reference in references:
             with self.subTest(reference=local(reference)):
-                self.assertIn((reference, RDF.type, KBR["Buku"]), self.graph)
+                types = {
+                    local(cls)
+                    for cls in self.graph.objects(reference, RDF.type)
+                    if isinstance(cls, URIRef)
+                }
+                self.assertTrue(
+                    any(is_descendant(cls, "Referensi") for cls in types),
+                    f"{local(reference)} bukan Referensi",
+                )
                 self.assertTrue(list(self.graph.objects(reference, KBR["judulReferensi"])))
-                self.assertTrue(list(self.graph.objects(reference, KBR["tahunTerbit"])))
+                self.assertTrue(list(self.graph.objects(reference, KBR["identifierSumber"])))
+                if any(is_descendant(cls, "Buku") for cls in types):
+                    self.assertTrue(list(self.graph.objects(reference, KBR["tahunTerbit"])))
 
     def test_inverse_properties_materialized(self) -> None:
         for prop, inverse in inverse_pairs():

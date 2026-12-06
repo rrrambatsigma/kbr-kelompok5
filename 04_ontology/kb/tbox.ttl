@@ -1681,8 +1681,74 @@ prov:wasDerivedFrom a owl:ObjectProperty ;
         <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Varietas> ;
     skos:prefLabel "Penyakit"@id .
 
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#BasisData> a owl:Class ;
+    rdfs:label "Basis Data"@id ;
+    rdfs:comment "Sumber berupa basis data atau datasheet."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    skos:prefLabel "Basis Data"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#RepositoriAkademik> a owl:Class ;
+    rdfs:label "Repositori Akademik"@id ;
+    rdfs:comment "Sumber berupa repositori atau laporan akademik."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    skos:prefLabel "Repositori Akademik"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#OntologiRujukan> a owl:Class ;
+    rdfs:label "Ontologi Rujukan"@id ;
+    rdfs:comment "Sumber berupa ontologi atau kosakata rujukan."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    skos:prefLabel "Ontologi Rujukan"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#KurasiPakar> a owl:Class ;
+    rdfs:label "Kurasi Pakar"@id ;
+    rdfs:comment "Sumber berupa kurasi pakar tim, bukan klaim dokumen."@id ;
+    rdfs:subClassOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    skos:prefLabel "Kurasi Pakar"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#penerbitReferensi> a owl:DatatypeProperty ;
+    rdfs:label "penerbit referensi"@id ;
+    rdfs:comment "Nama penerbit sumber referensi."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "penerbit referensi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#doiReferensi> a owl:DatatypeProperty ;
+    rdfs:label "DOI referensi"@id ;
+    rdfs:comment "Digital Object Identifier sumber referensi bila tersedia."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "DOI referensi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#lisensiReferensi> a owl:DatatypeProperty ;
+    rdfs:label "lisensi referensi"@id ;
+    rdfs:comment "Lisensi sumber referensi bila tercantum."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "lisensi referensi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#tanggalAkses> a owl:DatatypeProperty ;
+    rdfs:label "tanggal akses"@id ;
+    rdfs:comment "Tanggal sumber diakses atau diproses."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "tanggal akses"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#statusVerifikasi> a owl:DatatypeProperty ;
+    rdfs:label "status verifikasi"@id ;
+    rdfs:comment "Status verifikasi sumber pada registry."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "status verifikasi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#jumlahBukti> a owl:DatatypeProperty ;
+    rdfs:label "jumlah bukti"@id ;
+    rdfs:comment "Jumlah baris/fakta yang merujuk sumber ini."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Referensi> ;
+    rdfs:range xsd:integer ;
+    skos:prefLabel "jumlah bukti"@id .
+
 [] a owl:AllDisjointClasses ;
-    owl:members ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Buku> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#JurnalIlmiah> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PublikasiInstansi> ) .
+    owl:members ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Buku> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#JurnalIlmiah> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#PublikasiInstansi> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BasisData> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#RepositoriAkademik> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#OntologiRujukan> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#KurasiPakar> ) .
 
 [] a owl:AllDisjointClasses ;
     owl:members ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Jamur> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Bakteri> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Virus> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Oomycete> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Fitoplasma> ) .
