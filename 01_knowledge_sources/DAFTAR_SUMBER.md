@@ -7,7 +7,7 @@
 
 | Kelompok | Terdaftar | Terpakai | Baris/fakta |
 |---|---:|---:|---:|
-| Buku dan Dokumen Lokal | 6 | 5 | 1713 |
+| Buku dan Dokumen Lokal | 6 | 5 | 1910 |
 | Artikel Jurnal | 19 | 18 | 71 |
 | Publikasi Instansi / Extension | 36 | 33 | 141 |
 | Basis Data | 1 | 1 | 6 |
@@ -15,7 +15,7 @@
 | Ontologi Rujukan | 3 | 0 | 0 |
 | Kurasi Pakar | 1 | 1 | 116 |
 | Sumber Lain | 1 | 0 | 0 |
-| **Total** | **68** | **59** | **2053** |
+| **Total** | **68** | **59** | **2250** |
 
 Status verifikasi: `binary_pdf` = 1, `blocked_403` = 2, `excluded` = 1, `verified` = 63, `verified_access_vector_only` = 1
 
@@ -43,9 +43,9 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Andi Adriani Wahditiya; Ari Kurniawan; Jeanne Ivonne Nendissa; Aulia Meyuliana; Muharama Yora; Jamilah; Dewi Jayagma Ilham; Iid Mufaidah; Ali Zainal Abidin Alaydrus; Filya Hidayati; Alex Copernikus Andaria (2024). *Teknologi Produksi Tanaman Pangan*. Yayasan Tri Edukasi Ilmiah. Diakses 2026-10-31.
 - **Status:** `verified`
-- **Dipakai untuk:** hara; praktik; pupuk (39 baris)
+- **Dipakai untuk:** hara; lingkungan; praktik; pupuk; tanah (236 baris)
 - **Artefak lokal:** `02_extraction/extracted_text/DOC004.md`
-- **Catatan:** Disalin dari halaman kolofon PDF (halaman 3); ISBN 978-623-10-2614-9; Cetakan Pertama Agustus 2024; Editor: Dr. Alamsyah, S.Pt., M.Pt.; PDF yang tersedia hanya memuat Bab 7 (Pengelolaan Nutrisi Tanaman): halaman cetak 72-115 (PDF 12-55), daftar pustaka halaman cetak 116-123 (PDF 56-63), profil penulis halaman cetak 204 (PDF 64), dan sampul belakang (PDF 65); extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC004_cost_effective_full-e120ee97_cd3fd5fc; quality_status:warning; blocks_context_missing:22; tables_with_concerns:13; dipakai di: 03_knowledge_tables/curated/DOC004/compost.csv; 03_knowledge_tables/curated/DOC004/fertilizers.csv; 03_knowledge_tables/curated/DOC004/nutrients.csv; 03_knowledge_tables/curated/DOC004/practices.csv
+- **Catatan:** Disalin dari halaman kolofon PDF (halaman 3); ISBN 978-623-10-2614-9; Cetakan Pertama Agustus 2024; Editor: Dr. Alamsyah, S.Pt., M.Pt.; PDF yang tersedia hanya memuat Bab 7 (Pengelolaan Nutrisi Tanaman): halaman cetak 72-115 (PDF 12-55), daftar pustaka halaman cetak 116-123 (PDF 56-63), profil penulis halaman cetak 204 (PDF 64), dan sampul belakang (PDF 65); extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC004_cost_effective_full-e120ee97_cd3fd5fc; quality_status:warning; blocks_context_missing:22; tables_with_concerns:13; dipakai di: 03_knowledge_tables/curated/DOC004/compost.csv; 03_knowledge_tables/curated/DOC004/fertilizers.csv; 03_knowledge_tables/curated/DOC004/nutrients.csv; 03_knowledge_tables/curated/DOC004/practices.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv
 
 ### DOC005 — Penyakit Utama Pada Tanaman: Kedelai, Kacang Tanah Dan Kacang Hijau
 

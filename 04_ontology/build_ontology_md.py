@@ -46,6 +46,7 @@ EXT_CONTROL_FACTS_CSV = TABLE_DIR / "auto" / "EXTERNAL_ENV" / "EXTERNAL_ENV_cont
 GROWTH_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "plant_growth_conditions.csv"
 PHASE_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "plant_growth_phases.csv"
 EXT_VARIETY_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "external_varieties.csv"
+PRACTICES_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "plant_practices.csv"
 SWRL_RULES_TTL = ONTO_DIR / "swrl_rules.ttl"
 ALIGNMENTS_CSV = TABLE_DIR / "curated" / "external_ontology" / "alignments.csv"
 EXT_REPORT_JSON = TABLE_DIR / "reports" / "EXTERNAL_ENV" / "external_env_report.json"
@@ -395,6 +396,61 @@ def external_variety_rows() -> tuple[list[dict[str, str]], list[dict[str, str]]]
     return entities, facts
 
 
+def practice_rows() -> tuple[list[dict[str, str]], list[dict[str, str]], list[tuple[str, str, str]]]:
+    entities: list[dict[str, str]] = []
+    facts: list[dict[str, str]] = []
+    properties: list[tuple[str, str, str]] = []
+    for row in read_csv_optional(PRACTICES_CSV):
+        plant = (row.get("plant") or "").strip()
+        local = (row.get("practice_local") or "").strip()
+        label = (row.get("practice_label") or "").strip()
+        class_name = (row.get("practice_class") or "").strip()
+        source_id = (row.get("source_id") or "").strip()
+        quote = (row.get("quote") or "").strip()
+        if not (plant and local and label and class_name and source_id and quote):
+            continue
+        locator = (row.get("locator") or "").strip()
+        entities.append(
+            {
+                "entity_local": local,
+                "entity_class": class_name,
+                "label": label,
+                "source_document": source_id,
+                "source_id": source_id,
+                "notes": locator,
+                "comment": "Praktik budidaya yang disebut pada sumber.",
+            }
+        )
+        predicate = "memilikiPraktikAnjuran"
+        facts.append(
+            {
+                "fact_id": (row.get("practice_id") or "").strip() + "_plant",
+                "subject_local": plant,
+                "subject_class": "TanamanPangan",
+                "predicate": predicate,
+                "object_local": local,
+                "object_class": class_name,
+                "literal_value": "",
+                "literal_lang": "",
+                "source_document": source_id,
+                "source_type": "plant_practice",
+                "source_id": source_id,
+                "evidence_quote": quote,
+                "page": "",
+                "line_start": "",
+                "line_end": "",
+                "confidence": (row.get("confidence") or "high").strip(),
+                "review_status": (row.get("review_status") or "verified").strip(),
+                "notes": locator,
+            }
+        )
+        for prop, key in (("dosis", "value"), ("satuanDosis", "unit"), ("keterangan", "notes")):
+            value = (row.get(key) or "").strip()
+            if value:
+                properties.append((local, prop, value))
+    return entities, facts, properties
+
+
 def add_facts(graph: Graph, rows: list[dict[str, str]]) -> None:
     for row in rows:
         subject_local = (row.get("subject_local") or "").strip()
@@ -570,6 +626,9 @@ def build() -> tuple[Graph, dict, list[str]]:
     base_triples = set(base)
 
     graph = Graph()
+    graph.bind("kbr", KBR)
+    graph.bind("swrl", SWRL)
+    graph.bind("swrla", SWRLA)
     for triple in base_triples:
         graph.add(triple)
     build_md_tbox(graph)
@@ -587,17 +646,28 @@ def build() -> tuple[Graph, dict, list[str]]:
     ext_descriptions = read_csv_optional(EXT_DESCRIPTIONS_CSV)
     ext_control_entities = read_csv_optional(EXT_CONTROL_ENTITIES_CSV)
     ext_control_facts = read_csv_optional(EXT_CONTROL_FACTS_CSV)
+    practice_entities, practice_facts, practice_props = practice_rows()
     entities = (
         internal_entities
         + ext_entities
         + phase_entities
         + variety_entities
         + ext_control_entities
+        + practice_entities
     )
-    facts = internal_facts + ext_facts + phase_facts + variety_facts + ext_control_facts
+    facts = (
+        internal_facts
+        + ext_facts
+        + phase_facts
+        + variety_facts
+        + ext_control_facts
+        + practice_facts
+    )
     descriptions = read_csv(DESCRIPTIONS_CSV) + ext_descriptions
     add_entities(graph, entities)
     add_facts(graph, facts)
+    for local, prop, value in practice_props:
+        graph.add((KBR[local], KBR[prop], Literal(value, lang="id")))
     external_source_links = add_external_source_links(graph)
     apply_entity_definitions(graph)
     apply_phase_metadata(graph)
@@ -641,6 +711,8 @@ def build() -> tuple[Graph, dict, list[str]]:
         "external_variety_facts": len(variety_facts),
         "external_control_entities": len(ext_control_entities),
         "external_control_facts": len(ext_control_facts),
+        "practice_entities": len(practice_entities),
+        "practice_facts": len(practice_facts),
         "external_source_links": external_source_links,
         "swrl_rules": swrl_rule_count,
         "external_alignments": sum(alignment_counts.values()),

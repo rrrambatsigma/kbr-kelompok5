@@ -1,17 +1,13 @@
 {
   "summary": {
     "diseases": 53,
-    "unmapped_symptoms": 51,
+    "unmapped_symptoms": 45,
     "unmapped_controls": 37,
-    "metadata_rows": 169,
+    "metadata_rows": 123,
     "status_counts": {
       "english": {
         "absent": 22,
         "partial": 21
-      },
-      "phase": {
-        "absent": 40,
-        "partial": 2
       },
       "severity": {
         "absent": 10,
@@ -21,7 +17,7 @@
       "variety": {
         "absent": 10,
         "available": 4,
-        "partial": 31
+        "partial": 27
       }
     },
     "symptom_errors": [],
@@ -46,16 +42,6 @@
       "gap": "severity",
       "status": "absent",
       "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Jagung",
-      "disease": "PenyakitBusukPelepahJagung",
-      "label": "Penyakit Busuk Pelepah",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -107,25 +93,6 @@
       "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
       "candidate": {},
       "candidate_count": "0"
-    },
-    {
-      "plant": "Jagung",
-      "disease": "PenyakitKaratDaunJagung",
-      "label": "Penyakit Karat Daun",
-      "gap": "variety",
-      "status": "partial",
-      "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
-      "candidate": {
-        "text": "Selain itu, penggunaan varietas tahan juga dapat dilakukan untuk menekan perkembangan penyakit karat daun jagung.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P104_B005",
-        "page": "104",
-        "section": "",
-        "subsection": "",
-        "scope": "disease_context"
-      },
-      "candidate_count": "2"
     },
     {
       "plant": "Jagung",
@@ -199,35 +166,6 @@
       "plant": "KacangHijau",
       "disease": "PenyakitEmbunTepungKacangHijau",
       "label": "Penyakit Embun Tepung",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "KacangHijau",
-      "disease": "PenyakitEmbunTepungKacangHijau",
-      "label": "Penyakit Embun Tepung",
-      "gap": "variety",
-      "status": "partial",
-      "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
-      "candidate": {
-        "text": "Faktor-faktor yang Mempengaruhi\n\n### a) Faktor Lingkungan\n\nAdanya tanaman inang rentan, inokulum yang agresif, dan kondisi cuaca yang sesuai sangat mendukung perkembangan penyakit.",
-        "document": "DOC005",
-        "source_type": "doc005_chunk",
-        "source_id": "DOC005_C052_01",
-        "page": "52",
-        "section": "1. PENYAKIT EMBUN TEPUNG",
-        "subsection": "",
-        "scope": "disease"
-      },
-      "candidate_count": "3"
-    },
-    {
-      "plant": "KacangHijau",
-      "disease": "PenyakitEmbunTepungKacangHijau",
-      "label": "Penyakit Embun Tepung",
       "gap": "english",
       "status": "absent",
       "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
@@ -295,25 +233,6 @@
       "plant": "KacangTanah",
       "disease": "PenyakitBelangMottleKacangTanah",
       "label": "Penyakit Belang (Mottle)",
-      "gap": "phase",
-      "status": "partial",
-      "reason": "Ada istilah masa/saat/periode, tetapi bukan label fase eksplisit.",
-      "candidate": {
-        "text": "Infeksi benih 2-5% dapat menyebabkan endemis penyakit saat panen.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P073_B008",
-        "page": "73",
-        "section": "",
-        "subsection": "3.3.1 Pengendalian Penyakit Belang (Mottle)",
-        "scope": "disease"
-      },
-      "candidate_count": "1"
-    },
-    {
-      "plant": "KacangTanah",
-      "disease": "PenyakitBelangMottleKacangTanah",
-      "label": "Penyakit Belang (Mottle)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -343,16 +262,6 @@
       "plant": "KacangTanah",
       "disease": "PenyakitKaratDaunKacangTanah",
       "label": "Penyakit Karat Daun",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "KacangTanah",
-      "disease": "PenyakitKaratDaunKacangTanah",
-      "label": "Penyakit Karat Daun",
       "gap": "english",
       "status": "absent",
       "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
@@ -366,16 +275,6 @@
       "gap": "severity",
       "status": "absent",
       "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "KacangTanah",
-      "disease": "PenyakitLayuBakteriKacangTanah",
-      "label": "Penyakit Layu Bakteri",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -479,16 +378,6 @@
       "plant": "Kedelai",
       "disease": "PenyakitBakteriPustulKedelai",
       "label": "Penyakit Bakteri Pustul",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBakteriPustulKedelai",
-      "label": "Penyakit Bakteri Pustul",
       "gap": "variety",
       "status": "absent",
       "reason": "Tidak ada varietas/kultivar yang disebut.",
@@ -523,16 +412,6 @@
         "scope": "disease"
       },
       "candidate_count": "3"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBercakBijiUnguKedelai",
-      "label": "Penyakit Bercak Biji Ungu",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
     },
     {
       "plant": "Kedelai",
@@ -577,16 +456,6 @@
       "plant": "Kedelai",
       "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
       "label": "Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
-      "label": "Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -616,16 +485,6 @@
       "plant": "Kedelai",
       "disease": "PenyakitBercakTargetKedelai",
       "label": "Penyakit Bercak Target",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBercakTargetKedelai",
-      "label": "Penyakit Bercak Target",
       "gap": "variety",
       "status": "absent",
       "reason": "Tidak ada varietas/kultivar yang disebut.",
@@ -646,16 +505,6 @@
       "plant": "Kedelai",
       "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
       "label": "Penyakit Embun Palsu (Downy mildew)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
-      "label": "Penyakit Embun Palsu (Downy mildew)",
       "gap": "variety",
       "status": "absent",
       "reason": "Tidak ada varietas/kultivar yang disebut.",
@@ -669,16 +518,6 @@
       "gap": "severity",
       "status": "absent",
       "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitEmbunTepungPowderyMildewKedelai",
-      "label": "Penyakit Embun Tepung (Powdery Mildew)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -715,16 +554,6 @@
       "plant": "Kedelai",
       "disease": "PenyakitKaratDaunKedelai",
       "label": "Penyakit Karat Daun",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitKaratDaunKedelai",
-      "label": "Penyakit Karat Daun",
       "gap": "english",
       "status": "absent",
       "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
@@ -738,16 +567,6 @@
       "gap": "severity",
       "status": "absent",
       "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
-      "label": "Penyakit Kerdil Kedelai (Soybean Stunt Virus)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -784,16 +603,6 @@
       "plant": "Kedelai",
       "disease": "PenyakitLayuFusariumKedelai",
       "label": "Penyakit Layu Fusarium",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitLayuFusariumKedelai",
-      "label": "Penyakit Layu Fusarium",
       "gap": "variety",
       "status": "absent",
       "reason": "Tidak ada varietas/kultivar yang disebut.",
@@ -817,16 +626,6 @@
       "gap": "severity",
       "status": "absent",
       "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
-      "label": "Penyakit Mosaik Kedelai (Soybean Mosaic Virus)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -863,16 +662,6 @@
       "plant": "Kedelai",
       "disease": "PenyakitRebahKecambahKedelai",
       "label": "Penyakit Rebah Kecambah",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitRebahKecambahKedelai",
-      "label": "Penyakit Rebah Kecambah",
       "gap": "variety",
       "status": "available",
       "reason": "Ada nama varietas/kultivar dengan status tahan/toleran/rentan.",
@@ -896,7 +685,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "| Category         | Item                                                       |\n| ---------------- | ---------------------------------------------------------- |\n| DISEASE SYMPTOMS | Hypocotyl rot                                              |\n|                  | Post-emergence damping off                                 |\n|                  | Root rot                                                   |\n|                  | Pre-emergence damping off                                  |\n| INOCULUM SOURCE  | Debris from infected plant in previous season, weeds, soil |\n|                  | Sclerotia                                                  |\n|                  | Mycelia                                                    |\n|                  | Basidiospores?",
+        "text": "| Category         | Item                                                       |\r\n| ---------------- | ---------------------------------------------------------- |\r\n| DISEASE SYMPTOMS | Hypocotyl rot                                              |\r\n|                  | Post-emergence damping off                                 |\r\n|                  | Root rot                                                   |\r\n|                  | Pre-emergence damping off                                  |\r\n| INOCULUM SOURCE  | Debris from infected plant in previous season, weeds, soil |\r\n|                  | Sclerotia                                                  |\r\n|                  | Mycelia                                                    |\r\n|                  | Basidiospores?",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C011_01",
@@ -959,16 +748,6 @@
       "plant": "Kedelai",
       "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
       "label": "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
-      "label": "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)",
       "gap": "variety",
       "status": "available",
       "reason": "Ada nama varietas/kultivar dengan status tahan/toleran/rentan.",
@@ -983,16 +762,6 @@
         "scope": "disease"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "Padi",
-      "disease": "PenyakitBlasPadi",
-      "label": "Penyakit Blas",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
     },
     {
       "plant": "Padi",
@@ -1020,16 +789,6 @@
       "gap": "english",
       "status": "absent",
       "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Padi",
-      "disease": "PenyakitHawarDaunBakteriPadi",
-      "label": "Penyakit Hawar Daun Bakteri",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -1096,16 +855,6 @@
       "plant": "Padi",
       "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
       "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Padi",
-      "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
-      "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
       "gap": "variety",
       "status": "absent",
       "reason": "Tidak ada varietas/kultivar yang disebut.",
@@ -1145,16 +894,6 @@
       "plant": "Padi",
       "disease": "PenyakitTungroPadi",
       "label": "Penyakit Tungro",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Padi",
-      "disease": "PenyakitTungroPadi",
-      "label": "Penyakit Tungro",
       "gap": "english",
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
@@ -1179,25 +918,6 @@
       "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
       "candidate": {},
       "candidate_count": "0"
-    },
-    {
-      "plant": "UbiJalar",
-      "disease": "LayuFusariumUbiJalar",
-      "label": "layu fusarium",
-      "gap": "phase",
-      "status": "partial",
-      "reason": "Ada istilah masa/saat/periode, tetapi bukan label fase eksplisit.",
-      "candidate": {
-        "text": "Saat panen, produsen sering memanen ubi jalar di bawah suhu dan kelembaban relatif dan pengeringan dilakukan di lapangan dengan kisaran suhu optimum 29 – 32° C dengan kelembaban 85%, di mana kondisi tersebut memungkinkan penyembuhan periderm secara cepat dan lengkap (Nielsen and Johnson, 1974).",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P082_B007",
-        "page": "82",
-        "section": "",
-        "subsection": "",
-        "scope": "disease_context"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiJalar",
@@ -1246,16 +966,6 @@
         "scope": "disease"
       },
       "candidate_count": "1"
-    },
-    {
-      "plant": "UbiJalar",
-      "disease": "PenyakitBercakKuningUbiJalar",
-      "label": "Penyakit bercak kuning",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
     },
     {
       "plant": "UbiJalar",
@@ -1318,16 +1028,6 @@
       "plant": "UbiJalar",
       "disease": "PenyakitBusukHitamBlackRotUbiJalar",
       "label": "Penyakit busuk hitam (black rot)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiJalar",
-      "disease": "PenyakitBusukHitamBlackRotUbiJalar",
-      "label": "Penyakit busuk hitam (black rot)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1366,16 +1066,6 @@
       "plant": "UbiJalar",
       "disease": "PenyakitKudisUbiJalar",
       "label": "Penyakit kudis",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiJalar",
-      "disease": "PenyakitKudisUbiJalar",
-      "label": "Penyakit kudis",
       "gap": "english",
       "status": "absent",
       "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
@@ -1405,16 +1095,6 @@
       "plant": "UbiKayu",
       "disease": "AntraknosaUbiKayuBatang",
       "label": "Antraknosa",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "AntraknosaUbiKayuBatang",
-      "label": "Antraknosa",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1438,7 +1118,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -1472,16 +1152,6 @@
       "plant": "UbiKayu",
       "disease": "AntraknosaUbiKayuDaun",
       "label": "Antraknosa",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "AntraknosaUbiKayuDaun",
-      "label": "Antraknosa",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1505,7 +1175,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -1539,16 +1209,6 @@
       "plant": "UbiKayu",
       "disease": "BercakDaunBaurUbiKayu",
       "label": "Bercak daun baur",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BercakDaunBaurUbiKayu",
-      "label": "Bercak daun baur",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1572,7 +1232,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -1606,40 +1266,11 @@
       "plant": "UbiKayu",
       "disease": "BercakDaunCoklatUbiKayu",
       "label": "Bercak daun Coklat",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BercakDaunCoklatUbiKayu",
-      "label": "Bercak daun Coklat",
-      "gap": "variety",
-      "status": "partial",
-      "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
-      "candidate": {
-        "text": "Upaya untuk mengurangi kehilangan hasil panen atau penurunan produktivitas akibat serangan penyakit pada tanaman ubi kayu yaitu di antaranya dapat dilakukan melalui penggunaan tanaman tahan penyakit dan seleksi ketat terhadap bahan perbanyakan vegetatif tanaman.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P096_B008",
-        "page": "96",
-        "section": "5.3 Pengendalian Penyakit Pada",
-        "subsection": "",
-        "scope": "plant"
-      },
-      "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BercakDaunCoklatUbiKayu",
-      "label": "Bercak daun Coklat",
       "gap": "english",
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -1673,16 +1304,6 @@
       "plant": "UbiKayu",
       "disease": "BercakDaunPutihUbiKayu",
       "label": "Bercak daun putih",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BercakDaunPutihUbiKayu",
-      "label": "Bercak daun putih",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1706,7 +1327,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -1740,16 +1361,6 @@
       "plant": "UbiKayu",
       "disease": "BusukAkarDanUmbiUbiKayu",
       "label": "Busuk akar dan umbi",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BusukAkarDanUmbiUbiKayu",
-      "label": "Busuk akar dan umbi",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1773,7 +1384,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -1807,16 +1418,6 @@
       "plant": "UbiKayu",
       "disease": "BusukAkarUbiKayu",
       "label": "Busuk akar",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BusukAkarUbiKayu",
-      "label": "Busuk akar",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1840,7 +1441,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -1874,16 +1475,6 @@
       "plant": "UbiKayu",
       "disease": "BusukPangkalBatangUbiKayu",
       "label": "Busuk pangkal batang",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BusukPangkalBatangUbiKayu",
-      "label": "Busuk pangkal batang",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1907,7 +1498,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -1941,16 +1532,6 @@
       "plant": "UbiKayu",
       "disease": "BusukUmbiUbiKayu",
       "label": "Busuk Umbi",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BusukUmbiUbiKayu",
-      "label": "Busuk Umbi",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1974,7 +1555,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -2008,16 +1589,6 @@
       "plant": "UbiKayu",
       "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
       "label": "Cassava Brown Streak Disease (CBSD)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
-      "label": "Cassava Brown Streak Disease (CBSD)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2041,7 +1612,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -2075,16 +1646,6 @@
       "plant": "UbiKayu",
       "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
       "label": "Cassava Mosaic Begomovirus (CMBs)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
-      "label": "Cassava Mosaic Begomovirus (CMBs)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2108,7 +1669,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -2142,16 +1703,6 @@
       "plant": "UbiKayu",
       "disease": "HawarBakteriUbiKayu",
       "label": "Hawar bakteri",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "HawarBakteriUbiKayu",
-      "label": "Hawar bakteri",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2175,7 +1726,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -2209,40 +1760,11 @@
       "plant": "UbiKayu",
       "disease": "HawarDaunBakteriUbiKayu",
       "label": "Hawar daun bakteri",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "HawarDaunBakteriUbiKayu",
-      "label": "Hawar daun bakteri",
-      "gap": "variety",
-      "status": "partial",
-      "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
-      "candidate": {
-        "text": "Upaya untuk mengurangi kehilangan hasil panen atau penurunan produktivitas akibat serangan penyakit pada tanaman ubi kayu yaitu di antaranya dapat dilakukan melalui penggunaan tanaman tahan penyakit dan seleksi ketat terhadap bahan perbanyakan vegetatif tanaman.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P096_B008",
-        "page": "96",
-        "section": "5.3 Pengendalian Penyakit Pada",
-        "subsection": "",
-        "scope": "plant"
-      },
-      "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "HawarDaunBakteriUbiKayu",
-      "label": "Hawar daun bakteri",
       "gap": "english",
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -2276,16 +1798,6 @@
       "plant": "UbiKayu",
       "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
       "label": "Nekrosis pada titik tunas (Cassava bud necrosis)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
-      "label": "Nekrosis pada titik tunas (Cassava bud necrosis)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2309,7 +1821,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -2343,16 +1855,6 @@
       "plant": "UbiKayu",
       "disease": "SapuSetanWitchesBroomUbiKayu",
       "label": "Sapu setan (Witches broom)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "SapuSetanWitchesBroomUbiKayu",
-      "label": "Sapu setan (Witches broom)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2391,16 +1893,6 @@
       "plant": "UbiKayu",
       "disease": "SuperelongasiUbiKayu",
       "label": "Superelongasi",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "SuperelongasiUbiKayu",
-      "label": "Superelongasi",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2424,7 +1916,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -2458,16 +1950,6 @@
       "plant": "UbiKayu",
       "disease": "TanamanKerdilStuntUbiKayu",
       "label": "Tanaman kerdil (stunt)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "TanamanKerdilStuntUbiKayu",
-      "label": "Tanaman kerdil (stunt)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2491,7 +1973,7 @@
       "status": "partial",
       "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
       "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
+        "text": "|\r\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\r\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\r\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
         "document": "DOC002",
         "source_type": "md_chunk",
         "source_id": "DOC002_MD_C014_01",
@@ -2533,22 +2015,6 @@
       "subsection": "",
       "text": "Gejala tersebut dapat ditemukan pada padi fase anakan sampai fase matang susu.",
       "triage": "ambigu",
-      "status": "available",
-      "note": "Teks sumber tersedia; status triage masih awal."
-    },
-    {
-      "kind": "gejala",
-      "plant": "Padi",
-      "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
-      "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
-      "source": "DOC002",
-      "source_id": "SYM_032",
-      "chunk_id": "DOC002_C035_01",
-      "page": "35",
-      "section": "",
-      "subsection": "",
-      "text": "Infeksi pada daun bendera dapat menyebabkan daun menjadi abnormal di mana daun akan terpelintir dan memendek seperti pada Gambar 1.8.",
-      "triage": "bukan_gejala",
       "status": "available",
       "note": "Teks sumber tersedia; status triage masih awal."
     },
@@ -2629,22 +2095,6 @@
       "subsection": "",
       "text": "Gejala yang muncul pada tanaman yang terinfeksi P.",
       "triage": "ambigu",
-      "status": "available",
-      "note": "Teks sumber tersedia; status triage masih awal."
-    },
-    {
-      "kind": "gejala",
-      "plant": "Kedelai",
-      "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
-      "label": "Penyakit Embun Palsu (Downy mildew)",
-      "source": "DOC002",
-      "source_id": "SYM_066",
-      "chunk_id": "DOC002_C046_02",
-      "page": "46",
-      "section": "",
-      "subsection": "",
-      "text": "Daun menjadi kaku seperti gejala tanaman yang terinfeksi virus.",
-      "triage": "bukan_gejala",
       "status": "available",
       "note": "Teks sumber tersedia; status triage masih awal."
     },
@@ -2756,22 +2206,6 @@
       "section": "",
       "subsection": "",
       "text": "Gejala tanaman yang disebabkan oleh patogen P.",
-      "triage": "bukan_gejala",
-      "status": "available",
-      "note": "Teks sumber tersedia; status triage masih awal."
-    },
-    {
-      "kind": "gejala",
-      "plant": "Kedelai",
-      "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
-      "label": "Penyakit Hawar Bakteri (Bacterial Blight)",
-      "source": "DOC002",
-      "source_id": "SYM_100",
-      "chunk_id": "DOC002_C054_03",
-      "page": "54",
-      "section": "",
-      "subsection": "",
-      "text": "akibat serangan patogen ini maka benih yang dihasilkan menjadi berukuran kecil dan warnanya akan berubah.",
       "triage": "bukan_gejala",
       "status": "available",
       "note": "Teks sumber tersedia; status triage masih awal."
@@ -2916,22 +2350,6 @@
       "section": "",
       "subsection": "",
       "text": "Gejala serangan dan makroskopis ditunjukkan Gambar 4.",
-      "triage": "bukan_gejala",
-      "status": "available",
-      "note": "Teks sumber tersedia; status triage masih awal."
-    },
-    {
-      "kind": "gejala",
-      "plant": "UbiJalar",
-      "disease": "LayuFusariumUbiJalar",
-      "label": "layu fusarium",
-      "source": "DOC002",
-      "source_id": "SYM_159",
-      "chunk_id": "DOC002_C080_01",
-      "page": "80",
-      "section": "",
-      "subsection": "",
-      "text": "Gejala serangan Fusarium pada umbi ubi jalar berupa kanker melingkar permukaan yang minimal memengaruhi jaringan di bawahnya, berwarna coklat pucat sampai kehitaman kering, rerata diameter awalnya 2-4 mm, luka dapat tumbuh dan berkembang menghasilkan area gelap yang lebih luas (Gambar 2A).",
       "triage": "bukan_gejala",
       "status": "available",
       "note": "Teks sumber tersedia; status triage masih awal."
@@ -3285,38 +2703,6 @@
       "subsection": "",
       "text": "Gejala penyakit antraknosa pada kedelai dapat ditemukan pada bagian batang, tangkai daun, daun, dan polong.",
       "triage": "butuh_konsep_baru",
-      "status": "available",
-      "note": "Teks sumber tersedia; status triage masih awal."
-    },
-    {
-      "kind": "gejala",
-      "plant": "KacangHijau",
-      "disease": "PenyakitBercakDaunKacangHijau",
-      "label": "Penyakit Bercak Daun",
-      "source": "DOC005",
-      "source_id": "SYM_623",
-      "chunk_id": "DOC005_C059_02",
-      "page": "59",
-      "section": "",
-      "subsection": "",
-      "text": "Pada varietas rentan menyebabkan gejala defoliasi prematur pengurangan ukuran polong dan biji (Grewal et al. 1980).",
-      "triage": "bukan_gejala",
-      "status": "available",
-      "note": "Teks sumber tersedia; status triage masih awal."
-    },
-    {
-      "kind": "gejala",
-      "plant": "UbiKayu",
-      "disease": "TanamanKerdilStuntUbiKayu",
-      "label": "Tanaman kerdil (stunt)",
-      "source": "DOC002",
-      "source_id": "T5.2_BATANG#4",
-      "chunk_id": "",
-      "page": "94",
-      "section": "",
-      "subsection": "",
-      "text": "Tanaman tidak tumbuh secara normal, gejala ini umumnya terjadi pada tanaman yang mengalami infeksi awal oleh virus ini. Tanaman yang terinfeksi virus ini umumnya akan memiliki batang yang berukuran kecil",
-      "triage": "bukan_gejala",
       "status": "available",
       "note": "Teks sumber tersedia; status triage masih awal."
     },

@@ -522,7 +522,9 @@ def markdown(report: dict) -> str:
         "Sumber yang diaudit: `00_sumber_data/05_PenyakitUtamaKedelai.md`, "
         "`00_sumber_data/07_PenyakitKacangHijau.md`, baseline lengkap "
         "`02_extraction/llamaparse/baseline/DOC002.blocks.jsonl`, dan chunks "
-        "DOC002/DOC005. Tidak ada sumber eksternal.",
+        "DOC002/DOC005. Sumber eksternal terverifikasi ada di "
+        "`03_knowledge_tables/curated/EXTERNAL_ENV/` dan diringkas di "
+        "`reports/SUMBER_AUDIT.md`.",
         "",
         "> Catatan: `00_sumber_data/02_PenyakitTanamanPangan.md` hanya preview/"
         "truncated. Teks lengkap DOC002 ada di baseline blocks.",
@@ -551,6 +553,12 @@ def markdown(report: dict) -> str:
         )
 
     lines += [
+        "",
+        "## Cakupan sumber eksternal",
+        "",
+        "Fakta lingkungan, fase, pengendalian, dan varietas eksternal diaudit "
+        "di `reports/SUMBER_AUDIT.md`; setiap baris wajib punya `source_id`, "
+        "locator, dan kutipan verbatim.",
         "",
         "## Detail gap metadata",
         "",

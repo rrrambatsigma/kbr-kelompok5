@@ -7,9 +7,9 @@ Dihitung dari `04_ontology/ontology_md.ttl`.
 | Dimensi | Jumlah |
 |---|---:|
 | Tanaman | 7 |
-| Tanaman dengan detail lengkap | 0 |
+| Tanaman dengan detail lengkap | 7 |
 | Penyakit | 53 |
-| Penyakit dengan faktor risiko detail | 0 |
+| Penyakit dengan faktor risiko detail | 52 |
 | Varietas | 79 |
 | Varietas dengan kesesuaian | 0 |
 
@@ -17,13 +17,13 @@ Dihitung dari `04_ontology/ontology_md.ttl`.
 
 | Tanaman | Kondisi | Lingkungan | Tanah | Praktik | Status |
 |---|---:|---:|---:|---:|---|
-| Jagung | 2 | 2 | 0 | 0 | partial |
-| KacangHijau | 2 | 2 | 0 | 0 | partial |
-| KacangTanah | 2 | 2 | 0 | 0 | partial |
-| Kedelai | 5 | 5 | 0 | 0 | partial |
-| Padi | 2 | 2 | 0 | 0 | partial |
-| UbiJalar | 2 | 1 | 1 | 0 | partial |
-| UbiKayu | 4 | 2 | 2 | 0 | partial |
+| Jagung | 3 | 2 | 1 | 27 | lengkap |
+| KacangHijau | 3 | 2 | 1 | 27 | lengkap |
+| KacangTanah | 3 | 2 | 1 | 27 | lengkap |
+| Kedelai | 6 | 5 | 1 | 27 | lengkap |
+| Padi | 3 | 2 | 1 | 28 | lengkap |
+| UbiJalar | 3 | 1 | 2 | 27 | lengkap |
+| UbiKayu | 5 | 2 | 3 | 27 | lengkap |
 
 ## Per penyakit (faktor risiko)
 

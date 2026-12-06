@@ -49,18 +49,26 @@ SOIL_CLASSES = (
 
 PRACTICE_CLASSES = (
     "FaktorBudidaya",
-    "PemupukanBerimbang",
+    "PraktikPemupukanBerimbang",
     "PemupukanNitrogenBerlebih",
     "PemupukanOrganik",
-    "PupukHayati",
     "PemupukanPresisi",
-    "RotasiTanaman",
+    "PupukHayati",
+    "PraktikRotasiTanaman",
     "JarakTanam",
     "Pengairan",
     "Mulsa",
     "Sanitasi",
     "PengolahanTanah",
-    "PenggunaanBenihSehat",
+    "PraktikPenggunaanBenihSehat",
+    "Pupuk",
+    "Kompos",
+    "PupukUrea",
+    "PupukNPK",
+    "PupukKCl",
+    "PupukSP36",
+    "PupukOrganikCair",
+    "PupukKandang",
 )
 
 RISK_CLASSES = (
@@ -106,7 +114,10 @@ def build_report(graph: Graph) -> dict:
         env = [c for c in conditions if has_any_type(graph, c, ENV_CLASSES)]
         soil = [c for c in conditions if has_any_type(graph, c, SOIL_CLASSES)]
         practices = [
-            c for c in conditions if has_any_type(graph, c, PRACTICE_CLASSES)
+            c
+            for c in list(graph.objects(plant, K.memilikiPraktikAnjuran))
+            + list(graph.objects(plant, K.memilikiPupuk))
+            if has_any_type(graph, c, PRACTICE_CLASSES)
         ]
         plant_rows.append(
             {
@@ -142,7 +153,8 @@ def build_report(graph: Graph) -> dict:
             "pHMasam",
             "CurahHujanTinggi",
         }
-        detailed = any(
+        observations = list(graph.subjects(K.memengaruhiPenyakit, disease))
+        detailed = bool(observations) or any(
             local(type_uri) in detail_types
             for factor in factors
             for type_uri in graph.objects(factor, RDF.type)
@@ -153,6 +165,7 @@ def build_report(graph: Graph) -> dict:
                 "factor_count": len(factors),
                 "factor_types": factor_types,
                 "risk_types": risk_types,
+                "observations": len(observations),
                 "detailed": detailed,
             }
         )
