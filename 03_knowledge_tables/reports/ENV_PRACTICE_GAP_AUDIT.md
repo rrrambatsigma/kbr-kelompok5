@@ -1,6 +1,6 @@
 # Audit Gap Lingkungan, Praktik Budidaya, dan Faktor Risiko
 
-Dihitung dari `04_ontology/ontology_md.ttl`.
+Dihitung dari `04_ontology/ontology_md_inferred.ttl`.
 
 ## Ringkasan
 
@@ -9,7 +9,7 @@ Dihitung dari `04_ontology/ontology_md.ttl`.
 | Tanaman | 7 |
 | Tanaman dengan detail lengkap | 7 |
 | Penyakit | 53 |
-| Penyakit dengan faktor risiko detail | 52 |
+| Penyakit dengan faktor risiko detail | 53 |
 | Varietas | 79 |
 | Varietas dengan kesesuaian | 0 |
 
@@ -33,46 +33,46 @@ Dihitung dari `04_ontology/ontology_md.ttl`.
 | AntraknosaUbiKayuDaun | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
 | BercakDaunBaurUbiKayu | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
 | BercakDaunCoklatUbiKayu | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
-| BercakDaunPutihUbiKayu | 2 | Iklim, NamedIndividual, ObservasiLingkungan | - |
+| BercakDaunPutihUbiKayu | 2 | CurahHujanTinggi, Iklim, NamedIndividual, ObservasiLingkungan | - |
 | BusukAkarDanUmbiUbiKayu | 1 | KelembapanTanah, NamedIndividual, ObservasiLingkungan | - |
 | BusukAkarUbiKayu | 1 | KelembapanTanah, NamedIndividual, ObservasiLingkungan | - |
 | BusukPangkalBatangUbiKayu | 2 | KelembapanUdara, Musim, NamedIndividual, ObservasiLingkungan | - |
 | BusukUmbiUbiKayu | 1 | KelembapanTanah, NamedIndividual, ObservasiLingkungan | - |
 | CassavaBrownStreakDiseaseCBSDUbiKayu | 2 | CurahHujan, NamedIndividual, ObservasiLingkungan, Suhu | - |
 | CassavaMosaicBegomovirusCMBsUbiKayu | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
-| HawarBakteriUbiKayu | 3 | KelembapanUdara, Musim, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| HawarDaunBakteriUbiKayu | 3 | KelembapanUdara, Musim, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| LayuFusariumUbiJalar | 3 | Iklim, KelembapanTanah, NamedIndividual, ObservasiLingkungan, Suhu | - |
+| HawarBakteriUbiKayu | 3 | KelembapanUdara, Musim, NamedIndividual, ObservasiLingkungan, Suhu, SuhuTinggi | - |
+| HawarDaunBakteriUbiKayu | 3 | KelembapanUdara, Musim, NamedIndividual, ObservasiLingkungan, Suhu, SuhuTinggi | - |
+| LayuFusariumUbiJalar | 3 | Iklim, KelembapanTanah, KelembapanTanahSedang, NamedIndividual, ObservasiLingkungan, Suhu, SuhuTinggi | - |
 | NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu | 2 | Iklim, KelembapanUdara, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitAntraknosaKedelai | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
-| PenyakitBakteriPustulKedelai | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
+| PenyakitBakteriPustulKedelai | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu, SuhuTinggi | - |
 | PenyakitBelangMottleKacangTanah | 2 | Musim, NamedIndividual | - |
 | PenyakitBercakBijiUnguKedelai | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
-| PenyakitBercakDaunKacangHijau | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitBercakDaunKacangTanah | 4 | Iklim, KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitBercakKuningUbiJalar | 1 | NamedIndividual, ObservasiLingkungan, Suhu | - |
+| PenyakitBercakDaunKacangHijau | 2 | KelembapanUdara, KelembapanUdaraTinggi, NamedIndividual, ObservasiLingkungan, Suhu, SuhuTinggi | - |
+| PenyakitBercakDaunKacangTanah | 4 | Iklim, KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu, SuhuSedang | - |
+| PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu, SuhuTinggi | - |
+| PenyakitBercakKuningUbiJalar | 1 | NamedIndividual, ObservasiLingkungan, Suhu, SuhuSedang | - |
 | PenyakitBercakTargetKedelai | 1 | KelembapanUdara, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitBlasPadi | 2 | Iklim, Musim, NamedIndividual | - |
-| PenyakitBulaiJagung | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitBusukHitamBlackRotUbiJalar | 1 | NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitBusukPelepahJagung | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
+| PenyakitBulaiJagung | 2 | KelembapanUdara, KelembapanUdaraTinggi, NamedIndividual, ObservasiLingkungan, Suhu, SuhuSedang | - |
+| PenyakitBusukHitamBlackRotUbiJalar | 1 | NamedIndividual, ObservasiLingkungan, Suhu, SuhuSedang | - |
+| PenyakitBusukPelepahJagung | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu, SuhuTinggi | - |
 | PenyakitEmbunPalsuDownyMildewKedelai | 2 | FaktorRisiko, KelembapanUdara, NamedIndividual, Suhu | - |
-| PenyakitEmbunTepungKacangHijau | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitEmbunTepungPowderyMildewKedelai | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitHawarBakteriBacterialBlightKedelai | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
-| PenyakitHawarDaunBakteriPadi | 6 | Iklim, KelembapanUdara, KondisiTanah, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitHawarDaunJagung | 4 | Iklim, KelembapanUdara, KondisiTanah, NamedIndividual, ObservasiLingkungan, Suhu | - |
+| PenyakitEmbunTepungKacangHijau | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu, SuhuSedang | - |
+| PenyakitEmbunTepungPowderyMildewKedelai | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu, SuhuSedang | - |
+| PenyakitHawarBakteriBacterialBlightKedelai | 1 | CurahHujanTinggi, Iklim, NamedIndividual, ObservasiLingkungan | - |
+| PenyakitHawarDaunBakteriPadi | 6 | CurahHujanTinggi, Iklim, KelembapanUdara, KelembapanUdaraSedang, KondisiTanah, NamedIndividual, ObservasiLingkungan, Suhu, SuhuTinggi | - |
+| PenyakitHawarDaunJagung | 4 | Iklim, KelembapanUdara, KelembapanUdaraRendah, KondisiTanah, NamedIndividual, ObservasiLingkungan, Suhu, SuhuSedang | - |
 | PenyakitHawarPelepahDaunPadi | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitKaratDaunJagung | 3 | Iklim, NamedIndividual, ObservasiLingkungan, Suhu | - |
-| PenyakitKaratDaunKacangTanah | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu | - |
+| PenyakitKaratDaunJagung | 3 | Iklim, NamedIndividual, ObservasiLingkungan, Suhu, SuhuSedang | - |
+| PenyakitKaratDaunKacangTanah | 2 | KelembapanUdara, NamedIndividual, ObservasiLingkungan, Suhu, SuhuSedang | - |
 | PenyakitKaratDaunKedelai | 3 | CurahHujan, Iklim, Musim, NamedIndividual | - |
 | PenyakitKerdilKedelaiSoybeanStuntVirusKedelai | 1 | FaktorRisiko, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitKerdilRumputDanKerdilHampaPadi | 1 | Iklim, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitKudisUbiJalar | 2 | Musim, NamedIndividual, Suhu | - |
-| PenyakitLayuBakteriKacangTanah | 2 | KelembapanTanah, NamedIndividual, ObservasiLingkungan, Suhu | - |
+| PenyakitLayuBakteriKacangTanah | 2 | KelembapanTanah, NamedIndividual, ObservasiLingkungan, Suhu, SuhuTinggi | - |
 | PenyakitLayuFusariumKedelai | 2 | Iklim, NamedIndividual, ObservasiLingkungan | - |
-| PenyakitLayuKacangHijau | 2 | KelembapanTanah, NamedIndividual, ObservasiLingkungan, Suhu | - |
+| PenyakitLayuKacangHijau | 2 | KelembapanTanah, NamedIndividual, ObservasiLingkungan, Suhu, SuhuTinggi | - |
 | PenyakitLayuStewartJagung | 1 | Musim, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai | 1 | FaktorRisiko, NamedIndividual, ObservasiLingkungan | - |
 | PenyakitRebahKecambahKedelai | 1 | Musim, NamedIndividual | - |

@@ -1,8 +1,9 @@
-"""Audit kelengkapan KB pada ontology_md.ttl.
+"""Audit kelengkapan KB pada artefak runtime ontology.
 
 Laporan ini menjadi dashboard Phase 0: satu baris per penyakit, dengan status
 untuk lingkungan, patogen, pengendalian, bagian tanaman, gejala, dan enrichment
-lain. Sumber kebenaran adalah ontology_md.ttl, bukan ontology.ttl.
+lain. Default membaca ``ontology_md_inferred.ttl`` (runtime); gunakan
+``--asserted`` untuk audit authoring pada ``ontology_md.ttl``.
 """
 
 from __future__ import annotations
@@ -22,8 +23,9 @@ sys.path.insert(0, str(ONTO_DIR))
 
 from tbox import KBR  # noqa: E402
 import knowledge  # noqa: E402
+import runtime_audit  # noqa: E402
 
-ONTOLOGY_TTL = ONTO_DIR / "ontology_md.ttl"
+ONTOLOGY_TTL = runtime_audit.INFERRED_TTL
 REPORT_JSON = ONTO_DIR / "extraction_report_md.json"
 QUALITY_REPORT_JSON = ONTO_DIR / "extraction_report.json"
 OUTPUT_MD = TABLE_DIR / "reports" / "KB_COMPLETENESS.md"
@@ -396,6 +398,8 @@ def markdown(report: dict) -> str:
 
 
 def main() -> int:
+    global ONTOLOGY_TTL
+    ONTOLOGY_TTL = runtime_audit.ontology_path(runtime_audit.parse_ontology_argument())
     report = build()
     OUTPUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_MD.write_text(markdown(report), encoding="utf-8", newline="")

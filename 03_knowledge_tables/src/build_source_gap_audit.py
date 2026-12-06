@@ -25,9 +25,10 @@ sys.path.insert(0, str(TABLE_DIR / "src"))
 
 import build_enrichment_facts as ef  # noqa: E402
 import build_ontology as bo  # noqa: E402
+import runtime_audit  # noqa: E402
 from tbox import KBR  # noqa: E402
 
-ONTOLOGY_TTL = ONTO_DIR / "ontology_md.ttl"
+ONTOLOGY_TTL = runtime_audit.INFERRED_TTL
 OUTPUT_MD = TABLE_DIR / "reports" / "SOURCE_GAP_AUDIT.md"
 OUTPUT_JSON = TABLE_DIR / "reports" / "SOURCE_GAP_AUDIT.json"
 
@@ -653,6 +654,8 @@ def markdown(report: dict) -> str:
 
 
 def main() -> int:
+    global ONTOLOGY_TTL
+    ONTOLOGY_TTL = runtime_audit.ontology_path(runtime_audit.parse_ontology_argument())
     report = build()
     OUTPUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_MD.write_text(markdown(report), encoding="utf-8", newline="")

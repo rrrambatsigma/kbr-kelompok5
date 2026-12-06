@@ -1,9 +1,9 @@
 """Audit kelengkapan detail lingkungan, praktik budidaya, dan faktor risiko.
 
-Membaca artefak ontology enrichment (04_ontology/ontology_md.ttl) lalu
-menghitung cakupan detail per tanaman, penyakit, dan varietas. Output berupa
+Membaca artefak ontology enrichment runtime (04_ontology/ontology_md_inferred.ttl)
+lalu menghitung cakupan detail per tanaman, penyakit, dan varietas. Output berupa
 markdown + JSON di reports/ agar gap "belum diekstrak" vs "tidak ada di sumber"
-bisa ditinjau.
+bisa ditinjau. Gunakan ``--asserted`` untuk audit authoring.
 """
 
 from __future__ import annotations
@@ -21,8 +21,9 @@ PROJECT_ROOT = TABLE_DIR.parent
 ONTO_DIR = PROJECT_ROOT / "04_ontology"
 sys.path.insert(0, str(ONTO_DIR))
 import knowledge  # noqa: E402
+import runtime_audit  # noqa: E402
 
-ONTOLOGY_TTL = ONTO_DIR / "ontology_md.ttl"
+ONTOLOGY_TTL = runtime_audit.INFERRED_TTL
 REPORT_MD = TABLE_DIR / "reports" / "ENV_PRACTICE_GAP_AUDIT.md"
 REPORT_JSON = TABLE_DIR / "reports" / "ENV_PRACTICE_GAP_AUDIT.json"
 
@@ -209,7 +210,7 @@ def render_markdown(report: dict) -> str:
     lines = [
         "# Audit Gap Lingkungan, Praktik Budidaya, dan Faktor Risiko",
         "",
-        "Dihitung dari `04_ontology/ontology_md.ttl`.",
+        f"Dihitung dari `{ONTOLOGY_TTL.relative_to(PROJECT_ROOT).as_posix()}`.",
         "",
         "## Ringkasan",
         "",
@@ -272,6 +273,8 @@ def render_markdown(report: dict) -> str:
 
 
 def main() -> int:
+    global ONTOLOGY_TTL
+    ONTOLOGY_TTL = runtime_audit.ontology_path(runtime_audit.parse_ontology_argument())
     graph = load_graph()
     report = build_report(graph)
     REPORT_MD.write_text(render_markdown(report), encoding="utf-8", newline="\n")

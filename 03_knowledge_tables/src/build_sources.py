@@ -14,6 +14,8 @@ Output:
 
 Prinsip: semua sumber yang dipakai harus terdaftar; sumber non-verified tidak
 boleh dipakai sebagai bukti. Script gagal (exit 1) bila aturan itu dilanggar.
+Default membaca artefak runtime ``ontology_md_inferred.ttl``; gunakan
+``--asserted`` untuk audit authoring.
 """
 
 from __future__ import annotations
@@ -41,7 +43,10 @@ EXTERNAL_REGISTRY = SOURCES_DIR / "external" / "source_registry.csv"
 FACTS_CSV = TABLE_DIR / "auto" / "DOC002_md" / "DOC002_enrichment_facts.csv"
 CURATED_DIR = TABLE_DIR / "curated"
 EXTERNAL_ENV_DIR = CURATED_DIR / "EXTERNAL_ENV"
-ONTOLOGY_TTL = ROOT / "04_ontology" / "ontology_md.ttl"
+sys.path.insert(0, str(TABLE_DIR / "src"))
+import runtime_audit  # noqa: E402
+
+ONTOLOGY_TTL = runtime_audit.INFERRED_TTL
 
 OUT_CSV = SOURCES_DIR / "sources.csv"
 OUT_MD = SOURCES_DIR / "DAFTAR_SUMBER.md"
@@ -589,6 +594,8 @@ def render_audit(rows: list[dict[str, str]], nodes: set[str]) -> tuple[str, dict
 
 
 def main() -> int:
+    global ONTOLOGY_TTL
+    ONTOLOGY_TTL = runtime_audit.ontology_path(runtime_audit.parse_ontology_argument())
     rows = apply_usage(source_rows())
     rows.sort(key=lambda item: (KELOMPOK_ORDER.index(item["kelompok"]), item["source_id"]))
     nodes = source_nodes()
