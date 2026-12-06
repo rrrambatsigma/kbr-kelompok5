@@ -30,6 +30,42 @@ def _load_asserted() -> Graph:
     return graph
 
 
+def add_transitive_closure(graph: Graph) -> int:
+    """Lengkapi closure properti ``owl:TransitiveProperty`` secara generik.
+
+    Pellet pada owlready2 tidak mematerialisasi closure untuk properti yang
+    sekaligus asymmetric/irreflexive. Closure dihitung dari TBox, tanpa daftar
+    properti domain di Python.
+    """
+    added = 0
+    properties = set(graph.subjects(RDF.type, OWL.TransitiveProperty))
+    for prop in properties:
+        edges = set(graph.subject_objects(prop))
+        if not edges:
+            continue
+        adjacency: dict = {}
+        for left, right in edges:
+            adjacency.setdefault(left, set()).add(right)
+        for start in list(adjacency):
+            reachable: set = set()
+            stack = list(adjacency.get(start, ()))
+            while stack:
+                node = stack.pop()
+                if node in reachable:
+                    continue
+                reachable.add(node)
+                stack.extend(adjacency.get(node, ()))
+            if start in reachable:
+                raise RuntimeError(
+                    f"closure {prop} menghasilkan siklus pada {start}"
+                )
+            for end in reachable:
+                if (start, end) not in edges:
+                    graph.add((start, prop, end))
+                    added += 1
+    return added
+
+
 def materialize() -> int:
     from owlready2 import World
 
@@ -45,7 +81,10 @@ def materialize() -> int:
     anonymous = URIRef("http://anonymous")
     for triple in list(inferred.triples((anonymous, None, None))):
         inferred.remove(triple)
-    serialized = inferred.serialize(format="turtle")
+    result = Graph()
+    result.parse(data=inferred.serialize(format="turtle"), format="turtle")
+    closure_added = add_transitive_closure(result)
+    serialized = result.serialize(format="turtle")
     OUTPUT_TTL.write_text(serialized, encoding="utf-8", newline="")
     saved = Graph()
     saved.parse(data=serialized, format="turtle")
@@ -54,6 +93,7 @@ def materialize() -> int:
     added = inferred_count - len(asserted)
     print(f"output: {OUTPUT_TTL}")
     print(f"triples: {inferred_count} (asserted {len(asserted)}, added {added})")
+    print(f"transitive closure: +{closure_added}")
     print(f"swrl rules: {swrl_count}")
     return inferred_count
 

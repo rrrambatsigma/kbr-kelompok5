@@ -453,6 +453,27 @@ def practice_rows() -> tuple[list[dict[str, str]], list[dict[str, str]], list[tu
     return entities, facts, properties
 
 
+def add_observation_averages(graph: Graph) -> None:
+    """Hitung rata-rata observasi rentang untuk klasifikasi SWRL."""
+    for obs in graph.subjects(RDF.type, KBR.ObservasiLingkungan):
+        if graph.value(obs, KBR.nilaiRataRata) is not None:
+            continue
+        single = graph.value(obs, KBR.nilaiTunggal)
+        low = graph.value(obs, KBR.nilaiMin)
+        high = graph.value(obs, KBR.nilaiMaks)
+        average = None
+        if single is not None:
+            average = float(single)
+        elif low is not None and high is not None:
+            average = (float(low) + float(high)) / 2
+        elif low is not None:
+            average = float(low)
+        elif high is not None:
+            average = float(high)
+        if average is not None:
+            graph.add((obs, KBR.nilaiRataRata, Literal(average, datatype=XSD.decimal)))
+
+
 def add_facts(graph: Graph, rows: list[dict[str, str]]) -> None:
     for row in rows:
         subject_local = (row.get("subject_local") or "").strip()
@@ -668,6 +689,7 @@ def build() -> tuple[Graph, dict, list[str]]:
     descriptions = read_csv(DESCRIPTIONS_CSV) + ext_descriptions
     add_entities(graph, entities)
     add_facts(graph, facts)
+    add_observation_averages(graph)
     for local, prop, value in practice_props:
         graph.add((KBR[local], KBR[prop], Literal(value, lang="id")))
     external_source_links = add_external_source_links(graph)

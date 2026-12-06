@@ -70,6 +70,7 @@ EXPECTED_MISSING_CLASSES = [
     "KetinggianTempat",
     "KondisiDrainase",
     "KurasiPakar",
+    "ObjekObservasi",
     "Observasi",
     "ObservasiLingkungan",
     "OntologiRujukan",

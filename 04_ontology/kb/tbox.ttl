@@ -4,6 +4,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
 
 <http://kbr.kelompok5.org/penyakit-tanaman-pangan> a owl:Ontology ;
     rdfs:label "Ontologi Penyakit Tanaman Pangan Indonesia"@id ;
@@ -546,7 +547,9 @@
     skos:prefLabel "Varietas Unggul"@id .
 
 <http://kbr.kelompok5.org/penyakit-tanaman-pangan#bagianDari> a owl:ObjectProperty,
-        owl:TransitiveProperty ;
+        owl:TransitiveProperty,
+        owl:IrreflexiveProperty,
+        owl:AsymmetricProperty ;
     rdfs:label "bagian dari"@id ;
     rdfs:comment "Bagian tanaman merupakan bagian dari bagian tanaman lain."@id ;
     rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#BagianTanaman> ;
@@ -707,7 +710,8 @@
     rdfs:range rdf:PlainLiteral ;
     skos:prefLabel "kutipan sumber"@id .
 
-<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiFase> a owl:ObjectProperty ;
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiFase> a owl:ObjectProperty,
+        owl:FunctionalProperty ;
     rdfs:label "memiliki fase"@id ;
     rdfs:comment "Diagnosis memiliki fase pertumbuhan yang dipilih pengguna."@id ;
     rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
@@ -732,6 +736,7 @@
     rdfs:label "memiliki observasi"@id ;
     rdfs:comment "Diagnosis memiliki observasi gejala atau faktor lingkungan."@id ;
     rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObjekObservasi> ;
     skos:prefLabel "memiliki observasi"@id .
 
 <http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiPraktikAnjuran> a owl:ObjectProperty ;
@@ -748,7 +753,8 @@
     rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> ;
     skos:prefLabel "memiliki pupuk"@id .
 
-<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiTanaman> a owl:ObjectProperty ;
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiTanaman> a owl:ObjectProperty,
+        owl:FunctionalProperty ;
     rdfs:label "memiliki tanaman"@id ;
     rdfs:comment "Diagnosis memiliki tanaman yang diamati."@id ;
     rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
@@ -1123,7 +1129,9 @@
             owl:oneOf ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#UbiKayu> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#UbiJalar> ) ] ;
     skos:prefLabel "Umbi-Umbian"@id .
 
-<http://kbr.kelompok5.org/penyakit-tanaman-pangan#didahuluiOleh> a owl:ObjectProperty ;
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#didahuluiOleh> a owl:ObjectProperty,
+        owl:TransitiveProperty,
+        owl:AsymmetricProperty ;
     rdfs:label "didahului oleh"@id ;
     rdfs:comment "Kebalikan dari diikutiOleh."@id ;
     rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
@@ -1131,7 +1139,9 @@
     owl:inverseOf <http://kbr.kelompok5.org/penyakit-tanaman-pangan#diikutiOleh> ;
     skos:prefLabel "didahului oleh"@id .
 
-<http://kbr.kelompok5.org/penyakit-tanaman-pangan#diikutiOleh> a owl:ObjectProperty ;
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#diikutiOleh> a owl:ObjectProperty,
+        owl:TransitiveProperty,
+        owl:AsymmetricProperty ;
     rdfs:label "diikuti oleh"@id ;
     rdfs:comment "Fase pertumbuhan diikuti oleh fase pertumbuhan berikutnya."@id ;
     rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
@@ -1765,3 +1775,43 @@ prov:wasDerivedFrom a owl:ObjectProperty ;
 [] a owl:AllDisjointClasses ;
     owl:members ( <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaseVegetatif> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaseGeneratif> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePembibitan> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaseAnakan> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePemasakan> <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePanen> ) .
 
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObjekObservasi> a owl:Class ;
+    rdfs:label "Objek Observasi"@id ;
+    rdfs:comment "Gabungan observasi gejala dan observasi lingkungan."@id ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf (
+            <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Gejala>
+            <http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObservasiLingkungan>
+        )
+    ] ;
+    skos:definition "Kelas union untuk semua objek yang dapat menjadi observasi diagnosis."@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    skos:prefLabel "Objek Observasi"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#caraAplikasi> rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> .
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#frekuensi> rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> .
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#waktuAplikasi> rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> .
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#keterangan> rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> .
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#dosis> rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> .
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#satuanDosis> rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> .
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#kandunganHara> rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Pupuk> .
+
+prov:wasDerivedFrom skos:definition "Entitas diturunkan dari sumber atau entitas lain."@id ; dcterms:source "PROV-O"@id .
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#nilaiRataRata> a owl:DatatypeProperty ;
+    rdfs:label "nilai rata-rata"@id ;
+    rdfs:comment "Nilai rata-rata observasi dari batas bawah dan atas."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#ObservasiLingkungan> ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Nilai rata-rata observasi yang dipakai untuk klasifikasi numerik."@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    skos:prefLabel "nilai rata-rata"@id .
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#merekomendasikanPraktik> a owl:ObjectProperty ;
+    rdfs:label "merekomendasikan praktik"@id ;
+    rdfs:comment "Diagnosis merekomendasikan praktik budidaya untuk tanaman yang diamati."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Diagnosis> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FaktorBudidaya> ;
+    skos:definition "Relasi hasil inferensi dari diagnosis ke praktik anjuran tanaman."@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    skos:prefLabel "merekomendasikan praktik"@id .

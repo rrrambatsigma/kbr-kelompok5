@@ -233,7 +233,20 @@ def _derive_disjoint_pairs(graph: Graph) -> list[tuple[str, str]]:
 
 
 CLASSES = _derive_classes(_TBOX)
-TOP_DOMAINS = sorted(name for name, (_label, parent, _comment) in CLASSES.items() if parent is None)
+_UNION_HELPER_CLASSES = {
+    name
+    for name in CLASSES
+    if any(
+        (eq, OWL.unionOf, None) in _TBOX
+        for eq in _TBOX.objects(KBR[name], OWL.equivalentClass)
+    )
+}
+TOP_DOMAINS = sorted(
+    name
+    for name, (_label, parent, _comment) in CLASSES.items()
+    if parent is None and name not in _UNION_HELPER_CLASSES
+)
+HELPER_CLASSES = set(_UNION_HELPER_CLASSES)
 NOMINAL_CLASSES = _derive_nominals(_TBOX)
 ALL_DISJOINT_GROUPS = _derive_disjoint_groups(_TBOX)
 OBJECT_PROPERTIES = _derive_object_properties(_TBOX)

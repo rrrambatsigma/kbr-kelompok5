@@ -5,7 +5,7 @@ Sumber baris: `DOC002_descriptions.csv`; seluruh literal verbatim dari sumber.
 | Kelompok subjek | Jumlah |
 |---|---:|
 | BagianTanaman | 9 |
-| FaktorLingkungan | 26 |
+| FaktorLingkungan | 23 |
 | Gejala | 21 |
 | GejalaAkar | 15 |
 | GejalaBatang | 35 |
@@ -16,6 +16,8 @@ Sumber baris: `DOC002_descriptions.csv`; seluruh literal verbatim dari sumber.
 | GejalaPolong | 2 |
 | GejalaPucuk | 4 |
 | GejalaUmbi | 3 |
+| Iklim | 1 |
+| KondisiTanah | 1 |
 | Legum | 3 |
 | PengendalianBiologis | 8 |
 | PengendalianFisik | 2 |
@@ -29,12 +31,12 @@ Sumber baris: `DOC002_descriptions.csv`; seluruh literal verbatim dari sumber.
 | UmbiUmbian | 2 |
 | Varietas | 47 |
 | owl:Class | 86 |
-| **Total baris** | **458** |
+| **Total baris** | **457** |
 
 | Status verifikasi | Jumlah |
 |---|---:|
 | auto_ok | 292 |
-| needs_review | 166 |
+| needs_review | 165 |
 
 | Asal baris | Jumlah |
 |---|---:|
@@ -42,15 +44,15 @@ Sumber baris: `DOC002_descriptions.csv`; seluruh literal verbatim dari sumber.
 | kalimat terkait istilah kelas, bukan definisi | 83 |
 | disalin dari fakta enrichment | 60 |
 | frasa kunci pada kalimat sumber | 49 |
-| fallback korpus dokumen penuh (di luar filter 7 tanaman) | 11 |
 | definisi kategori turunan | 11 |
+| fallback korpus dokumen penuh (di luar filter 7 tanaman) | 10 |
 | definisi sumber | 8 |
 | kata kunci, bukan frasa utuh | 5 |
 | paragraf pembuka dokumen sumber | 1 |
 | bukti tautan kondisi | 1 |
 
-Individu sasaran: 176, terisi: 157, kosong: 19.
-Kelas: 145, terisi: 86, kosong: 59.
+Individu sasaran: 173, terisi: 154, kosong: 19.
+Kelas: 146, terisi: 86, kosong: 60.
 
 ## Individu tanpa deskripsi
 
@@ -109,6 +111,7 @@ Kelas: 145, terisi: 86, kosong: 59.
 | KetinggianTempat | Ketinggian Tempat |
 | KondisiDrainase | Kondisi Drainase |
 | KurasiPakar | Kurasi Pakar |
+| ObjekObservasi | Objek Observasi |
 | Observasi | Observasi |
 | ObservasiLingkungan | Observasi Lingkungan |
 | OntologiRujukan | Ontologi Rujukan |

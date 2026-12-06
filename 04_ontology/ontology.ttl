@@ -1691,7 +1691,9 @@ ptp:TeksturTanah a owl:Class ;
     skos:definition "Faktor tekstur tanah."@id ;
     skos:prefLabel "Tekstur Tanah"@id .
 
-ptp:bagianDari a owl:ObjectProperty,
+ptp:bagianDari a owl:AsymmetricProperty,
+        owl:IrreflexiveProperty,
+        owl:ObjectProperty,
         owl:TransitiveProperty ;
     rdfs:label "bagian dari"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -1705,6 +1707,7 @@ ptp:caraAplikasi a owl:DatatypeProperty ;
     rdfs:label "cara aplikasi"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Cara/metode aplikasi praktik budidaya."@id ;
+    rdfs:domain ptp:FaktorBudidaya ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Cara/metode aplikasi praktik budidaya."@id ;
     skos:prefLabel "cara aplikasi"@id .
@@ -1784,6 +1787,7 @@ ptp:dosis a owl:DatatypeProperty ;
     rdfs:label "dosis"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Dosis aplikasi praktik budidaya/pupuk."@id ;
+    rdfs:domain ptp:Pupuk ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Dosis aplikasi praktik budidaya/pupuk."@id ;
     skos:prefLabel "dosis"@id .
@@ -1792,6 +1796,7 @@ ptp:frekuensi a owl:DatatypeProperty ;
     rdfs:label "frekuensi"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Frekuensi aplikasi praktik budidaya."@id ;
+    rdfs:domain ptp:FaktorBudidaya ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Frekuensi aplikasi praktik budidaya."@id ;
     skos:prefLabel "frekuensi"@id .
@@ -1862,6 +1867,7 @@ ptp:kandunganHara a owl:DatatypeProperty ;
     rdfs:label "kandungan hara"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Kandungan unsur hara pada pupuk."@id ;
+    rdfs:domain ptp:Pupuk ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Kandungan unsur hara pada pupuk."@id ;
     skos:prefLabel "kandungan hara"@id .
@@ -1870,6 +1876,7 @@ ptp:keterangan a owl:DatatypeProperty ;
     rdfs:label "keterangan"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Keterangan tambahan entitas/praktik."@id ;
+    rdfs:domain ptp:FaktorBudidaya ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Keterangan tambahan entitas/praktik."@id ;
     skos:prefLabel "keterangan"@id .
@@ -1928,7 +1935,8 @@ ptp:lisensiReferensi a owl:DatatypeProperty ;
     skos:definition "Lisensi sumber referensi bila tercantum."@id ;
     skos:prefLabel "lisensi referensi"@id .
 
-ptp:memilikiFase a owl:ObjectProperty ;
+ptp:memilikiFase a owl:FunctionalProperty,
+        owl:ObjectProperty ;
     rdfs:label "memiliki fase"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Diagnosis memiliki fase pertumbuhan yang dipilih pengguna."@id ;
@@ -1960,6 +1968,7 @@ ptp:memilikiObservasi a owl:ObjectProperty ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Diagnosis memiliki observasi gejala atau faktor lingkungan."@id ;
     rdfs:domain ptp:Diagnosis ;
+    rdfs:range ptp:ObjekObservasi ;
     skos:definition "Diagnosis memiliki observasi gejala atau faktor lingkungan."@id ;
     skos:prefLabel "memiliki observasi"@id .
 
@@ -1981,7 +1990,8 @@ ptp:memilikiPupuk a owl:ObjectProperty ;
     skos:definition "Praktik pemupukan menggunakan jenis pupuk tertentu."@id ;
     skos:prefLabel "memiliki pupuk"@id .
 
-ptp:memilikiTanaman a owl:ObjectProperty ;
+ptp:memilikiTanaman a owl:FunctionalProperty,
+        owl:ObjectProperty ;
     rdfs:label "memiliki tanaman"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Diagnosis memiliki tanaman yang diamati."@id ;
@@ -2054,6 +2064,17 @@ ptp:merekomendasikanPengendalian a owl:ObjectProperty ;
     rdfs:subPropertyOf ptp:berkaitanPengendalian ;
     skos:definition "Diagnosis merekomendasikan tindakan pengendalian."@id ;
     skos:prefLabel "merekomendasikan pengendalian"@id .
+
+ptp:merekomendasikanPraktik a owl:ObjectProperty ;
+    rdfs:label "merekomendasikan praktik"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id,
+        "Dokumentasi TBox"@id ;
+    rdfs:comment "Diagnosis merekomendasikan praktik budidaya untuk tanaman yang diamati."@id ;
+    rdfs:domain ptp:Diagnosis ;
+    rdfs:range ptp:FaktorBudidaya ;
+    skos:definition "Diagnosis merekomendasikan praktik budidaya untuk tanaman yang diamati."@id,
+        "Relasi hasil inferensi dari diagnosis ke praktik anjuran tanaman."@id ;
+    skos:prefLabel "merekomendasikan praktik"@id .
 
 ptp:merekomendasikanVarietas a owl:ObjectProperty ;
     rdfs:label "merekomendasikan varietas"@id ;
@@ -2135,6 +2156,17 @@ ptp:nilaiMin a owl:DatatypeProperty ;
     rdfs:range xsd:decimal ;
     skos:definition "Batas bawah nilai observasi lingkungan."@id ;
     skos:prefLabel "nilai minimum"@id .
+
+ptp:nilaiRataRata a owl:DatatypeProperty ;
+    rdfs:label "nilai rata-rata"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id,
+        "Dokumentasi TBox"@id ;
+    rdfs:comment "Nilai rata-rata observasi dari batas bawah dan atas."@id ;
+    rdfs:domain ptp:ObservasiLingkungan ;
+    rdfs:range xsd:decimal ;
+    skos:definition "Nilai rata-rata observasi dari batas bawah dan atas."@id,
+        "Nilai rata-rata observasi yang dipakai untuk klasifikasi numerik."@id ;
+    skos:prefLabel "nilai rata-rata"@id .
 
 ptp:nilaiTunggal a owl:DatatypeProperty ;
     rdfs:label "nilai tunggal"@id ;
@@ -2237,6 +2269,7 @@ ptp:satuanDosis a owl:DatatypeProperty ;
     rdfs:label "satuan dosis"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Satuan dosis praktik budidaya."@id ;
+    rdfs:domain ptp:Pupuk ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Satuan dosis praktik budidaya."@id ;
     skos:prefLabel "satuan dosis"@id .
@@ -2335,6 +2368,7 @@ ptp:waktuAplikasi a owl:DatatypeProperty ;
     rdfs:label "waktu aplikasi"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Waktu aplikasi praktik budidaya."@id ;
+    rdfs:domain ptp:FaktorBudidaya ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Waktu aplikasi praktik budidaya."@id ;
     skos:prefLabel "waktu aplikasi"@id .
@@ -7004,12 +7038,24 @@ ptp:MalaiKosong a ptp:GejalaKanonik,
     skos:prefLabel "empty panicle"@en,
         "Malai kosong"@id .
 
+ptp:ObjekObservasi a owl:Class ;
+    rdfs:label "Objek Observasi"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id,
+        "Dokumentasi TBox"@id ;
+    rdfs:comment "Gabungan observasi gejala dan observasi lingkungan."@id ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:unionOf ( ptp:Gejala ptp:ObservasiLingkungan ) ] ;
+    skos:definition "Gabungan observasi gejala dan observasi lingkungan."@id,
+        "Kelas union untuk semua objek yang dapat menjadi observasi diagnosis."@id ;
+    skos:prefLabel "Objek Observasi"@id .
+
 ptp:ObservasiPenyakitBulaiJagungKelembapan90Persen a ptp:KelembapanUdara,
         ptp:ObservasiLingkungan,
         owl:NamedIndividual ;
     rdfs:label "Kelembapan 90Persen pada Penyakit Bulai"@id ;
     ptp:didukungOleh ptp:BuktiLingkunganPenyakitBulaiJagung ;
     ptp:memengaruhiPenyakit ptp:PenyakitBulaiJagung ;
+    ptp:nilaiRataRata 90.0 ;
     ptp:nilaiTunggal 90.0 ;
     ptp:operatorNilai ">" ;
     ptp:satuan "%" ;
@@ -7024,6 +7070,7 @@ ptp:ObservasiPenyakitBulaiJagungSuhu24Celsius a ptp:ObservasiLingkungan,
     rdfs:label "Suhu 24Celsius pada Penyakit Bulai"@id ;
     ptp:didukungOleh ptp:BuktiLingkunganPenyakitBulaiJagung ;
     ptp:memengaruhiPenyakit ptp:PenyakitBulaiJagung ;
+    ptp:nilaiRataRata 24.0 ;
     ptp:nilaiTunggal 24.0 ;
     ptp:operatorNilai "<" ;
     ptp:satuan "°C" ;
@@ -7042,6 +7089,7 @@ ptp:ObservasiPenyakitKaratDaunJagungSuhu25Koma2Sampai28Koma8Celsius a ptp:Observ
     ptp:memengaruhiPenyakit ptp:PenyakitKaratDaunJagung ;
     ptp:nilaiMaks 28.8 ;
     ptp:nilaiMin 25.2 ;
+    ptp:nilaiRataRata 27.0 ;
     ptp:operatorNilai "range" ;
     ptp:satuan "°C" ;
     dcterms:source "Turunan relasi ontology"@id ;
@@ -8103,7 +8151,9 @@ ptp:XanthomonasOryzae a ptp:Bakteri,
     skos:definition "Bakteri Xanthomonas oryzae yang menyebabkan penyakit Penyakit Hawar Daun Bakteri pada tanaman Padi."@id ;
     skos:prefLabel "Xanthomonas oryzae"@id .
 
-ptp:didahuluiOleh a owl:ObjectProperty ;
+ptp:didahuluiOleh a owl:AsymmetricProperty,
+        owl:ObjectProperty,
+        owl:TransitiveProperty ;
     rdfs:label "didahului oleh"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Kebalikan dari diikutiOleh."@id ;
@@ -8113,7 +8163,9 @@ ptp:didahuluiOleh a owl:ObjectProperty ;
     skos:definition "Kebalikan dari diikutiOleh."@id ;
     skos:prefLabel "didahului oleh"@id .
 
-ptp:diikutiOleh a owl:ObjectProperty ;
+ptp:diikutiOleh a owl:AsymmetricProperty,
+        owl:ObjectProperty,
+        owl:TransitiveProperty ;
     rdfs:label "diikuti oleh"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
     rdfs:comment "Fase pertumbuhan diikuti oleh fase pertumbuhan berikutnya."@id ;
@@ -8264,7 +8316,9 @@ ptp:terdapatPada a owl:ObjectProperty ;
 
 prov:wasDerivedFrom a owl:ObjectProperty ;
     rdfs:label "was derived from"@id ;
+    dcterms:source "PROV-O"@id ;
     rdfs:comment "Entitas diturunkan dari sumber atau entitas lain."@id ;
+    skos:definition "Entitas diturunkan dari sumber atau entitas lain."@id ;
     skos:prefLabel "was derived from"@id .
 
 ptp:BahanOrganik a owl:Class ;
@@ -18419,14 +18473,6 @@ ptp:PenyakitRisiko a owl:Class ;
     skos:definition "Kelas turunan penyakit berdasarkan faktor risiko detail (inferensi SWRL)."@id ;
     skos:prefLabel "Penyakit Risiko"@id .
 
-ptp:Pupuk a owl:Class ;
-    rdfs:label "Pupuk"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Jenis pupuk yang diaplikasikan."@id ;
-    rdfs:subClassOf ptp:FaktorBudidaya ;
-    skos:definition "Jenis pupuk yang diaplikasikan."@id ;
-    skos:prefLabel "Pupuk"@id .
-
 ptp:Bakteri a owl:Class ;
     rdfs:label "Bakteri"@id ;
     dcterms:source "Dokumentasi TBox"@id ;
@@ -18657,14 +18703,6 @@ ptp:StatusHara a owl:Class ;
     rdfs:subClassOf ptp:FaktorLahan ;
     skos:definition "Status ketersediaan unsur hara tanah."@id ;
     skos:prefLabel "Status Hara"@id .
-
-ptp:ObservasiLingkungan a owl:Class ;
-    rdfs:label "Observasi Lingkungan"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Individu observasi kuantitatif atau kualitatif faktor lingkungan."@id ;
-    rdfs:subClassOf ptp:FaktorLingkungan ;
-    skos:definition "Individu observasi kuantitatif atau kualitatif faktor lingkungan."@id ;
-    skos:prefLabel "Observasi Lingkungan"@id .
 
 ptp:Padi a ptp:Serealia,
         owl:NamedIndividual ;
@@ -18924,6 +18962,14 @@ ptp:PenyakitKerdilKedelaiSoybeanStuntVirusKedelai a ptp:Penyakit,
     skos:prefLabel "Soybean Stunt Virus"@en,
         "Penyakit Kerdil Kedelai (Soybean Stunt Virus)"@id .
 
+ptp:Pupuk a owl:Class ;
+    rdfs:label "Pupuk"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Jenis pupuk yang diaplikasikan."@id ;
+    rdfs:subClassOf ptp:FaktorBudidaya ;
+    skos:definition "Jenis pupuk yang diaplikasikan."@id ;
+    skos:prefLabel "Pupuk"@id .
+
 ptp:UbiJalar a ptp:UmbiUmbian,
         owl:NamedIndividual ;
     rdfs:label "Ubi jalar"@id ;
@@ -18945,6 +18991,14 @@ ptp:UbiJalar a ptp:UmbiUmbian,
         "ubi jalar"@id ;
     skos:definition "Tanaman pangan umbi-umbian penghasil umbi akar yang kaya karbohidrat."@id ;
     skos:prefLabel "Ubi jalar"@id .
+
+ptp:ObservasiLingkungan a owl:Class ;
+    rdfs:label "Observasi Lingkungan"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Individu observasi kuantitatif atau kualitatif faktor lingkungan."@id ;
+    rdfs:subClassOf ptp:FaktorLingkungan ;
+    skos:definition "Individu observasi kuantitatif atau kualitatif faktor lingkungan."@id ;
+    skos:prefLabel "Observasi Lingkungan"@id .
 
 ptp:PenyakitBakteriPustulKedelai a ptp:Penyakit,
         owl:NamedIndividual ;
@@ -19760,14 +19814,6 @@ ptp:PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai a ptp:Penyakit,
     skos:definition "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus) pada tanaman Kedelai, disebabkan oleh Cowpea Mild Mottle Virus, dengan gejala antara lain Kerdil tanaman, Klorosis daun, Mosaik daun, Pertumbuhan abnormal."@id ;
     skos:prefLabel "Cowpea Mild Mottle Virus"@en,
         "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)"@id .
-
-ptp:FaktorBudidaya a owl:Class ;
-    rdfs:label "Faktor Budidaya"@id ;
-    dcterms:source "Dokumentasi TBox"@id ;
-    rdfs:comment "Praktik budidaya yang memengaruhi penyakit dan produksi."@id ;
-    rdfs:subClassOf ptp:FaktorRisiko ;
-    skos:definition "Praktik budidaya yang memengaruhi penyakit dan produksi."@id ;
-    skos:prefLabel "Faktor Budidaya"@id .
 
 ptp:FaseMatangSusu a ptp:FasePemasakan,
         owl:NamedIndividual ;
@@ -20718,6 +20764,14 @@ ptp:PenyakitRebahSemaiKedelai a ptp:Penyakit,
     skos:definition "Penyakit Rebah Semai pada tanaman Kedelai, disebabkan oleh Sclerotium rolfsii, dengan gejala antara lain Bercak pada tanaman, Busuk batang, Klorosis daun, Layu daun."@id ;
     skos:prefLabel "Damping-off"@en,
         "Penyakit Rebah Semai"@id .
+
+ptp:FaktorBudidaya a owl:Class ;
+    rdfs:label "Faktor Budidaya"@id ;
+    dcterms:source "Dokumentasi TBox"@id ;
+    rdfs:comment "Praktik budidaya yang memengaruhi penyakit dan produksi."@id ;
+    rdfs:subClassOf ptp:FaktorRisiko ;
+    skos:definition "Praktik budidaya yang memengaruhi penyakit dan produksi."@id ;
+    skos:prefLabel "Faktor Budidaya"@id .
 
 ptp:PengendalianKulturTeknis a owl:Class ;
     rdfs:label "Pengendalian Kultur Teknis"@id ;
@@ -22078,7 +22132,7 @@ ptp:BukuDOC005 a ptp:Buku,
         ptp:PenyakitLayuKacangHijau ;
     ptp:identifierSumber "DOC005" ;
     ptp:judulReferensi "Penyakit Utama Pada Tanaman: Kedelai, Kacang Tanah Dan Kacang Hijau"@id ;
-    ptp:jumlahBukti 88 ;
+    ptp:jumlahBukti 100 ;
     ptp:namaPenulis "Sumartini; Emerensiana Uge; Yuliantoro Baliadi" ;
     ptp:penerbitReferensi "Balai Penelitian Tanaman Aneka Kacang dan Umbi" ;
     ptp:statusVerifikasi "verified" ;
@@ -22265,7 +22319,7 @@ ptp:BukuDOC002 a ptp:Buku,
         ptp:TanamanKerdilStuntUbiKayu ;
     ptp:identifierSumber "DOC002" ;
     ptp:judulReferensi "Penyakit Tanaman dan Pengendaliannya"@id ;
-    ptp:jumlahBukti 1573 ;
+    ptp:jumlahBukti 1620 ;
     ptp:namaPenulis "Evan Purnama Ramdan; Lina Budiarti; Nur Kholida Wulansari; Resti Fajarfika; Riana Murti Handayani; Ratna Dwi Hirma Windriyati; Junairiah; Dwiwiyati Nurul Septariani; Arsi; Muzayyanah Rahmiyah; Wenni Tania Defriyanti; Muh. Adiwena; Akhmad Faisal Malik; Ankardiansyah Pandu Pradana; Muhammad Asril" ;
     ptp:penerbitReferensi "Yayasan Kita Menulis" ;
     ptp:statusVerifikasi "verified" ;

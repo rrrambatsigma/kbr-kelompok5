@@ -1142,3 +1142,21 @@ kbr:PracticeMapPengolahanTanah kbr:knowledgeType "practice_mapping" ; kbr:source
 kbr:PracticeMapBenihSehat kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "benih sehat" ; kbr:practiceClass kbr:PraktikPenggunaanBenihSehat .
 kbr:PracticeMapPerlakuanBenih kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "perlakuan benih" ; kbr:practiceClass kbr:PraktikPenggunaanBenihSehat .
 kbr:PracticeMapPemupukan kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pemupukan" ; kbr:practiceClass kbr:PraktikPemupukanBerimbang .
+
+kbr:AmbangKelembapanTanah a kbr:AmbangFaktor ;
+    kbr:knowledgeType "numeric_threshold_group" ;
+    kbr:faktor "KelembapanTanah" ;
+    kbr:satuan "%" ;
+    kbr:defaultClass kbr:KondisiKelembapanTanahTinggi .
+kbr:AmbangKelembapanTanahRendah a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "KelembapanTanah" ;
+    kbr:operatorNilai "<" ;
+    kbr:nilaiTunggal 40 ;
+    kbr:conditionClass kbr:KondisiKelembapanTanahRendah .
+kbr:AmbangKelembapanTanahSedang a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "KelembapanTanah" ;
+    kbr:operatorNilai "<=" ;
+    kbr:nilaiTunggal 70 ;
+    kbr:conditionClass kbr:KondisiKelembapanTanahSedang .

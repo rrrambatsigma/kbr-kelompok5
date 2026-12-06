@@ -570,7 +570,7 @@ def extract_rows(
     rows: list[dict[str, str]] = []
     for target in targets.values():
         primary = target.classes[0]
-        if primary not in EXTRACT_CLASSES:
+        if primary not in EXTRACT_CLASSES and target.local not in ef.knowledge.CONDITION_COMMENTS:
             continue
         match: dict[str, str] | None = None
         if primary == "Referensi":

@@ -1845,6 +1845,18 @@ def build_lingkungan(
                     builder.decimal(uri, "nilaiMaks", obs["max"])
                 if obs.get("single") is not None:
                     builder.decimal(uri, "nilaiTunggal", obs["single"])
+                average = obs.get("single")
+                if average is None:
+                    low = obs.get("min")
+                    high = obs.get("max")
+                    if low is not None and high is not None:
+                        average = (low + high) / 2
+                    elif low is not None:
+                        average = low
+                    elif high is not None:
+                        average = high
+                if average is not None:
+                    builder.decimal(uri, "nilaiRataRata", average)
                 builder.plain(uri, "operatorNilai", obs["operator"])
                 builder.plain(uri, "satuan", obs["unit"])
                 if obs.get("condition"):
@@ -2069,7 +2081,11 @@ def validate(graph: Graph, builder: Builder, entries: list[dict[str, str]]) -> l
             errors.append(f"kelas tanpa prefLabel: {local}")
         if not any(graph.objects(cls, RDFS.comment)):
             errors.append(f"kelas tanpa komentar: {local}")
-        if local not in tbox.TOP_DOMAINS and not any(graph.objects(cls, RDFS.subClassOf)):
+        if (
+            local not in tbox.TOP_DOMAINS
+            and local not in tbox.HELPER_CLASSES
+            and not any(graph.objects(cls, RDFS.subClassOf))
+        ):
             errors.append(f"kelas tanpa parent: {local}")
 
     for name, spec in tbox.OBJECT_PROPERTIES.items():

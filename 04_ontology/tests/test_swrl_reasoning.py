@@ -55,7 +55,7 @@ class TestSwrlReasoning(unittest.TestCase):
             cls.onto.load(fileobj=handle, format="rdfxml")
 
         cls.blas_diagnosis = cls.onto.Diagnosis("DiagnosisUjiBlas")
-        cls.blas_diagnosis.memilikiTanaman = [cls.onto.Padi]
+        cls.blas_diagnosis.memilikiTanaman = cls.onto.Padi
         cls.blas_diagnosis.memilikiObservasi = [
             cls.onto.GejalaPenyakitBlasPadiBercakDaun
         ]
@@ -66,7 +66,7 @@ class TestSwrlReasoning(unittest.TestCase):
         ]
 
         cls.strong_diagnosis = cls.onto.Diagnosis("DiagnosisUjiKandidatKuat")
-        cls.strong_diagnosis.memilikiTanaman = [cls.onto.Padi]
+        cls.strong_diagnosis.memilikiTanaman = cls.onto.Padi
         cls.strong_diagnosis.memilikiObservasi = [
             cls.onto.GejalaPenyakitBlasPadiBercakDaun,
             cls.onto.GejalaPenyakitBlasPadiMalaiPatah,
@@ -78,33 +78,33 @@ class TestSwrlReasoning(unittest.TestCase):
         ]
 
         cls.environment_diagnosis = cls.onto.Diagnosis("DiagnosisUjiLingkungan")
-        cls.environment_diagnosis.memilikiTanaman = [cls.onto.UbiKayu]
+        cls.environment_diagnosis.memilikiTanaman = cls.onto.UbiKayu
         observation = cls.onto.ObservasiLingkungan("ObservasiUjiSuhu")
         observation.klasifikasiTurunan = [locstr("Suhu", "id")]
         cls.environment_diagnosis.memilikiObservasi = [observation]
 
         cls.fase_diagnosis = cls.onto.Diagnosis("DiagnosisUjiFase")
         cls.fase_diagnosis.menghasilkanPenyakit = [cls.onto.AntraknosaUbiKayuBatang]
-        cls.fase_diagnosis.memilikiFase = [cls.onto.FaseGeneratifUmum]
+        cls.fase_diagnosis.memilikiFase = cls.onto.FaseGeneratifUmum
 
         cls.patogen_diagnosis = cls.onto.Diagnosis("DiagnosisUjiPatogen")
         cls.patogen_diagnosis.menghasilkanPenyakit = [cls.onto.AntraknosaUbiKayuBatang]
 
         cls.rentan_diagnosis = cls.onto.Diagnosis("DiagnosisUjiVarietasRentan")
-        cls.rentan_diagnosis.memilikiTanaman = [cls.onto.Kedelai]
+        cls.rentan_diagnosis.memilikiTanaman = cls.onto.Kedelai
         cls.rentan_diagnosis.menghasilkanPenyakit = [
             cls.onto.PenyakitEmbunTepungPowderyMildewKedelai
         ]
 
         cls.penyakit_fase_diagnosis = cls.onto.Diagnosis("DiagnosisUjiPenyakitPadaFase")
-        cls.penyakit_fase_diagnosis.memilikiTanaman = [cls.onto.UbiKayu]
-        cls.penyakit_fase_diagnosis.memilikiFase = [cls.onto.FaseGeneratifUmum]
+        cls.penyakit_fase_diagnosis.memilikiTanaman = cls.onto.UbiKayu
+        cls.penyakit_fase_diagnosis.memilikiFase = cls.onto.FaseGeneratifUmum
 
         sync_reasoner_for_tests(cls.onto, infer_property_values=True)
 
     def test_swrl_rules_are_loaded(self) -> None:
         rules = list(self.onto.rules())
-        self.assertEqual(len(rules), 29)
+        self.assertEqual(len(rules), 36)
         self.assertTrue(any("gejala" in str(rule).lower() for rule in rules))
 
     def test_symptom_rule_infers_candidate_disease(self) -> None:
@@ -138,10 +138,12 @@ class TestSwrlReasoning(unittest.TestCase):
         )
         self.assertIn("HawarDaunBakteriUbiKayu", inferred)
 
-    def test_transitive_bagian_dari_infers_chain(self) -> None:
+    def test_bagian_dari_asserted_chain(self) -> None:
+        # Pellet tidak mematerialisasi closure untuk properti transitive yang
+        # sekaligus asymmetric/irreflexive. Closure runtime dilengkapi oleh
+        # materialize_inferred.py dan diuji di test_swrl_chain.
         inferred = inferred_names(self.world, self.onto.Daun, "bagianDari")
         self.assertIn("Pucuk", inferred)
-        self.assertIn("Batang", inferred)
 
     def test_specific_control_rule_infers_recommendation(self) -> None:
         inferred = inferred_names(
@@ -177,11 +179,17 @@ class TestSwrlReasoning(unittest.TestCase):
         )
         self.assertIn("AntraknosaUbiKayuBatang", inferred)
 
+    def test_practice_recommendation_rule(self) -> None:
+        inferred = inferred_names(
+            self.world, self.fallback_diagnosis, "merekomendasikanPraktik"
+        )
+        self.assertTrue(inferred, "rule rekomendasi praktik tidak menghasilkan objek")
+
     def test_swrl_rules_only_in_md_artifact(self) -> None:
         self.assertTrue(TTL_ARTIFACT.exists())
         md = Graph()
         md.parse(TTL_ARTIFACT, format="turtle")
-        self.assertEqual(len(list(md.subjects(RDF.type, SWRL_IMP))), 29)
+        self.assertEqual(len(list(md.subjects(RDF.type, SWRL_IMP))), 36)
 
         canonical = Graph()
         canonical.parse(CANONICAL_ARTIFACT, format="turtle")
