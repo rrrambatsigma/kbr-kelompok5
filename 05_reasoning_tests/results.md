@@ -1,9 +1,9 @@
 # Hasil Validasi Reasoning Diagnosis
 
-- Waktu: 2026-12-03T14:07:23.332Z
+- Waktu: 2026-12-06T21:00:13.763Z
 - Base URL: http://127.0.0.1:3000
 - Model: rule-match-v2
-- Ontology: 39c090348729 / 39c0903487290264109261d2afd546a2138a396f515fb30c7a684f24b007fb09
+- Ontology: d5cf3cfa841e / d5cf3cfa841e253e77ef65b34af6d5255bf7abd87536acab6af78065638a8aa5
 
 ## Ringkasan (fokus: gold + ambiguous)
 
@@ -130,7 +130,7 @@ Tidak ada kasus yang gagal.
 ## Determinism & performa
 
 - Determinism: stabil (PADI-BLAS-01)
-- Performa: p50 43.6641 ms; p95 71.3591 ms (20 sampel)
+- Performa: tidak dijalankan (pakai `--perf`)
 
 ## Catatan
 

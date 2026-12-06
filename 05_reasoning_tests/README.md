@@ -2,31 +2,31 @@
 
 Folder ini berisi verifikasi integrasi dan kasus uji reasoning diagnosis.
 Ontology final yang dipakai adalah artefak gabungan `feat/rambat-baru` +
-`feat/ontology-baru`: `04_ontology/ontology_md_inferred.ttl` (25.255 triple,
-closure Pellet penuh) untuk **Fuseki, Java, dan Node**. Artefak
-`04_ontology/ontology_md.ttl` (22.192 triple) tetap tersedia untuk
+`feat/ontology-baru`: `04_ontology/ontology_md_inferred.ttl` (38.578 triple,
+closure Pellet + closure relasi generik) untuk **Fuseki, Java, dan Node**.
+Artefak `04_ontology/ontology_md.ttl` (32.943 triple) tetap tersedia untuk
 Protégé/verifikasi dan fallback.
 
-> **Status 29 November 2026:** harness sudah dijalankan ulang pada ontology
-> 25.255 triple (checksum `39c09034...`) setelah KB baru dimuat ke Fuseki.
+> **Status 7 Desember 2026:** harness sudah dijalankan ulang pada ontology
+> 38.578 triple (checksum `d5cf3cfa...`) setelah KB baru dimuat ke Fuseki.
 > Hasil terbaru ada di `results.json`/`results.md`; tabel di bawah adalah
 > ringkasan run tersebut.
 
-## Status verifikasi integrasi (29 Nov 2026)
+## Status verifikasi integrasi (7 Des 2026)
 
 | Komponen | Versi / Nilai | Status |
 |---|---|---|
-| Ontology snapshot | `ontology_md.ttl`, 22.192 triple | v4 + enrichment |
-| Ontology final | `ontology_md_inferred.ttl` 25.255 triple (Java + Fuseki + Node); `ontology_md.ttl` 22.192 triple (Protégé/fallback) | v4 + 7 SWRL |
-| SHA-256 ontology final | `39c0903487290264109261d2afd546a2138a396f515fb30c7a684f24b007fb09` | cocok dengan Java |
+| Ontology snapshot | `ontology_md.ttl`, 32.943 triple | v4 + enrichment |
+| Ontology final | `ontology_md_inferred.ttl` 38.578 triple (Java + Fuseki + Node); `ontology_md.ttl` 32.943 triple (Protégé/fallback) | v4 + 36 SWRL |
+| SHA-256 ontology final | `d5cf3cfa841e253e77ef65b34af6d5255bf7abd87536acab6af78065638a8aa5` | cocok dengan Java |
 | Fuseki | `plant-kb`, read-only, port 3030 | UP |
 | Java reasoning API | Openllet, port 8082 | UP, konsisten |
 | Node API | port 3000 | UP |
-| Smoke test final | plants=7, diseases=53, Padi concepts=13, phases=6, varieties=4 | OK |
+| Smoke test final | plants=7, diseases=53, Padi concepts=13, phases=5, varieties=4 | OK |
 
 Pemeriksaan final yang lolos:
 
-- [x] `totalTriples = 25.255`
+- [x] `totalTriples = 38.578`
 - [x] Fingerprint v2: `deskripsiPenyakit = 53`, `memilikiKondisiTumbuh = 9`
 - [x] Java memuat `ontology_md_inferred.ttl` dan checksum-nya sama dengan file
 - [x] Ontology konsisten (Openllet)
@@ -47,8 +47,8 @@ Pemeriksaan final yang lolos:
 | Konsep kanonik yang terpakai | 27 dari 28 |
 | Penyakit dengan gejala | 53 |
 | Diagnosis demo | 53 |
-| Tautan `dipengaruhiOleh` | 82 |
-| Tautan `dikendalikanDengan` | 277 |
+| Tautan `dipengaruhiOleh` | 94 |
+| Tautan `dikendalikanDengan` | 284 |
 | Tautan `disebabkanOleh` | 78 |
 | `deskripsiPenyakit` | 53 |
 | `tingkatKeparahan` | 14 |
@@ -255,7 +255,7 @@ node run.mjs --perf
 Regenerate sanity setelah ontology berubah:
 
 ```powershell
-node generate-sanity.mjs --base-url http://127.0.0.1:3000 --ontology final-25255
+node generate-sanity.mjs --base-url http://127.0.0.1:3000 --ontology final-38578
 ```
 
 Generator memilih observasi yang punya `memilikiGejalaKanonik` lebih dulu,
@@ -270,7 +270,7 @@ node run.mjs --base-url http://127.0.0.1:3000
 node run.mjs --out hasil-lain
 ```
 
-Hasil 29 Nov 2026 (ontology `39c09034...`):
+Hasil 7 Des 2026 (ontology `d5cf3cfa...`):
 
 | Metrik | Baseline 0,7/0,3 | Model baru |
 |---|---:|---:|
@@ -298,7 +298,7 @@ Catatan penting:
 - UI mengirim ID **konsep kanonik**; kasus `gold`/`ambiguous`/`sanity` tetap
   memakai ID observasi untuk menguji exact-match. Evaluasi dengan pemetaan
   observasi → kanonik (input seperti UI) menghasilkan top-1 fokus **0,864**,
-  top-3 **1,000**, dan MRR **0,924** pada ontology `39c09034...`.
+  top-3 **1,000**, dan MRR **0,924** pada ontology `d5cf3cfa...`.
 
 ## Dokumentasi M5
 
@@ -321,7 +321,7 @@ Catatan penting:
 - [x] Dokumentasi dan demo M5 (Langkah 5).
 - [x] Integrasi Node–Java M6: kontrak, health checksum, request id, integration test.
 
-Catatan: kasus uji sudah ditandai `"ontology": "final-25255"` dan sanity
-diregenerasi dari ontology 25.255 triple. Jalankan ulang `generate-sanity.mjs`
+Catatan: kasus uji sudah ditandai `"ontology": "final-38578"` dan sanity
+diregenerasi dari ontology 38.578 triple. Jalankan ulang `generate-sanity.mjs`
 dan `run.mjs` setiap kali ontology dimuat ulang agar ID observasi, penanda
 ontology, dan `results.json` tetap sinkron.
