@@ -113,7 +113,7 @@ Semua 18 skenario pemeriksaan manual lulus:
 | Diagnosis Blas | 200, Blas top-1, skor 0,6948 | PASS |
 | Evidence Blas | 3 bukti | PASS |
 | `explanation` | terisi | PASS |
-| `reasoning.modelVersion` | `forward-chaining-cf-v1` | PASS |
+| `reasoning.modelVersion` | `rule-match-v2` | PASS |
 | `topN=1` | 1 kandidat, message “Menampilkan 1 dari 4” | PASS |
 | ID duplikat | 200 + `DUPLICATE_SYMPTOM_IDS_IGNORED` | PASS |
 | Tanaman tak dikenal | 404 `NOT_FOUND` | PASS |

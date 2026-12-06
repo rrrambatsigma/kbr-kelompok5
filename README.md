@@ -168,11 +168,11 @@ Detail konfigurasi, kontrak, dan troubleshooting ada di `06_backend/README.md`.
 - Kondisi lingkungan diagnosis memakai grup `klasifikasiTurunan` faktor
   `dipengaruhiOleh`; tidak ada input numerik bebas.
 - Ranking dan scoring diagnosis dijalankan di Node
-  (`forward-chaining-cf-v1`); Java tidak menghitung skor.
+  (`rule-match-v2`); Java tidak menghitung skor.
 - Metadata severity/fase/varietas/nama Inggris hanya diisi bila sumber
   menyatakan secara eksplisit.
-- Pengendalian 17 penyakit ubi kayu memakai fallback `pengendalianUmum`
-  tingkat tanaman.
+- Semua penyakit memiliki tautan pengendalian spesifik; `pengendalianUmum`
+  tingkat tanaman tetap tersedia sebagai fallback bila tautan spesifik tidak ada.
 - `00_sumber_data/02_PenyakitTanamanPangan.md` adalah pratinjau; teks lengkap
   DOC002 yang dipakai audit ada di `02_extraction/llamaparse/baseline/`.
 

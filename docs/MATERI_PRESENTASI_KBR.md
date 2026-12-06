@@ -7,6 +7,12 @@
 
 > Catatan: PDF `docs/Progress - A - 5.pdf` tidak dapat dibaca langsung oleh model ini. Materi disusun dari `README.md`, `04_ontology/README.md`, `03_knowledge_tables/README.md`, `06_backend/README.md`, `tbox.py`, dan `swrl_rules.ttl`.
 
+> **Status 7 Desember 2026:** dokumen ini adalah materi presentasi snapshot
+> pra-frontend. Status terkini: frontend tersedia, model ranking
+> `rule-match-v2`, seluruh penyakit memiliki tautan pengendalian spesifik,
+> dan ontology runtime berisi 38.578 triple. Untuk angka dan status terbaru,
+> gunakan `README.md` serta `05_reasoning_tests/results.md`.
+
 ---
 
 ## 0. Ringkasan alur presentasi

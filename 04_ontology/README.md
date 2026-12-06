@@ -302,8 +302,9 @@ kanonik.
 
 Penyakit tanpa patogen: **0**. Tautan untuk Belang Mottle, Bud Necrosis, dan
 Kerdil Rumput/Hampa sudah diisi; takson patogen yang belum diketahui juga
-**0**. Pengendalian 17 penyakit UbiKayu: **16 punya tautan spesifik**;
-`SuperelongasiUbiKayu` memakai fallback `pengendalianUmum` tingkat tanaman.
+**0**. Pengendalian 17 penyakit UbiKayu: **17 punya tautan spesifik**;
+fallback `pengendalianUmum` tingkat tanaman tetap tersedia bila tautan
+spesifik tidak ada.
 Kontrol eksternal tersimpan dengan bukti dan URL referensi.
 
 ## Struktur generator
