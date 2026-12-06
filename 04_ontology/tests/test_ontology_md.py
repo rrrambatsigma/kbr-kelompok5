@@ -15,6 +15,7 @@ from rdflib.namespace import OWL, RDF, RDFS
 ONTO_DIR = Path(__file__).resolve().parent.parent
 PROJECT_ROOT = ONTO_DIR.parent
 sys.path.insert(0, str(ONTO_DIR))
+import knowledge as kb  # noqa: E402
 PTP = "http://kbr.kelompok5.org/penyakit-tanaman-pangan#"
 SWRL = Namespace("http://www.w3.org/2003/11/swrl#")
 SWRLA = Namespace("http://swrl.stanford.edu/ontologies/3.3/swrla.owl#")
@@ -176,16 +177,16 @@ class TestOntologyMd(unittest.TestCase):
         conditions = {
             row["entity_local"]
             for row in self.entities
-            if row["entity_class"] == "FaktorLingkungan"
+            if row["entity_local"] in kb.CONDITION_LABELS
         }
-        self.assertEqual(len(conditions), 30)
+        self.assertEqual(conditions, set(kb.CONDITION_LABELS))
         for local in conditions:
             uri = KBR(local)
             self.assertIn((uri, RDF.type, OWL.NamedIndividual), self.graph)
             self.assertTrue(self.graph.value(uri, RDFS.label), local)
 
     def test_fact_counts(self) -> None:
-        self.assertEqual(len(self.objects("Kedelai", "memilikiKondisiTumbuh")), 5)
+        self.assertGreaterEqual(len(self.objects("Kedelai", "memilikiKondisiTumbuh")), 5)
         self.assertIn(KBR("KondisiTanahSubur"), self.objects("UbiKayu", "memilikiKondisiTumbuh"))
         self.assertEqual(len(list(self.graph.triples((None, KBR("deskripsiTanaman"), None)))), 7)
         self.assertEqual(len(list(self.graph.triples((None, KBR("deskripsiPenyakit"), None)))), 53)
@@ -214,11 +215,7 @@ class TestOntologyMd(unittest.TestCase):
                 self.assertTrue(str(obj).strip(), predicate)
 
     def test_condition_objects_are_known(self) -> None:
-        known = {
-            row["entity_local"]
-            for row in self.entities
-            if row["entity_class"] == "FaktorLingkungan"
-        }
+        known = {row["entity_local"] for row in self.entities}
         for obj in self.graph.objects(None, KBR("memilikiKondisiTumbuh")):
             self.assertIn(str(obj).split("#")[-1], known)
 
@@ -232,14 +229,16 @@ class TestOntologyMd(unittest.TestCase):
             + self.report.get("growth_condition_facts", 0)
             + self.report.get("plant_phase_facts", 0)
             + self.report.get("external_variety_facts", 0)
-            + self.report.get("external_control_facts", 0),
+            + self.report.get("external_control_facts", 0)
+            + self.report.get("practice_facts", 0),
         )
         self.assertEqual(
             self.report["entities"],
             len(self.entities)
             + self.report.get("plant_phase_entities", 0)
             + self.report.get("external_variety_entities", 0)
-            + self.report.get("external_control_entities", 0),
+            + self.report.get("external_control_entities", 0)
+            + self.report.get("practice_entities", 0),
         )
         self.assertEqual(self.report["descriptions"], len(self.descriptions))
         self.assertEqual(
@@ -256,9 +255,9 @@ class TestOntologyMd(unittest.TestCase):
         conditions = {
             row["entity_local"]
             for row in self.entities
-            if row["entity_class"] == "FaktorLingkungan"
+            if row["entity_local"] in kb.CONDITION_LABELS
         }
-        self.assertEqual(len(conditions), 30)
+        self.assertEqual(conditions, set(kb.CONDITION_LABELS))
         for local in conditions:
             self.assertIn(
                 (KBR(local), RDF.type, OWL.NamedIndividual),

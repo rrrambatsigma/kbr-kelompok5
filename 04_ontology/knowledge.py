@@ -73,6 +73,8 @@ CONDITION_CLASS_RULES: list[tuple[str, str]] = []
 DOC002_CHAPTER_PLANT: dict[int, str] = {}
 DOC005_PLANT_MAP: dict[str, str] = {}
 CONDITION_LABELS: dict[str, str] = {}
+NUMERIC_THRESHOLDS: dict[str, dict] = {}
+PRACTICE_MAP: dict[str, str] = {}
 
 _plant_order_items: list[tuple[int, str]] = []
 for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
@@ -166,6 +168,38 @@ for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
             DOC005_PLANT_MAP[label.lower()] = target
     elif kind == "condition_label":
         CONDITION_LABELS[local] = _literal(CATALOG, node, RDFS.label) or local
+    elif kind == "numeric_threshold_group":
+        factor = _literal(CATALOG, node, KBR["faktor"])
+        if factor:
+            group = NUMERIC_THRESHOLDS.setdefault(
+                factor, {"unit": "", "default": "", "rules": []}
+            )
+            group["unit"] = _literal(CATALOG, node, KBR["satuan"])
+            default = CATALOG.value(node, KBR["defaultClass"])
+            if default is not None:
+                group["default"] = _local(default)
+    elif kind == "numeric_threshold":
+        factor = _literal(CATALOG, node, KBR["faktor"])
+        operator = _literal(CATALOG, node, KBR["operatorNilai"])
+        raw_value = _literal(CATALOG, node, KBR["nilaiTunggal"])
+        target = CATALOG.value(node, KBR["conditionClass"])
+        if factor and operator and raw_value and target is not None:
+            group = NUMERIC_THRESHOLDS.setdefault(
+                factor, {"unit": "", "default": "", "rules": []}
+            )
+            group["rules"].append(
+                {
+                    "local": local,
+                    "operator": operator,
+                    "value": float(raw_value),
+                    "target": _local(target),
+                }
+            )
+    elif kind == "practice_mapping":
+        label = _literal(CATALOG, node, KBR["sourceLabel"]).strip().lower()
+        cls = _local(CATALOG.value(node, KBR["practiceClass"]))
+        if label and cls:
+            PRACTICE_MAP[label] = cls
 
 # Node kondisi bisa punya lebih dari satu knowledgeType (mis. qualitative_rule
 # + condition_label); _kind() hanya mengembalikan satu nilai, jadi label
@@ -174,6 +208,9 @@ for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
     kinds = {str(value) for value in CATALOG.objects(node, KBR["knowledgeType"])}
     if "condition_label" in kinds:
         CONDITION_LABELS[_local(node)] = _literal(CATALOG, node, RDFS.label) or _local(node)
+
+for _group in NUMERIC_THRESHOLDS.values():
+    _group["rules"].sort(key=lambda item: item["value"])
 
 PLANT_ORDER = [local for _order, local in sorted(_plant_order_items)]
 ENV_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
@@ -192,6 +229,26 @@ def condition_class(local: str, default: str) -> str:
         if local.startswith(prefix):
             return class_name
     return default
+
+
+def classify_numeric(factor: str, low: float, high: float) -> str:
+    """Klasifikasikan nilai numerik memakai ambang dari katalog RDF."""
+    group = NUMERIC_THRESHOLDS.get(factor)
+    if not group or not group["rules"]:
+        raise KeyError(f"tidak ada ambang numerik untuk faktor {factor!r}")
+    average = (low + high) / 2
+    for rule in group["rules"]:
+        operator = rule["operator"]
+        value = rule["value"]
+        matched = (
+            (operator == "<" and average < value)
+            or (operator == "<=" and average <= value)
+            or (operator == ">" and average > value)
+            or (operator == ">=" and average >= value)
+        )
+        if matched:
+            return rule["target"]
+    return group["default"] or group["rules"][-1]["target"]
 
 
 def _norm(text: str | None) -> str:

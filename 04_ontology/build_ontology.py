@@ -93,6 +93,36 @@ def pascal(text: str) -> str:
     return "".join(w[:1].upper() + w[1:] for w in re.split(r"[^0-9A-Za-z]+", text or "") if w)
 
 
+SOURCE_CLASS = {
+    "buku": ("Buku", "Buku"),
+    "jurnal": ("JurnalIlmiah", "Jurnal"),
+    "publikasi_instansi": ("PublikasiInstansi", "Publikasi"),
+    "basis_data": ("BasisData", "BasisData"),
+    "repositori_akademik": ("RepositoriAkademik", "Repositori"),
+    "ontologi": ("OntologiRujukan", "Ontologi"),
+    "kurasi_pakar": ("KurasiPakar", "Referensi"),
+    "lainnya": ("Referensi", "Referensi"),
+}
+SOURCE_BY_ID = (
+    {row["source_id"]: row for row in read_csv(SOURCES_CSV)}
+    if SOURCES_CSV.exists()
+    else {}
+)
+
+
+def source_reference(source: str) -> str:
+    source = (source or "").strip()
+    if not source:
+        return ""
+    if source.startswith("DOC"):
+        return f"Buku{source}"
+    if source == "KURASI_PAKAR":
+        return "ReferensiKurasiPakar"
+    row = SOURCE_BY_ID.get(source) or {}
+    cls_name, prefix = SOURCE_CLASS.get((row.get("kelompok") or "").strip(), SOURCE_CLASS["lainnya"])
+    return prefix + pascal(source)
+
+
 def significant_words(text: str, limit: int = 5) -> str:
     words = [w for w in re.findall(r"[A-Za-z0-9]+", text or "") if w.lower() not in VARIETY_STOPWORDS]
     return " ".join(words[:limit])
@@ -982,16 +1012,7 @@ def build_referensi(builder: Builder) -> None:
     if not SOURCES_CSV.exists():
         return
 
-    source_class = {
-        "buku": ("Buku", "Buku"),
-        "jurnal": ("JurnalIlmiah", "Jurnal"),
-        "publikasi_instansi": ("PublikasiInstansi", "Publikasi"),
-        "basis_data": ("BasisData", "BasisData"),
-        "repositori_akademik": ("RepositoriAkademik", "Repositori"),
-        "ontologi": ("OntologiRujukan", "Ontologi"),
-        "kurasi_pakar": ("KurasiPakar", "Referensi"),
-        "lainnya": ("Referensi", "Referensi"),
-    }
+    source_class = SOURCE_CLASS
     internal_local = {
         "DOC002": "BukuDOC002",
         "DOC003": "BukuDOC003",
@@ -1167,7 +1188,7 @@ def build_penyakit(builder: Builder, entries: list[dict[str, str]], report: dict
                 builder.alt(uri, entry["nama"])
             builder.plain(uri, "identifierSumber", entry["disease_id"])
             builder.link(uri, "menyerangTanaman", KBR[entry["plant_local"]])
-            reference = "BukuDOC005" if entry["source"] == "DOC005" else "BukuDOC002"
+            reference = source_reference(entry["source"])
             builder.link(uri, "memilikiReferensi", KBR[reference])
             record = {
                 "text": entry["nama"] + (f". {entry['reference_verbatim']}" if entry["reference_verbatim"] else ""),
@@ -1240,7 +1261,7 @@ def build_patogen(builder: Builder, entries: list[dict[str, str]], records: list
         if plant_label:
             pathogen_plants.setdefault(local_by_key[key], set()).add(plant_label)
         builder.link(disease_uri, "disebabkanOleh", pathogen_uri)
-        reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+        reference = source_reference(record["source"])
         text = record["relation_note"] or row.get("verbatim_text") or row.get("scientific_name") or ""
         evidence_record = {
             "text": text,
@@ -1351,7 +1372,7 @@ def build_gejala(
                 description = safe_description(text)
             elif is_complete_sentence(text) and not is_complete_sentence(description):
                 description = safe_description(text)
-            reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+            reference = source_reference(record["source"])
             evidence = make_evidence(
                 builder,
                 "BuktiGejala" + entry["local"],
@@ -1390,7 +1411,7 @@ def build_gejala(
             builder.comment(uri, f"Gejala pada tanaman {plant_display(entry)}: {normalize_quote(description)}")
         else:
             builder.comment(uri, f"Gejala pada tanaman {plant_display(entry)}.")
-        reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+        reference = source_reference(record["source"])
         evidence = make_evidence(
             builder,
             "BuktiGejala" + entry["local"],
@@ -1474,7 +1495,7 @@ def build_pengendalian(
     for record in records:
         entry = entries_by_id[record["disease_id"]]
         actions = match_control_actions(record["text"], record["category"], record["source"])
-        reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+        reference = source_reference(record["source"])
         evidence = make_evidence(
             builder,
             "BuktiPengendalian" + entry["local"],
@@ -1545,7 +1566,7 @@ def build_varietas(
         names = extract_varieties(record["text"])
         if not names:
             continue
-        reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+        reference = source_reference(record["source"])
         evidence = make_evidence(
             builder,
             "BuktiVarietas" + entry["plant_local"],
@@ -1614,7 +1635,7 @@ def build_fase(
         phases = extract_phases(record["text"])
         if not phases:
             continue
-        reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+        reference = source_reference(record["source"])
         evidence = make_evidence(
             builder,
             "BuktiFase" + entry["local"],
@@ -1690,7 +1711,7 @@ def build_metadata(builder: Builder, entries: list[dict[str, str]], report: dict
             "page": page,
             "kind": "metadata",
         }
-        reference = "BukuDOC005" if source == "DOC005" else "BukuDOC002"
+        reference = source_reference(source)
         evidence = make_evidence(
             builder,
             "BuktiMetadata" + pascal(gap) + disease,
@@ -1785,7 +1806,7 @@ def build_lingkungan(
     condition_cache: dict[str, URIRef] = {}
     for record in records:
         entry = entries_by_id[record["disease_id"]]
-        reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+        reference = source_reference(record["source"])
         observations = parse_env_observations(record["text"])
         qualities = qualitative_matches(record["text"])
         if not observations and not qualities:

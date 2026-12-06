@@ -19,6 +19,7 @@ ONTO_DIR = PROJECT_ROOT / "04_ontology"
 sys.path.insert(0, str(ONTO_DIR))
 
 from tbox import CLASSES, KBR  # noqa: E402
+import knowledge  # noqa: E402
 
 SOURCE_REGISTRY = PROJECT_ROOT / "01_knowledge_sources" / "external" / "source_registry.csv"
 CARDS_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "evidence_cards.csv"
@@ -28,7 +29,7 @@ OUT_DIR = TABLE_DIR / "auto" / "EXTERNAL_ENV"
 REPORT_JSON = TABLE_DIR / "reports" / "EXTERNAL_ENV" / "external_env_report.json"
 ONTOLOGY_TTL = ONTO_DIR / "ontology_md.ttl"
 
-SCOPE_PLANTS = {"Padi", "Kedelai", "Jagung", "UbiJalar", "UbiKayu", "KacangTanah", "KacangHijau"}
+SCOPE_PLANTS = set(knowledge.PLANT_ORDER)
 RELATION_TYPES = {"direct", "vector_mediated", "control_only"}
 REVIEW_STATUSES = {"auto_ok", "needs_review", "verified", "rejected"}
 CONFIDENCES = {"high", "medium", "low"}

@@ -21,6 +21,7 @@ ONTO_DIR = PROJECT_ROOT / "04_ontology"
 sys.path.insert(0, str(ONTO_DIR))
 
 from tbox import KBR  # noqa: E402
+import knowledge  # noqa: E402
 
 ONTOLOGY_TTL = ONTO_DIR / "ontology_md.ttl"
 REPORT_JSON = ONTO_DIR / "extraction_report_md.json"
@@ -28,15 +29,7 @@ QUALITY_REPORT_JSON = ONTO_DIR / "extraction_report.json"
 OUTPUT_MD = TABLE_DIR / "reports" / "KB_COMPLETENESS.md"
 OUTPUT_JSON = TABLE_DIR / "reports" / "KB_COMPLETENESS.json"
 
-PLANT_ORDER = {
-    "Padi": 0,
-    "Kedelai": 1,
-    "Jagung": 2,
-    "UbiJalar": 3,
-    "UbiKayu": 4,
-    "KacangTanah": 5,
-    "KacangHijau": 6,
-}
+PLANT_ORDER = {local: index for index, local in enumerate(knowledge.PLANT_ORDER)}
 
 AUDIT_NOTES = [
     "`TanamanKerdilStuntUbiKayu` berbagi patogen Begomovirus dengan "

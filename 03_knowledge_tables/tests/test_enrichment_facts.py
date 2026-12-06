@@ -159,7 +159,8 @@ class TestEnrichmentFacts(unittest.TestCase):
         for plant in ef.SCOPE_PLANTS:
             self.assertIn((plant, "TanamanPangan"), by_entity)
         for local in ef.CONDITION_LABELS:
-            self.assertIn((local, "FaktorLingkungan"), by_entity)
+            cls = ef.knowledge.condition_class(local, "FaktorLingkungan")
+            self.assertIn((local, cls), by_entity)
         disease_entities = {row["entity_local"] for row in self.entities if row["entity_class"] == "Penyakit"}
         self.assertEqual(disease_entities, {entry["local"] for entry in self.entries})
 

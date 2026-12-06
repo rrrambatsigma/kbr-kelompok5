@@ -985,3 +985,141 @@ kbr:KondisiDrainaseBuruk rdfs:label "Drainase buruk"@id ; kbr:knowledgeType "con
 kbr:KondisiIklimKering rdfs:label "Iklim kering"@id ; kbr:knowledgeType "condition_label" .
 kbr:KondisiIklimBasah rdfs:label "Iklim basah"@id ; kbr:knowledgeType "condition_label" .
 
+
+# ---------------------------------------------------------------- ambang numerik
+kbr:AmbangSuhu a kbr:AmbangFaktor ;
+    kbr:knowledgeType "numeric_threshold_group" ;
+    kbr:faktor "Suhu" ;
+    kbr:satuan "\u00b0C" ;
+    kbr:defaultClass kbr:KondisiSuhuHangat .
+kbr:AmbangSuhuDingin a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "Suhu" ;
+    kbr:operatorNilai "<" ;
+    kbr:nilaiTunggal 20 ;
+    kbr:conditionClass kbr:KondisiSuhuDingin .
+kbr:AmbangSuhuSedang a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "Suhu" ;
+    kbr:operatorNilai "<=" ;
+    kbr:nilaiTunggal 27 ;
+    kbr:conditionClass kbr:KondisiSuhuSedang .
+
+kbr:AmbangCurahHujan a kbr:AmbangFaktor ;
+    kbr:knowledgeType "numeric_threshold_group" ;
+    kbr:faktor "CurahHujan" ;
+    kbr:satuan "mm" ;
+    kbr:defaultClass kbr:KondisiCurahHujanTinggi .
+kbr:AmbangCurahHujanRendah a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "CurahHujan" ;
+    kbr:operatorNilai "<" ;
+    kbr:nilaiTunggal 1000 ;
+    kbr:conditionClass kbr:KondisiCurahHujanRendah .
+kbr:AmbangCurahHujanSedang a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "CurahHujan" ;
+    kbr:operatorNilai "<=" ;
+    kbr:nilaiTunggal 2500 ;
+    kbr:conditionClass kbr:KondisiCurahHujanSedang .
+
+kbr:AmbangKelembapanUdara a kbr:AmbangFaktor ;
+    kbr:knowledgeType "numeric_threshold_group" ;
+    kbr:faktor "KelembapanUdara" ;
+    kbr:satuan "%" ;
+    kbr:defaultClass kbr:KondisiKelembapanUdaraTinggi .
+kbr:AmbangKelembapanUdaraRendah a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "KelembapanUdara" ;
+    kbr:operatorNilai "<" ;
+    kbr:nilaiTunggal 60 ;
+    kbr:conditionClass kbr:KondisiKelembapanUdaraRendah .
+kbr:AmbangKelembapanUdaraSedang a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "KelembapanUdara" ;
+    kbr:operatorNilai "<=" ;
+    kbr:nilaiTunggal 80 ;
+    kbr:conditionClass kbr:KondisiKelembapanUdaraSedang .
+
+kbr:AmbangCahaya a kbr:AmbangFaktor ;
+    kbr:knowledgeType "numeric_threshold_group" ;
+    kbr:faktor "Cahaya" ;
+    kbr:satuan "jam" ;
+    kbr:defaultClass kbr:KondisiCahayaTinggi .
+kbr:AmbangCahayaRendah a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "Cahaya" ;
+    kbr:operatorNilai "<" ;
+    kbr:nilaiTunggal 8 ;
+    kbr:conditionClass kbr:KondisiCahayaRendah .
+kbr:AmbangCahayaSedang a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "Cahaya" ;
+    kbr:operatorNilai "<=" ;
+    kbr:nilaiTunggal 12 ;
+    kbr:conditionClass kbr:KondisiCahayaSedang .
+
+kbr:AmbangCahayaPersen a kbr:AmbangFaktor ;
+    kbr:knowledgeType "numeric_threshold_group" ;
+    kbr:faktor "CahayaPersen" ;
+    kbr:satuan "%" ;
+    kbr:defaultClass kbr:KondisiCahayaTinggi .
+kbr:AmbangCahayaPersenRendah a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "CahayaPersen" ;
+    kbr:operatorNilai "<" ;
+    kbr:nilaiTunggal 50 ;
+    kbr:conditionClass kbr:KondisiCahayaRendah .
+kbr:AmbangCahayaPersenSedang a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "CahayaPersen" ;
+    kbr:operatorNilai "<=" ;
+    kbr:nilaiTunggal 70 ;
+    kbr:conditionClass kbr:KondisiCahayaSedang .
+
+kbr:AmbangPH a kbr:AmbangFaktor ;
+    kbr:knowledgeType "numeric_threshold_group" ;
+    kbr:faktor "pH" ;
+    kbr:satuan "pH" ;
+    kbr:defaultClass kbr:KondisiTanahBasa .
+kbr:AmbangPHMasam a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "pH" ;
+    kbr:operatorNilai "<" ;
+    kbr:nilaiTunggal 6.5 ;
+    kbr:conditionClass kbr:KondisiTanahAsam .
+kbr:AmbangPHNetral a kbr:AmbangNumerik ;
+    kbr:knowledgeType "numeric_threshold" ;
+    kbr:faktor "pH" ;
+    kbr:operatorNilai "<=" ;
+    kbr:nilaiTunggal 7.5 ;
+    kbr:conditionClass kbr:KondisiTanahNetral .
+
+# ---------------------------------------------------------------- pemetaan praktik DOC004
+kbr:PracticeMapPemupukanPresisi kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pemupukan presisi" ; kbr:practiceClass kbr:PemupukanPresisi .
+kbr:PracticeMapRotasiTanaman kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "rotasi tanaman" ; kbr:practiceClass kbr:PraktikRotasiTanaman .
+kbr:PracticeMapPupukMikroba kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "penggunaan pupuk mikroba" ; kbr:practiceClass kbr:PupukHayati .
+kbr:PracticeMapPupukHayati kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "penggunaan pupuk hayati" ; kbr:practiceClass kbr:PupukHayati .
+kbr:PracticeMapPupukOrganik kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "penggunaan pupuk organik" ; kbr:practiceClass kbr:PemupukanOrganik .
+kbr:PracticeMapPemanfaatanPupukOrganik kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pemanfaatan pupuk organik" ; kbr:practiceClass kbr:PemupukanOrganik .
+kbr:PracticeMapMulsaOrganik kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "penggunaan mulsa organik" ; kbr:practiceClass kbr:Mulsa .
+kbr:PracticeMapPemupukanBerimbang kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pemupukan berimbang" ; kbr:practiceClass kbr:PraktikPemupukanBerimbang .
+kbr:PracticeMapPemupukanSesuaiKebutuhan kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pemupukan sesuai kebutuhan" ; kbr:practiceClass kbr:PraktikPemupukanBerimbang .
+kbr:PracticeMapTepatJenis kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "tepat jenis" ; kbr:practiceClass kbr:PraktikPemupukanBerimbang .
+kbr:PracticeMapTepatDosis kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "tepat dosis" ; kbr:practiceClass kbr:PraktikPemupukanBerimbang .
+kbr:PracticeMapTepatCara kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "tepat cara" ; kbr:practiceClass kbr:PraktikPemupukanBerimbang .
+kbr:PracticeMapAnalisisTanah kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "analisis tanah dan tanaman" ; kbr:practiceClass kbr:PraktikPemupukanBerimbang .
+kbr:PracticeMapPemupukanZoning kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pemupukan lokal atau zoning" ; kbr:practiceClass kbr:PraktikPemupukanBerimbang .
+kbr:PracticeMapPertimbanganLingkungan kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pertimbangan lingkungan" ; kbr:practiceClass kbr:PraktikPemupukanBerimbang .
+kbr:PracticeMapAnalisisPemupukan kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "penggunaan analisis pemupukan" ; kbr:practiceClass kbr:PraktikPemupukanBerimbang .
+kbr:PracticeMapUjiTanah kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "penggunaan uji tanah" ; kbr:practiceClass kbr:PraktikPemupukanBerimbang .
+kbr:PracticeMapUrea kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "urea" ; kbr:practiceClass kbr:PupukUrea .
+kbr:PracticeMapAmmoniumSulfat kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "ammonium sulfat" ; kbr:practiceClass kbr:Pupuk .
+kbr:PracticeMapSuperfosfat kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "superfosfat" ; kbr:practiceClass kbr:PupukSP36 .
+kbr:PracticeMapKCl kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "kcl (kalium klorida)" ; kbr:practiceClass kbr:PupukKCl .
+kbr:PracticeMapNPK kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pupuk npk" ; kbr:practiceClass kbr:PupukNPK .
+kbr:PracticeMapPupukKimiaOrganik kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pupuk kimia dan pupuk organik" ; kbr:practiceClass kbr:PemupukanOrganik .
+kbr:PracticeMapKomposCronobio kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "kompos cronobio (chromolaena odorata dan guano)" ; kbr:practiceClass kbr:Kompos .
+kbr:PracticeMapKomposChromolaena kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "kompos chromolaena odorata dan guano" ; kbr:practiceClass kbr:Kompos .
+kbr:PracticeMapEM4 kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "em4" ; kbr:practiceClass kbr:PupukHayati .
+kbr:PracticeMapPOC kbr:knowledgeType "practice_mapping" ; kbr:sourceLabel "pupuk organik cair (poc)" ; kbr:practiceClass kbr:PupukOrganikCair .
