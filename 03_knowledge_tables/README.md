@@ -54,7 +54,7 @@ Alur: `auto` → `review` → `curated`. Baris `auto` tidak pernah ditimpa kuras
 | `auto/DOC002_md/DOC002_md_chunks.csv` | 31 chunk MD DOC002 (prosa dan tabel, nomor baris) |
 | `auto/DOC002_md/DOC002_enrichment_facts.csv` | 81 fakta enrichment berformat panjang + jejak sumber |
 | `auto/DOC002_md/DOC002_enrichment_entities.csv` | 92 individu hasil fakta (tanaman, penyakit, faktor) |
-| `auto/DOC002_md/DOC002_descriptions.csv` | 458 deskripsi + jejak sumber |
+| `auto/DOC002_md/DOC002_descriptions.csv` | 457 deskripsi + jejak sumber |
 | `review/curation_decisions.json` | keputusan manusia penyakit: kutipan + alasan |
 | `review/pathogen_decisions.json` | keputusan manusia patogen: tolak, takson, catatan |
 | `review/curation_log.csv` / `pathogen_log.csv` | log per field yang berubah |
@@ -128,7 +128,7 @@ python 03_knowledge_tables/src/build_coverage_matrix.py
 python 03_knowledge_tables/src/build_kb_completeness_report.py
 
 # dari folder ini
-python -m unittest discover -s tests -p "test_*.py"   # 115 test, 8 skip
+python -m unittest discover -s tests -p "test_*.py"   # 120 test, 25 skip
 ```
 
 Test yang membutuhkan artefak `02_extraction/extracted_text/*.jsonl` akan
@@ -150,7 +150,7 @@ lingkungan, patogen/takson, jalur pengendalian, bagian tanaman, kondisi tumbuh,
 severity, fase, varietas, dan pemetaan gejala/kendali. Gap inti saat ini 0;
 severity/fase/varietas tetap best-effort dan dicatat apa adanya. Metadata
 eksplisit yang lolos verifikasi manual disimpan di `curated/metadata.csv`
-(17 baris: 5 severity, 9 fase, 1 nama Inggris, 2 relasi varietas rentan).
+(50 baris: 5 severity, 11 fase, 1 nama Inggris, 33 relasi varietas rentan).
 
 `02_extraction/extracted_text/DOC005.chunks.jsonl` bersifat generated dan
 gitignored. Jalankan `python 02_extraction/build_doc005_chunks.py` sebelum

@@ -1,4 +1,4 @@
-﻿# Ontologi OWL 2 â€” Penyakit Tanaman Pangan Indonesia
+﻿# Ontologi OWL 2 — Penyakit Tanaman Pangan Indonesia
 
 Folder ini membangun ontologi OWL 2 berbahasa Indonesia untuk **tujuh tanaman
 pangan** dari knowledge tables terkurasi di `03_knowledge_tables/`. TBox
@@ -13,20 +13,20 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 | Artefak | Isi |
 |---|---|
-| `ontology.ttl` | Turtle kanonik, **20.791 triple**, **1.365 individu** |
-| `ontology.owl` | RDF/XML kanonik untuk ProtAcgAc dan owlready2 |
+| `ontology.ttl` | Turtle kanonik, **21.798 triple**, **1.365 individu** |
+| `ontology.owl` | RDF/XML kanonik untuk Protégé dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **27.229 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **32.943 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **30.885 triple** |
-| `swrl_rules.ttl` | 29 aturan SWRL yang digabung ke `ontology_md` |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **38.578 triple** |
+| `swrl_rules.ttl` | 36 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
 | `demo_cases.ttl` | Kasus demo diagnosis (input SWRL) |
 
 Ringkasan kanonik:
 
-- **145 kelas bernama**, **46 object property** PTP, **46 data property**.
+- **147 kelas bernama**, **46 object property** PTP, **48 data property**.
 - **7 tanaman**, **53 penyakit**, **78 tautan penyakit-patogen**.
 - **192 pengamatan gejala kanonik**, **0 belum dipetakan**.
 - **257 baris pengendalian disease-scope + 45 baris chapter-scope**.
@@ -59,13 +59,13 @@ cd 04_ontology
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-Test saat ini: **101 lulus** (kanonik + enrichment + SWRL + reasoning Pellet),
+Test saat ini: **150 test** (kanonik + enrichment + SWRL + reasoning Pellet),
 termasuk reasoning **Pellet** lewat owlready2. Bila Java tidak tersedia, test
 reasoning di-skip. Helper `reasoner_utils.py` menyiapkan Jena ARQ 2.10.0 yang
 kompatibel dengan Java 21; gunakan `KBR_REASONER=hermit` untuk beralih ke HermiT.
 
 > **Peringatan:** `build_ontology.py` menimpa `ontology.ttl` dan `ontology.owl`.
-> Suntingan manual di ProtÃ©gÃ© akan hilang. Untuk enrichment, bangun ulang
+> Suntingan manual di Protégé akan hilang. Untuk enrichment, bangun ulang
 > `ontology_md.ttl`/`ontology_md.owl` saja.
 
 ## Namespace dan kebijakan IRI
@@ -88,7 +88,7 @@ mentah. Label manusiawi memakai `rdfs:label`, `skos:prefLabel`, dan
   sama.
 - **Patogen**: `pascal(nama ilmiah)`; tabrakan nama diberi suffix angka.
   Bila satu nama ilmiah punya taxon berbeda antardokumen, taxon yang lebih
-  spesifik dipilih (mis. `Peronospora manshurica` â†’ oomycete, bukan jamur).
+  spesifik dipilih (mis. `Peronospora manshurica` → oomycete, bukan jamur).
 - **Varietas**: `Varietas` + pascal(nama), mis. `VarietasTukadUnda`.
 - **Fase**: individu spesifik, mis. `FaseAnakanTanaman`, `FaseMatangSusu`,
   `FaseVegetatifUmum`; kelasnya `FaseAnakan`, `FasePemasakan`, `FaseVegetatif`.
@@ -136,7 +136,7 @@ patogen.
   atau `UmbiUmbian` (`owl:oneOf`).
 - Penyakit spesifik adalah individu `Penyakit`. Kategori seperti
   `PenyakitJamur` adalah kelas hasil inferensi dari
-  `Penyakit âŠ“ (disebabkanOleh some Jamur)`.
+  `Penyakit ⊓ (disebabkanOleh some Jamur)`.
 - Pengamatan gejala adalah individu `Gejala*`. Pengamatan yang berhasil
   dinormalisasi dihubungkan ke satu `GejalaKanonik` lewat
   `memilikiGejalaKanonik`; sisanya tetap sebagai pengamatan belum dipetakan.
@@ -149,21 +149,21 @@ patogen.
 
 | Huruf | Axiom | Implementasi |
 |---|---|---|
-| **S** | Transitive role & role hierarchy | `bagianDari` transitive (`Daun â†’ Pucuk â†’ Batang`); `dikendalikanDengan`, `pengendalianUmum`, `merekomendasikanPengendalian` âŠ‘ `berkaitanPengendalian` |
-| **R** | Property chain | `memilikiGejala âˆ˜ terdapatPada âŠ‘ menyerangBagian` |
-| **O** | Nominal | `Serealia â‰¡ {Padi, Jagung}`, `Legum â‰¡ {Kedelai, KacangTanah, KacangHijau}`, `UmbiUmbian â‰¡ {UbiKayu, UbiJalar}` |
+| **S** | Transitive role & role hierarchy | `bagianDari` transitive (`Daun → Pucuk → Batang`); `dikendalikanDengan`, `pengendalianUmum`, `merekomendasikanPengendalian` ⊑ `berkaitanPengendalian` |
+| **R** | Property chain | `memilikiGejala ∘ terdapatPada ⊑ menyerangBagian` |
+| **O** | Nominal | `Serealia ≡ {Padi, Jagung}`, `Legum ≡ {Kedelai, KacangTanah, KacangHijau}`, `UmbiUmbian ≡ {UbiKayu, UbiJalar}` |
 | **I** | Inverse | 8 pasang `owl:inverseOf` |
-| **Q** | Qualified cardinality | `Penyakit âŠ‘ (memilikiReferensi min 1 Referensi)`; `Buku âŠ‘ (tahunTerbit exactly 1 xsd:integer)` |
+| **Q** | Qualified cardinality | `Penyakit ⊑ (memilikiReferensi min 1 Referensi)`; `Buku ⊑ (tahunTerbit exactly 1 xsd:integer)` |
 | **D** | Data range | `xsd:string`, `xsd:integer`, `xsd:decimal`, `xsd:anyURI`, `rdf:PlainLiteral` |
 
 Restriksi kunci:
 
-- `Penyakit âŠ‘ menyerangTanaman some TanamanPangan`
-- `Penyakit âŠ‘ memilikiGejala some Gejala`
-- `Penyakit âŠ‘ disebabkanOleh only Patogen`
-- `Penyakit âŠ‘ memilikiReferensi min 1 Referensi`
-- `BuktiSumber âŠ‘ prov:wasDerivedFrom some Referensi`
-- `Buku âŠ‘ tahunTerbit exactly 1 xsd:integer`
+- `Penyakit ⊑ menyerangTanaman some TanamanPangan`
+- `Penyakit ⊑ memilikiGejala some Gejala`
+- `Penyakit ⊑ disebabkanOleh only Patogen`
+- `Penyakit ⊑ memilikiReferensi min 1 Referensi`
+- `BuktiSumber ⊑ prov:wasDerivedFrom some Referensi`
+- `Buku ⊑ tahunTerbit exactly 1 xsd:integer`
 
 ## Ekstraksi ABox
 
@@ -186,45 +186,47 @@ Restriksi kunci:
 
 Data quality yang sengaja dilaporkan, bukan disembunyikan:
 
-- `fragment_quotes`: **210**
-- `unmapped_symptoms`: **58**
+- `fragment_quotes`: **215**
+- `unmapped_symptoms`: **0**
 - `unmapped_controls`: **37**
 - `unknown_pathogens`: **0**
 - `diseases_without_explicit_part`: **0**
 - Penyakit tanpa patogen: **0**
-- Tidak ada data pH; observasi lingkungan numerik masih sparse.
+- Tidak ada observasi pH numerik; observasi lingkungan numerik masih sparse.
 
-## Enrichment â€” `ontology_md.ttl`
+## Enrichment — `ontology_md.ttl`
 
 `ontology_md.ttl` adalah graf berdiri sendiri: seluruh isi `ontology.ttl`
 ditambah TBox/ABox enrichment. Kanonik tidak pernah ditulis ulang.
 
 | Item | Nilai |
 |---|---|
-| Triple total | **23.716** = base **19.572** + tambahan **4.144** |
-| Fakta enrichment | **1.334** (internal 81 + external 861 + fase 108 + varietas 28 + kontrol 256) |
-| Entitas yang dirujuk fakta | **386** (internal 93; external 220; varietas 14; kontrol 32; fase 27) |
-| Deskripsi `rdfs:comment` | **561** (internal 425 + external 136; `auto_ok` 311, `needs_review` 114, `verified` 136) |
-| Individu `owl:NamedIndividual` | **1.557** |
-| Kelas dengan deskripsi | **70 dari 70** kelas PTP |
-| Individu tanpa deskripsi | **0** |
+| Triple total | **32.943** = base **21.798** + tambahan **11.145** |
+| Fakta enrichment | **1.648** (internal 81 + external 878 + fase 108 + varietas 28 + kontrol 304 + praktik 249) |
+| Entitas yang dirujuk fakta | **640** (internal 92; external 220; varietas 14; kontrol 38; fase 27; praktik 249) |
+| Deskripsi `rdfs:comment` | **593** (internal 457 + external 136; `auto_ok` 292, `needs_review` 165, `verified` 136) |
+| Individu `owl:NamedIndividual` | **2.200** |
+| Kelas dengan deskripsi | **147 dari 147** kelas PTP |
+| Individu tanpa deskripsi | **91** (lihat `reports/DOC002_description_gaps.md`) |
 | TBox tambahan | `memilikiKondisiTumbuh` (domain `TanamanPangan`, range `FaktorRisiko`) |
 
-Predikat fakta internal: `deskripsiPenyakit` 53, `deskripsiTanaman` 7,
-`dipengaruhiOleh` 82, `memilikiKondisiTumbuh` 9, `tingkatKeparahan` 14.
-External menambahkan 861 fakta dari 117 observasi lingkungan, termasuk
-`menggambarkanKondisi` 92, `klasifikasiTurunan` 115, `didukungOleh` 1.503,
-`memengaruhiPenyakit` 82, dan `memilikiKondisiTumbuh` 9.
+Predikat utama pada `ontology_md`: `deskripsiPenyakit` 53, `deskripsiTanaman` 7,
+`dipengaruhiOleh` 94, `memilikiKondisiTumbuh` 26, `tingkatKeparahan` 14.
+External menambahkan 878 fakta dari 68 observasi lingkungan, termasuk
+`menggambarkanKondisi` 92, `klasifikasiTurunan` 115, `didukungOleh` 1.871,
+`memengaruhiPenyakit` 90, dan `memilikiKondisiTumbuh` 26.
 
-`swrl_rules.ttl` menambahkan 11 aturan SWRL: kandidat dari gejala kanonik,
+`swrl_rules.ttl` menambahkan 36 aturan SWRL: kandidat dari gejala kanonik,
 kandidat dari faktor lingkungan, kandidat kuat, rekomendasi pengendalian
-spesifik, rekomendasi varietas tahan, risiko lingkungan, fallback pengendalian
-umum tanaman, penyakit rentan pada fase, patogen kandidat, varietas rentan,
-dan penyakit pada fase pertumbuhan terpilih. Hasilnya tertulis di `ontology_md_inferred.ttl`
-(789 rekomendasi pengendalian, 396 rekomendasi varietas, 70 penanda risiko,
+spesifik, rekomendasi praktik budidaya, rekomendasi varietas tahan, risiko
+lingkungan, fallback pengendalian umum tanaman, penyakit rentan pada fase,
+patogen kandidat, varietas rentan, dan penyakit pada fase pertumbuhan terpilih.
+Hasilnya tertulis di `ontology_md_inferred.ttl` (793 rekomendasi pengendalian,
+396 rekomendasi varietas, 1.921 rekomendasi praktik, 70 penanda risiko,
 114 kandidat kuat). Builder menandai setiap node body/head sebagai
-`swrl:AtomList` agar SWRL terbaca ProtÃ©gÃ©/OWLAPI. Pellet dipakai sebagai
-reasoner utama.
+`swrl:AtomList` agar SWRL terbaca Protégé/OWLAPI. Pellet dipakai sebagai
+reasoner utama; daftar aturan ada di `swrl_rules.ttl` dan
+`tests/test_swrl_rule_inventory.py`.
 
 Deskripsi internal berasal dari
 `03_knowledge_tables/auto/DOC002_md/DOC002_descriptions.csv`; deskripsi external
@@ -232,38 +234,39 @@ dari `03_knowledge_tables/auto/EXTERNAL_ENV/EXTERNAL_ENV_descriptions.csv`.
 Subjek tanpa sumber tidak diisi teks karangan; daftar gap ada di
 `03_knowledge_tables/reports/DOC002_description_gaps.md`.
 
-## Membuka dan mendemokan di ProtÃ©gÃ©
+## Membuka dan mendemokan di Protégé
 
-1. Buka ProtÃ©gÃ© 5.6+, **File â†’ Openâ€¦**, pilih `ontology.owl` atau
+1. Buka Protégé 5.6+, **File → Open…**, pilih `ontology.owl` atau
    `ontology_md.owl`.
-2. Tab **Entities** menampilkan 78 kelas; tab **Object Properties** menampilkan
+2. Tab **Entities** menampilkan 147 kelas; tab **Object Properties** menampilkan
    properti PTP + `prov:wasDerivedFrom`.
-3. Tab **Data Properties** menampilkan 33 properti, termasuk nilai lingkungan
+3. Tab **Data Properties** menampilkan 48 properti, termasuk nilai lingkungan
    `xsd:decimal`.
-4. Tab **Reasoner** â†’ **Pellet** (plugin) atau **HermiT** â†’ **Synchronize Reasoner**.
+4. Tab **Reasoner** → **Pellet** (plugin) atau **HermiT** → **Synchronize Reasoner**.
 5. Cek kelas inferensi: `PenyakitJamur` 34, `PenyakitBakteri` 7,
    `PenyakitVirus` 10, `PenyakitOomycete` 3, `PenyakitFitoplasma` 1.
 6. Cek nominal: `Serealia` = Padi/Jagung, `Legum` = Kedelai/KacangTanah/
    KacangHijau, `UmbiUmbian` = UbiKayu/UbiJalar.
 7. DL Query contoh:
-   `Penyakit and (disebabkanOleh some Jamur)` â†’ 29 hasil;
-   `Varietas and (tahanTerhadap some Penyakit)` â†’ varietas tahan.
+   `Penyakit and (disebabkanOleh some Jamur)` → 34 hasil;
+   `Varietas and (tahanTerhadap some Penyakit)` → varietas tahan.
 
 ## Demo SWRL
 
-Sebelas aturan di `swrl_rules.ttl` hanya ada di `ontology_md.ttl`/`.owl`, bukan
+36 aturan di `swrl_rules.ttl` hanya ada di `ontology_md.ttl`/`.owl`, bukan
 di artefak kanonik. Semua aturan bekerja pada individu `Diagnosis`; hasilnya
 adalah properti inferensi, jadi jangan mengharapkan triple tersebut sudah
-tertulis di file Turtle.
+tertulis di file Turtle. Empat aturan inti ditunjukkan di bawah; daftar lengkap
+ada di `swrl_rules.ttl`.
 
 | Aturan | Badan aturan | Kepala aturan | Uji cepat |
 |---|---|---|---|
-| `RuleKandidatGejala` | Diagnosis punya tanaman dan observasi; observasi punya gejala kanonik; penyakit menyerang tanaman dan punya gejala kanonik yang sama | `menghasilkanPenyakit` | `DiagnosisUjiBlas` + `Padi` + `PengamatanPenyakitBlasPadiBercakDaun` â†’ `PenyakitBlasPadi` |
-| `RuleKandidatLingkungan` | Diagnosis punya observasi lingkungan dengan `klasifikasiTurunan`; penyakit `dipengaruhiOleh` entitas lingkungan dengan klasifikasi yang sama | `menghasilkanPenyakit` | `DiagnosisUjiLingkungan` + `UbiKayu` + observasi `Suhu` â†’ `HawarDaunBakteriUbiKayu` |
-| `RuleRekomendasiSpesifik` | Penyakit kandidat punya `dikendalikanDengan` aksi | `merekomendasikanPengendalian` | Diagnosis blas â†’ pengendalian spesifik blas |
-| `RuleRekomendasiUmum` | Penyakit kandidat menyerang tanaman; tanaman punya `pengendalianUmum` | `merekomendasikanPengendalian` | `DiagnosisUjiUbiKayu` â†’ `PemupukanBerimbang` |
+| `RuleKandidatGejala` | Diagnosis punya tanaman dan observasi; observasi punya gejala kanonik; penyakit menyerang tanaman dan punya gejala kanonik yang sama | `menghasilkanPenyakit` | `DiagnosisUjiBlas` + `Padi` + `PengamatanPenyakitBlasPadiBercakDaun` → `PenyakitBlasPadi` |
+| `RuleKandidatLingkungan` | Diagnosis punya observasi lingkungan dengan `klasifikasiTurunan`; penyakit `dipengaruhiOleh` entitas lingkungan dengan klasifikasi yang sama | `menghasilkanPenyakit` | `DiagnosisUjiLingkungan` + `UbiKayu` + observasi `Suhu` → `HawarDaunBakteriUbiKayu` |
+| `RuleRekomendasiSpesifik` | Penyakit kandidat punya `dikendalikanDengan` aksi | `merekomendasikanPengendalian` | Diagnosis blas → pengendalian spesifik blas |
+| `RuleRekomendasiUmum` | Penyakit kandidat menyerang tanaman; tanaman punya `pengendalianUmum` | `merekomendasikanPengendalian` | `DiagnosisUjiUbiKayu` → `PemupukanBerimbang` |
 
-Langkah demo di ProtÃ©gÃ©:
+Langkah demo di Protégé:
 
 1. Buka `ontology_md.owl`, aktifkan **Pellet**, lalu **Synchronize Reasoner**.
 2. Buat individu `DiagnosisUjiBlas` dari kelas `Diagnosis`.
@@ -305,23 +308,23 @@ Kontrol eksternal tersimpan dengan bukti dan URL referensi.
 
 ## Struktur generator
 
-- `tbox.py` â€” seluruh kelas, properti, disjointness, domain/range, restriksi,
+- `tbox.py` — seluruh kelas, properti, disjointness, domain/range, restriksi,
   nominal, property chain, dan `build_md_tbox()`.
 - `knowledge.py` - loader katalog/mapping RDF (`kb/catalog.ttl`, `kb/mappings.ttl`, `kb/entity_definitions.ttl`).
 - `definitions.py` - loader definisi/sinonim/nama Inggris dari `kb/definitions.ttl`.
-- `build_ontology.py` â€” baca CSV DOC002/DOC005 â†’ ekstraksi â†’ `Builder` ABox â†’
-  validasi struktural â†’ tulis `ontology.ttl`, `ontology.owl`,
+- `build_ontology.py` — baca CSV DOC002/DOC005 → ekstraksi → `Builder` ABox →
+  validasi struktural → tulis `ontology.ttl`, `ontology.owl`,
   `extraction_report.json`.
 - `build_external_controls.py` - validasi/ekspor kontrol eksternal UbiKayu dari `curated/EXTERNAL_ENV/external_controls.csv`.
-- `build_ontology_md.py` â€” baca `ontology.ttl` (hanya baca), tambahkan TBox
-  enrichment, entitas, fakta, deskripsi, kondisi tumbuh eksternal, dan SWRL â†’
+- `build_ontology_md.py` — baca `ontology.ttl` (hanya baca), tambahkan TBox
+  enrichment, entitas, fakta, deskripsi, kondisi tumbuh eksternal, dan SWRL →
   tulis `ontology_md.ttl`, `ontology_md.owl`, `extraction_report_md.json`.
-- `tests/test_ontology.py` â€” test: snapshot dinamis, IRI hygiene, bukti,
+- `tests/test_ontology.py` — test: snapshot dinamis, IRI hygiene, bukti,
   disjointness, SROIQ(D) termasuk transitive `bagianDari`, build gate, dan Pellet.
-- `tests/test_ontology_md.py` â€” test enrichment: properti, cakupan tanaman,
+- `tests/test_ontology_md.py` — test enrichment: properti, cakupan tanaman,
   fakta, bahasa literal, konsistensi laporan, deskripsi, kanonik tidak
   tercemari, dan Pellet.
-- `tests/test_swrl_reasoning.py` â€” 14 test SWRL: rule termuat, kandidat gejala,
+- `tests/test_swrl_reasoning.py` — 14 test SWRL: rule termuat, kandidat gejala,
   kandidat lingkungan, rekomendasi spesifik, fallback umum, transitive
   `bagianDari`, dan artefak md-only.
 

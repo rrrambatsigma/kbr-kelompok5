@@ -600,6 +600,25 @@ class OntologyArtifactTest(unittest.TestCase):
                 with self.subTest(type=type_name, node=local(node)):
                     self.assertTrue(list(self.graph.objects(node, SKOS.definition)))
 
+    def test_condition_class_uses_most_specific_prefix(self) -> None:
+        # Regresi: prefix yang lebih spesifik harus menang, bukan urutan graph.
+        self.assertEqual(
+            knowledge.condition_class("KondisiTanahLiat", "KondisiTanah"),
+            "TeksturTanah",
+        )
+        self.assertEqual(
+            knowledge.condition_class("KondisiTanahGembur", "KondisiTanah"),
+            "TeksturTanah",
+        )
+        self.assertEqual(
+            knowledge.condition_class("KondisiTanahBerpasir", "KondisiTanah"),
+            "TeksturTanah",
+        )
+        self.assertEqual(
+            knowledge.condition_class("KondisiTanahAsam", "KondisiTanah"),
+            "KondisiTanah",
+        )
+
     def test_class_and_property_definitions(self) -> None:
         for name in tbox.CLASSES:
             with self.subTest(class_name=name):
