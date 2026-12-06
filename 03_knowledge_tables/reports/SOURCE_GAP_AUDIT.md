@@ -9,8 +9,8 @@ Sumber yang diaudit: `00_sumber_data/05_PenyakitUtamaKedelai.md`, `00_sumber_dat
 | Item | Jumlah |
 |---|---:|
 | Penyakit | 53 |
-| Gejala belum dipetakan | 45 |
-| Pengendalian belum dipetakan | 37 |
+| Kalimat sumber: gejala belum dipetakan | 45 |
+| Kalimat sumber: pengendalian belum dipetakan | 37 |
 | Baris audit metadata | 123 |
 | Unit sumber menyebut drainase | 3 |
 | Unit sumber menyebut rotasi/pergiliran | 26 |
@@ -156,7 +156,7 @@ Fakta lingkungan, fase, pengendalian, dan varietas eksternal diaudit di `reports
 | UbiKayu | Tanaman kerdil (stunt) | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | upaya untuk mengurangi kehilangan hasil panen atau penurunan produktivitas akibat serangan penyakit pada tanaman ubi kayu yaitu di antaranya dapat dilakukan melalui penggunaan tanaman tahan penyakit dan seleksi ketat terhadap bahan perbanya | DOC002 DOC002_P096_B008 hal. 96 |
 | UbiKayu | Tanaman kerdil (stunt) | Nama Inggris | partial | Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit. | \| \| 8 \| sapu setan (witches broom) \| fitoplasma \| tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu \| \| 9 \| cassava mosaic begomovirus (cmbs) \| begomovirus \| tampak motif mosaik | DOC002 DOC002_MD_C014_01 |
 
-## Gejala belum dipetakan
+## Kalimat sumber: gejala belum dipetakan
 
 Semua baris di bawah berasal dari sumber. Status `available` berarti teks bukti ada; kolom `triase awal` memisahkan kandidat gejala nyata dari noise.
 
@@ -208,7 +208,7 @@ Semua baris di bawah berasal dari sumber. Status `available` berarti teks bukti 
 | 44 | Jagung | Penyakit Bulai | ambigu | kejadian penyakit yang disebabkan penyakit bulai bervariasi antara 19.33% sampai 28.37% dan bergantung pada kondisi lingkungan tiap wilayah (kurniawan et al., 2017). | DOC002 | DOC002_C105_02 |
 | 45 | Kedelai | Penyakit Antraknosa | butuh_konsep_baru | gejala penyakit antraknosa pada kedelai dapat ditemukan pada bagian batang, tangkai daun, daun, dan polong. | DOC005 | DOC005_C031_02 |
 
-## Pengendalian belum dipetakan
+## Kalimat sumber: pengendalian belum dipetakan
 
 | # | Tanaman | Penyakit | Triase awal | Kutipan | Sumber | Chunk |
 |---:|---|---|---|---|---|---|

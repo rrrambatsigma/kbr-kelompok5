@@ -17,13 +17,13 @@ Dihitung dari `04_ontology/ontology_md.ttl`.
 
 | Tanaman | Kondisi | Lingkungan | Tanah | Praktik | Status |
 |---|---:|---:|---:|---:|---|
-| Jagung | 3 | 2 | 1 | 27 | lengkap |
-| KacangHijau | 3 | 2 | 1 | 27 | lengkap |
-| KacangTanah | 3 | 2 | 1 | 27 | lengkap |
-| Kedelai | 6 | 5 | 1 | 27 | lengkap |
-| Padi | 3 | 2 | 1 | 28 | lengkap |
-| UbiJalar | 3 | 1 | 2 | 27 | lengkap |
-| UbiKayu | 5 | 2 | 3 | 27 | lengkap |
+| Jagung | 3 | 2 | 1 | 33 | lengkap |
+| KacangHijau | 3 | 2 | 1 | 29 | lengkap |
+| KacangTanah | 3 | 2 | 1 | 40 | lengkap |
+| Kedelai | 6 | 5 | 1 | 46 | lengkap |
+| Padi | 3 | 2 | 1 | 38 | lengkap |
+| UbiJalar | 3 | 1 | 2 | 34 | lengkap |
+| UbiKayu | 5 | 2 | 3 | 29 | lengkap |
 
 ## Per penyakit (faktor risiko)
 

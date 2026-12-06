@@ -7,7 +7,7 @@
 
 | Kelompok | Terdaftar | Terpakai | Baris/fakta |
 |---|---:|---:|---:|
-| Buku dan Dokumen Lokal | 6 | 5 | 1910 |
+| Buku dan Dokumen Lokal | 6 | 5 | 1969 |
 | Artikel Jurnal | 19 | 18 | 71 |
 | Publikasi Instansi / Extension | 36 | 33 | 141 |
 | Basis Data | 1 | 1 | 6 |
@@ -15,7 +15,7 @@
 | Ontologi Rujukan | 3 | 0 | 0 |
 | Kurasi Pakar | 1 | 1 | 116 |
 | Sumber Lain | 1 | 0 | 0 |
-| **Total** | **68** | **59** | **2250** |
+| **Total** | **68** | **59** | **2309** |
 
 Status verifikasi: `binary_pdf` = 1, `blocked_403` = 2, `excluded` = 1, `verified` = 63, `verified_access_vector_only` = 1
 
@@ -27,9 +27,9 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Evan Purnama Ramdan; Lina Budiarti; Nur Kholida Wulansari; Resti Fajarfika; Riana Murti Handayani; Ratna Dwi Hirma Windriyati; Junairiah; Dwiwiyati Nurul Septariani; Arsi; Muzayyanah Rahmiyah; Wenni Tania Defriyanti; Muh. Adiwena; Akhmad Faisal Malik; Ankardiansyah Pandu Pradana; Muhammad Asril (2021). *Penyakit Tanaman dan Pengendaliannya*. Yayasan Kita Menulis. Diakses 2026-10-31.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman (1573 baris)
+- **Dipakai untuk:** faktor_risiko; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman (1620 baris)
 - **Artefak lokal:** `02_extraction/llamaparse/baseline/DOC002.blocks.jsonl`
-- **Catatan:** Disalin dari halaman hak cipta PDF (halaman 6); ISBN 978-623-342-079-2; Cetakan 1, Mei 2021; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC002_cost_effective_full-fb503f92_fbfce257; quality_status:warning; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC002/controls.csv; 03_knowledge_tables/curated/DOC002/disease_pathogen.csv; 03_knowledge_tables/curated/DOC002/diseases.csv; 03_knowledge_tables/curated/DOC002/pathogens.csv; 03_knowledge_tables/curated/DOC002/symptoms.csv; 03_knowledge_tables/curated/DOC002/ubi_kayu_tabel_5.csv
+- **Catatan:** Disalin dari halaman hak cipta PDF (halaman 6); ISBN 978-623-342-079-2; Cetakan 1, Mei 2021; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC002_cost_effective_full-fb503f92_fbfce257; quality_status:warning; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC002/controls.csv; 03_knowledge_tables/curated/DOC002/disease_pathogen.csv; 03_knowledge_tables/curated/DOC002/diseases.csv; 03_knowledge_tables/curated/DOC002/pathogens.csv; 03_knowledge_tables/curated/DOC002/symptoms.csv; 03_knowledge_tables/curated/DOC002/ubi_kayu_tabel_5.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv
 
 ### DOC003 — Tanaman Porang: Pengenalan, Budidaya, dan Pemanfaatannya
 
@@ -51,9 +51,9 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Sumartini; Emerensiana Uge; Yuliantoro Baliadi (2020). *Penyakit Utama Pada Tanaman: Kedelai, Kacang Tanah Dan Kacang Hijau*. Balai Penelitian Tanaman Aneka Kacang dan Umbi. Diakses 2026-10-31.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; gejala; keparahan; patogen; pengendalian; penyakit; tanaman (88 baris)
+- **Dipakai untuk:** faktor_risiko; gejala; keparahan; patogen; pengendalian; penyakit; tanaman (100 baris)
 - **Artefak lokal:** `02_extraction/extracted_text/DOC005.md`
-- **Catatan:** Disalin dari halaman kolofon PDF (halaman 5); ISBN 978-602-5421-03-7; Halaman cetak 1 = halaman PDF 14; total 84 halaman PDF; Tiga inang: kedelai, kacang tanah, dan kacang hijau; extracted_with_llamaparse; parser_tier:agentic; parser_version:latest; parser_run_id:DOC005_agentic_full-d2aec48f_733d33b7; quality_status:warning; blocks_context_missing:42; tables_with_concerns:12; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC005/controls.csv; 03_knowledge_tables/curated/DOC005/disease_pathogen.csv; 03_knowledge_tables/curated/DOC005/diseases.csv; 03_knowledge_tables/curated/DOC005/pathogens.csv; 03_knowledge_tables/curated/DOC005/plants.csv; 03_knowledge_tables/curated/DOC005/symptoms.csv
+- **Catatan:** Disalin dari halaman kolofon PDF (halaman 5); ISBN 978-602-5421-03-7; Halaman cetak 1 = halaman PDF 14; total 84 halaman PDF; Tiga inang: kedelai, kacang tanah, dan kacang hijau; extracted_with_llamaparse; parser_tier:agentic; parser_version:latest; parser_run_id:DOC005_agentic_full-d2aec48f_733d33b7; quality_status:warning; blocks_context_missing:42; tables_with_concerns:12; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC005/controls.csv; 03_knowledge_tables/curated/DOC005/disease_pathogen.csv; 03_knowledge_tables/curated/DOC005/diseases.csv; 03_knowledge_tables/curated/DOC005/pathogens.csv; 03_knowledge_tables/curated/DOC005/plants.csv; 03_knowledge_tables/curated/DOC005/symptoms.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv
 
 ### DOC006 — Penyakit-Penyakit Tanaman Hortikultura di Indonesia
 

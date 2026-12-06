@@ -22,8 +22,8 @@ Sumber: `04_ontology/ontology_md.ttl`
 | Tanpa deskripsi penyakit | 0 |
 | Tanpa nama Inggris | 43 |
 | Tanaman tanpa kondisi tumbuh | 0 |
-| Gejala belum dipetakan | 0 |
-| Pengendalian belum dipetakan | 37 |
+| Penyakit tanpa gejala | 0 |
+| Penyakit tanpa pengendalian | 0 |
 
 ## Klasifikasi gap
 
@@ -35,8 +35,8 @@ Sumber: `04_ontology/ontology_md.ttl`
 | Tanpa pengendalian sama sekali | 0 | Inti | DOC002/DOC005 | Isi aksi pengendalian |
 | Tanpa bagian tanaman | 0 | Inti | DOC002/DOC005 | Isi bagian tanaman |
 | Tanaman tanpa kondisi tumbuh | 0 | Inti | DOC002/DOC005/EXTERNAL_ENV | Isi kondisi tumbuh |
-| Gejala belum dipetakan | 0 | Mapping | DOC002/DOC005 | Triage lalu petakan/exception |
-| Pengendalian belum dipetakan | 37 | Mapping | DOC002/DOC005 | Triage lalu petakan/exception |
+| Penyakit tanpa gejala | 0 | Mapping | DOC002/DOC005 | Triage lalu petakan/exception |
+| Penyakit tanpa pengendalian | 0 | Mapping | DOC002/DOC005 | Triage lalu petakan/exception |
 | Tanpa severity | 39 | Best-effort | DOC002/DOC005 | Isi bila sumber eksplisit |
 | Tanpa fase | 0 | Best-effort | DOC002/DOC005 | Isi bila sumber eksplisit |
 | Tanaman tanpa fase pertumbuhan | 0 | Best-effort | DOC002/DOC005/EXTERNAL_ENV | Isi fase pertumbuhan tanaman |
