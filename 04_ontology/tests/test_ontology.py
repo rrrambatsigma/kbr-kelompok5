@@ -646,6 +646,30 @@ class OntologyArtifactTest(unittest.TestCase):
             with self.subTest(disease=local_name):
                 self.assertTrue(english, f"{local_name} tanpa skos:prefLabel@en")
 
+    def test_ontology_header_metadata(self) -> None:
+        ontology = tbox.ONTOLOGY_IRI
+        self.assertIn((ontology, RDF.type, OWL.Ontology), self.graph)
+        for predicate in (
+            OWL.versionIRI,
+            OWL.versionInfo,
+            DCTERMS.creator,
+            DCTERMS.created,
+            DCTERMS.modified,
+            DCTERMS.rights,
+        ):
+            with self.subTest(predicate=predicate):
+                self.assertTrue(list(self.graph.objects(ontology, predicate)))
+
+    def test_competency_questions_present(self) -> None:
+        ontology = tbox.ONTOLOGY_IRI
+        questions = [
+            str(value)
+            for value in self.graph.objects(ontology, KBR["competencyQuestion"])
+            if str(value).strip()
+        ]
+        self.assertGreaterEqual(len(questions), 5)
+        self.assertEqual(len(questions), len(set(questions)))
+
     def test_every_disease_has_english_name_property(self) -> None:
         for disease in self.diseases:
             with self.subTest(disease=local(disease)):

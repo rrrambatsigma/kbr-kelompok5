@@ -5,10 +5,33 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix kbr: <http://kbr.kelompok5.org/penyakit-tanaman-pangan#> .
 
 <http://kbr.kelompok5.org/penyakit-tanaman-pangan> a owl:Ontology ;
     rdfs:label "Ontologi Penyakit Tanaman Pangan Indonesia"@id ;
-    rdfs:comment "Knowledge base penyakit tanaman pangan Indonesia untuk tujuh tanaman: padi, jagung, kedelai, kacang hijau, kacang tanah, ubi kayu, dan ubi jalar."@id .
+    rdfs:comment "Knowledge base penyakit tanaman pangan Indonesia untuk tujuh tanaman: padi, jagung, kedelai, kacang hijau, kacang tanah, ubi kayu, dan ubi jalar."@id ;
+    owl:versionIRI <http://kbr.kelompok5.org/penyakit-tanaman-pangan/1.0.0> ;
+    owl:versionInfo "1.0.0" ;
+    dcterms:creator "Kelompok 5 - Basis Pengetahuan dan Penalaran"@id ;
+    dcterms:created "2026-10-31"^^xsd:date ;
+    dcterms:modified "2026-12-07"^^xsd:date ;
+    dcterms:rights "Hak cipta tim Kelompok 5; lisensi belum ditetapkan."@id ;
+    kbr:competencyQuestion "Penyakit apa saja yang menyerang setiap tanaman pangan dalam cakupan?"@id,
+        "Patogen apa yang menyebabkan suatu penyakit dan termasuk kelompok apa?"@id,
+        "Gejala apa saja yang tercatat untuk suatu penyakit dan pada bagian tanaman mana?"@id,
+        "Fase pertumbuhan apa yang diserang suatu penyakit?"@id,
+        "Tindakan pengendalian apa yang dianjurkan untuk suatu penyakit?"@id,
+        "Varietas apa yang tahan atau rentan terhadap suatu penyakit?"@id,
+        "Faktor lingkungan dan budidaya apa yang meningkatkan risiko suatu penyakit?"@id,
+        "Apakah setiap klaim memiliki bukti sumber dengan kutipan dan locator?"@id,
+        "Diagnosis apa yang dihasilkan dari kombinasi observasi gejala dan lingkungan?"@id .
+
+kbr:competencyQuestion a owl:AnnotationProperty ;
+    rdfs:label "pertanyaan kompetensi"@id ;
+    rdfs:comment "Pertanyaan yang harus dapat dijawab oleh ontologi."@id ;
+    skos:definition "Annotation property untuk menautkan pertanyaan kompetensi ke ontologi."@id ;
+    skos:prefLabel "pertanyaan kompetensi"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id .
 
 <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Angin> a owl:Class ;
     rdfs:label "Angin"@id ;

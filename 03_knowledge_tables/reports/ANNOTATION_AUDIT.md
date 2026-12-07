@@ -15,7 +15,7 @@ Sumber: `04_ontology/ontology_md_inferred.ttl` (runtime).
 - Bukti tanpa halaman/locator: 0.
 - `dcterms:source "Dokumentasi TBox"`: 0.
 - Anotasi tanpa tag bahasa: 0.
-- Kelas dengan `definition` sama dengan `comment`: 133.
+- Kelas dengan `definition` sama dengan `comment`: 0.
 
 ## Catatan
 

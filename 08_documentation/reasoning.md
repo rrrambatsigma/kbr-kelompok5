@@ -6,9 +6,9 @@ diubah menjadi kandidat penyakit, bagaimana peringkat dihitung, dan bagaimana
 hasilnya divalidasi.
 
 Ontology yang dipakai runtime adalah `04_ontology/ontology_md_inferred.ttl`
-(checksum `d5cf3cfa...`; 38.578 triple, 36 aturan SWRL, 53 diagnosis demo)
+(checksum `2d25f3ca...`; 38.721 triple, 36 aturan SWRL, 53 diagnosis demo)
 untuk Java, Fuseki, dan Node. Artefak `04_ontology/ontology_md.ttl`
-(32.943 triple) tetap tersedia untuk Protégé/verifikasi dan fallback. Backend
+(33.084 triple) tetap tersedia untuk Protégé/verifikasi dan fallback. Backend
 tetap dibuat tahan ganti ontology:
 kosakata dipusatkan di `src/config/ontology.ts`, dan properti opsional boleh
 hilang tanpa mematikan diagnosis.
@@ -35,10 +35,10 @@ Yang tidak termasuk M5:
 
 | Item | Nilai |
 |---|---:|
-| Triple `ontology_md_inferred.ttl` (runtime) | 38.578 |
-| Triple `ontology_md.ttl` (Protégé/fallback) | 32.943 |
+| Triple `ontology_md_inferred.ttl` (runtime) | 38.721 |
+| Triple `ontology_md.ttl` (Protégé/fallback) | 33.084 |
 | Kelas TBox PTP | 147 |
-| Individu | 2.200 |
+| Individu | 2.201 |
 | Tanaman | 7 |
 | Penyakit | 53 |
 | Diagnosis demo | 53 |

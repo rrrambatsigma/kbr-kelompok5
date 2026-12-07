@@ -5,7 +5,7 @@ memakai inferred; asserted hanya untuk audit authoring.
 
 | Metrik | Asserted | Inferred |
 |---|---:|---:|
-| Triple | 33063 | 38698 |
+| Triple | 33084 | 38721 |
 | Named individual | 2201 | 2201 |
 | Kelas | 156 | 156 |
 | Object property | 50 | 50 |

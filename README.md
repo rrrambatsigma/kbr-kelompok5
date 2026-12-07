@@ -38,10 +38,10 @@ menyimpan RDF dan melayani SPARQL read-only.
 
 ## Angka kunci
 
-- Ontologi kanonik: **21.798 triple**, **1.365 individu**, **147 kelas bernama**,
+- Ontologi kanonik: **22.055 triple**, **1.366 individu**, **147 kelas bernama**,
   **46 object property PTP**, **48 data property**, **53 penyakit**, **7 tanaman**,
   **78 tautan penyakit-patogen**.
-- `ontology_md.ttl`: **32.943 triple**; `ontology_md_inferred.ttl`: **38.578 triple**,
+- `ontology_md.ttl`: **33.084 triple**; `ontology_md_inferred.ttl`: **38.721 triple**,
   **36 aturan SWRL**, dan **53 diagnosis demo**; closure Pellet penuh termasuk kategori
   penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1).
 - **192 pengamatan gejala kanonik**; **0** pengamatan belum dipetakan.

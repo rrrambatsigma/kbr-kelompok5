@@ -13,15 +13,16 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 | Artefak | Isi |
 |---|---|
-| `ontology.ttl` | Turtle kanonik, **22.034 triple**, **1.366 individu** |
+| `ontology.ttl` | Turtle kanonik, **22.055 triple**, **1.366 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk Protégé dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **33.063 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **33.084 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **38.698 triple** |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **38.721 triple** |
 | `swrl_rules.ttl` | 36 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
+| `kb/shapes.ttl` | Bentuk SHACL untuk header, penyakit, bukti, dan anotasi kelas |
 | `demo_cases.ttl` | Kasus demo diagnosis (input SWRL) |
 
 Ringkasan kanonik:
@@ -38,6 +39,21 @@ Hasil inferensi Pellet: **PenyakitJamur 34**, **PenyakitBakteri 7**,
 **PenyakitVirus 10**, **PenyakitOomycete 3**, **PenyakitFitoplasma 1**,
 **PenyakitNematoda 0**. Kelas kategori penyakit tidak pernah di-assert
 eksplisit; seluruhnya muncul dari `owl:equivalentClass`.
+
+## Header dan pertanyaan kompetensi
+
+Header `owl:Ontology` memuat `owl:versionIRI`
+`http://kbr.kelompok5.org/penyakit-tanaman-pangan/1.0.0`, `owl:versionInfo`
+`1.0.0`, `dcterms:creator`, `dcterms:created` (2026-10-31), `dcterms:modified`
+(2026-12-07), dan `dcterms:rights`. Lisensi belum ditetapkan, jadi tidak ada
+klaim lisensi yang ditulis.
+
+Sembilan pertanyaan kompetensi ditautkan lewat properti anotasi
+`kbr:competencyQuestion` dan mencakup: penyakit per tanaman, patogen dan
+kelompoknya, gejala dan bagian tanaman, fase pertumbuhan, pengendalian,
+varietas tahan/rentan, faktor risiko, kelengkapan bukti, serta diagnosis dari
+kombinasi observasi. Bentuk SHACL di `kb/shapes.ttl` memvalidasi header,
+penyakit, node bukti, dan anotasi kelas pada `ontology_md_inferred.ttl`.
 
 ## Cara menjalankan
 
@@ -201,11 +217,11 @@ ditambah TBox/ABox enrichment. Kanonik tidak pernah ditulis ulang.
 
 | Item | Nilai |
 |---|---|
-| Triple total | **32.943** = base **21.798** + tambahan **11.145** |
+| Triple total | **33.084** = base **22.055** + tambahan **11.029** |
 | Fakta enrichment | **1.648** (internal 81 + external 878 + fase 108 + varietas 28 + kontrol 304 + praktik 249) |
 | Entitas yang dirujuk fakta | **640** (internal 92; external 220; varietas 14; kontrol 38; fase 27; praktik 249) |
 | Deskripsi `rdfs:comment` | **593** (internal 457 + external 136; `auto_ok` 292, `needs_review` 165, `verified` 136) |
-| Individu `owl:NamedIndividual` | **2.200** |
+| Individu `owl:NamedIndividual` | **2.201** |
 | Kelas dengan deskripsi | **147 dari 147** kelas PTP |
 | Individu tanpa deskripsi | **91** (lihat `reports/DOC002_description_gaps.md`) |
 | TBox tambahan | `memilikiKondisiTumbuh` (domain `TanamanPangan`, range `FaktorRisiko`) |

@@ -1,0 +1,143 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix kbr: <http://kbr.kelompok5.org/penyakit-tanaman-pangan#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Bentuk validasi inti knowledge base. Dijalankan pada ontology_md_inferred.ttl
+# oleh 04_ontology/tests/test_shacl.py.
+
+kbr:OntologyShape a sh:NodeShape ;
+    sh:targetClass owl:Ontology ;
+    sh:property [
+        sh:path owl:versionIRI ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+    ] ;
+    sh:property [
+        sh:path owl:versionInfo ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path dcterms:creator ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path dcterms:created ;
+        sh:minCount 1 ;
+        sh:datatype xsd:date ;
+    ] ;
+    sh:property [
+        sh:path dcterms:modified ;
+        sh:minCount 1 ;
+        sh:datatype xsd:date ;
+    ] ;
+    sh:property [
+        sh:path dcterms:rights ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kbr:competencyQuestion ;
+        sh:minCount 5 ;
+    ] .
+
+kbr:DiseaseShape a sh:NodeShape ;
+    sh:targetClass kbr:Penyakit ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path skos:prefLabel ;
+        sh:minCount 1 ;
+        sh:languageIn ( "id" "en" ) ;
+    ] ;
+    sh:property [
+        sh:path kbr:namaInggrisPenyakit ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kbr:menyerangTanaman ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kbr:disebabkanOleh ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kbr:memilikiGejala ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kbr:dikendalikanDengan ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kbr:menyerangFase ;
+        sh:minCount 1 ;
+    ] .
+
+kbr:EvidenceShape a sh:NodeShape ;
+    sh:targetClass kbr:BuktiSumber ;
+    sh:property [
+        sh:path kbr:kutipanSumber ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kbr:dokumenSumber ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path kbr:identifierSumber ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path prov:wasDerivedFrom ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path [
+            sh:alternativePath (
+                kbr:locatorSumber
+                kbr:halamanSumber
+                kbr:idBlokSumber
+            )
+        ] ;
+        sh:minCount 1 ;
+    ] .
+
+kbr:ClassAnnotationShape a sh:NodeShape ;
+    sh:target [
+        a sh:SPARQLTarget ;
+        sh:select """
+            SELECT ?this WHERE {
+                ?this a owl:Class .
+                FILTER(isIRI(?this))
+                FILTER(STRSTARTS(STR(?this), "http://kbr.kelompok5.org/penyakit-tanaman-pangan#"))
+            }
+            """ ;
+    ] ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path skos:prefLabel ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path rdfs:comment ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path skos:definition ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path dcterms:source ;
+        sh:minCount 1 ;
+    ] .
