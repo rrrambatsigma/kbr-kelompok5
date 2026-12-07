@@ -38,10 +38,10 @@ menyimpan RDF dan melayani SPARQL read-only.
 
 ## Angka kunci
 
-- Ontologi kanonik: **22.055 triple**, **1.366 individu**, **147 kelas bernama**,
+- Ontologi kanonik: **22.088 triple**, **1.366 individu**, **147 kelas bernama**,
   **46 object property PTP**, **48 data property**, **53 penyakit**, **7 tanaman**,
   **78 tautan penyakit-patogen**.
-- `ontology_md.ttl`: **33.084 triple**; `ontology_md_inferred.ttl`: **38.721 triple**,
+- `ontology_md.ttl`: **33.117 triple**; `ontology_md_inferred.ttl`: **38.754 triple**,
   **36 aturan SWRL**, dan **53 diagnosis demo**; closure Pellet penuh termasuk kategori
   penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1).
 - **192 pengamatan gejala kanonik**; **0** pengamatan belum dipetakan.
@@ -106,8 +106,8 @@ python -m unittest discover -s tests -p "test_*.py"
 
 Status terakhir:
 
-- `03_knowledge_tables`: **120 test OK**, 25 skipped.
-- `04_ontology`: **150 test OK**, termasuk test Pellet/SWRL.
+- `03_knowledge_tables`: **156 test** (101 lulus, 55 skip).
+- `04_ontology`: **161 test OK**, termasuk test Pellet/SWRL.
 
 Test SWRL membutuhkan Java dan `owlready2`. Jika Java tidak tersedia, test
 reasoning di-skip.
@@ -154,7 +154,7 @@ Detail konfigurasi, kontrak, dan troubleshooting ada di `06_backend/README.md`.
   Lihat `08_documentation/node-java-contract.md` dan
   `08_documentation/node-java-runbook.md`.
 - **M7 - Pengujian dan evaluasi:** 65 test Node, 27 test frontend, 4 test Java,
-  120 test `03_knowledge_tables` (25 skip), 150 test `04_ontology`,
+  156 test `03_knowledge_tables` (55 skip), 161 test `04_ontology`,
   smoke/integration test (termasuk fase pertumbuhan), 75 kasus evaluasi, dan
   uji ketahanan.
   Lihat `08_documentation/backend-test-report.md`.

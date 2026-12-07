@@ -46,8 +46,8 @@ Ontology final dipisah menjadi dua artefak:
 
 | Artefak | Isi | Dipakai oleh |
 |---|---|---|
-| `04_ontology/ontology_md_inferred.ttl` | **38.721 triple**, **2.201 individu**, **147 kelas TBox PTP**, **36 aturan SWRL**, dan **53 diagnosis demo**. Closure Pellet penuh: hasil SWRL, kategori penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1), tipe superclass, dan `owl:disjointWith`. | **Runtime**: Fuseki (`load-ontology.ps1`) **dan** Java/Node (`ONTOLOGY_FILE_PATH`) |
-| `04_ontology/ontology_md.ttl` | **33.084 triple**: asserted + hasil enrichment + SWRL. Artefak untuk Protégé/inspeksi dan fallback offline; tidak dipakai runtime. | Protégé, verifikasi manual, fallback |
+| `04_ontology/ontology_md_inferred.ttl` | **38.754 triple**, **2.201 individu**, **147 kelas TBox PTP**, **36 aturan SWRL**, dan **53 diagnosis demo**. Closure Pellet penuh: hasil SWRL, kategori penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1), tipe superclass, dan `owl:disjointWith`. | **Runtime**: Fuseki (`load-ontology.ps1`) **dan** Java/Node (`ONTOLOGY_FILE_PATH`) |
+| `04_ontology/ontology_md.ttl` | **33.117 triple**: asserted + hasil enrichment + SWRL. Artefak untuk Protégé/inspeksi dan fallback offline; tidak dipakai runtime. | Protégé, verifikasi manual, fallback |
 
 Runtime memakai satu sumber, yaitu `ontology_md_inferred.ttl`. Java memuat
 file yang sama dengan Fuseki sehingga checksum Node, Java, dan dataset

@@ -128,7 +128,7 @@ python 03_knowledge_tables/src/build_coverage_matrix.py
 python 03_knowledge_tables/src/build_kb_completeness_report.py
 
 # dari folder ini
-python -m unittest discover -s tests -p "test_*.py"   # 120 test, 25 skip
+python -m unittest discover -s tests -p "test_*.py"   # 156 test, 55 skip
 ```
 
 Test yang membutuhkan artefak `02_extraction/extracted_text/*.jsonl` akan

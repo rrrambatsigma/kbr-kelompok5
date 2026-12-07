@@ -8,13 +8,12 @@
 | Kelompok | Terdaftar | Terpakai | Baris/fakta |
 |---|---:|---:|---:|
 | Buku dan Dokumen Lokal | 6 | 5 | 2000 |
-| Artikel Jurnal | 19 | 18 | 84 |
+| Artikel Jurnal | 20 | 18 | 84 |
 | Publikasi Instansi / Extension | 36 | 34 | 160 |
 | Basis Data | 1 | 1 | 10 |
 | Repositori Akademik | 1 | 1 | 6 |
 | Ontologi Rujukan | 3 | 0 | 0 |
 | Kurasi Pakar | 1 | 1 | 50 |
-| Sumber Lain | 1 | 0 | 0 |
 | **Total** | **68** | **60** | **2310** |
 
 Status verifikasi: `binary_pdf` = 1, `blocked_403` = 1, `excluded` = 1, `verified` = 64, `verified_access_vector_only` = 1
@@ -101,6 +100,13 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 - **Dipakai untuk:** belum dipakai (0 baris)
 - **Catatan:** Bemisia tabaci field population study; not direct CBSD or CMBs disease environment.
 
+### SRC_EXT_009 — Prevalence and severity of bacterial blight and anthracnose diseases of cassava in different agro-ecological zones of Nigeria
+
+- **Sitasi:** Onyeka TJ; Owolade OF; Ogunjobi AA; Dixon AGO; Okechukwu R; Bandyopadhyay R; Bamkefa B (2012). *Prevalence and severity of bacterial blight and anthracnose diseases of cassava in different agro-ecological zones of Nigeria*. International Scholars Journals. https://internationalscholarsjournals.org/articles/pdf/8013541306012012. Diakses 2026-11-14.
+- **Status:** `binary_pdf`
+- **Dipakai untuk:** belum dipakai (0 baris)
+- **Catatan:** Teks PDF berhasil diekstrak untuk bibliografi; tidak dipakai sebagai bukti (0 fakta). | Bibliografi diambil dari teks PDF: African Journal of Virology Research 6(3):1-8, Maret 2012; judul dikoreksi; penerbit tidak menerbitkan DOI.
+
 ### SRC_EXT_013 — Anthracnose: An Economic Disease of Cassava in Africa
 
 - **Sitasi:** C. N. Fokunang; A. G. O. Dixon; T. Ikotun; E. A. Tembe; C. N. Akem; R. Asiedu (2001). *Anthracnose: An Economic Disease of Cassava in Africa*. Pakistan Journal of Biological Sciences. doi:10.3923/pjbs.2001.920.925. https://scialert.net/fulltext/?doi=pjbs.2001.920.925. Diakses 2026-11-15.
@@ -117,17 +123,17 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 ### SRC_EXT_019 — A Review of Rice Tungro Virus in Nepal
 
-- **Sitasi:** Bhusal K; Sagar GC; Bhattarai K (2019). *A Review of Rice Tungro Virus in Nepal*. Journal of Plant Sciences and Crop Protection / Annex Publishers. https://annexpublishers.co/full-text/JPSCP/2101/A-Review-of-Rice-Tungro-Virus-in-Nepal.php. Diakses 2026-11-15.
+- **Sitasi:** Bhusal K; Sagar GC; Bhattarai K (2019). *A Review of Rice Tungro Virus in Nepal*. Journal of Plant Sciences and Crop Protection / Annex Publishers. doi:10.15744/2639-9288.1.106. https://annexpublishers.co/full-text/JPSCP/2101/A-Review-of-Rice-Tungro-Virus-in-Nepal.php. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; fase; lingkungan (4 baris)
-- **Catatan:** Full HTML accessible; Epidemiology section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Catatan:** Full HTML accessible; Epidemiology section used. | DOI dan tanggal terbit (7 Agustus 2019) dari metadata halaman Annex Publishers.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_025 — Effect of temperature on sweet potato virus disease symptom expression
 
-- **Sitasi:** Sseremba G; Mukasa S; Kyamanywa S (2017). *Effect of temperature on sweet potato virus disease symptom expression*. African Journal of Agricultural Research. https://academicjournals.org/journal/AJAR/article-full-text/2EE2FF565086. Diakses 2026-11-15.
+- **Sitasi:** Sseremba G; Mukasa S; Kyamanywa S (2017). *Effect of temperature on sweet potato virus disease symptom expression*. African Journal of Agricultural Research. doi:10.5897/ajar2017.12442. https://academicjournals.org/journal/AJAR/article-full-text/2EE2FF565086. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; lingkungan (2 baris)
-- **Catatan:** Full HTML accessible; SPVD temperature result used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Catatan:** Full HTML accessible; SPVD temperature result used. | DOI dari Crossref (African Journal of Agricultural Research 12(27):2295-2309).; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_027 — Effect of relative humidity temperature and fungicide on germination of conidia of Cercospora canescens caused the Cercospora leaf spot disease in mungbean
 
@@ -164,12 +170,12 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 - **Dipakai untuk:** faktor_risiko; fase; lingkungan (3 baris)
 - **Catatan:** Full HTML accessible; CWBD dry-season symptom expression sentence used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
-### SRC_EXT_036 — PENYAKIT ”LELES” PADA TANAMAN UBIKAYU BIOEKOLOGI DAN CARA PENGENDALIANNYA
+### SRC_EXT_036 — Penyakit “Leles” pada Tanaman Ubikayu: Bioekologi dan Cara Pengendaliannya
 
-- **Sitasi:** Rahayu M; Saleh N (2013). *PENYAKIT ”LELES” PADA TANAMAN UBIKAYU BIOEKOLOGI DAN CARA PENGENDALIANNYA*. Buletin Palawija / Kementerian Pertanian. https://garuda.kemdiktisaintek.go.id/documents/detail/621267. Diakses 2026-11-15.
+- **Sitasi:** Rahayu M; Saleh N (2013). *Penyakit “Leles” pada Tanaman Ubikayu: Bioekologi dan Cara Pengendaliannya*. Buletin Palawija / Kementerian Pertanian. https://garuda.kemdiktisaintek.go.id/documents/detail/621267. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; fase; lingkungan (8 baris)
-- **Catatan:** Abstract HTML accessible; original repository.pertanian.go.id DNS unavailable; root/stem rot and high-humidity/rainy-season sentence used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Catatan:** Abstract HTML accessible; original repository.pertanian.go.id DNS unavailable; root/stem rot and high-humidity/rainy-season sentence used. | Judul/penulis/tahun dari halaman Garuda (Buletin Palawija No. 26, 2013; Mudji Rahayu, Nasir Saleh); tidak ditemukan DOI di Crossref maupun halaman sumber.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_037 — Deteksi dan Sebaran Soybean Mosaic Virus (SMV) dan Soybean Stunt Virus (SSV) di Berbagai Sentra Produksi Kedelai di Indonesia
 
@@ -187,17 +193,17 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 ### SRC_EXT_052 — Dukungan Teknologi Pengembangan Ubi Kayu di Sumatera Barat
 
-- **Sitasi:** Atman (2011). *Dukungan Teknologi Pengembangan Ubi Kayu di Sumatera Barat*. Jurnal Penelitian Pertanian Terapan. https://jurnal.polinela.ac.id/jppt/article/download/224/189/432. Diakses 2026-11-25.
+- **Sitasi:** Atman (2011). *Dukungan Teknologi Pengembangan Ubi Kayu di Sumatera Barat*. Jurnal Penelitian Pertanian Terapan. doi:10.25181/jppt.v11i2.224. https://jurnal.polinela.ac.id/jppt/article/download/224/189/432. Diakses 2026-11-25.
 - **Status:** `verified`
 - **Dipakai untuk:** varietas (7 baris)
-- **Catatan:** Tabel 2 ketahanan varietas ubi kayu.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv
+- **Catatan:** Tabel 2 ketahanan varietas ubi kayu. | DOI dari halaman jurnal (Jurnal Penelitian Pertanian Terapan 11(2), 2011).; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv
 
 ### SRC_EXT_053 — Ketersediaan Teknologi dan Potensi Pengembangan Ubi Jalar di Papua
 
 - **Sitasi:** Jermia Limbongan; Alberth Soplanit (2007). *Ketersediaan Teknologi dan Potensi Pengembangan Ubi Jalar di Papua*. Jurnal Litbang Pertanian. https://repository.pertanian.go.id/bitstreams/df1126df-d63b-4ef0-8913-315af6f825c0/download. Diakses 2026-11-25.
 - **Status:** `verified`
 - **Dipakai untuk:** varietas (4 baris)
-- **Catatan:** Tabel 3 ketahanan kudis ubi jalar.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv
+- **Catatan:** Tabel 3 ketahanan kudis ubi jalar. | Jurnal Litbang Pertanian 26(4):131-138, 2007; tidak ditemukan DOI di Crossref.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv
 
 ### SRC_EXT_055 — Seleksi ubi kayu berdasarkan perbedaan waktu panen dan inisiasi kultur in vitro
 
@@ -229,12 +235,12 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 - **Dipakai untuk:** fase (2 baris)
 - **Catatan:** Full HTML accessible via browser fetch 2026-12-07; Introduction/Identification used for phase claim.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv
 
-### SRC_EXT_008 — Corn Diseases
+### SRC_EXT_008 — Soybean Diseases
 
-- **Sitasi:** Tanpa penulis (t.t.). *Corn Diseases*. University of Missouri Extension. https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pub/pdf/agguides/pests/ipm1002.pdf. Diakses 2026-11-14.
+- **Sitasi:** Sweets LE; Wrather A (2008). *Soybean Diseases*. University of Missouri Extension. https://extension.missouri.edu/media/wysiwyg/Extensiondata/Pub/pdf/agguides/pests/ipm1002.pdf. Diakses 2026-11-14.
 - **Status:** `blocked_403`
 - **Dipakai untuk:** belum dipakai (0 baris)
-- **Catatan:** GET returned 403; not used for evidence.
+- **Catatan:** GET returned 403; not used for evidence. | Bibliografi diverifikasi dari halaman MU Extension IPM1002 (arsip 2020): Laura E. Sweets dan Allen Wrather, revisi Juni 2008; judul dikoreksi dari 'Corn Diseases'.
 
 ### SRC_EXT_010 — Frogeye Leaf Spot of Soybean
 
@@ -301,24 +307,24 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 ### SRC_EXT_023 — Fusarium wilt
 
-- **Sitasi:** Ames T (t.t.). *Fusarium wilt*. Lucidcentral / Sweetpotato Diagnotes. https://keys.lucidcentral.org/keys/sweetpotato/key/Sweetpotato%20Diagnotes/Media/Html/TheProblems/DiseasesFungal/FusariumWilt/fusarium%20wilt.htm. Diakses 2026-11-15.
+- **Sitasi:** Ames T (n.d.). *Fusarium wilt*. Lucidcentral / Sweetpotato Diagnotes. https://keys.lucidcentral.org/keys/sweetpotato/key/Sweetpotato%20Diagnotes/Media/Html/TheProblems/DiseasesFungal/FusariumWilt/fusarium%20wilt.htm. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; fase; lingkungan (6 baris)
-- **Catatan:** Full HTML accessible; Biology and ecology section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Catatan:** Full HTML accessible; Biology and ecology section used. | Tahun terbit tidak tercantum pada halaman Lucid Sweetpotato Diagnotes; penulis halaman: Teresa Ames.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
-### SRC_EXT_024 — Diseases of Forage Crops
+### SRC_EXT_024 — Diseases of Corn (3)
 
-- **Sitasi:** Tanpa penulis (t.t.). *Diseases of Forage Crops*. National Agriculture and Food Research Organization (NARO). https://www.naro.go.jp/org/nilgs/diseases/contents/de3.htm. Diakses 2026-11-15.
+- **Sitasi:** National Agriculture and Food Research Organization (NARO) (n.d.). *Diseases of Corn (3)*. National Agriculture and Food Research Organization (NARO). https://www.naro.go.jp/org/nilgs/diseases/contents/de3.htm. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; lingkungan (4 baris)
-- **Catatan:** Full HTML accessible; sheath blight section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Catatan:** Full HTML accessible; sheath blight section used. | Halaman NARO tidak mencantumkan tahun; judul dikoreksi dari 'Diseases of Forage Crops'.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_026 — Bacterial wilt of potatoes
 
-- **Sitasi:** Department of Energy Environment and Climate Action (t.t.). *Bacterial wilt of potatoes*. Agriculture Victoria. https://agriculture.vic.gov.au/biosecurity/plant-diseases/vegetable-diseases/bacterial-wilt-of-potatoes. Diakses 2026-11-15.
+- **Sitasi:** Department of Energy, Environment and Climate Action (DEECA), Victoria (2026). *Bacterial wilt of potatoes*. Agriculture Victoria. https://agriculture.vic.gov.au/biosecurity/plant-diseases/vegetable-diseases/bacterial-wilt-of-potatoes. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; lingkungan (4 baris)
-- **Catatan:** Full HTML accessible; environmental conditions and host list used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Catatan:** Full HTML accessible; environmental conditions and host list used. | Halaman Agriculture Victoria: 'Page last updated: 30 Oct 2026'.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_028 — Southern blight, southern stem blight, white mold
 
@@ -336,38 +342,38 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 ### SRC_EXT_030 — White Leaf Spot of Cassava
 
-- **Sitasi:** Tanpa penulis (t.t.). *White Leaf Spot of Cassava*. Plantix. https://plantix.net/en/library/plant-diseases/100218/white-leaf-spot-of-cassava/. Diakses 2026-11-15.
+- **Sitasi:** Plantix (PEAT GmbH) (n.d.). *White Leaf Spot of Cassava*. Plantix. https://plantix.net/en/library/plant-diseases/100218/white-leaf-spot-of-cassava/. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; lingkungan (4 baris)
-- **Catatan:** Full HTML accessible; disease-favouring environmental conditions used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Catatan:** Full HTML accessible; disease-favouring environmental conditions used. | Tidak ada tanggal terbit pada halaman Plantix; penulis korporat PEAT GmbH.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_034 — Cassava (manioc)
 
-- **Sitasi:** Tanpa penulis (t.t.). *Cassava (manioc)*. PlantVillage / Penn State. https://plantvillage.psu.edu/topics/cassava-manioc/infos. Diakses 2026-11-15.
+- **Sitasi:** PlantVillage, Penn State University (n.d.). *Cassava (manioc)*. PlantVillage / Penn State. https://plantvillage.psu.edu/topics/cassava-manioc/infos. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; lingkungan (2 baris)
-- **Catatan:** Full HTML accessible; white leaf spot and root rot sections used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Catatan:** Full HTML accessible; white leaf spot and root rot sections used. | Halaman PlantVillage tidak mencantumkan tanggal terbit.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_038 — Fusarium Wilt of Soybean
 
-- **Sitasi:** Rodriguez RG; Thiessen L (t.t.). *Fusarium Wilt of Soybean*. NC State Extension. https://content.ces.ncsu.edu/fusarium-wilt-of-soybean. Diakses 2026-11-15.
+- **Sitasi:** Rodriguez RG; Thiessen L (2020). *Fusarium Wilt of Soybean*. NC State Extension. https://content.ces.ncsu.edu/fusarium-wilt-of-soybean. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; fase; lingkungan (4 baris)
-- **Catatan:** Full HTML accessible; conditions favoring disease development used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Catatan:** Full HTML accessible; conditions favoring disease development used. | Tanggal publikasi 4 September 2020 dari halaman NC State Extension.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_040 — Rice crop production guide
 
-- **Sitasi:** Tamil Nadu Agricultural University (t.t.). *Rice crop production guide*. Tamil Nadu Agricultural University. https://tnagriculture.in/dashboard/CPG/01_Rice.pdf. Diakses 2026-11-15.
+- **Sitasi:** Tamil Nadu Agricultural University (n.d.). *Rice crop production guide*. Tamil Nadu Agricultural University. https://tnagriculture.in/dashboard/CPG/01_Rice.pdf. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** lingkungan; tanah (1 baris)
-- **Catatan:** Full PDF accessible; climate and rainfall requirements used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
+- **Catatan:** Full PDF accessible; climate and rainfall requirements used. | PDF 'Crop Production Guide' tidak memuat tahun terbit; PDF dibuat 8 Februari 2021.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
-### SRC_EXT_041 — NCH-40 Corn Production
+### SRC_EXT_041 — Growing Season Characteristics and Requirements in the Corn Belt (NCH-40)
 
-- **Sitasi:** Purdue University Cooperative Extension Service (t.t.). *NCH-40 Corn Production*. Purdue Extension. https://www.extension.purdue.edu/extmedia/NCh/NCH-40.html. Diakses 2026-11-15.
+- **Sitasi:** Neild RE; Newman JE (1990). *Growing Season Characteristics and Requirements in the Corn Belt (NCH-40)*. Purdue Extension. https://www.extension.purdue.edu/extmedia/NCh/NCH-40.html. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** lingkungan; tanah (2 baris)
-- **Catatan:** Full HTML accessible; temperature requirements used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
+- **Catatan:** Full HTML accessible; temperature requirements used. | Penulis dan tahun (RR 4/90) dari teks NCH-40; judul dikoreksi dari 'NCH-40 Corn Production'.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
 ### SRC_EXT_042 — Sweetpotato
 
@@ -378,17 +384,17 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 ### SRC_EXT_043 — Groundnut cropping guide
 
-- **Sitasi:** Tanpa penulis (t.t.). *Groundnut cropping guide*. ICRISAT / African Soil Health Consortium. https://oar.icrisat.org/10832/1/562-ASHC-English-Groundnut-A4-bw-lowres.pdf. Diakses 2026-11-15.
+- **Sitasi:** Desmae H; Sones K (2017). *Groundnut cropping guide*. ICRISAT / African Soil Health Consortium. https://oar.icrisat.org/10832/1/562-ASHC-English-Groundnut-A4-bw-lowres.pdf. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** lingkungan; tanah (2 baris)
-- **Catatan:** Full PDF accessible; temperature requirement used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
+- **Catatan:** Full PDF accessible; temperature requirement used. | Dari halaman hak cipta PDF: 'Haile Desmae and Keith Sones (2017) Groundnut cropping guide', CAB International/ASHC, CC BY 3.0.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
 ### SRC_EXT_044 — Mungbean seed production training manual
 
-- **Sitasi:** Tanpa penulis (t.t.). *Mungbean seed production training manual*. LIFT / USAID. https://lift-fund.org/sites/lift-fund.org/files/publication/Mungbean_seed%20production%20training%20manual.pdf. Diakses 2026-11-15.
+- **Sitasi:** Nair RM (n.d.). *Mungbean seed production training manual*. LIFT / USAID. https://lift-fund.org/sites/lift-fund.org/files/publication/Mungbean_seed%20production%20training%20manual.pdf. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** lingkungan; tanah (2 baris)
-- **Catatan:** Full PDF accessible; climate requirement used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
+- **Catatan:** Full PDF accessible; climate requirement used. | PDF 'Mungbean Seed Production Training Manual' (AVRDC) disusun oleh Ramakrishnan M. Nair; tahun terbit tidak tercantum.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
 ### SRC_EXT_045 — Pertumbuhan Tanaman Padi
 
@@ -399,17 +405,17 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 ### SRC_EXT_047 — Perakitan Varietas Unggul Jagung Fungsional
 
-- **Sitasi:** Tanpa penulis (t.t.). *Perakitan Varietas Unggul Jagung Fungsional*. Pusat Standardisasi Instrumen Tanaman Pangan. https://repository.pertanian.go.id/bitstreams/c34ce5be-0269-4039-9ecf-991f3cae2134/download. Diakses 2026-11-25.
+- **Sitasi:** Yasin HG M; Sumarno; Nur A (2014). *Perakitan Varietas Unggul Jagung Fungsional*. Pusat Standardisasi Instrumen Tanaman Pangan. https://repository.pertanian.go.id/bitstreams/c34ce5be-0269-4039-9ecf-991f3cae2134/download. Diakses 2026-11-25.
 - **Status:** `verified`
 - **Dipakai untuk:** fase (4 baris)
-- **Catatan:** Stadia pertumbuhan jagung VE-R6.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_phases.csv
+- **Catatan:** Stadia pertumbuhan jagung VE-R6. | Dari halaman hak cipta PDF: M. Yasin HG, Sumarno, Amin Nur (2014), IAARD Press.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_phases.csv
 
 ### SRC_EXT_048 — Budidaya dan Aneka Olahan Singkong
 
-- **Sitasi:** Endah Wahyurini; Dyah Sugandini (t.t.). *Budidaya dan Aneka Olahan Singkong*. UPN Veteran Yogyakarta. http://eprints.upnyk.ac.id/34905/1/BUKU%20Budidaya%20dan%20Aneka%20Olahan%20Singkong.pdf. Diakses 2026-11-25.
+- **Sitasi:** Endah Wahyurini; Dyah Sugandini (n.d.). *Budidaya dan Aneka Olahan Singkong*. UPN Veteran Yogyakarta. http://eprints.upnyk.ac.id/34905/1/BUKU%20Budidaya%20dan%20Aneka%20Olahan%20Singkong.pdf. Diakses 2026-11-25.
 - **Status:** `verified`
 - **Dipakai untuk:** fase (2 baris)
-- **Catatan:** Umur panen ubi kayu genjah dan dalam.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_phases.csv
+- **Catatan:** Umur panen ubi kayu genjah dan dalam. | Tahun terbit tidak dapat diverifikasi karena server repositori UPNYK menolak koneksi; penulis dari metadata PDF.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_phases.csv
 
 ### SRC_EXT_049 — Budidaya Ubi Jalar Lokal Unggulan di Dataran Tinggi Rejang Lebong
 
@@ -420,86 +426,86 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 ### SRC_EXT_050 — Teknologi Budidaya Kacang Tanah
 
-- **Sitasi:** Tanpa penulis (t.t.). *Teknologi Budidaya Kacang Tanah*. BRMP Banten. https://banten.brmp.pertanian.go.id/storage/assets/uploads/file/m9AONBGRCC0Tb8erW2BakeVg1NbfF7TDsT6KIkX1.pdf. Diakses 2026-11-25.
+- **Sitasi:** BRMP Banten (n.d.). *Teknologi Budidaya Kacang Tanah*. BRMP Banten. https://banten.brmp.pertanian.go.id/storage/assets/uploads/file/m9AONBGRCC0Tb8erW2BakeVg1NbfF7TDsT6KIkX1.pdf. Diakses 2026-11-25.
 - **Status:** `verified`
 - **Dipakai untuk:** fase (4 baris)
-- **Catatan:** Periode kritis air dan umur panen kacang tanah.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_phases.csv
+- **Catatan:** Periode kritis air dan umur panen kacang tanah. | Dokumen tidak mencantumkan penulis/tahun; penulis korporat BRMP Banten.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_phases.csv
 
 ### SRC_EXT_051 — Teknologi Budidaya Tanaman Kacang Hijau
 
-- **Sitasi:** Yulia Pradana (t.t.). *Teknologi Budidaya Tanaman Kacang Hijau*. BRMP Banten. https://banten.brmp.pertanian.go.id/storage/assets/uploads/file/sLkrvxddp5lydn26EqiVW8XVyLkF23GPpjDCgr7T.pdf. Diakses 2026-11-25.
+- **Sitasi:** Yulia Pradana (n.d.). *Teknologi Budidaya Tanaman Kacang Hijau*. BRMP Banten. https://banten.brmp.pertanian.go.id/storage/assets/uploads/file/sLkrvxddp5lydn26EqiVW8XVyLkF23GPpjDCgr7T.pdf. Diakses 2026-11-25.
 - **Status:** `verified`
 - **Dipakai untuk:** fase (4 baris)
-- **Catatan:** Umur tanaman dan periode kritis kacang hijau.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_phases.csv
+- **Catatan:** Umur tanaman dan periode kritis kacang hijau. | Tahun terbit tidak tercantum pada dokumen; penulis dari metadata PDF (Yulia Pradana).; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_phases.csv
 
 ### SRC_EXT_054 — 38 Varietas Unggul: Ubi Jalar
 
-- **Sitasi:** Tanpa penulis (t.t.). *38 Varietas Unggul: Ubi Jalar*. Ayosebar. https://www.ayosebar.com/38-varietas-unggul/308-ubi-jalar. Diakses 2026-11-25.
+- **Sitasi:** Ayosebar (n.d.). *38 Varietas Unggul: Ubi Jalar*. Ayosebar. https://www.ayosebar.com/38-varietas-unggul/308-ubi-jalar. Diakses 2026-11-25.
 - **Status:** `verified`
 - **Dipakai untuk:** varietas (3 baris)
-- **Catatan:** Deskripsi varietas Sukuh; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv
+- **Catatan:** Deskripsi varietas Sukuh, Sari, Papua Solossa, Sawentar, Antin 1. | Halaman web tidak mencantumkan penulis/tanggal; konten varietas dirujuk dari Berita BPTP Sulawesi Selatan.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv
 
 ### SRC_EXT_057 — Weather and Rice
 
-- **Sitasi:** Tanpa penulis (t.t.). *Weather and Rice*. International Rice Research Institute. http://books.irri.org/9711041782_content.pdf. Diakses 2026-12-04.
+- **Sitasi:** International Rice Research Institute (IRRI) (1987). *Weather and Rice*. International Rice Research Institute. http://books.irri.org/9711041782_content.pdf. Diakses 2026-12-04.
 - **Status:** `verified`
 - **Dipakai untuk:** lingkungan; tanah (1 baris)
-- **Catatan:** Rice temperature requirement.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
+- **Catatan:** Rice temperature requirement. | Dari halaman judul PDF: 'Weather and Rice', Proceedings 7-10 Apr 1986, IRRI, 1987.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
 ### SRC_EXT_058 — Karakteristik Tanaman Kedelai
 
-- **Sitasi:** Tanpa penulis (t.t.). *Karakteristik Tanaman Kedelai*. Universitas Muhammadiyah Yogyakarta. http://repository.umy.ac.id/bitstream/handle/123456789/30357/6.%20BAB%20II.pdf?sequence=6. Diakses 2026-12-04.
+- **Sitasi:** Universitas Muhammadiyah Yogyakarta (n.d.). *Karakteristik Tanaman Kedelai*. Universitas Muhammadiyah Yogyakarta. http://repository.umy.ac.id/bitstream/handle/123456789/30357/6.%20BAB%20II.pdf?sequence=6. Diakses 2026-12-04.
 - **Status:** `verified`
 - **Dipakai untuk:** lingkungan; tanah (2 baris)
-- **Catatan:** Soybean temperature and rainfall requirements.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
+- **Catatan:** Soybean temperature and rainfall requirements. | Metadata pengarang tidak dapat diambil (Cloudflare 403 pada repositori UMY); berkas yang dipakai adalah BAB II tesis.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
-### SRC_EXT_059 — Karakteristik Tanaman Ubi Kayu
+### SRC_EXT_059 — Pengetahuan, Sikap, dan Tindakan Petani dalam Pengelolaan Hama dan Penyakit Tanaman Ubi Kayu (Manihot esculenta) di Kecamatan Ponjong, Kabupaten Gunungkidul, Yogyakarta
 
-- **Sitasi:** Tanpa penulis (t.t.). *Karakteristik Tanaman Ubi Kayu*. Universitas Muhammadiyah Yogyakarta. http://repository.umy.ac.id/bitstream/handle/123456789/30385/6.%20Bab%20II.pdf?sequence=6&isAllowed=y. Diakses 2026-12-04.
+- **Sitasi:** Prasetyo FD (2019). *Pengetahuan, Sikap, dan Tindakan Petani dalam Pengelolaan Hama dan Penyakit Tanaman Ubi Kayu (Manihot esculenta) di Kecamatan Ponjong, Kabupaten Gunungkidul, Yogyakarta*. Universitas Muhammadiyah Yogyakarta. http://repository.umy.ac.id/bitstream/handle/123456789/30385/6.%20Bab%20II.pdf?sequence=6&isAllowed=y. Diakses 2026-12-04.
 - **Status:** `verified`
 - **Dipakai untuk:** lingkungan; tanah (3 baris)
-- **Catatan:** Cassava temperature, rainfall, and soil requirements.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
+- **Catatan:** Cassava temperature, rainfall, and soil requirements. | Dari halaman repositori UMY (arsip 2019): Febrian Dwi Prasetyo, 11 Oktober 2019; berkas yang dipakai adalah BAB II.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
 ## Basis Data
 
 ### SRC_EXT_018 — Xanthomonas oryzae pv. oryzae (XANTOR) datasheet
 
-- **Sitasi:** Tanpa penulis (2022). *Xanthomonas oryzae pv. oryzae (XANTOR) datasheet*. EPPO Global Database. https://gd.eppo.int/taxon/XANTOR/datasheet. Diakses 2026-11-15.
+- **Sitasi:** EPPO (2022). *Xanthomonas oryzae pv. oryzae (XANTOR) datasheet*. EPPO Global Database. https://gd.eppo.int/taxon/XANTOR/datasheet. Diakses 2026-11-15.
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; fase; lingkungan (10 baris)
-- **Catatan:** Full HTML accessible; BIOLOGY section used for bacterial leaf blight.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Catatan:** Full HTML accessible; BIOLOGY section used for bacterial leaf blight. | Penulis korporat: EPPO (European and Mediterranean Plant Protection Organization).; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ## Repositori Akademik
 
-### SRC_EXT_046 — Karakteristik Tanaman Kedelai
+### SRC_EXT_046 — Pengaruh Kombinasi Jenis dan Ketebalan Mulsa pada Tanaman Kedelai (Glycine max (L.) Merill)
 
-- **Sitasi:** Tanpa penulis (t.t.). *Karakteristik Tanaman Kedelai*. Universitas Brawijaya Repository. https://repository.ub.ac.id/id/eprint/4874/2/BAB%20II.pdf. Diakses 2026-11-25.
+- **Sitasi:** Sari MY (2017). *Pengaruh Kombinasi Jenis dan Ketebalan Mulsa pada Tanaman Kedelai (Glycine max (L.) Merill)*. Universitas Brawijaya Repository. https://repository.ub.ac.id/id/eprint/4874/2/BAB%20II.pdf. Diakses 2026-11-25.
 - **Status:** `verified`
 - **Dipakai untuk:** fase (6 baris)
-- **Catatan:** Fase VE-R8 dan umur hst kedelai.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_phases.csv
+- **Catatan:** Fase VE-R8 dan umur hst kedelai. | Dari halaman repositori UB: Maria Yunita Sari (2017), skripsi Sarjana, Universitas Brawijaya; berkas yang dipakai adalah BAB II.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_phases.csv
 
 ## Ontologi Rujukan
 
 ### SRC_ONTO_GRIP — GRIP Disease Management Ontology
 
-- **Sitasi:** Tanpa penulis (t.t.). *GRIP Disease Management Ontology*. Kansas State University. https://gwsp.cs.ksu.edu/disease-management/. Diakses 2026-11-26.
+- **Sitasi:** GRIP, Kansas State University (n.d.). *GRIP Disease Management Ontology*. Kansas State University. https://gwsp.cs.ksu.edu/disease-management/. Diakses 2026-11-26.
 - **Status:** `verified`
 - **Dipakai untuk:** belum dipakai (0 baris)
-- **Catatan:** Local artifact 07_existing_kb/disease-management.ttl; used for SKOS alignment
+- **Catatan:** Local artifact 07_existing_kb/disease-management.ttl; used for SKOS alignment | Metadata ontologi: dcterms:creator 'GRIP, Kansas State University'; tahun tidak tercantum.
 
 ### SRC_ONTO_PSO — Plant Stress Ontology (PSO)
 
-- **Sitasi:** Tanpa penulis (t.t.). *Plant Stress Ontology (PSO)*. OBO Foundry. http://purl.obolibrary.org/obo/pso.owl. Diakses 2026-11-26.
+- **Sitasi:** Planteome (2026). *Plant Stress Ontology (PSO)*. OBO Foundry. http://purl.obolibrary.org/obo/pso.owl. Diakses 2026-11-26.
 - **Status:** `verified`
 - **Dipakai untuk:** belum dipakai (0 baris)
-- **Catatan:** Local artifact 07_existing_kb/pso.owl; used for SKOS alignment
+- **Catatan:** Local artifact 07_existing_kb/pso.owl; used for SKOS alignment | Versi 2026-01-08; kontak OBO Foundry: Laurel Cooper (Planteome).
 
 ### SRC_ONTO_RICEDO — Rice Disease Ontology (RiceDO) v1.2
 
-- **Sitasi:** Tanpa penulis (t.t.). *Rice Disease Ontology (RiceDO) v1.2*. AIT. http://www.ait.ac.th/riceman/RiceDO/v1.2. Diakses 2026-11-26.
+- **Sitasi:** Asian Institute of Technology (AIT) (2020). *Rice Disease Ontology (RiceDO) v1.2*. AIT. http://www.ait.ac.th/riceman/RiceDO/v1.2. Diakses 2026-11-26.
 - **Status:** `verified`
 - **Dipakai untuk:** belum dipakai (0 baris)
-- **Catatan:** Local artifact 07_existing_kb/RiceDO.owl; used for SKOS alignment
+- **Catatan:** Local artifact 07_existing_kb/RiceDO.owl; used for SKOS alignment | Metadata ontologi: oboInOwl#date 18:06:2020.
 
 ## Kurasi Pakar
 
@@ -511,23 +517,14 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 - **Artefak lokal:** `03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv`
 - **Catatan:** Pemetaan fase penyakit hasil kurasi pakar, bukan klaim dari dokumen sumber.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv
 
-## Sumber Lain
-
-### SRC_EXT_009 — Cassava anthracnose review (PDF)
-
-- **Sitasi:** Tanpa penulis (t.t.). *Cassava anthracnose review (PDF)*. International Scholars Journals. https://internationalscholarsjournals.org/articles/pdf/8013541306012012. Diakses 2026-11-14.
-- **Status:** `binary_pdf`
-- **Dipakai untuk:** belum dipakai (0 baris)
-- **Catatan:** PDF binary; metadata and full text not verified.
-
 ## Sumber yang Dikecualikan / Tidak Dipakai sebagai Bukti
 
 | Sumber | Status | Alasan |
 |---|---|---|
 | DOC003 | `excluded` | Disalin dari halaman kolofon PDF (halaman 2); ISBN 978-979-1159-64-7; Penanggung jawab: Kepala Puslitbang Tanaman Pangan Dr. I Made Jana Mejaya; Halaman cetak 1 = halaman PDF 9; total 48 halaman cetak; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC003_cost_effective_full-71122ed5_c9e9cb8e; quality_status:warning; blocks_context_missing:1; tables_with_concerns:7; Di luar cakupan 7 tanaman (porang); tidak dipakai sebagai bukti. |
 | SRC_EXT_006 | `verified_access_vector_only` | Bemisia tabaci field population study; not direct CBSD or CMBs disease environment. |
-| SRC_EXT_008 | `blocked_403` | GET returned 403; not used for evidence. |
-| SRC_EXT_009 | `binary_pdf` | PDF binary; metadata and full text not verified. |
+| SRC_EXT_008 | `blocked_403` | GET returned 403; not used for evidence. | Bibliografi diverifikasi dari halaman MU Extension IPM1002 (arsip 2020): Laura E. Sweets dan Allen Wrather, revisi Juni 2008; judul dikoreksi dari 'Corn Diseases'. |
+| SRC_EXT_009 | `binary_pdf` | Teks PDF berhasil diekstrak untuk bibliografi; tidak dipakai sebagai bukti (0 fakta). | Bibliografi diambil dari teks PDF: African Journal of Virology Research 6(3):1-8, Maret 2012; judul dikoreksi; penerbit tidak menerbitkan DOI. |
 
 ## Sumber Terverifikasi yang Belum Dipakai
 

@@ -5,12 +5,12 @@ memakai inferred; asserted hanya untuk audit authoring.
 
 | Metrik | Asserted | Inferred |
 |---|---:|---:|
-| Triple | 33084 | 38721 |
+| Triple | 33117 | 38754 |
 | Named individual | 2201 | 2201 |
 | Kelas | 156 | 156 |
 | Object property | 50 | 50 |
 | Data property | 48 | 48 |
-| Kelas kosong | 74 | 58 |
+| Kelas kosong | 75 | 59 |
 | Object property tidak terpakai | 15 | 5 |
 | BuktiSumber | 240 | 240 |
 | BuktiSumber tanpa halaman/locator | 0 | 0 |

@@ -13,12 +13,12 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 | Artefak | Isi |
 |---|---|
-| `ontology.ttl` | Turtle kanonik, **22.055 triple**, **1.366 individu** |
+| `ontology.ttl` | Turtle kanonik, **22.088 triple**, **1.366 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk Protégé dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **33.084 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **33.117 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **38.721 triple** |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **38.754 triple** |
 | `swrl_rules.ttl` | 36 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
@@ -75,7 +75,7 @@ cd 04_ontology
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-Test saat ini: **150 test** (kanonik + enrichment + SWRL + reasoning Pellet),
+Test saat ini: **161 test** (kanonik + enrichment + SWRL + reasoning Pellet),
 termasuk reasoning **Pellet** lewat owlready2. Bila Java tidak tersedia, test
 reasoning di-skip. Helper `reasoner_utils.py` menyiapkan Jena ARQ 2.10.0 yang
 kompatibel dengan Java 21; gunakan `KBR_REASONER=hermit` untuk beralih ke HermiT.
@@ -217,10 +217,10 @@ ditambah TBox/ABox enrichment. Kanonik tidak pernah ditulis ulang.
 
 | Item | Nilai |
 |---|---|
-| Triple total | **33.084** = base **22.055** + tambahan **11.029** |
+| Triple total | **33.117** = base **22.088** + tambahan **11.029** |
 | Fakta enrichment | **1.648** (internal 81 + external 878 + fase 108 + varietas 28 + kontrol 304 + praktik 249) |
 | Entitas yang dirujuk fakta | **640** (internal 92; external 220; varietas 14; kontrol 38; fase 27; praktik 249) |
-| Deskripsi `rdfs:comment` | **593** (internal 457 + external 136; `auto_ok` 292, `needs_review` 165, `verified` 136) |
+| Deskripsi `rdfs:comment` | **592** (internal 456 + external 136; `auto_ok` 291, `needs_review` 165, `verified` 136) |
 | Individu `owl:NamedIndividual` | **2.201** |
 | Kelas dengan deskripsi | **147 dari 147** kelas PTP |
 | Individu tanpa deskripsi | **91** (lihat `reports/DOC002_description_gaps.md`) |
@@ -229,7 +229,7 @@ ditambah TBox/ABox enrichment. Kanonik tidak pernah ditulis ulang.
 Predikat utama pada `ontology_md`: `deskripsiPenyakit` 53, `deskripsiTanaman` 7,
 `dipengaruhiOleh` 94, `memilikiKondisiTumbuh` 26, `tingkatKeparahan` 14.
 External menambahkan 878 fakta dari 68 observasi lingkungan, termasuk
-`menggambarkanKondisi` 92, `klasifikasiTurunan` 115, `didukungOleh` 1.871,
+`menggambarkanKondisi` 92, `klasifikasiTurunan` 115, `didukungOleh` 1.872,
 `memengaruhiPenyakit` 90, dan `memilikiKondisiTumbuh` 26.
 
 `swrl_rules.ttl` menambahkan 36 aturan SWRL: kandidat dari gejala kanonik,

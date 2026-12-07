@@ -1058,7 +1058,9 @@ def build_referensi(builder: Builder) -> None:
             "01_knowledge_sources/sources.csv",
         )
         builder.lang(uri, "judulReferensi", title)
-        builder.integer(uri, "tahunTerbit", (row.get("tahun") or "").strip())
+        year = (row.get("tahun") or "").strip()
+        if year.isdigit():
+            builder.integer(uri, "tahunTerbit", year)
         builder.plain(uri, "namaPenulis", (row.get("penulis") or "").strip())
         builder.plain(uri, "identifierSumber", source_id)
         builder.plain(uri, "penerbitReferensi", (row.get("penerbit") or "").strip())

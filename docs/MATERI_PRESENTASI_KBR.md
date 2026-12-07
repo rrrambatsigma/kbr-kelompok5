@@ -10,7 +10,7 @@
 > **Status 7 Desember 2026:** dokumen ini adalah materi presentasi snapshot
 > pra-frontend. Status terkini: frontend tersedia, model ranking
 > `rule-match-v2`, seluruh penyakit memiliki tautan pengendalian spesifik,
-> dan ontology runtime berisi 38.721 triple. Untuk angka dan status terbaru,
+> dan ontology runtime berisi 38.754 triple. Untuk angka dan status terbaru,
 > gunakan `README.md` serta `05_reasoning_tests/results.md`.
 
 ---

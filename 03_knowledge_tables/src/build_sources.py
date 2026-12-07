@@ -491,6 +491,21 @@ def render_markdown(rows: list[dict[str, str]], nodes: set[str]) -> str:
     return "\n".join(lines)
 
 
+NO_DOI_MARKERS = (
+    "tidak ber-doi",
+    "tidak menerbitkan doi",
+    "tidak ditemukan doi",
+    "doi tidak tersedia",
+    "tanpa doi",
+)
+
+
+def doi_documented_absent(row: dict[str, str]) -> bool:
+    """True bila catatan menyatakan penerbit memang tidak memberi DOI."""
+    catatan = (row.get("catatan") or "").lower()
+    return any(marker in catatan for marker in NO_DOI_MARKERS)
+
+
 def render_audit(rows: list[dict[str, str]], nodes: set[str]) -> tuple[str, dict]:
     registered = {row["source_id"] for row in rows}
     used = {row["source_id"] for row in rows if int(row["jumlah_fakta"]) > 0}
@@ -502,10 +517,17 @@ def render_audit(rows: list[dict[str, str]], nodes: set[str]) -> tuple[str, dict
     )
     missing_nodes = sorted(used - nodes)
     unused = sorted(registered - used)
+    journals_without_doi = [
+        row
+        for row in rows
+        if row["kelompok"] == "jurnal" and not row["doi"] and doi_documented_absent(row)
+    ]
     metadata_missing = [
         row
         for row in rows
-        if not row["penulis"] or not row["tahun"] or (row["kelompok"] == "jurnal" and not row["doi"])
+        if not row["penulis"]
+        or not row["tahun"]
+        or (row["kelompok"] == "jurnal" and not row["doi"] and not doi_documented_absent(row))
     ]
 
     summary = {
@@ -516,6 +538,7 @@ def render_audit(rows: list[dict[str, str]], nodes: set[str]) -> tuple[str, dict
         "non_verified_used": non_verified_used,
         "missing_source_nodes": missing_nodes,
         "metadata_incomplete": len(metadata_missing),
+        "journals_without_doi": sorted(row["source_id"] for row in journals_without_doi),
         "total_usage_rows": sum(int(row["jumlah_fakta"]) for row in rows),
     }
 
@@ -583,6 +606,23 @@ def render_audit(rows: list[dict[str, str]], nodes: set[str]) -> tuple[str, dict
         )
     if not metadata_missing:
         lines.append("| - | - | - | - |")
+    lines.append("")
+
+    lines.extend(
+        [
+            "## Artikel Jurnal Tanpa DOI (Terdokumentasi)",
+            "",
+            "Artikel jurnal berikut tidak memiliki DOI karena penerbitnya tidak menerbitkannya; "
+            "kondisi ini dicatat di kolom catatan registry, bukan dianggap metadata hilang.",
+            "",
+            "| Sumber | Catatan |",
+            "|---|---|",
+        ]
+    )
+    for row in sorted(journals_without_doi, key=lambda item: item["source_id"]):
+        lines.append(f"| {row['source_id']} | {row['catatan']} |")
+    if not journals_without_doi:
+        lines.append("| - | - |")
     lines.append("")
 
     payload = {

@@ -16,6 +16,7 @@ import build_sources as bs  # noqa: E402
 
 SOURCES_CSV = PROJECT_ROOT / "01_knowledge_sources" / "sources.csv"
 DAFTAR_MD = PROJECT_ROOT / "01_knowledge_sources" / "DAFTAR_SUMBER.md"
+REGISTRY = PROJECT_ROOT / "01_knowledge_sources" / "external" / "source_registry.csv"
 AUDIT_JSON = TABLE_DIR / "reports" / "SUMBER_AUDIT.json"
 
 
@@ -57,6 +58,18 @@ class TestSourceRegistry(unittest.TestCase):
     def test_every_source_has_title(self) -> None:
         for row in self.rows:
             self.assertTrue(row["judul"].strip(), row["source_id"])
+
+    def test_registry_rows_are_well_formed(self) -> None:
+        with open(REGISTRY, encoding="utf-8-sig", newline="") as handle:
+            for row in csv.DictReader(handle):
+                self.assertNotIn(None, row, f"baris {row.get('source_id')} punya kolom berlebih")
+
+    def test_metadata_bibliography_complete(self) -> None:
+        self.assertEqual(self.audit["summary"]["metadata_incomplete"], 0)
+
+    def test_journal_without_doi_is_documented(self) -> None:
+        for sid in self.audit["summary"]["journals_without_doi"]:
+            self.assertTrue(bs.doi_documented_absent(self.by_id[sid]), sid)
 
     def test_daftar_sumber_lists_every_id(self) -> None:
         text = DAFTAR_MD.read_text(encoding="utf-8")

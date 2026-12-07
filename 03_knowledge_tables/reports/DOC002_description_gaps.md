@@ -26,16 +26,15 @@ Sumber baris: `DOC002_descriptions.csv`; seluruh literal verbatim dari sumber.
 | PengendalianMekanis | 1 |
 | PengendalianTerpadu | 1 |
 | Penyakit | 53 |
-| Referensi | 1 |
 | Serealia | 2 |
 | UmbiUmbian | 2 |
 | Varietas | 47 |
 | owl:Class | 86 |
-| **Total baris** | **457** |
+| **Total baris** | **456** |
 
 | Status verifikasi | Jumlah |
 |---|---:|
-| auto_ok | 292 |
+| auto_ok | 291 |
 | needs_review | 165 |
 
 | Asal baris | Jumlah |
@@ -48,10 +47,9 @@ Sumber baris: `DOC002_descriptions.csv`; seluruh literal verbatim dari sumber.
 | fallback korpus dokumen penuh (di luar filter 7 tanaman) | 10 |
 | definisi sumber | 8 |
 | kata kunci, bukan frasa utuh | 5 |
-| paragraf pembuka dokumen sumber | 1 |
 | bukti tautan kondisi | 1 |
 
-Individu sasaran: 173, terisi: 154, kosong: 19.
+Individu sasaran: 172, terisi: 153, kosong: 19.
 Kelas: 147, terisi: 86, kosong: 61.
 
 ## Individu tanpa deskripsi

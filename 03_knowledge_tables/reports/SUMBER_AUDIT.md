@@ -12,7 +12,7 @@
 | Dipakai tapi tidak terdaftar | 0 |
 | Sumber non-verified yang dipakai | 0 |
 | Sumber dipakai tanpa node ontology | 0 |
-| Metadata bibliografi belum lengkap | 30 |
+| Metadata bibliografi belum lengkap | 0 |
 | Total baris/fakta yang merujuk sumber | 2310 |
 
 ## Dipakai tapi tidak terdaftar
@@ -104,33 +104,14 @@ Tidak ada.
 
 | Sumber | Penulis | Tahun | DOI |
 |---|---|---|---|
-| SRC_EXT_008 | kosong | kosong | kosong |
-| SRC_EXT_009 | kosong | kosong | kosong |
-| SRC_EXT_018 | kosong | ada | kosong |
-| SRC_EXT_019 | ada | ada | kosong |
-| SRC_EXT_023 | ada | kosong | kosong |
-| SRC_EXT_024 | kosong | kosong | kosong |
-| SRC_EXT_025 | ada | ada | kosong |
-| SRC_EXT_026 | ada | kosong | kosong |
-| SRC_EXT_030 | kosong | kosong | kosong |
-| SRC_EXT_034 | kosong | kosong | kosong |
-| SRC_EXT_036 | ada | ada | kosong |
-| SRC_EXT_038 | ada | kosong | kosong |
-| SRC_EXT_040 | ada | kosong | kosong |
-| SRC_EXT_041 | ada | kosong | kosong |
-| SRC_EXT_043 | kosong | kosong | kosong |
-| SRC_EXT_044 | kosong | kosong | kosong |
-| SRC_EXT_046 | kosong | kosong | kosong |
-| SRC_EXT_047 | kosong | kosong | kosong |
-| SRC_EXT_048 | ada | kosong | kosong |
-| SRC_EXT_050 | kosong | kosong | kosong |
-| SRC_EXT_051 | ada | kosong | kosong |
-| SRC_EXT_052 | ada | ada | kosong |
-| SRC_EXT_053 | ada | ada | kosong |
-| SRC_EXT_054 | kosong | kosong | kosong |
-| SRC_EXT_057 | kosong | kosong | kosong |
-| SRC_EXT_058 | kosong | kosong | kosong |
-| SRC_EXT_059 | kosong | kosong | kosong |
-| SRC_ONTO_GRIP | kosong | kosong | kosong |
-| SRC_ONTO_PSO | kosong | kosong | kosong |
-| SRC_ONTO_RICEDO | kosong | kosong | kosong |
+| - | - | - | - |
+
+## Artikel Jurnal Tanpa DOI (Terdokumentasi)
+
+Artikel jurnal berikut tidak memiliki DOI karena penerbitnya tidak menerbitkannya; kondisi ini dicatat di kolom catatan registry, bukan dianggap metadata hilang.
+
+| Sumber | Catatan |
+|---|---|
+| SRC_EXT_009 | Teks PDF berhasil diekstrak untuk bibliografi; tidak dipakai sebagai bukti (0 fakta). | Bibliografi diambil dari teks PDF: African Journal of Virology Research 6(3):1-8, Maret 2012; judul dikoreksi; penerbit tidak menerbitkan DOI. |
+| SRC_EXT_036 | Abstract HTML accessible; original repository.pertanian.go.id DNS unavailable; root/stem rot and high-humidity/rainy-season sentence used. | Judul/penulis/tahun dari halaman Garuda (Buletin Palawija No. 26, 2013; Mudji Rahayu, Nasir Saleh); tidak ditemukan DOI di Crossref maupun halaman sumber.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv |
+| SRC_EXT_053 | Tabel 3 ketahanan kudis ubi jalar. | Jurnal Litbang Pertanian 26(4):131-138, 2007; tidak ditemukan DOI di Crossref.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv |

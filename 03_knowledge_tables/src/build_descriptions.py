@@ -242,17 +242,20 @@ def load_targets() -> tuple[dict[str, Target], list[tuple[str, str]]]:
             scientific[local_name(individual)] = str(name)
 
     targets: dict[str, Target] = {}
-    for local, cls_names in member_classes.items():
+    for local in sorted(member_classes):
+        cls_names = member_classes[local]
         ordered = sorted(
             cls_names,
-            key=lambda name: CLASS_PRIORITY.index(name)
-            if name in CLASS_PRIORITY
-            else len(CLASS_PRIORITY),
+            key=lambda name: (
+                CLASS_PRIORITY.index(name) if name in CLASS_PRIORITY else len(CLASS_PRIORITY),
+                name,
+            ),
         )
         label = labels.get(local, "")
         targets[local] = Target(local, tuple(ordered), label, scientific.get(local) or label)
 
-    for local, label in ef.CONDITION_LABELS.items():
+    for local in sorted(ef.CONDITION_LABELS):
+        label = ef.CONDITION_LABELS[local]
         if local not in targets:
             targets[local] = Target(
                 local, (ef.knowledge.DEFAULT_ENV_CLASS,), label, label
@@ -429,14 +432,15 @@ def mirror_canonical_rows(targets: dict[str, Target], covered: set[str]) -> list
 
     rows: list[dict[str, str]] = []
     for predicate, (class_name, _) in MIRROR_CANONICAL.items():
+        items: list[tuple[str, str]] = []
         for individual, literal in graph.subject_objects(URIRef(KBR + predicate)):
             if not str(individual).startswith(KBR):
                 continue
-            local = local_name(individual)
-            if local in covered:
-                continue
             value = str(literal).strip()
-            if not value:
+            if value:
+                items.append((local_name(individual), value))
+        for local, value in sorted(items):
+            if local in covered:
                 continue
             joined = joins[predicate].get(norm(value))
             if joined:
