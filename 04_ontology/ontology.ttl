@@ -998,24 +998,6 @@ ptp:PublikasiSRCEXT016 a ptp:PublikasiInstansi,
     skos:definition "Sumber publikasi_instansi: Peanut Leaf Spots"@id ;
     skos:prefLabel "Peanut Leaf Spots"@id .
 
-ptp:PublikasiSRCEXT017 a ptp:PublikasiInstansi,
-        owl:NamedIndividual ;
-    rdfs:label "How to best manage powdery mildew in your mungbeans"@id ;
-    ptp:identifierSumber "SRC_EXT_017" ;
-    ptp:judulReferensi "How to best manage powdery mildew in your mungbeans"@id ;
-    ptp:jumlahBukti 4 ;
-    ptp:lisensiReferensi "All rights reserved" ;
-    ptp:namaPenulis "Lisa Kelly; Levente Kiss; Kirsty Owen; Neil Robinson" ;
-    ptp:penerbitReferensi "The Beatsheet / Queensland DPI" ;
-    ptp:statusVerifikasi "verified" ;
-    ptp:tahunTerbit 2025 ;
-    ptp:tanggalAkses "2026-11-15" ;
-    ptp:urlReferensi "https://thebeatsheet.com.au/how-to-best-manage-powdery-mildew-in-your-mungbeans/"^^xsd:anyURI ;
-    dcterms:source "01_knowledge_sources/sources.csv"@id ;
-    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
-    skos:definition "Sumber publikasi_instansi: How to best manage powdery mildew in your mungbeans"@id ;
-    skos:prefLabel "How to best manage powdery mildew in your mungbeans"@id .
-
 ptp:PublikasiSRCEXT020 a ptp:PublikasiInstansi,
         owl:NamedIndividual ;
     rdfs:label "Ragged stunt (Rice Ragged Stunt Virus)"@id ;
@@ -1051,41 +1033,6 @@ ptp:PublikasiSRCEXT021 a ptp:PublikasiInstansi,
     rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
     skos:definition "Sumber publikasi_instansi: Sweet Corn Diseases and Control Measures"@id ;
     skos:prefLabel "Sweet Corn Diseases and Control Measures"@id .
-
-ptp:PublikasiSRCEXT022 a ptp:PublikasiInstansi,
-        owl:NamedIndividual ;
-    rdfs:label "Black Rot of Sweetpotato"@id ;
-    ptp:identifierSumber "SRC_EXT_022" ;
-    ptp:judulReferensi "Black Rot of Sweetpotato"@id ;
-    ptp:jumlahBukti 2 ;
-    ptp:lisensiReferensi "All rights reserved" ;
-    ptp:namaPenulis "Quesada-Ocampo L" ;
-    ptp:penerbitReferensi "NC State Extension" ;
-    ptp:statusVerifikasi "verified" ;
-    ptp:tahunTerbit 2023 ;
-    ptp:tanggalAkses "2026-11-15" ;
-    ptp:urlReferensi "https://content.ces.ncsu.edu/black-rot-of-sweetpotato"^^xsd:anyURI ;
-    dcterms:source "01_knowledge_sources/sources.csv"@id ;
-    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
-    skos:definition "Sumber publikasi_instansi: Black Rot of Sweetpotato"@id ;
-    skos:prefLabel "Black Rot of Sweetpotato"@id .
-
-ptp:PublikasiSRCEXT023 a ptp:PublikasiInstansi,
-        owl:NamedIndividual ;
-    rdfs:label "Fusarium wilt"@id ;
-    ptp:identifierSumber "SRC_EXT_023" ;
-    ptp:judulReferensi "Fusarium wilt"@id ;
-    ptp:jumlahBukti 4 ;
-    ptp:lisensiReferensi "All rights reserved" ;
-    ptp:namaPenulis "Ames T" ;
-    ptp:penerbitReferensi "Lucidcentral / Sweetpotato Diagnotes" ;
-    ptp:statusVerifikasi "verified" ;
-    ptp:tanggalAkses "2026-11-15" ;
-    ptp:urlReferensi "https://keys.lucidcentral.org/keys/sweetpotato/key/Sweetpotato%20Diagnotes/Media/Html/TheProblems/DiseasesFungal/FusariumWilt/fusarium%20wilt.htm"^^xsd:anyURI ;
-    dcterms:source "01_knowledge_sources/sources.csv"@id ;
-    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
-    skos:definition "Sumber publikasi_instansi: Fusarium wilt"@id ;
-    skos:prefLabel "Fusarium wilt"@id .
 
 ptp:PublikasiSRCEXT024 a ptp:PublikasiInstansi,
         owl:NamedIndividual ;
@@ -2682,28 +2629,28 @@ ptp:BuktiFaseHawarDaunBakteriUbiKayuFaseVegetatifUmum a ptp:BuktiSumber,
 ptp:BuktiFaseLayuFusariumUbiJalarFasePembibitanTanaman a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase layu fusarium (Ubi jalar)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: layu fusarium menyerang pembibitan dan fase vegetatif."@id ;
-    ptp:kutipanSumber "Kurasi pakar: layu fusarium menyerang pembibitan dan fase vegetatif."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:dokumenSumber "SRC_EXT_023" ;
+    ptp:identifierSumber "SRC_EXT_023" ;
+    ptp:kutipanNormalisasi "The disease can affect vines at any stage of development, but when infected transplants (from mother roots) are used for propagation, plants die at an early stage."@id ;
+    ptp:kutipanSumber "The disease can affect vines at any stage of development, but when infected transplants (from mother roots) are used for propagation, plants die at an early stage."@id ;
+    ptp:locatorSumber "Biology and ecology" ;
+    dcterms:source "SRC_EXT_023"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase layu fusarium (Ubi jalar)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:PublikasiSRCEXT023 .
 
 ptp:BuktiFaseLayuFusariumUbiJalarFaseVegetatifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase layu fusarium (Ubi jalar)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: layu fusarium menyerang pembibitan dan fase vegetatif."@id ;
-    ptp:kutipanSumber "Kurasi pakar: layu fusarium menyerang pembibitan dan fase vegetatif."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:dokumenSumber "SRC_EXT_023" ;
+    ptp:identifierSumber "SRC_EXT_023" ;
+    ptp:kutipanNormalisasi "The disease can affect vines at any stage of development, but when infected transplants (from mother roots) are used for propagation, plants die at an early stage."@id ;
+    ptp:kutipanSumber "The disease can affect vines at any stage of development, but when infected transplants (from mother roots) are used for propagation, plants die at an early stage."@id ;
+    ptp:locatorSumber "Biology and ecology" ;
+    dcterms:source "SRC_EXT_023"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase layu fusarium (Ubi jalar)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:PublikasiSRCEXT023 .
 
 ptp:BuktiFaseNekrosisPadaTitikTunasCassavaBudNecrosisUbiKayuFas2 a ptp:BuktiSumber,
         owl:NamedIndividual ;
@@ -2790,28 +2737,32 @@ ptp:BuktiFasePenyakitBakteriPustulKedelaiFaseVegetatifUmum a ptp:BuktiSumber,
 ptp:BuktiFasePenyakitBelangMottleKacangTanahFaseGeneratifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Belang (Mottle) (Kacang tanah)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: gejala mosaik/belang terlihat pada fase generatif."@id ;
-    ptp:kutipanSumber "Kurasi pakar: gejala mosaik/belang terlihat pada fase generatif."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ptp:dokumenSumber "DOC005" ;
+    ptp:halamanSumber "15" ;
+    ptp:identifierSumber "DOC005" ;
+    ptp:kutipanNormalisasi "infeksi yang terjadi pada umur lanjut atau fase generatif mengakibatkan gejala ringan dan pengaruh terhadap penurunan hasil yang rendah."@id ;
+    ptp:kutipanSumber "infeksi yang terjadi pada umur lanjut atau fase generatif mengakibatkan gejala ringan dan pengaruh terhadap penurunan hasil yang rendah."@id ;
+    ptp:locatorSumber "hlm. 15, bagian Pendahuluan" ;
+    dcterms:source "DOC005"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Belang (Mottle) (Kacang tanah)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:BukuDOC005 .
 
 ptp:BuktiFasePenyakitBelangMottleKacangTanahFaseVegetatifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Belang (Mottle) (Kacang tanah)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: infeksi virus belang terjadi pada fase vegetatif."@id ;
-    ptp:kutipanSumber "Kurasi pakar: infeksi virus belang terjadi pada fase vegetatif."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ptp:dokumenSumber "DOC005" ;
+    ptp:halamanSumber "14" ;
+    ptp:identifierSumber "DOC005" ;
+    ptp:kutipanNormalisasi "infeksi virus pada umur awal menyebabkan tanaman kerdil dan masih mampu berbunga atau berbuah, namun menghasilkan ukuran biji atau buah yang abnormal atau pendek dan mengakibatkan penurunan hasil"@id ;
+    ptp:kutipanSumber "infeksi virus pada umur awal menyebabkan tanaman kerdil dan masih mampu berbunga atau berbuah, namun menghasilkan ukuran biji atau buah yang abnormal atau pendek dan mengakibatkan penurunan hasil"@id ;
+    ptp:locatorSumber "hlm. 14-15, bagian Pendahuluan" ;
+    dcterms:source "DOC005"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Belang (Mottle) (Kacang tanah)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:BukuDOC005 .
 
 ptp:BuktiFasePenyakitBercakBijiUnguKedelaiFaseGeneratifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
@@ -2844,54 +2795,59 @@ ptp:BuktiFasePenyakitBercakBijiUnguKedelaiFaseMatangSusu a ptp:BuktiSumber,
 ptp:BuktiFasePenyakitBercakDaunKacangHijauFaseGeneratifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Bercak Daun (Kacang hijau)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: bercak daun meningkat sejak pembungaan hingga pengisian polong."@id ;
-    ptp:kutipanSumber "Kurasi pakar: bercak daun meningkat sejak pembungaan hingga pengisian polong."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:dokumenSumber "DOC005" ;
+    ptp:halamanSumber "59" ;
+    ptp:identifierSumber "DOC005" ;
+    ptp:kutipanNormalisasi "Infeksi mulai terjadi pada daun bawah pada fase generatif tanaman, dan berkembang hingga ke daun muda."@id ;
+    ptp:kutipanSumber "Infeksi mulai terjadi pada daun bawah pada fase generatif tanaman, dan berkembang hingga ke daun muda."@id ;
+    ptp:locatorSumber "hlm. 59, chunk DOC005_C059_01" ;
+    dcterms:source "DOC005"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Bercak Daun (Kacang hijau)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:BukuDOC005 .
 
 ptp:BuktiFasePenyakitBercakDaunKacangHijauFaseMatangSusu a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Bercak Daun (Kacang hijau)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: bercak daun berlanjut hingga pemasakan."@id ;
-    ptp:kutipanSumber "Kurasi pakar: bercak daun berlanjut hingga pemasakan."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ptp:dokumenSumber "DOC005" ;
+    ptp:halamanSumber "59" ;
+    ptp:identifierSumber "DOC005" ;
+    ptp:kutipanNormalisasi "Bercak daun akan bertambah selama fase pembungaan sampai pengisian polong (Ilag 1978 dalam Sumartini dan Rahayu 2017)"@id ;
+    ptp:kutipanSumber "Bercak daun akan bertambah selama fase pembungaan sampai pengisian polong (Ilag 1978 dalam Sumartini dan Rahayu 2017)"@id ;
+    ptp:locatorSumber "hlm. 59, chunk DOC005_C059_01" ;
+    dcterms:source "DOC005"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Bercak Daun (Kacang hijau)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:BukuDOC005 .
 
 ptp:BuktiFasePenyakitBercakDaunKacangTanahFaseGeneratifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Bercak Daun (Kacang tanah)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: bercak daun umumnya terjadi pada fase generatif."@id ;
-    ptp:kutipanSumber "Kurasi pakar: bercak daun umumnya terjadi pada fase generatif."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:dokumenSumber "DOC005" ;
+    ptp:halamanSumber "44" ;
+    ptp:identifierSumber "DOC005" ;
+    ptp:kutipanNormalisasi "Penyakit ini umumnya terjadi pada fase generatif, dan serangan terparah pada fase pengisian polong."@id ;
+    ptp:kutipanSumber "Penyakit ini umumnya terjadi pada fase generatif, dan serangan terparah pada fase pengisian polong."@id ;
+    ptp:locatorSumber "hlm. 44, chunk DOC005_C044_01" ;
+    dcterms:source "DOC005"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Bercak Daun (Kacang tanah)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:BukuDOC005 .
 
 ptp:BuktiFasePenyakitBercakDaunKacangTanahFaseMatangSusu a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Bercak Daun (Kacang tanah)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: bercak daun berlanjut hingga pemasakan."@id ;
-    ptp:kutipanSumber "Kurasi pakar: bercak daun berlanjut hingga pemasakan."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:dokumenSumber "DOC005" ;
+    ptp:halamanSumber "44" ;
+    ptp:identifierSumber "DOC005" ;
+    ptp:kutipanNormalisasi "Penyakit ini umumnya terjadi pada fase generatif, dan serangan terparah pada fase pengisian polong."@id ;
+    ptp:kutipanSumber "Penyakit ini umumnya terjadi pada fase generatif, dan serangan terparah pada fase pengisian polong."@id ;
+    ptp:locatorSumber "hlm. 44, chunk DOC005_C044_01" ;
+    dcterms:source "DOC005"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Bercak Daun (Kacang tanah)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:BukuDOC005 .
 
 ptp:BuktiFasePenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelaiF2 a ptp:BuktiSumber,
         owl:NamedIndividual ;
@@ -3070,28 +3026,28 @@ ptp:BuktiFasePenyakitBusukHitamBlackRotUbiJalarFaseMatangSusu a ptp:BuktiSumber,
 ptp:BuktiFasePenyakitBusukHitamBlackRotUbiJalarFasePembibitanTan a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit busuk hitam (black rot) (Ubi jalar)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: busuk hitam dapat menyerang pembibitan, vegetatif, dan umbi."@id ;
-    ptp:kutipanSumber "Kurasi pakar: busuk hitam dapat menyerang pembibitan, vegetatif, dan umbi."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:dokumenSumber "SRC_EXT_022" ;
+    ptp:identifierSumber "SRC_EXT_022" ;
+    ptp:kutipanNormalisasi "Infected slips develop dark, sunken cankers below the soil surface and severe infections can result in the stunting, wilting, and even death of sprouts."@id ;
+    ptp:kutipanSumber "Infected slips develop dark, sunken cankers below the soil surface and severe infections can result in the stunting, wilting, and even death of sprouts."@id ;
+    ptp:locatorSumber "Identification" ;
+    dcterms:source "SRC_EXT_022"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit busuk hitam (black rot) (Ubi jalar)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:PublikasiSRCEXT022 .
 
 ptp:BuktiFasePenyakitBusukHitamBlackRotUbiJalarFaseVegetatifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit busuk hitam (black rot) (Ubi jalar)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: busuk hitam dapat menyerang pembibitan, vegetatif, dan umbi."@id ;
-    ptp:kutipanSumber "Kurasi pakar: busuk hitam dapat menyerang pembibitan, vegetatif, dan umbi."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:dokumenSumber "SRC_EXT_022" ;
+    ptp:identifierSumber "SRC_EXT_022" ;
+    ptp:kutipanNormalisasi "If infected roots are bedded for transplant production, symptoms may also appear on plants in the bed or after planting."@id ;
+    ptp:kutipanSumber "If infected roots are bedded for transplant production, symptoms may also appear on plants in the bed or after planting."@id ;
+    ptp:locatorSumber "Identification" ;
+    dcterms:source "SRC_EXT_022"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit busuk hitam (black rot) (Ubi jalar)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:PublikasiSRCEXT022 .
 
 ptp:BuktiFasePenyakitBusukPelepahJagungFaseGeneratifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
@@ -3176,28 +3132,28 @@ ptp:BuktiFasePenyakitEmbunPalsuDownyMildewKedelaiFaseVegetatifUm a ptp:BuktiSumb
 ptp:BuktiFasePenyakitEmbunTepungKacangHijauFaseGeneratifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Embun Tepung (Kacang hijau)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: embun tepung menyerang daun pada fase vegetatif dan generatif."@id ;
-    ptp:kutipanSumber "Kurasi pakar: embun tepung menyerang daun pada fase vegetatif dan generatif."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:dokumenSumber "SRC_EXT_017" ;
+    ptp:identifierSumber "SRC_EXT_017" ;
+    ptp:kutipanNormalisasi "Sowing early in summer should allow the crop to reach the green pod stage before powdery mildew becomes widespread in paddocks in most seasons."@id ;
+    ptp:kutipanSumber "Sowing early in summer should allow the crop to reach the green pod stage before powdery mildew becomes widespread in paddocks in most seasons."@id ;
+    ptp:locatorSumber "Bagian pengelolaan (paragraf 'Sowing early in summer')" ;
+    dcterms:source "SRC_EXT_017"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Embun Tepung (Kacang hijau)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:PublikasiSRCEXT017 .
 
 ptp:BuktiFasePenyakitEmbunTepungKacangHijauFaseVegetatifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Embun Tepung (Kacang hijau)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: embun tepung menyerang daun pada fase vegetatif dan generatif."@id ;
-    ptp:kutipanSumber "Kurasi pakar: embun tepung menyerang daun pada fase vegetatif dan generatif."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:dokumenSumber "SRC_EXT_017" ;
+    ptp:identifierSumber "SRC_EXT_017" ;
+    ptp:kutipanNormalisasi "Recent research at the University of Southern Queensland (UniSQ) and Queensland Department of Primary Industries (DPI) indicated that the disease could reduce mungbean yields by up to 40% if crops are infected prior to flowering, followed by weather conditions conducive to disease development, and no fungicides are applied."@id ;
+    ptp:kutipanSumber "Recent research at the University of Southern Queensland (UniSQ) and Queensland Department of Primary Industries (DPI) indicated that the disease could reduce mungbean yields by up to 40% if crops are infected prior to flowering, followed by weather conditions conducive to disease development, and no fungicides are applied."@id ;
+    ptp:locatorSumber "Bagian dampak penyakit (paragraf 'Recent research')" ;
+    dcterms:source "SRC_EXT_017"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Embun Tepung (Kacang hijau)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:PublikasiSRCEXT017 .
 
 ptp:BuktiFasePenyakitEmbunTepungPowderyMildewKedelaiFaseGenerati a ptp:BuktiSumber,
         owl:NamedIndividual ;
@@ -3551,15 +3507,17 @@ ptp:BuktiFasePenyakitKudisUbiJalarFaseMatangSusu a ptp:BuktiSumber,
 ptp:BuktiFasePenyakitLayuBakteriKacangTanahFaseGeneratifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Layu Bakteri (Kacang tanah)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: layu bakteri dapat menyerang fase vegetatif dan generatif."@id ;
-    ptp:kutipanSumber "Kurasi pakar: layu bakteri dapat menyerang fase vegetatif dan generatif."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ptp:dokumenSumber "DOC005" ;
+    ptp:halamanSumber "14" ;
+    ptp:identifierSumber "DOC005" ;
+    ptp:kutipanNormalisasi "infeksi cendawan dan bakteri menyebabkan terjadinya gejala bercak, pustul, busuk, atau layu bahkan mati di awal pertumbuhan dan pada fase pertumbuhan lanjut"@id ;
+    ptp:kutipanSumber "infeksi cendawan dan bakteri menyebabkan terjadinya gejala bercak, pustul, busuk, atau layu bahkan mati di awal pertumbuhan dan pada fase pertumbuhan lanjut"@id ;
+    ptp:locatorSumber "hlm. 14, bagian Pendahuluan" ;
+    dcterms:source "DOC005"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Layu Bakteri (Kacang tanah)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:BukuDOC005 .
 
 ptp:BuktiFasePenyakitLayuBakteriKacangTanahFaseMatangSusu a ptp:BuktiSumber,
         owl:NamedIndividual ;
@@ -3590,15 +3548,17 @@ ptp:BuktiFasePenyakitLayuBakteriKacangTanahFasePembibitanTanaman a ptp:BuktiSumb
 ptp:BuktiFasePenyakitLayuBakteriKacangTanahFaseVegetatifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Layu Bakteri (Kacang tanah)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: layu bakteri dapat menyerang fase vegetatif dan generatif."@id ;
-    ptp:kutipanSumber "Kurasi pakar: layu bakteri dapat menyerang fase vegetatif dan generatif."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ptp:dokumenSumber "DOC005" ;
+    ptp:halamanSumber "14" ;
+    ptp:identifierSumber "DOC005" ;
+    ptp:kutipanNormalisasi "infeksi cendawan dan bakteri menyebabkan terjadinya gejala bercak, pustul, busuk, atau layu bahkan mati di awal pertumbuhan dan pada fase pertumbuhan lanjut"@id ;
+    ptp:kutipanSumber "infeksi cendawan dan bakteri menyebabkan terjadinya gejala bercak, pustul, busuk, atau layu bahkan mati di awal pertumbuhan dan pada fase pertumbuhan lanjut"@id ;
+    ptp:locatorSumber "hlm. 14, bagian Pendahuluan" ;
+    dcterms:source "DOC005"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Layu Bakteri (Kacang tanah)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:BukuDOC005 .
 
 ptp:BuktiFasePenyakitLayuFusariumKedelaiFasePembibitanTanaman a ptp:BuktiSumber,
         owl:NamedIndividual ;
@@ -3629,15 +3589,16 @@ ptp:BuktiFasePenyakitLayuFusariumKedelaiFaseVegetatifUmum a ptp:BuktiSumber,
 ptp:BuktiFasePenyakitLayuKacangHijauFaseGeneratifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Layu (Kacang hijau)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: layu muncul pada fase generatif."@id ;
-    ptp:kutipanSumber "Kurasi pakar: layu muncul pada fase generatif."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:dokumenSumber "DOC005" ;
+    ptp:halamanSumber "64" ;
+    ptp:identifierSumber "DOC005" ;
+    ptp:kutipanNormalisasi "Infeksi pada tanaman dapat terjadi pada stadia awal sebelum benih berkecambah hingga fase generatif akhir."@id ;
+    ptp:kutipanSumber "Infeksi pada tanaman dapat terjadi pada stadia awal sebelum benih berkecambah hingga fase generatif akhir."@id ;
+    ptp:locatorSumber "hlm. 64, chunk DOC005_C064_01" ;
+    dcterms:source "DOC005"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Layu (Kacang hijau)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:BukuDOC005 .
 
 ptp:BuktiFasePenyakitLayuKacangHijauFaseMatangSusu a ptp:BuktiSumber,
         owl:NamedIndividual ;
@@ -3655,15 +3616,16 @@ ptp:BuktiFasePenyakitLayuKacangHijauFaseMatangSusu a ptp:BuktiSumber,
 ptp:BuktiFasePenyakitLayuKacangHijauFasePembibitanTanaman a ptp:BuktiSumber,
         owl:NamedIndividual ;
     rdfs:label "Bukti fase Penyakit Layu (Kacang hijau)"@id ;
-    ptp:dokumenSumber "KURASI_PAKAR" ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:kutipanNormalisasi "Kurasi pakar: layu dapat menyerang tanaman muda."@id ;
-    ptp:kutipanSumber "Kurasi pakar: layu dapat menyerang tanaman muda."@id ;
-    ptp:locatorSumber "Kurasi pakar tim TaniCare (tanpa halaman sumber)" ;
-    dcterms:source "KURASI_PAKAR"@id ;
+    ptp:dokumenSumber "DOC005" ;
+    ptp:halamanSumber "64" ;
+    ptp:identifierSumber "DOC005" ;
+    ptp:kutipanNormalisasi "Namun demikian fase awal pertumbuhan tanaman merupakan fase rentan infeksi cendawan ini."@id ;
+    ptp:kutipanSumber "Namun demikian fase awal pertumbuhan tanaman merupakan fase rentan infeksi cendawan ini."@id ;
+    ptp:locatorSumber "hlm. 64, chunk DOC005_C064_01" ;
+    dcterms:source "DOC005"@id ;
     rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
     skos:prefLabel "Bukti fase Penyakit Layu (Kacang hijau)"@id ;
-    prov:wasDerivedFrom ptp:ReferensiKurasiPakar .
+    prov:wasDerivedFrom ptp:BukuDOC005 .
 
 ptp:BuktiFasePenyakitLayuStewartJagungFaseGeneratifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
@@ -7433,7 +7395,7 @@ ptp:JurnalSRCEXT035 a ptp:JurnalIlmiah,
     ptp:doiReferensi "10.3390/biology13070522" ;
     ptp:identifierSumber "SRC_EXT_035" ;
     ptp:judulReferensi "Status of Cassava Witches’ Broom Disease in the Philippines and Identification of Potential Pathogens by Metagenomic Analysis"@id ;
-    ptp:jumlahBukti 2 ;
+    ptp:jumlahBukti 3 ;
     ptp:lisensiReferensi "CC BY 4.0" ;
     ptp:namaPenulis "Landicho DM; Montañez RJM; Camagna M; Neang S; Bulasag AS; Magdaraog PM; Sato I; Takemoto D; Maejima K; Pinili MS; Chiba S" ;
     ptp:penerbitReferensi "Biology (Basel) / MDPI" ;
@@ -15964,7 +15926,7 @@ ptp:JurnalSRCEXT001 a ptp:JurnalIlmiah,
     ptp:doiReferensi "10.1111/mpp.13094" ;
     ptp:identifierSumber "SRC_EXT_001" ;
     ptp:judulReferensi "Cassava diseases caused by Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae"@id ;
-    ptp:jumlahBukti 12 ;
+    ptp:jumlahBukti 14 ;
     ptp:lisensiReferensi "CC BY-NC-ND 4.0" ;
     ptp:namaPenulis "Zárate-Chaves CA; Gómez de la Cruz D; Verdier V; López CE; Bernal A; Szurek B" ;
     ptp:penerbitReferensi "Molecular Plant Pathology / Wiley" ;
@@ -15983,7 +15945,7 @@ ptp:JurnalSRCEXT013 a ptp:JurnalIlmiah,
     ptp:doiReferensi "10.3923/pjbs.2001.920.925" ;
     ptp:identifierSumber "SRC_EXT_013" ;
     ptp:judulReferensi "Anthracnose: An Economic Disease of Cassava in Africa"@id ;
-    ptp:jumlahBukti 4 ;
+    ptp:jumlahBukti 6 ;
     ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "C. N. Fokunang; A. G. O. Dixon; T. Ikotun; E. A. Tembe; C. N. Akem; R. Asiedu" ;
     ptp:penerbitReferensi "Pakistan Journal of Biological Sciences" ;
@@ -16020,7 +15982,7 @@ ptp:JurnalSRCEXT033 a ptp:JurnalIlmiah,
     ptp:doiReferensi "10.3389/fsufs.2022.1076364" ;
     ptp:identifierSumber "SRC_EXT_033" ;
     ptp:judulReferensi "Expansion and impact of cassava brown streak and cassava mosaic diseases in Africa: A review"@id ;
-    ptp:jumlahBukti 4 ;
+    ptp:jumlahBukti 6 ;
     ptp:lisensiReferensi "CC BY 4.0" ;
     ptp:namaPenulis "Chikoti PC; Tembo M" ;
     ptp:penerbitReferensi "Frontiers in Sustainable Food Systems" ;
@@ -16289,7 +16251,7 @@ ptp:PublikasiSRCEXT010 a ptp:PublikasiInstansi,
     rdfs:label "Frogeye Leaf Spot of Soybean"@id ;
     ptp:identifierSumber "SRC_EXT_010" ;
     ptp:judulReferensi "Frogeye Leaf Spot of Soybean"@id ;
-    ptp:jumlahBukti 4 ;
+    ptp:jumlahBukti 6 ;
     ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Abdullah Nahiyan; Lindsey Thiessen" ;
     ptp:penerbitReferensi "NC State Extension" ;
@@ -16302,12 +16264,65 @@ ptp:PublikasiSRCEXT010 a ptp:PublikasiInstansi,
     skos:definition "Sumber publikasi_instansi: Frogeye Leaf Spot of Soybean"@id ;
     skos:prefLabel "Frogeye Leaf Spot of Soybean"@id .
 
+ptp:PublikasiSRCEXT017 a ptp:PublikasiInstansi,
+        owl:NamedIndividual ;
+    rdfs:label "How to best manage powdery mildew in your mungbeans"@id ;
+    ptp:identifierSumber "SRC_EXT_017" ;
+    ptp:judulReferensi "How to best manage powdery mildew in your mungbeans"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:namaPenulis "Lisa Kelly; Levente Kiss; Kirsty Owen; Neil Robinson" ;
+    ptp:penerbitReferensi "The Beatsheet / Queensland DPI" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tahunTerbit 2025 ;
+    ptp:tanggalAkses "2026-11-15" ;
+    ptp:urlReferensi "https://thebeatsheet.com.au/how-to-best-manage-powdery-mildew-in-your-mungbeans/"^^xsd:anyURI ;
+    dcterms:source "01_knowledge_sources/sources.csv"@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
+    skos:definition "Sumber publikasi_instansi: How to best manage powdery mildew in your mungbeans"@id ;
+    skos:prefLabel "How to best manage powdery mildew in your mungbeans"@id .
+
+ptp:PublikasiSRCEXT022 a ptp:PublikasiInstansi,
+        owl:NamedIndividual ;
+    rdfs:label "Black Rot of Sweetpotato"@id ;
+    ptp:identifierSumber "SRC_EXT_022" ;
+    ptp:judulReferensi "Black Rot of Sweetpotato"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:namaPenulis "Quesada-Ocampo L" ;
+    ptp:penerbitReferensi "NC State Extension" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tahunTerbit 2023 ;
+    ptp:tanggalAkses "2026-11-15" ;
+    ptp:urlReferensi "https://content.ces.ncsu.edu/black-rot-of-sweetpotato"^^xsd:anyURI ;
+    dcterms:source "01_knowledge_sources/sources.csv"@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
+    skos:definition "Sumber publikasi_instansi: Black Rot of Sweetpotato"@id ;
+    skos:prefLabel "Black Rot of Sweetpotato"@id .
+
+ptp:PublikasiSRCEXT023 a ptp:PublikasiInstansi,
+        owl:NamedIndividual ;
+    rdfs:label "Fusarium wilt"@id ;
+    ptp:identifierSumber "SRC_EXT_023" ;
+    ptp:judulReferensi "Fusarium wilt"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:namaPenulis "Ames T" ;
+    ptp:penerbitReferensi "Lucidcentral / Sweetpotato Diagnotes" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tanggalAkses "2026-11-15" ;
+    ptp:urlReferensi "https://keys.lucidcentral.org/keys/sweetpotato/key/Sweetpotato%20Diagnotes/Media/Html/TheProblems/DiseasesFungal/FusariumWilt/fusarium%20wilt.htm"^^xsd:anyURI ;
+    dcterms:source "01_knowledge_sources/sources.csv"@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
+    skos:definition "Sumber publikasi_instansi: Fusarium wilt"@id ;
+    skos:prefLabel "Fusarium wilt"@id .
+
 ptp:PublikasiSRCEXT038 a ptp:PublikasiInstansi,
         owl:NamedIndividual ;
     rdfs:label "Fusarium Wilt of Soybean"@id ;
     ptp:identifierSumber "SRC_EXT_038" ;
     ptp:judulReferensi "Fusarium Wilt of Soybean"@id ;
-    ptp:jumlahBukti 2 ;
+    ptp:jumlahBukti 4 ;
     ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Rodriguez RG; Thiessen L" ;
     ptp:penerbitReferensi "NC State Extension" ;
@@ -17730,7 +17745,7 @@ ptp:PublikasiSRCEXT012 a ptp:PublikasiInstansi,
     rdfs:label "Soybean Disease Diagnostic Series (PP1867)"@id ;
     ptp:identifierSumber "SRC_EXT_012" ;
     ptp:judulReferensi "Soybean Disease Diagnostic Series (PP1867)"@id ;
-    ptp:jumlahBukti 10 ;
+    ptp:jumlahBukti 13 ;
     ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Samuel Markell; Richard Wade Webster; Dean Malvick" ;
     ptp:penerbitReferensi "North Dakota State University Extension" ;
@@ -18172,7 +18187,7 @@ ptp:JurnalSRCEXT036 a ptp:JurnalIlmiah,
     rdfs:label "PENYAKIT ”LELES” PADA TANAMAN UBIKAYU BIOEKOLOGI DAN CARA PENGENDALIANNYA"@id ;
     ptp:identifierSumber "SRC_EXT_036" ;
     ptp:judulReferensi "PENYAKIT ”LELES” PADA TANAMAN UBIKAYU BIOEKOLOGI DAN CARA PENGENDALIANNYA"@id ;
-    ptp:jumlahBukti 4 ;
+    ptp:jumlahBukti 8 ;
     ptp:lisensiReferensi "Copyrights © 2013" ;
     ptp:namaPenulis "Rahayu M; Saleh N" ;
     ptp:penerbitReferensi "Buletin Palawija / Kementerian Pertanian" ;
@@ -18374,7 +18389,7 @@ ptp:PublikasiSRCEXT029 a ptp:PublikasiInstansi,
     rdfs:label "Guide to Identification and Control of Cassava Diseases"@id ;
     ptp:identifierSumber "SRC_EXT_029" ;
     ptp:judulReferensi "Guide to Identification and Control of Cassava Diseases"@id ;
-    ptp:jumlahBukti 42 ;
+    ptp:jumlahBukti 46 ;
     ptp:lisensiReferensi "Copyright CSIR-Crops Research Institute" ;
     ptp:namaPenulis "Moses E; Asafu-Agyei JN; Adubofour K; Adusei A" ;
     ptp:penerbitReferensi "International Society for Plant Pathology (ISPP)" ;
@@ -23198,6 +23213,21 @@ ptp:FaseGeneratifUmum a ptp:FaseGeneratif,
     skos:prefLabel "generative stage"@en,
         "Fase generatif"@id .
 
+ptp:ReferensiKurasiPakar a ptp:KurasiPakar,
+        owl:NamedIndividual ;
+    rdfs:label "Kurasi pakar tim TaniCare"@id ;
+    ptp:identifierSumber "KURASI_PAKAR" ;
+    ptp:judulReferensi "Kurasi pakar tim TaniCare"@id ;
+    ptp:jumlahBukti 66 ;
+    ptp:namaPenulis "Tim TaniCare Kelompok 5" ;
+    ptp:penerbitReferensi "Tim TaniCare Kelompok 5" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tahunTerbit 2026 ;
+    dcterms:source "01_knowledge_sources/sources.csv"@id ;
+    rdfs:comment "Referensi kurasi_pakar dari registry sumber."@id ;
+    skos:definition "Sumber kurasi_pakar: Kurasi pakar tim TaniCare"@id ;
+    skos:prefLabel "Kurasi pakar tim TaniCare"@id .
+
 ptp:Gejala a owl:Class ;
     rdfs:label "Gejala"@id ;
     dcterms:source "04_ontology/README.md - desain TBox"@id ;
@@ -23236,21 +23266,6 @@ ptp:Batang a ptp:BagianTanaman,
     skos:prefLabel "stem"@en,
         "Batang"@id .
 
-ptp:ReferensiKurasiPakar a ptp:KurasiPakar,
-        owl:NamedIndividual ;
-    rdfs:label "Kurasi pakar tim TaniCare"@id ;
-    ptp:identifierSumber "KURASI_PAKAR" ;
-    ptp:judulReferensi "Kurasi pakar tim TaniCare"@id ;
-    ptp:jumlahBukti 101 ;
-    ptp:namaPenulis "Tim TaniCare Kelompok 5" ;
-    ptp:penerbitReferensi "Tim TaniCare Kelompok 5" ;
-    ptp:statusVerifikasi "verified" ;
-    ptp:tahunTerbit 2026 ;
-    dcterms:source "01_knowledge_sources/sources.csv"@id ;
-    rdfs:comment "Referensi kurasi_pakar dari registry sumber."@id ;
-    skos:definition "Sumber kurasi_pakar: Kurasi pakar tim TaniCare"@id ;
-    skos:prefLabel "Kurasi pakar tim TaniCare"@id .
-
 ptp:BuktiPatogen a owl:Class ;
     rdfs:label "Bukti Patogen"@id ;
     dcterms:source "04_ontology/README.md - desain TBox"@id ;
@@ -23258,6 +23273,26 @@ ptp:BuktiPatogen a owl:Class ;
     rdfs:subClassOf ptp:BuktiSumber ;
     skos:definition "Bukti untuk hubungan penyakit-patogen."@id ;
     skos:prefLabel "Bukti Patogen"@id .
+
+ptp:Varietas a owl:Class ;
+    rdfs:label "Varietas"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Varietas tanaman pangan yang disebut sumber."@id ;
+    owl:disjointWith ptp:BagianTanaman,
+        ptp:BuktiSumber,
+        ptp:Diagnosis,
+        ptp:FaktorRisiko,
+        ptp:FasePertumbuhan,
+        ptp:Gejala,
+        ptp:GejalaKanonik,
+        ptp:Observasi,
+        ptp:Patogen,
+        ptp:Pengendalian,
+        ptp:Penyakit,
+        ptp:Referensi,
+        ptp:TanamanPangan ;
+    skos:definition "Varietas tanaman yang disebut sumber, termasuk status tahan atau rentan."@id ;
+    skos:prefLabel "Varietas"@id .
 
 ptp:BukuDOC005 a ptp:Buku,
         owl:NamedIndividual ;
@@ -23282,26 +23317,6 @@ ptp:BukuDOC005 a ptp:Buku,
     rdfs:comment "Referensi buku dari registry sumber."@id ;
     skos:definition "Sumber buku: Penyakit Utama Pada Tanaman: Kedelai, Kacang Tanah Dan Kacang Hijau"@id ;
     skos:prefLabel "Penyakit Utama Pada Tanaman: Kedelai, Kacang Tanah Dan Kacang Hijau"@id .
-
-ptp:Varietas a owl:Class ;
-    rdfs:label "Varietas"@id ;
-    dcterms:source "04_ontology/README.md - desain TBox"@id ;
-    rdfs:comment "Varietas tanaman pangan yang disebut sumber."@id ;
-    owl:disjointWith ptp:BagianTanaman,
-        ptp:BuktiSumber,
-        ptp:Diagnosis,
-        ptp:FaktorRisiko,
-        ptp:FasePertumbuhan,
-        ptp:Gejala,
-        ptp:GejalaKanonik,
-        ptp:Observasi,
-        ptp:Patogen,
-        ptp:Pengendalian,
-        ptp:Penyakit,
-        ptp:Referensi,
-        ptp:TanamanPangan ;
-    skos:definition "Varietas tanaman yang disebut sumber, termasuk status tahan atau rentan."@id ;
-    skos:prefLabel "Varietas"@id .
 
 ptp:Penyakit a owl:Class ;
     rdfs:label "Penyakit"@id ;
@@ -23448,7 +23463,7 @@ ptp:BukuDOC002 a ptp:Buku,
         ptp:TanamanKerdilStuntUbiKayu ;
     ptp:identifierSumber "DOC002" ;
     ptp:judulReferensi "Penyakit Tanaman dan Pengendaliannya"@id ;
-    ptp:jumlahBukti 1628 ;
+    ptp:jumlahBukti 1641 ;
     ptp:namaPenulis "Evan Purnama Ramdan; Lina Budiarti; Nur Kholida Wulansari; Resti Fajarfika; Riana Murti Handayani; Ratna Dwi Hirma Windriyati; Junairiah; Dwiwiyati Nurul Septariani; Arsi; Muzayyanah Rahmiyah; Wenni Tania Defriyanti; Muh. Adiwena; Akhmad Faisal Malik; Ankardiansyah Pandu Pradana; Muhammad Asril" ;
     ptp:penerbitReferensi "Yayasan Kita Menulis" ;
     ptp:statusVerifikasi "verified" ;

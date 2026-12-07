@@ -7,13 +7,13 @@
 
 | Kelompok | Terdaftar | Terpakai | Baris/fakta |
 |---|---:|---:|---:|
-| Buku dan Dokumen Lokal | 6 | 5 | 1990 |
+| Buku dan Dokumen Lokal | 6 | 5 | 2000 |
 | Artikel Jurnal | 19 | 18 | 84 |
-| Publikasi Instansi / Extension | 36 | 34 | 154 |
+| Publikasi Instansi / Extension | 36 | 34 | 160 |
 | Basis Data | 1 | 1 | 10 |
 | Repositori Akademik | 1 | 1 | 6 |
 | Ontologi Rujukan | 3 | 0 | 0 |
-| Kurasi Pakar | 1 | 1 | 66 |
+| Kurasi Pakar | 1 | 1 | 50 |
 | Sumber Lain | 1 | 0 | 0 |
 | **Total** | **68** | **60** | **2310** |
 
@@ -51,9 +51,9 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Sumartini; Emerensiana Uge; Yuliantoro Baliadi (2020). *Penyakit Utama Pada Tanaman: Kedelai, Kacang Tanah Dan Kacang Hijau*. Balai Penelitian Tanaman Aneka Kacang dan Umbi. Diakses 2026-10-31.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; gejala; keparahan; patogen; pengendalian; penyakit; tanaman (100 baris)
+- **Dipakai untuk:** faktor_risiko; fase; gejala; keparahan; patogen; pengendalian; penyakit; tanaman (110 baris)
 - **Artefak lokal:** `02_extraction/extracted_text/DOC005.md`
-- **Catatan:** Disalin dari halaman kolofon PDF (halaman 5); ISBN 978-602-5421-03-7; Halaman cetak 1 = halaman PDF 14; total 84 halaman PDF; Tiga inang: kedelai, kacang tanah, dan kacang hijau; extracted_with_llamaparse; parser_tier:agentic; parser_version:latest; parser_run_id:DOC005_agentic_full-d2aec48f_733d33b7; quality_status:warning; blocks_context_missing:42; tables_with_concerns:12; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC005/controls.csv; 03_knowledge_tables/curated/DOC005/disease_pathogen.csv; 03_knowledge_tables/curated/DOC005/diseases.csv; 03_knowledge_tables/curated/DOC005/pathogens.csv; 03_knowledge_tables/curated/DOC005/plants.csv; 03_knowledge_tables/curated/DOC005/symptoms.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv
+- **Catatan:** Disalin dari halaman kolofon PDF (halaman 5); ISBN 978-602-5421-03-7; Halaman cetak 1 = halaman PDF 14; total 84 halaman PDF; Tiga inang: kedelai, kacang tanah, dan kacang hijau; extracted_with_llamaparse; parser_tier:agentic; parser_version:latest; parser_run_id:DOC005_agentic_full-d2aec48f_733d33b7; quality_status:warning; blocks_context_missing:42; tables_with_concerns:12; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC005/controls.csv; 03_knowledge_tables/curated/DOC005/disease_pathogen.csv; 03_knowledge_tables/curated/DOC005/diseases.csv; 03_knowledge_tables/curated/DOC005/pathogens.csv; 03_knowledge_tables/curated/DOC005/plants.csv; 03_knowledge_tables/curated/DOC005/symptoms.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv
 
 ### DOC006 — Penyakit-Penyakit Tanaman Hortikultura di Indonesia
 
@@ -275,8 +275,8 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Lisa Kelly; Levente Kiss; Kirsty Owen; Neil Robinson (2025). *How to best manage powdery mildew in your mungbeans*. The Beatsheet / Queensland DPI. https://thebeatsheet.com.au/how-to-best-manage-powdery-mildew-in-your-mungbeans/. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (4 baris)
-- **Catatan:** Full HTML accessible; closing disease-favouring conditions paragraph used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (6 baris)
+- **Catatan:** Full HTML accessible; closing disease-favouring conditions paragraph used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_020 — Ragged stunt (Rice Ragged Stunt Virus)
 
@@ -296,15 +296,15 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Quesada-Ocampo L (2023). *Black Rot of Sweetpotato*. NC State Extension. https://content.ces.ncsu.edu/black-rot-of-sweetpotato. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (2 baris)
-- **Catatan:** Full HTML accessible; favorable environmental conditions section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (4 baris)
+- **Catatan:** Full HTML accessible; favorable environmental conditions section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_023 — Fusarium wilt
 
 - **Sitasi:** Ames T (t.t.). *Fusarium wilt*. Lucidcentral / Sweetpotato Diagnotes. https://keys.lucidcentral.org/keys/sweetpotato/key/Sweetpotato%20Diagnotes/Media/Html/TheProblems/DiseasesFungal/FusariumWilt/fusarium%20wilt.htm. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (4 baris)
-- **Catatan:** Full HTML accessible; Biology and ecology section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (6 baris)
+- **Catatan:** Full HTML accessible; Biology and ecology section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_024 — Diseases of Forage Crops
 
@@ -507,7 +507,7 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Tim TaniCare Kelompok 5 (2026). *Kurasi pakar tim TaniCare*. Tim TaniCare Kelompok 5.
 - **Status:** `verified`
-- **Dipakai untuk:** fase (66 baris)
+- **Dipakai untuk:** fase (50 baris)
 - **Artefak lokal:** `03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv`
 - **Catatan:** Pemetaan fase penyakit hasil kurasi pakar, bukan klaim dari dokumen sumber.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv
 

@@ -34,9 +34,9 @@ Tidak ada.
 | DOC002 | `verified` | 1641 | ya | faktor_risiko; fase; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman |
 | DOC003 | `excluded` | 0 | ya | - |
 | DOC004 | `verified` | 236 | ya | hara; lingkungan; praktik; pupuk; tanah |
-| DOC005 | `verified` | 100 | ya | faktor_risiko; gejala; keparahan; patogen; pengendalian; penyakit; tanaman |
+| DOC005 | `verified` | 110 | ya | faktor_risiko; fase; gejala; keparahan; patogen; pengendalian; penyakit; tanaman |
 | DOC006 | `verified` | 7 | ya | glosarium |
-| KURASI_PAKAR | `verified` | 66 | ya | fase |
+| KURASI_PAKAR | `verified` | 50 | ya | fase |
 | SRC_EXT_001 | `verified` | 14 | ya | faktor_risiko; fase; lingkungan |
 | SRC_EXT_002 | `verified` | 4 | ya | faktor_risiko; lingkungan |
 | SRC_EXT_003 | `verified` | 4 | ya | faktor_risiko; lingkungan |
@@ -53,13 +53,13 @@ Tidak ada.
 | SRC_EXT_014 | `verified` | 2 | ya | faktor_risiko; lingkungan |
 | SRC_EXT_015 | `verified` | 4 | ya | faktor_risiko; lingkungan |
 | SRC_EXT_016 | `verified` | 4 | ya | faktor_risiko; lingkungan |
-| SRC_EXT_017 | `verified` | 4 | ya | faktor_risiko; lingkungan |
+| SRC_EXT_017 | `verified` | 6 | ya | faktor_risiko; fase; lingkungan |
 | SRC_EXT_018 | `verified` | 10 | ya | faktor_risiko; fase; lingkungan |
 | SRC_EXT_019 | `verified` | 4 | ya | faktor_risiko; fase; lingkungan |
 | SRC_EXT_020 | `verified` | 2 | ya | faktor_risiko; lingkungan |
 | SRC_EXT_021 | `verified` | 2 | ya | faktor_risiko; lingkungan |
-| SRC_EXT_022 | `verified` | 2 | ya | faktor_risiko; lingkungan |
-| SRC_EXT_023 | `verified` | 4 | ya | faktor_risiko; lingkungan |
+| SRC_EXT_022 | `verified` | 4 | ya | faktor_risiko; fase; lingkungan |
+| SRC_EXT_023 | `verified` | 6 | ya | faktor_risiko; fase; lingkungan |
 | SRC_EXT_024 | `verified` | 4 | ya | faktor_risiko; lingkungan |
 | SRC_EXT_025 | `verified` | 2 | ya | faktor_risiko; lingkungan |
 | SRC_EXT_026 | `verified` | 4 | ya | faktor_risiko; lingkungan |
