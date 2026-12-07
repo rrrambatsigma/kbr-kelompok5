@@ -646,6 +646,16 @@ class OntologyArtifactTest(unittest.TestCase):
             with self.subTest(disease=local_name):
                 self.assertTrue(english, f"{local_name} tanpa skos:prefLabel@en")
 
+    def test_every_disease_has_english_name_property(self) -> None:
+        for disease in self.diseases:
+            with self.subTest(disease=local(disease)):
+                values = [
+                    str(value)
+                    for value in self.graph.objects(disease, KBR["namaInggrisPenyakit"])
+                    if str(value).strip()
+                ]
+                self.assertTrue(values, f"{local(disease)} tanpa namaInggrisPenyakit")
+
     def test_disease_definitions_are_informative(self) -> None:
         for disease in self.diseases:
             definitions = [str(value) for value in self.graph.objects(disease, SKOS.definition)]

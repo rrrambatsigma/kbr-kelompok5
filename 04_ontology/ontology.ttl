@@ -16269,7 +16269,7 @@ ptp:PublikasiSRCEXT017 a ptp:PublikasiInstansi,
     rdfs:label "How to best manage powdery mildew in your mungbeans"@id ;
     ptp:identifierSumber "SRC_EXT_017" ;
     ptp:judulReferensi "How to best manage powdery mildew in your mungbeans"@id ;
-    ptp:jumlahBukti 4 ;
+    ptp:jumlahBukti 6 ;
     ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Lisa Kelly; Levente Kiss; Kirsty Owen; Neil Robinson" ;
     ptp:penerbitReferensi "The Beatsheet / Queensland DPI" ;
@@ -16287,7 +16287,7 @@ ptp:PublikasiSRCEXT022 a ptp:PublikasiInstansi,
     rdfs:label "Black Rot of Sweetpotato"@id ;
     ptp:identifierSumber "SRC_EXT_022" ;
     ptp:judulReferensi "Black Rot of Sweetpotato"@id ;
-    ptp:jumlahBukti 2 ;
+    ptp:jumlahBukti 4 ;
     ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Quesada-Ocampo L" ;
     ptp:penerbitReferensi "NC State Extension" ;
@@ -16305,7 +16305,7 @@ ptp:PublikasiSRCEXT023 a ptp:PublikasiInstansi,
     rdfs:label "Fusarium wilt"@id ;
     ptp:identifierSumber "SRC_EXT_023" ;
     ptp:judulReferensi "Fusarium wilt"@id ;
-    ptp:jumlahBukti 4 ;
+    ptp:jumlahBukti 6 ;
     ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Ames T" ;
     ptp:penerbitReferensi "Lucidcentral / Sweetpotato Diagnotes" ;
@@ -18468,6 +18468,7 @@ ptp:AntraknosaUbiKayuBatang a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Anthracnose" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Anthracnose"@en ;
@@ -18489,6 +18490,7 @@ ptp:BercakDaunBaurUbiKayu a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Cassava brown leaf spot" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Cassava brown leaf spot"@en ;
@@ -18510,6 +18512,7 @@ ptp:BercakDaunPutihUbiKayu a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Cassava white leaf spot" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Cassava white leaf spot"@en ;
@@ -18631,6 +18634,7 @@ ptp:BusukUmbiUbiKayu a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseMatangSusu ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Cassava tuber rot" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Cassava tuber rot"@en ;
@@ -18653,6 +18657,7 @@ ptp:CassavaBrownStreakDiseaseCBSDUbiKayu a ptp:Penyakit,
         ptp:FaseMatangSusu,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Cassava brown streak disease" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Cassava brown streak disease"@en ;
@@ -18674,6 +18679,7 @@ ptp:CassavaMosaicBegomovirusCMBsUbiKayu a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Cassava mosaic disease" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Cassava mosaic disease"@en ;
@@ -18712,6 +18718,7 @@ ptp:HawarBakteriUbiKayu a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Bacterial blight" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Bacterial blight"@en ;
@@ -18816,6 +18823,7 @@ ptp:NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu a ptp:Penyakit,
     ptp:menyerangFase ptp:FasePembibitanTanaman,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Cassava bud necrosis" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Cassava bud necrosis"@en ;
@@ -18846,7 +18854,8 @@ ptp:SapuSetanWitchesBroomUbiKayu a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
-    ptp:namaInggrisPenyakit "Witches broom" ;
+    ptp:namaInggrisPenyakit "Witches broom",
+        "Witches' broom" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Witches' broom"@en ;
@@ -18869,6 +18878,7 @@ ptp:SuperelongasiUbiKayu a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Superelongation" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Superelongation"@en ;
@@ -18891,6 +18901,7 @@ ptp:TanamanKerdilStuntUbiKayu a ptp:Penyakit,
         ptp:FasePembibitanTanaman,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Stunt" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Stunt"@en ;
@@ -18933,6 +18944,7 @@ ptp:AntraknosaUbiKayuDaun a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Anthracnose" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Anthracnose"@en ;
@@ -18956,6 +18968,7 @@ ptp:BercakDaunCoklatUbiKayu a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Cassava brown leaf spot" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Cassava brown leaf spot"@en ;
@@ -19283,6 +19296,7 @@ ptp:PenyakitBusukPelepahJagung a ptp:Penyakit,
         ptp:FaseMatangSusu,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:Jagung ;
+    ptp:namaInggrisPenyakit "Sheath rot" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Sheath rot"@en ;
@@ -19376,6 +19390,7 @@ ptp:BusukAkarUbiKayu a ptp:Penyakit,
         ptp:FasePembibitanTanaman,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Cassava root rot" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Cassava root rot"@en ;
@@ -19420,6 +19435,7 @@ ptp:HawarDaunBakteriUbiKayu a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Bacterial leaf blight" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Bacterial leaf blight"@en ;
@@ -19482,6 +19498,7 @@ ptp:BusukAkarDanUmbiUbiKayu a ptp:Penyakit,
         ptp:FasePembibitanTanaman,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Cassava root and tuber rot" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Cassava root and tuber rot"@en ;
@@ -19641,6 +19658,7 @@ ptp:BusukPangkalBatangUbiKayu a ptp:Penyakit,
     ptp:menyerangFase ptp:FasePembibitanTanaman,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiKayu ;
+    ptp:namaInggrisPenyakit "Cassava stem base rot" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Cassava stem base rot"@en ;
@@ -19732,6 +19750,7 @@ ptp:PenyakitBercakBijiUnguKedelai a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseMatangSusu ;
     ptp:menyerangTanaman ptp:Kedelai ;
+    ptp:namaInggrisPenyakit "Purple seed stain" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Purple seed stain"@en ;
@@ -20057,6 +20076,7 @@ ptp:PenyakitBercakTargetKedelai a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:Kedelai ;
+    ptp:namaInggrisPenyakit "Target spot" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Target spot"@en ;
@@ -20167,6 +20187,7 @@ ptp:PenyakitBakteriPustulKedelai a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:Kedelai ;
+    ptp:namaInggrisPenyakit "Bacterial pustule" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Bacterial pustule"@en ;
@@ -20207,6 +20228,7 @@ ptp:PenyakitBercakDaunKacangHijau a ptp:Penyakit,
         ptp:FaseMatangSusu,
         ptp:FasePengisianPolong ;
     ptp:menyerangTanaman ptp:KacangHijau ;
+    ptp:namaInggrisPenyakit "Leaf spot" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Leaf spot"@en,
@@ -20431,6 +20453,7 @@ ptp:PenyakitHawarPelepahDaunPadi a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseAnakanTanaman,
         ptp:FaseMatangSusu ;
     ptp:menyerangTanaman ptp:Padi ;
+    ptp:namaInggrisPenyakit "Sheath blight" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Sheath blight"@en ;
@@ -20472,6 +20495,7 @@ ptp:PenyakitKerdilRumputDanKerdilHampaPadi a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:Padi ;
+    ptp:namaInggrisPenyakit "Grassy stunt and ragged stunt" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Grassy stunt and ragged stunt"@en ;
@@ -20511,6 +20535,7 @@ ptp:PenyakitLayuKacangHijau a ptp:Penyakit,
         ptp:FaseMatangSusu,
         ptp:FasePembibitanTanaman ;
     ptp:menyerangTanaman ptp:KacangHijau ;
+    ptp:namaInggrisPenyakit "Wilt" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Wilt"@en,
@@ -20723,6 +20748,7 @@ ptp:PenyakitHawarDaunJagung a ptp:Penyakit,
     ptp:menyerangBagian ptp:Daun ;
     ptp:menyerangFase ptp:FaseGeneratifUmum ;
     ptp:menyerangTanaman ptp:Jagung ;
+    ptp:namaInggrisPenyakit "Leaf blight" ;
     ptp:tingkatKeparahan "Keparahan penyakit hawar jagung terus meningkat pada setiap pengamatan dari 40.83% hingga 83.78%."@id ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -20759,6 +20785,7 @@ ptp:PenyakitKaratDaunKacangTanah a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseMatangSusu ;
     ptp:menyerangTanaman ptp:KacangTanah ;
+    ptp:namaInggrisPenyakit "Rust" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Rust"@en,
@@ -20802,6 +20829,7 @@ ptp:PenyakitEmbunTepungKacangHijau a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:KacangHijau ;
+    ptp:namaInggrisPenyakit "Powdery mildew" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Powdery mildew"@en,
@@ -20899,6 +20927,7 @@ ptp:PenyakitLayuFusariumKedelai a ptp:Penyakit,
     ptp:menyerangFase ptp:FasePembibitanTanaman,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:Kedelai ;
+    ptp:namaInggrisPenyakit "Fusarium wilt" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Fusarium wilt"@en ;
@@ -21018,6 +21047,7 @@ ptp:LayuFusariumUbiJalar a ptp:Penyakit,
     ptp:menyerangFase ptp:FasePembibitanTanaman,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiJalar ;
+    ptp:namaInggrisPenyakit "Fusarium wilt" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Fusarium wilt"@en ;
@@ -21202,6 +21232,7 @@ ptp:PenyakitLayuBakteriKacangTanah a ptp:Penyakit,
         ptp:FasePembibitanTanaman,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:KacangTanah ;
+    ptp:namaInggrisPenyakit "Bacterial wilt" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Bacterial wilt"@en ;
@@ -21256,6 +21287,7 @@ ptp:PenyakitLayuStewartJagung a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:Jagung ;
+    ptp:namaInggrisPenyakit "Stewart's wilt" ;
     ptp:tingkatKeparahan "Pertama kali dilaporkan ada di Bogor, Indonesia oleh (Rahma et al., 2014) dengan kejadian penyakit antara 23.67% hingga 31.45%."@id ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -21430,6 +21462,7 @@ ptp:PenyakitBercakKuningUbiJalar a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:UbiJalar ;
+    ptp:namaInggrisPenyakit "Yellow spot" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Yellow spot"@en ;
@@ -21484,6 +21517,7 @@ ptp:PenyakitBulaiJagung a ptp:Penyakit,
     ptp:menyerangFase ptp:FasePembibitanTanaman,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:Jagung ;
+    ptp:namaInggrisPenyakit "Downy mildew" ;
     ptp:tingkatKeparahan "Kejadian penyakit yang disebabkan penyakit bulai bervariasi antara 19.33% sampai 28.37% dan bergantung pada kondisi lingkungan tiap wilayah (Kurniawan et al., 2017)."@id ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -21699,6 +21733,7 @@ ptp:PenyakitRebahKecambahKedelai a ptp:Penyakit,
         ptp:Daun ;
     ptp:menyerangFase ptp:FasePembibitanTanaman ;
     ptp:menyerangTanaman ptp:Kedelai ;
+    ptp:namaInggrisPenyakit "Damping-off" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Damping-off"@en ;
@@ -21744,6 +21779,7 @@ ptp:PenyakitTungroPadi a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:Padi ;
+    ptp:namaInggrisPenyakit "Tungro" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Tungro"@en ;
@@ -21843,6 +21879,7 @@ ptp:PenyakitAntraknosaKedelai a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:Kedelai ;
+    ptp:namaInggrisPenyakit "Anthracnose" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Anthracnose"@en,
@@ -21896,6 +21933,7 @@ ptp:PenyakitRebahSemaiKedelai a ptp:Penyakit,
         ptp:Daun ;
     ptp:menyerangFase ptp:FasePembibitanTanaman ;
     ptp:menyerangTanaman ptp:Kedelai ;
+    ptp:namaInggrisPenyakit "Damping-off" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Damping-off"@en ;
@@ -22089,6 +22127,7 @@ ptp:PenyakitBlasPadi a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:Padi ;
+    ptp:namaInggrisPenyakit "Rice blast" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Rice blast"@en ;
@@ -22137,6 +22176,7 @@ ptp:PenyakitKudisUbiJalar a ptp:Penyakit,
     ptp:menyerangFase ptp:FaseGeneratifUmum,
         ptp:FaseMatangSusu ;
     ptp:menyerangTanaman ptp:UbiJalar ;
+    ptp:namaInggrisPenyakit "Scab" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Scab"@en ;
@@ -22332,6 +22372,7 @@ ptp:PenyakitKaratDaunKedelai a ptp:Penyakit,
     ptp:menyerangBagian ptp:Daun ;
     ptp:menyerangFase ptp:FaseGeneratifUmum ;
     ptp:menyerangTanaman ptp:Kedelai ;
+    ptp:namaInggrisPenyakit "Rust" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Rust"@en,
@@ -22422,6 +22463,7 @@ ptp:PenyakitHawarDaunBakteriPadi a ptp:Penyakit,
         ptp:FasePembibitanTanaman,
         ptp:FaseVegetatifUmum ;
     ptp:menyerangTanaman ptp:Padi ;
+    ptp:namaInggrisPenyakit "Bacterial leaf blight" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Bacterial leaf blight"@en ;
@@ -22757,6 +22799,7 @@ ptp:PenyakitBercakDaunKacangTanah a ptp:Penyakit,
         ptp:FaseMatangSusu,
         ptp:FasePengisianPolong ;
     ptp:menyerangTanaman ptp:KacangTanah ;
+    ptp:namaInggrisPenyakit "Leaf spot" ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
     skos:altLabel "Leaf spot"@en,
@@ -22931,6 +22974,7 @@ ptp:PenyakitKaratDaunJagung a ptp:Penyakit,
     ptp:menyerangBagian ptp:Daun ;
     ptp:menyerangFase ptp:FaseGeneratifUmum ;
     ptp:menyerangTanaman ptp:Jagung ;
+    ptp:namaInggrisPenyakit "Rust" ;
     ptp:tingkatKeparahan "Keparahan penyakit yang disebabkan karat daun dapat berkisar antara 26.67% hingga 90.91%."@id ;
     dcterms:source "Kurasi pakar"@id ;
     rdfs:comment "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber."@id ;
@@ -23218,7 +23262,7 @@ ptp:ReferensiKurasiPakar a ptp:KurasiPakar,
     rdfs:label "Kurasi pakar tim TaniCare"@id ;
     ptp:identifierSumber "KURASI_PAKAR" ;
     ptp:judulReferensi "Kurasi pakar tim TaniCare"@id ;
-    ptp:jumlahBukti 66 ;
+    ptp:jumlahBukti 50 ;
     ptp:namaPenulis "Tim TaniCare Kelompok 5" ;
     ptp:penerbitReferensi "Tim TaniCare Kelompok 5" ;
     ptp:statusVerifikasi "verified" ;
@@ -23307,7 +23351,7 @@ ptp:BukuDOC005 a ptp:Buku,
         ptp:PenyakitLayuKacangHijau ;
     ptp:identifierSumber "DOC005" ;
     ptp:judulReferensi "Penyakit Utama Pada Tanaman: Kedelai, Kacang Tanah Dan Kacang Hijau"@id ;
-    ptp:jumlahBukti 100 ;
+    ptp:jumlahBukti 110 ;
     ptp:namaPenulis "Sumartini; Emerensiana Uge; Yuliantoro Baliadi" ;
     ptp:penerbitReferensi "Balai Penelitian Tanaman Aneka Kacang dan Umbi" ;
     ptp:statusVerifikasi "verified" ;

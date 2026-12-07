@@ -20,7 +20,7 @@ Sumber: `04_ontology/ontology_md_inferred.ttl`
 | Tanaman tanpa fase pertumbuhan | 0 |
 | Tanpa varietas tahan | 41 |
 | Tanpa deskripsi penyakit | 0 |
-| Tanpa nama Inggris | 43 |
+| Tanpa nama Inggris | 0 |
 | Tanaman tanpa kondisi tumbuh | 0 |
 | Penyakit tanpa gejala | 0 |
 | Penyakit tanpa pengendalian | 0 |
@@ -41,7 +41,7 @@ Sumber: `04_ontology/ontology_md_inferred.ttl`
 | Tanpa fase | 0 | Best-effort | DOC002/DOC005 | Isi bila sumber eksplisit |
 | Tanaman tanpa fase pertumbuhan | 0 | Best-effort | DOC002/DOC005/EXTERNAL_ENV | Isi fase pertumbuhan tanaman |
 | Tanpa varietas tahan | 41 | Best-effort | DOC002/DOC005 | Isi bila sumber eksplisit |
-| Tanpa nama Inggris | 43 | Best-effort | DOC002/DOC005/eksternal | Isi bila sumber eksplisit |
+| Tanpa nama Inggris | 0 | Best-effort | DOC002/DOC005/eksternal | Isi bila sumber eksplisit |
 
 ## Status per tanaman
 

@@ -1182,9 +1182,9 @@ def build_penyakit(builder: Builder, entries: list[dict[str, str]], report: dict
         uri = builder.individual(local, "Penyakit")
         builder.label(uri, canonical.get("label") or canonical["nama"])
         builder.comment(uri, "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber.")
-        builder.alt(uri, canonical["name_en"] or None)
-        builder.plain(uri, "namaInggrisPenyakit", canonical["name_en"] or None)
         english = canonical.get("name_en") or defs.DISEASE_ENGLISH_NAMES.get(local)
+        builder.alt(uri, canonical["name_en"] or None)
+        builder.plain(uri, "namaInggrisPenyakit", english or None)
         if english:
             builder.pref_label(uri, english, "en")
             builder.alt(uri, english, "en")

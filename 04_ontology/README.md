@@ -13,12 +13,12 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 | Artefak | Isi |
 |---|---|
-| `ontology.ttl` | Turtle kanonik, **21.798 triple**, **1.365 individu** |
+| `ontology.ttl` | Turtle kanonik, **22.034 triple**, **1.366 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk Protégé dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **32.943 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **33.063 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **38.578 triple** |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **38.698 triple** |
 | `swrl_rules.ttl` | 36 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
@@ -30,7 +30,7 @@ Ringkasan kanonik:
 - **7 tanaman**, **53 penyakit**, **78 tautan penyakit-patogen**.
 - **192 pengamatan gejala kanonik**, **0 belum dipetakan**.
 - **257 baris pengendalian disease-scope + 45 baris chapter-scope**.
-- **70 varietas**, **118 tautan fase pertumbuhan**.
+- **70 varietas**, **119 tautan fase pertumbuhan**.
 - **3 observasi lingkungan numerik** dan **7 kondisi kualitatif**.
 - **21 observasi gejala generik** memakai bagian `TidakSpesifik`.
 

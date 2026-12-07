@@ -758,6 +758,10 @@ def add_external_source_links(graph: Graph) -> int:
     """Hubungkan node bukti ke referensi eksternal yang menyimpan URL."""
     ref_by_source: dict[str, URIRef] = {}
     for ref in graph.subjects(KBR["identifierSumber"], None):
+        # Hanya node referensi yang punya judul; node bukti juga menyimpan
+        # identifierSumber dan tidak boleh menimpa pemetaan referensi.
+        if not any(graph.objects(ref, KBR["judulReferensi"])):
+            continue
         for value in graph.objects(ref, KBR["identifierSumber"]):
             text = str(value)
             if text.startswith(("SRC_EXT_", "SRC_ONTO_")):
