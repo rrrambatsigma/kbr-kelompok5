@@ -3,11 +3,13 @@
 Laporan ini menjawab pertanyaan: apakah gap yang terlihat di ontology benar-benar
 tidak punya informasi di sumber, atau hanya belum diekstrak/dipetakan. Sumber
 utama: curated DOC002/DOC005, baseline DOC002, chunks DOC005, dan MD Kacang
-Hijau. Tidak ada sumber eksternal yang dipakai di sini.
+Hijau. Rekap klaim fase juga membaca `curated/EXTERNAL_ENV/disease_phases.csv`
+yang memuat bukti eksternal terverifikasi.
 """
 
 from __future__ import annotations
 
+import csv
 import json
 import re
 import sys
@@ -31,6 +33,7 @@ from tbox import KBR  # noqa: E402
 ONTOLOGY_TTL = runtime_audit.INFERRED_TTL
 OUTPUT_MD = TABLE_DIR / "reports" / "SOURCE_GAP_AUDIT.md"
 OUTPUT_JSON = TABLE_DIR / "reports" / "SOURCE_GAP_AUDIT.json"
+PHASE_CLAIM_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "disease_phases.csv"
 
 SEVERITY_RE = re.compile(
     r"tingkat\s+keparahan|keparahan\s+penyakit|kehilangan\s+hasil|"
@@ -352,12 +355,48 @@ def source_record_row(
     }
 
 
+def phase_claim_coverage() -> dict:
+    """Rekap klaim fase: bukti eksternal vs kurasi pakar."""
+    if not PHASE_CLAIM_CSV.exists():
+        return {"rows": [], "by_plant": {}, "external": 0, "expert": 0}
+    rows: list[dict[str, str]] = []
+    with PHASE_CLAIM_CSV.open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            rows.append(
+                {
+                    "claim_id": (row.get("claim_id") or "").strip(),
+                    "disease": (row.get("disease") or "").strip(),
+                    "plant": (row.get("plant") or "").strip(),
+                    "phase": (row.get("phase_local") or "").strip(),
+                    "source_id": (row.get("source_id") or "").strip(),
+                    "locator": (row.get("locator") or "").strip(),
+                    "jenis_bukti": (row.get("jenis_bukti") or "").strip(),
+                    "notes": (row.get("notes") or "").strip(),
+                }
+            )
+    by_plant: dict[str, dict[str, int]] = {}
+    for row in rows:
+        bucket = by_plant.setdefault(row["plant"], {"total": 0, "external": 0, "expert": 0})
+        bucket["total"] += 1
+        if row["jenis_bukti"] == "eksternal":
+            bucket["external"] += 1
+        elif row["jenis_bukti"] == "kurasi_pakar":
+            bucket["expert"] += 1
+    return {
+        "rows": rows,
+        "by_plant": dict(sorted(by_plant.items())),
+        "external": sum(1 for row in rows if row["jenis_bukti"] == "eksternal"),
+        "expert": sum(1 for row in rows if row["jenis_bukti"] == "kurasi_pakar"),
+    }
+
+
 def build() -> dict:
     entries = bo.penyakit_entries()
     unique = bo.unique_diseases(entries)
     entry_by_local = {entry["local"]: entry for entry in unique}
     by_id = {entry["disease_id"]: entry for entry in entries}
     gaps = ontology_gaps()
+    phase_claims = phase_claim_coverage()
 
     units = dedupe_units(
         ef.load_doc002_baseline()
@@ -471,7 +510,11 @@ def build() -> dict:
             "symptom_errors": errors,
             "drainage_units": len(drainage),
             "rotation_units": len(rotation),
+            "phase_claims": len(phase_claims["rows"]),
+            "phase_external": phase_claims["external"],
+            "phase_expert": phase_claims["expert"],
         },
+        "phase_claims": phase_claims,
         "metadata": metadata_rows,
         "mapping": mapping_rows,
         "drainage": [
@@ -540,6 +583,9 @@ def markdown(report: dict) -> str:
         f"| Baris audit metadata | {summary['metadata_rows']} |",
         f"| Unit sumber menyebut drainase | {summary['drainage_units']} |",
         f"| Unit sumber menyebut rotasi/pergiliran | {summary['rotation_units']} |",
+        f"| Klaim fase penyakit | {summary['phase_claims']} |",
+        f"| Klaim fase dengan bukti eksternal | {summary['phase_external']} |",
+        f"| Klaim fase kurasi pakar (belum bersumber) | {summary['phase_expert']} |",
         "",
         "## Status metadata",
         "",
@@ -560,6 +606,31 @@ def markdown(report: dict) -> str:
         "Fakta lingkungan, fase, pengendalian, dan varietas eksternal diaudit "
         "di `reports/SUMBER_AUDIT.md`; setiap baris wajib punya `source_id`, "
         "locator, dan kutipan verbatim.",
+        "",
+        "## Cakupan bukti klaim fase",
+        "",
+        "Klaim fase bersumber eksternal hanya dihitung bila `source_id` terdaftar "
+        "`verified`, `locator` terisi, dan `quote` verbatim. Klaim yang belum "
+        "punya sumber tetap disimpan sebagai `kurasi_pakar`/`expert_pending` dan "
+        "tidak dihitung sebagai bukti eksternal.",
+        "",
+        "| Tanaman | Klaim | Eksternal | Kurasi pakar |",
+        "|---|---:|---:|---:|",
+    ]
+    for plant, counts in report.get("phase_claims", {}).get("by_plant", {}).items():
+        lines.append(
+            f"| {plant} | {counts['total']} | {counts['external']} | {counts['expert']} |"
+        )
+    unsupported = [
+        row
+        for row in report.get("phase_claims", {}).get("rows", [])
+        if row["jenis_bukti"] == "kurasi_pakar"
+    ]
+    lines += [
+        "",
+        f"Klaim `kurasi_pakar` yang belum punya bukti: {len(unsupported)}. "
+        "Daftar lengkap ada di `curated/EXTERNAL_ENV/disease_phases.csv` "
+        "(`jenis_bukti=kurasi_pakar`).",
         "",
         "## Detail gap metadata",
         "",

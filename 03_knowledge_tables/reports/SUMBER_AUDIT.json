@@ -1,13 +1,13 @@
 {
   "summary": {
     "registered": 68,
-    "used": 59,
-    "unused": 9,
+    "used": 60,
+    "unused": 8,
     "used_not_registered": [],
     "non_verified_used": [],
     "missing_source_nodes": [],
-    "metadata_incomplete": 31,
-    "total_usage_rows": 2309
+    "metadata_incomplete": 30,
+    "total_usage_rows": 2310
   },
   "sources": [
     {
@@ -26,9 +26,9 @@
       "path_lokal": "02_extraction/llamaparse/baseline/DOC002.blocks.jsonl",
       "sha256": "fb503f92c2bbad7b2605bf7e037ec6756613c33b7f82fb04ed7f58e6a050c466",
       "jumlah_halaman": "274",
-      "digunakan_untuk": "faktor_risiko; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman",
-      "jumlah_fakta": "1620",
-      "catatan": "Disalin dari halaman hak cipta PDF (halaman 6); ISBN 978-623-342-079-2; Cetakan 1, Mei 2021; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC002_cost_effective_full-fb503f92_fbfce257; quality_status:warning; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC002/controls.csv; 03_knowledge_tables/curated/DOC002/disease_pathogen.csv; 03_knowledge_tables/curated/DOC002/diseases.csv; 03_knowledge_tables/curated/DOC002/pathogens.csv; 03_knowledge_tables/curated/DOC002/symptoms.csv; 03_knowledge_tables/curated/DOC002/ubi_kayu_tabel_5.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv"
+      "digunakan_untuk": "faktor_risiko; fase; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman",
+      "jumlah_fakta": "1641",
+      "catatan": "Disalin dari halaman hak cipta PDF (halaman 6); ISBN 978-623-342-079-2; Cetakan 1, Mei 2021; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC002_cost_effective_full-fb503f92_fbfce257; quality_status:warning; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC002/controls.csv; 03_knowledge_tables/curated/DOC002/disease_pathogen.csv; 03_knowledge_tables/curated/DOC002/diseases.csv; 03_knowledge_tables/curated/DOC002/pathogens.csv; 03_knowledge_tables/curated/DOC002/symptoms.csv; 03_knowledge_tables/curated/DOC002/ubi_kayu_tabel_5.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv"
     },
     {
       "source_id": "DOC003",
@@ -146,9 +146,9 @@
       "path_lokal": "",
       "sha256": "",
       "jumlah_halaman": "",
-      "digunakan_untuk": "faktor_risiko; lingkungan",
-      "jumlah_fakta": "12",
-      "catatan": "Full text HTML accessible; section 2.3 Ecology of the pathogen used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
+      "digunakan_untuk": "faktor_risiko; fase; lingkungan",
+      "jumlah_fakta": "14",
+      "catatan": "Full text HTML accessible; section 2.3 Ecology of the pathogen used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
     },
     {
       "source_id": "SRC_EXT_002",
@@ -226,9 +226,9 @@
       "path_lokal": "",
       "sha256": "",
       "jumlah_halaman": "",
-      "digunakan_untuk": "faktor_risiko; lingkungan",
-      "jumlah_fakta": "4",
-      "catatan": "Full HTML accessible; epidemiology section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
+      "digunakan_untuk": "faktor_risiko; fase; lingkungan",
+      "jumlah_fakta": "6",
+      "catatan": "Full HTML accessible; epidemiology section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
     },
     {
       "source_id": "SRC_EXT_015",
@@ -266,9 +266,9 @@
       "path_lokal": "",
       "sha256": "",
       "jumlah_halaman": "",
-      "digunakan_untuk": "faktor_risiko; lingkungan",
-      "jumlah_fakta": "2",
-      "catatan": "Full HTML accessible; Epidemiology section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
+      "digunakan_untuk": "faktor_risiko; fase; lingkungan",
+      "jumlah_fakta": "4",
+      "catatan": "Full HTML accessible; Epidemiology section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
     },
     {
       "source_id": "SRC_EXT_025",
@@ -366,9 +366,9 @@
       "path_lokal": "",
       "sha256": "",
       "jumlah_halaman": "",
-      "digunakan_untuk": "faktor_risiko; lingkungan",
-      "jumlah_fakta": "4",
-      "catatan": "Full HTML accessible; CBSD symptom expression section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
+      "digunakan_untuk": "faktor_risiko; fase; lingkungan",
+      "jumlah_fakta": "6",
+      "catatan": "Full HTML accessible; CBSD symptom expression section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
     },
     {
       "source_id": "SRC_EXT_035",
@@ -386,9 +386,9 @@
       "path_lokal": "",
       "sha256": "",
       "jumlah_halaman": "",
-      "digunakan_untuk": "faktor_risiko; lingkungan",
-      "jumlah_fakta": "2",
-      "catatan": "Full HTML accessible; CWBD dry-season symptom expression sentence used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
+      "digunakan_untuk": "faktor_risiko; fase; lingkungan",
+      "jumlah_fakta": "3",
+      "catatan": "Full HTML accessible; CWBD dry-season symptom expression sentence used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
     },
     {
       "source_id": "SRC_EXT_036",
@@ -406,9 +406,9 @@
       "path_lokal": "",
       "sha256": "",
       "jumlah_halaman": "",
-      "digunakan_untuk": "faktor_risiko; lingkungan",
-      "jumlah_fakta": "4",
-      "catatan": "Abstract HTML accessible; original repository.pertanian.go.id DNS unavailable; root/stem rot and high-humidity/rainy-season sentence used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
+      "digunakan_untuk": "faktor_risiko; fase; lingkungan",
+      "jumlah_fakta": "8",
+      "catatan": "Abstract HTML accessible; original repository.pertanian.go.id DNS unavailable; root/stem rot and high-humidity/rainy-season sentence used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
     },
     {
       "source_id": "SRC_EXT_037",
@@ -554,21 +554,21 @@
       "source_id": "SRC_EXT_007",
       "kelompok": "publikasi_instansi",
       "judul": "Stewart's Wilt of Corn",
-      "penulis": "",
-      "tahun": "",
+      "penulis": "UMass Extension Vegetable Program",
+      "tahun": "2013",
       "penerbit": "UMass Extension",
       "doi": "",
       "url": "https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/corn-stewarts-wilt",
-      "tanggal_akses": "2026-11-14",
+      "tanggal_akses": "2026-12-07",
       "bahasa": "en",
-      "lisensi": "",
-      "status_verifikasi": "blocked_403",
+      "lisensi": "All rights reserved",
+      "status_verifikasi": "verified",
       "path_lokal": "",
       "sha256": "",
       "jumlah_halaman": "",
-      "digunakan_untuk": "",
-      "jumlah_fakta": "0",
-      "catatan": "GET returned 403; not used for evidence."
+      "digunakan_untuk": "fase",
+      "jumlah_fakta": "2",
+      "catatan": "Full HTML accessible via browser fetch 2026-12-07; Introduction/Identification used for phase claim.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv"
     },
     {
       "source_id": "SRC_EXT_008",
@@ -606,9 +606,9 @@
       "path_lokal": "",
       "sha256": "",
       "jumlah_halaman": "",
-      "digunakan_untuk": "faktor_risiko; lingkungan",
-      "jumlah_fakta": "4",
-      "catatan": "Full HTML accessible; Disease Cycle and Conditions Favorable for Disease used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
+      "digunakan_untuk": "faktor_risiko; fase; lingkungan",
+      "jumlah_fakta": "6",
+      "catatan": "Full HTML accessible; Disease Cycle and Conditions Favorable for Disease used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
     },
     {
       "source_id": "SRC_EXT_011",
@@ -646,9 +646,9 @@
       "path_lokal": "",
       "sha256": "",
       "jumlah_halaman": "",
-      "digunakan_untuk": "faktor_risiko; lingkungan",
-      "jumlah_fakta": "10",
-      "catatan": "Full HTML accessible; Powdery mildew factors favoring development used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
+      "digunakan_untuk": "faktor_risiko; fase; lingkungan",
+      "jumlah_fakta": "13",
+      "catatan": "Full HTML accessible; Powdery mildew factors favoring development used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
     },
     {
       "source_id": "SRC_EXT_014",
@@ -866,9 +866,9 @@
       "path_lokal": "",
       "sha256": "",
       "jumlah_halaman": "",
-      "digunakan_untuk": "faktor_risiko; lingkungan; pengendalian",
-      "jumlah_fakta": "42",
-      "catatan": "Full HTML accessible; bud necrosis and root rot sections used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/external_controls.csv"
+      "digunakan_untuk": "faktor_risiko; fase; lingkungan; pengendalian",
+      "jumlah_fakta": "46",
+      "catatan": "Full HTML accessible; bud necrosis and root rot sections used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/external_controls.csv"
     },
     {
       "source_id": "SRC_EXT_030",
@@ -926,9 +926,9 @@
       "path_lokal": "",
       "sha256": "",
       "jumlah_halaman": "",
-      "digunakan_untuk": "faktor_risiko; lingkungan",
-      "jumlah_fakta": "2",
-      "catatan": "Full HTML accessible; conditions favoring disease development used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
+      "digunakan_untuk": "faktor_risiko; fase; lingkungan",
+      "jumlah_fakta": "4",
+      "catatan": "Full HTML accessible; conditions favoring disease development used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
     },
     {
       "source_id": "SRC_EXT_040",
@@ -1246,9 +1246,9 @@
       "path_lokal": "",
       "sha256": "",
       "jumlah_halaman": "",
-      "digunakan_untuk": "faktor_risiko; lingkungan",
-      "jumlah_fakta": "6",
-      "catatan": "Full HTML accessible; BIOLOGY section used for bacterial leaf blight.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
+      "digunakan_untuk": "faktor_risiko; fase; lingkungan",
+      "jumlah_fakta": "10",
+      "catatan": "Full HTML accessible; BIOLOGY section used for bacterial leaf blight.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
     },
     {
       "source_id": "SRC_EXT_046",
@@ -1344,10 +1344,10 @@
       "lisensi": "",
       "status_verifikasi": "verified",
       "path_lokal": "03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv",
-      "sha256": "94b4a52228f9bf5ac784b09fb74884dfd0b8845c729c13bff750b6eb9ce99674",
+      "sha256": "76598b3b959495a91fbe88138213e4bbe3d4247f063ca004cec62e364a841273",
       "jumlah_halaman": "",
       "digunakan_untuk": "fase",
-      "jumlah_fakta": "116",
+      "jumlah_fakta": "66",
       "catatan": "Pemetaan fase penyakit hasil kurasi pakar, bukan klaim dari dokumen sumber.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv"
     },
     {
@@ -1375,7 +1375,6 @@
     "DOC003",
     "SRC_EXT_004",
     "SRC_EXT_006",
-    "SRC_EXT_007",
     "SRC_EXT_008",
     "SRC_EXT_009",
     "SRC_ONTO_GRIP",

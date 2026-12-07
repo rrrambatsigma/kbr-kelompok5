@@ -927,6 +927,7 @@ def make_evidence(
     builder.plain(uri, "idChunkSumber", record.get("chunk_id") or record.get("evidence_chunk_id"))
     builder.plain(uri, "idBlokSumber", record.get("source_block_id"))
     builder.plain(uri, "halamanSumber", record.get("page"))
+    builder.plain(uri, "locatorSumber", record.get("locator"))
     if not is_complete_sentence(original):
         builder.lang(uri, "catatanKualitas", "Kutipan sumber berupa fragmen atau kalimat terpotong.")
         report["data_quality"]["fragment_quotes"] += 1
@@ -971,24 +972,29 @@ def build_disease_phases(
                 f"fase {disease}/{phase_local} tanpa source_id/quote"
             )
             continue
-
-        entry = by_local[disease]
-        reference_local = (
-            "ReferensiKurasiPakar"
-            if source_id == "KURASI_PAKAR"
-            else None
-        )
-        if reference_local is None:
+        locator = (row.get("locator") or "").strip()
+        if not locator:
             builder.errors.append(
-                f"referensi fase tidak dikenal: {source_id!r}"
+                f"fase {disease}/{phase_local} tanpa locator"
+            )
+            continue
+        if source_id not in SOURCE_BY_ID:
+            builder.errors.append(
+                f"referensi fase tidak terdaftar: {source_id!r}"
             )
             continue
 
+        entry = by_local[disease]
+        reference_local = source_reference(source_id)
+        block_match = re.search(r"DOC\d+_P\d+_B\d+", locator)
+        page_match = re.search(r"hlm\.\s*(\d+)", locator)
         record = {
             "text": quote,
             "source": source_id,
             "source_id": source_id,
-            "page": (row.get("page") or "").strip() or None,
+            "page": page_match.group(1) if page_match else None,
+            "locator": locator,
+            "source_block_id": block_match.group(0) if block_match else None,
             "kind": "disease_phase",
         }
         evidence = make_evidence(

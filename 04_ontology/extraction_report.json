@@ -7,8 +7,8 @@
     "control_records_disease": 257,
     "control_records_chapter": 45,
     "metadata_rows": 50,
-    "named_individuals": 1365,
-    "triples": 21798,
+    "named_individuals": 1366,
+    "triples": 21975,
     "classes": 147,
     "object_properties": 46,
     "data_properties": 48
@@ -2285,7 +2285,7 @@
   },
   "definitions": {
     "filled": 369,
-    "missing": 1017,
+    "missing": 1018,
     "by_type": {
       "Angin": {
         "total": 0,
@@ -2348,9 +2348,9 @@
         "missing": 0
       },
       "BuktiSumber": {
-        "total": 171,
+        "total": 172,
         "filled": 0,
-        "missing": 171
+        "missing": 172
       },
       "Buku": {
         "total": 6,
@@ -3037,21 +3037,21 @@
       },
       {
         "disease": "PenyakitBulaiJagung",
-        "factor": "Suhu",
-        "min": "",
-        "max": "",
-        "value": "24",
-        "operator": "<",
-        "unit": "°C"
-      },
-      {
-        "disease": "PenyakitBulaiJagung",
         "factor": "Kelembapan",
         "min": "",
         "max": "",
         "value": "90",
         "operator": ">",
         "unit": "%"
+      },
+      {
+        "disease": "PenyakitBulaiJagung",
+        "factor": "Suhu",
+        "min": "",
+        "max": "",
+        "value": "24",
+        "operator": "<",
+        "unit": "°C"
       }
     ],
     "qualitative": [
@@ -4306,6 +4306,10 @@
       {
         "disease": "PenyakitLayuBakteriKacangTanah",
         "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "PenyakitBusukPelepahJagung",
+        "phase": "FaseVegetatifUmum"
       }
     ]
   },
@@ -5326,7 +5330,7 @@
     }
   ],
   "data_quality": {
-    "fragment_quotes": 215,
+    "fragment_quotes": 217,
     "unmapped_symptoms": 0,
     "unmapped_controls": 37,
     "unknown_pathogens": 0,

@@ -8,7 +8,7 @@ Sumber: `04_ontology/ontology_md_inferred.ttl` (runtime).
 | Object property | 50 | lengkap |
 | Data property | 48 | lengkap |
 | Praktik | 249 | lengkap |
-| Bukti | 1158 | lengkap |
+| Bukti | 1159 | lengkap |
 
 ## Temuan
 

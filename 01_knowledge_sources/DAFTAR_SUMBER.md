@@ -1,23 +1,23 @@
 # Daftar Sumber Data — KBR TaniCare
 
-> Dibuat otomatis oleh `03_knowledge_tables/src/build_sources.py` pada 2026-12-06.
+> Dibuat otomatis oleh `03_knowledge_tables/src/build_sources.py` pada 2026-12-07.
 > Jangan diedit manual. Scope: 7 tanaman (Padi, Kedelai, Jagung, Ubi Jalar, Ubi Kayu, Kacang Tanah, Kacang Hijau).
 
 ## Ringkasan
 
 | Kelompok | Terdaftar | Terpakai | Baris/fakta |
 |---|---:|---:|---:|
-| Buku dan Dokumen Lokal | 6 | 5 | 1969 |
-| Artikel Jurnal | 19 | 18 | 71 |
-| Publikasi Instansi / Extension | 36 | 33 | 141 |
-| Basis Data | 1 | 1 | 6 |
+| Buku dan Dokumen Lokal | 6 | 5 | 1990 |
+| Artikel Jurnal | 19 | 18 | 84 |
+| Publikasi Instansi / Extension | 36 | 34 | 154 |
+| Basis Data | 1 | 1 | 10 |
 | Repositori Akademik | 1 | 1 | 6 |
 | Ontologi Rujukan | 3 | 0 | 0 |
-| Kurasi Pakar | 1 | 1 | 116 |
+| Kurasi Pakar | 1 | 1 | 66 |
 | Sumber Lain | 1 | 0 | 0 |
-| **Total** | **68** | **59** | **2309** |
+| **Total** | **68** | **60** | **2310** |
 
-Status verifikasi: `binary_pdf` = 1, `blocked_403` = 2, `excluded` = 1, `verified` = 63, `verified_access_vector_only` = 1
+Status verifikasi: `binary_pdf` = 1, `blocked_403` = 1, `excluded` = 1, `verified` = 64, `verified_access_vector_only` = 1
 
 Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia adalah artefak ekstraksi teks di `02_extraction/` dan `00_sumber_data/`.
 
@@ -27,9 +27,9 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Evan Purnama Ramdan; Lina Budiarti; Nur Kholida Wulansari; Resti Fajarfika; Riana Murti Handayani; Ratna Dwi Hirma Windriyati; Junairiah; Dwiwiyati Nurul Septariani; Arsi; Muzayyanah Rahmiyah; Wenni Tania Defriyanti; Muh. Adiwena; Akhmad Faisal Malik; Ankardiansyah Pandu Pradana; Muhammad Asril (2021). *Penyakit Tanaman dan Pengendaliannya*. Yayasan Kita Menulis. Diakses 2026-10-31.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman (1620 baris)
+- **Dipakai untuk:** faktor_risiko; fase; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman (1641 baris)
 - **Artefak lokal:** `02_extraction/llamaparse/baseline/DOC002.blocks.jsonl`
-- **Catatan:** Disalin dari halaman hak cipta PDF (halaman 6); ISBN 978-623-342-079-2; Cetakan 1, Mei 2021; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC002_cost_effective_full-fb503f92_fbfce257; quality_status:warning; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC002/controls.csv; 03_knowledge_tables/curated/DOC002/disease_pathogen.csv; 03_knowledge_tables/curated/DOC002/diseases.csv; 03_knowledge_tables/curated/DOC002/pathogens.csv; 03_knowledge_tables/curated/DOC002/symptoms.csv; 03_knowledge_tables/curated/DOC002/ubi_kayu_tabel_5.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv
+- **Catatan:** Disalin dari halaman hak cipta PDF (halaman 6); ISBN 978-623-342-079-2; Cetakan 1, Mei 2021; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC002_cost_effective_full-fb503f92_fbfce257; quality_status:warning; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC002/controls.csv; 03_knowledge_tables/curated/DOC002/disease_pathogen.csv; 03_knowledge_tables/curated/DOC002/diseases.csv; 03_knowledge_tables/curated/DOC002/pathogens.csv; 03_knowledge_tables/curated/DOC002/symptoms.csv; 03_knowledge_tables/curated/DOC002/ubi_kayu_tabel_5.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv
 
 ### DOC003 — Tanaman Porang: Pengenalan, Budidaya, dan Pemanfaatannya
 
@@ -77,8 +77,8 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Zárate-Chaves CA; Gómez de la Cruz D; Verdier V; López CE; Bernal A; Szurek B (2021). *Cassava diseases caused by Xanthomonas phaseoli pv. manihotis and Xanthomonas cassavae*. Molecular Plant Pathology / Wiley. doi:10.1111/mpp.13094. https://pmc.ncbi.nlm.nih.gov/articles/PMC8578842/. Diakses 2026-11-14.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (12 baris)
-- **Catatan:** Full text HTML accessible; section 2.3 Ecology of the pathogen used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (14 baris)
+- **Catatan:** Full text HTML accessible; section 2.3 Ecology of the pathogen used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_002 — A Review: Bacterial Pustule of Soybean Caused by Xanthomonas Axonopodis Pv. Glycines: Epidemiology Economic Impact and Status in Indonesia
 
@@ -105,8 +105,8 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** C. N. Fokunang; A. G. O. Dixon; T. Ikotun; E. A. Tembe; C. N. Akem; R. Asiedu (2001). *Anthracnose: An Economic Disease of Cassava in Africa*. Pakistan Journal of Biological Sciences. doi:10.3923/pjbs.2001.920.925. https://scialert.net/fulltext/?doi=pjbs.2001.920.925. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (4 baris)
-- **Catatan:** Full HTML accessible; epidemiology section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (6 baris)
+- **Catatan:** Full HTML accessible; epidemiology section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_015 — Effects of Peanut Rust Disease (Puccinia arachidis Speg.) on Agricultural Production: Current Control Strategies and Progress in Breeding for Resistance
 
@@ -119,8 +119,8 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Bhusal K; Sagar GC; Bhattarai K (2019). *A Review of Rice Tungro Virus in Nepal*. Journal of Plant Sciences and Crop Protection / Annex Publishers. https://annexpublishers.co/full-text/JPSCP/2101/A-Review-of-Rice-Tungro-Virus-in-Nepal.php. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (2 baris)
-- **Catatan:** Full HTML accessible; Epidemiology section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (4 baris)
+- **Catatan:** Full HTML accessible; Epidemiology section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_025 — Effect of temperature on sweet potato virus disease symptom expression
 
@@ -154,22 +154,22 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Chikoti PC; Tembo M (2022). *Expansion and impact of cassava brown streak and cassava mosaic diseases in Africa: A review*. Frontiers in Sustainable Food Systems. doi:10.3389/fsufs.2022.1076364. https://www.frontiersin.org/journals/sustainable-food-systems/articles/10.3389/fsufs.2022.1076364/full. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (4 baris)
-- **Catatan:** Full HTML accessible; CBSD symptom expression section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (6 baris)
+- **Catatan:** Full HTML accessible; CBSD symptom expression section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_035 — Status of Cassava Witches’ Broom Disease in the Philippines and Identification of Potential Pathogens by Metagenomic Analysis
 
 - **Sitasi:** Landicho DM; Montañez RJM; Camagna M; Neang S; Bulasag AS; Magdaraog PM; Sato I; Takemoto D; Maejima K; Pinili MS; Chiba S (2024). *Status of Cassava Witches’ Broom Disease in the Philippines and Identification of Potential Pathogens by Metagenomic Analysis*. Biology (Basel) / MDPI. doi:10.3390/biology13070522. https://pmc.ncbi.nlm.nih.gov/articles/PMC11273669/. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (2 baris)
-- **Catatan:** Full HTML accessible; CWBD dry-season symptom expression sentence used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (3 baris)
+- **Catatan:** Full HTML accessible; CWBD dry-season symptom expression sentence used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_036 — PENYAKIT ”LELES” PADA TANAMAN UBIKAYU BIOEKOLOGI DAN CARA PENGENDALIANNYA
 
 - **Sitasi:** Rahayu M; Saleh N (2013). *PENYAKIT ”LELES” PADA TANAMAN UBIKAYU BIOEKOLOGI DAN CARA PENGENDALIANNYA*. Buletin Palawija / Kementerian Pertanian. https://garuda.kemdiktisaintek.go.id/documents/detail/621267. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (4 baris)
-- **Catatan:** Abstract HTML accessible; original repository.pertanian.go.id DNS unavailable; root/stem rot and high-humidity/rainy-season sentence used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (8 baris)
+- **Catatan:** Abstract HTML accessible; original repository.pertanian.go.id DNS unavailable; root/stem rot and high-humidity/rainy-season sentence used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_037 — Deteksi dan Sebaran Soybean Mosaic Virus (SMV) dan Soybean Stunt Virus (SSV) di Berbagai Sentra Produksi Kedelai di Indonesia
 
@@ -224,10 +224,10 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 ### SRC_EXT_007 — Stewart's Wilt of Corn
 
-- **Sitasi:** Tanpa penulis (t.t.). *Stewart's Wilt of Corn*. UMass Extension. https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/corn-stewarts-wilt. Diakses 2026-11-14.
-- **Status:** `blocked_403`
-- **Dipakai untuk:** belum dipakai (0 baris)
-- **Catatan:** GET returned 403; not used for evidence.
+- **Sitasi:** UMass Extension Vegetable Program (2013). *Stewart's Wilt of Corn*. UMass Extension. https://www.umass.edu/agriculture-food-environment/vegetable/fact-sheets/corn-stewarts-wilt. Diakses 2026-12-07.
+- **Status:** `verified`
+- **Dipakai untuk:** fase (2 baris)
+- **Catatan:** Full HTML accessible via browser fetch 2026-12-07; Introduction/Identification used for phase claim.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv
 
 ### SRC_EXT_008 — Corn Diseases
 
@@ -240,8 +240,8 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Abdullah Nahiyan; Lindsey Thiessen (2020). *Frogeye Leaf Spot of Soybean*. NC State Extension. https://content.ces.ncsu.edu/frogeye-leaf-spot-of-soybean-1. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (4 baris)
-- **Catatan:** Full HTML accessible; Disease Cycle and Conditions Favorable for Disease used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (6 baris)
+- **Catatan:** Full HTML accessible; Disease Cycle and Conditions Favorable for Disease used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_011 — Target Spot of Soybean
 
@@ -254,8 +254,8 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Samuel Markell; Richard Wade Webster; Dean Malvick (2024). *Soybean Disease Diagnostic Series (PP1867)*. North Dakota State University Extension. https://www.ndsu.edu/agriculture/extension/publications/soybean-disease-diagnostic-series. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (10 baris)
-- **Catatan:** Full HTML accessible; Powdery mildew factors favoring development used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (13 baris)
+- **Catatan:** Full HTML accessible; Powdery mildew factors favoring development used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_014 — Cassava brown leaf spot (095)
 
@@ -331,8 +331,8 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Moses E; Asafu-Agyei JN; Adubofour K; Adusei A (2007). *Guide to Identification and Control of Cassava Diseases*. International Society for Plant Pathology (ISPP). https://www.isppweb.org/foodsecurity_casava_diseases.asp. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan; pengendalian (42 baris)
-- **Catatan:** Full HTML accessible; bud necrosis and root rot sections used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/external_controls.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan; pengendalian (46 baris)
+- **Catatan:** Full HTML accessible; bud necrosis and root rot sections used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/external_controls.csv
 
 ### SRC_EXT_030 — White Leaf Spot of Cassava
 
@@ -352,8 +352,8 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Rodriguez RG; Thiessen L (t.t.). *Fusarium Wilt of Soybean*. NC State Extension. https://content.ces.ncsu.edu/fusarium-wilt-of-soybean. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (2 baris)
-- **Catatan:** Full HTML accessible; conditions favoring disease development used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (4 baris)
+- **Catatan:** Full HTML accessible; conditions favoring disease development used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ### SRC_EXT_040 — Rice crop production guide
 
@@ -466,8 +466,8 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Tanpa penulis (2022). *Xanthomonas oryzae pv. oryzae (XANTOR) datasheet*. EPPO Global Database. https://gd.eppo.int/taxon/XANTOR/datasheet. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (6 baris)
-- **Catatan:** Full HTML accessible; BIOLOGY section used for bacterial leaf blight.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; fase; lingkungan (10 baris)
+- **Catatan:** Full HTML accessible; BIOLOGY section used for bacterial leaf blight.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
 
 ## Repositori Akademik
 
@@ -507,7 +507,7 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Tim TaniCare Kelompok 5 (2026). *Kurasi pakar tim TaniCare*. Tim TaniCare Kelompok 5.
 - **Status:** `verified`
-- **Dipakai untuk:** fase (116 baris)
+- **Dipakai untuk:** fase (66 baris)
 - **Artefak lokal:** `03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv`
 - **Catatan:** Pemetaan fase penyakit hasil kurasi pakar, bukan klaim dari dokumen sumber.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv
 
@@ -526,7 +526,6 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 |---|---|---|
 | DOC003 | `excluded` | Disalin dari halaman kolofon PDF (halaman 2); ISBN 978-979-1159-64-7; Penanggung jawab: Kepala Puslitbang Tanaman Pangan Dr. I Made Jana Mejaya; Halaman cetak 1 = halaman PDF 9; total 48 halaman cetak; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC003_cost_effective_full-71122ed5_c9e9cb8e; quality_status:warning; blocks_context_missing:1; tables_with_concerns:7; Di luar cakupan 7 tanaman (porang); tidak dipakai sebagai bukti. |
 | SRC_EXT_006 | `verified_access_vector_only` | Bemisia tabaci field population study; not direct CBSD or CMBs disease environment. |
-| SRC_EXT_007 | `blocked_403` | GET returned 403; not used for evidence. |
 | SRC_EXT_008 | `blocked_403` | GET returned 403; not used for evidence. |
 | SRC_EXT_009 | `binary_pdf` | PDF binary; metadata and full text not verified. |
 

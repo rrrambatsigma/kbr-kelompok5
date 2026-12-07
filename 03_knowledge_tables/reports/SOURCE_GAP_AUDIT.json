@@ -22,7 +22,1223 @@
     },
     "symptom_errors": [],
     "drainage_units": 3,
-    "rotation_units": 26
+    "rotation_units": 26,
+    "phase_claims": 117,
+    "phase_external": 51,
+    "phase_expert": 66
+  },
+  "phase_claims": {
+    "rows": [
+      {
+        "claim_id": "PHC_001",
+        "disease": "PenyakitBlasPadi",
+        "plant": "Padi",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Blas daun dan blas leher.; Tidak didukung sumber: tidak ada pernyataan fase untuk blas padi di DOC002, EPPO PYRIOR, maupun IRRI (akses gagal)."
+      },
+      {
+        "claim_id": "PHC_002",
+        "disease": "PenyakitBlasPadi",
+        "plant": "Padi",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Blas leher.; Tidak didukung sumber: tidak ada pernyataan fase untuk blas padi di DOC002, EPPO PYRIOR, maupun IRRI (akses gagal)."
+      },
+      {
+        "claim_id": "PHC_003",
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "plant": "Padi",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "SRC_EXT_018",
+        "locator": "Detection and identification > Symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit seed bed stage; dipetakan ke FasePembibitanTanaman."
+      },
+      {
+        "claim_id": "PHC_004",
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "plant": "Padi",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_018",
+        "locator": "Detection and identification > Symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Tanaman muda setelah tanam dipetakan ke fase vegetatif awal."
+      },
+      {
+        "claim_id": "PHC_005",
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "plant": "Padi",
+        "phase": "FaseAnakanTanaman",
+        "source_id": "SRC_EXT_018",
+        "locator": "Detection and identification > Symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit tillering stage pada tanaman yang lebih tua."
+      },
+      {
+        "claim_id": "PHC_006",
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "plant": "Padi",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_018",
+        "locator": "Detection and identification > Symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala pada malai dan bulir dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_007",
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "plant": "Padi",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": ".; Tidak didukung sumber: XANTOR hanya menyebut gejala pada malai/bulir, bukan fase matang susu."
+      },
+      {
+        "claim_id": "PHC_008",
+        "disease": "PenyakitHawarPelepahDaunPadi",
+        "plant": "Padi",
+        "phase": "FaseAnakanTanaman",
+        "source_id": "DOC002",
+        "locator": "hlm. 32, blok DOC002_P032_B005",
+        "jenis_bukti": "eksternal",
+        "notes": "Kutipan eksplisit fase anakan sampai fase matang susu."
+      },
+      {
+        "claim_id": "PHC_009",
+        "disease": "PenyakitHawarPelepahDaunPadi",
+        "plant": "Padi",
+        "phase": "FaseMatangSusu",
+        "source_id": "DOC002",
+        "locator": "hlm. 32, blok DOC002_P032_B005",
+        "jenis_bukti": "eksternal",
+        "notes": "Kutipan eksplisit fase anakan sampai fase matang susu."
+      },
+      {
+        "claim_id": "PHC_010",
+        "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
+        "plant": "Padi",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 35, blok DOC002_P035_B006",
+        "jenis_bukti": "eksternal",
+        "notes": "Tanaman masih muda dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_011",
+        "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
+        "plant": "Padi",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": ".; Tidak didukung sumber: DOC002 hanya menyebut tanaman masih muda dan daun bendera; tidak ada pernyataan gejala pada fase generatif."
+      },
+      {
+        "claim_id": "PHC_012",
+        "disease": "PenyakitTungroPadi",
+        "plant": "Padi",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_019",
+        "locator": "Epidemiology",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit vegetative stage."
+      },
+      {
+        "claim_id": "PHC_013",
+        "disease": "PenyakitTungroPadi",
+        "plant": "Padi",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_019",
+        "locator": "Symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala pada pembungaan dan malai dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_014",
+        "disease": "PenyakitBulaiJagung",
+        "plant": "Jagung",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "DOC002",
+        "locator": "hlm. 99, blok DOC002_P099_B007",
+        "jenis_bukti": "eksternal",
+        "notes": "Tanaman masih muda dipetakan ke fase pembibitan."
+      },
+      {
+        "claim_id": "PHC_015",
+        "disease": "PenyakitBulaiJagung",
+        "plant": "Jagung",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 105, blok DOC002_P105_B006",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_016",
+        "disease": "PenyakitBusukPelepahJagung",
+        "plant": "Jagung",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": ".; Tidak didukung sumber dan bertentangan dengan DOC002_P100_B006: “biasanya terjadi sebelum pembungaan”."
+      },
+      {
+        "claim_id": "PHC_017",
+        "disease": "PenyakitBusukPelepahJagung",
+        "plant": "Jagung",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": ".; Tidak didukung sumber dan bertentangan dengan DOC002_P100_B006: “biasanya terjadi sebelum pembungaan”."
+      },
+      {
+        "claim_id": "PHC_018",
+        "disease": "PenyakitHawarDaunJagung",
+        "plant": "Jagung",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 102, blok DOC002_P102_B003",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit fase generatif."
+      },
+      {
+        "claim_id": "PHC_019",
+        "disease": "PenyakitKaratDaunJagung",
+        "plant": "Jagung",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 104, blok DOC002_P104_B003",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit masa generatif."
+      },
+      {
+        "claim_id": "PHC_020",
+        "disease": "PenyakitLayuStewartJagung",
+        "plant": "Jagung",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_007",
+        "locator": "Pendahuluan (sebelum Identification)",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit semua fase pertumbuhan; relasi rentan tetap klaim pakar."
+      },
+      {
+        "claim_id": "PHC_021",
+        "disease": "PenyakitLayuStewartJagung",
+        "plant": "Jagung",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_007",
+        "locator": "Pendahuluan (sebelum Identification)",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit semua fase pertumbuhan; relasi gejala didukung pernyataan gejala."
+      },
+      {
+        "claim_id": "PHC_022",
+        "disease": "PenyakitBercakDaunKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_023",
+        "disease": "PenyakitEmbunTepungKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_024",
+        "disease": "PenyakitEmbunTepungKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_025",
+        "disease": "PenyakitLayuKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_026",
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_027",
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_028",
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_029",
+        "disease": "PenyakitKaratDaunKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_030",
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_031",
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_032",
+        "disease": "PenyakitAntraknosaKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 50, blok DOC002_P050_B002",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit semua tahapan perkembangan; mencakup fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_033",
+        "disease": "PenyakitAntraknosaKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 50, blok DOC002_P050_B002",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit semua tahapan perkembangan; mencakup fase generatif."
+      },
+      {
+        "claim_id": "PHC_034",
+        "disease": "PenyakitBakteriPustulKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_002 (abstrak), SRC_EXT_012, dan DOC002 hlm. 56 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_035",
+        "disease": "PenyakitBakteriPustulKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_002 (abstrak), SRC_EXT_012, dan DOC002 hlm. 56 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_036",
+        "disease": "PenyakitBercakBijiUnguKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_012",
+        "locator": "Cercospora leaf blight > Important facts",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit rentan sejak pembungaan sampai matang; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_037",
+        "disease": "PenyakitBercakBijiUnguKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseMatangSusu",
+        "source_id": "SRC_EXT_012",
+        "locator": "Cercospora leaf blight > Important facts",
+        "jenis_bukti": "eksternal",
+        "notes": "Rentang rentan mencakup pembungaan sampai matang; matang susu berada di dalam rentang."
+      },
+      {
+        "claim_id": "PHC_038",
+        "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_010",
+        "locator": "Pathogen",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit dapat menyerang semua fase; fase vegetatif termasuk di dalamnya."
+      },
+      {
+        "claim_id": "PHC_039",
+        "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_010",
+        "locator": "Pathogen",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala paling sering pada fase reproduktif/generatif."
+      },
+      {
+        "claim_id": "PHC_040",
+        "disease": "PenyakitBercakTargetKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_011 hanya menyebut pengamatan R3-R5, bukan pernyataan kerentanan fase; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_041",
+        "disease": "PenyakitBercakTargetKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_011 hanya menyebut pengamatan R3-R5, bukan pernyataan kerentanan fase; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_042",
+        "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
+        "plant": "Kedelai",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 46 dan SRC_EXT_012 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_043",
+        "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 46 dan SRC_EXT_012 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_044",
+        "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 46 dan SRC_EXT_012 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_045",
+        "disease": "PenyakitEmbunTepungPowderyMildewKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_012 menyebut muncul akhir musim, bukan fase vegetatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_046",
+        "disease": "PenyakitEmbunTepungPowderyMildewKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_012",
+        "locator": "Powdery mildew > Important facts",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit muncul pada akhir musim tanam; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_047",
+        "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+        "plant": "Kedelai",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "DOC002",
+        "locator": "hlm. 55, blok DOC002_P055_B004",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit infeksi sejak fase pembibitan."
+      },
+      {
+        "claim_id": "PHC_048",
+        "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 55, blok DOC002_P055_B004",
+        "jenis_bukti": "eksternal",
+        "notes": "Rentang infeksi pembibitan hingga panen mencakup fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_049",
+        "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 55, blok DOC002_P055_B004",
+        "jenis_bukti": "eksternal",
+        "notes": "Rentang infeksi pembibitan hingga panen mencakup fase generatif."
+      },
+      {
+        "claim_id": "PHC_050",
+        "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseMatangSusu",
+        "source_id": "DOC002",
+        "locator": "hlm. 55, blok DOC002_P055_B004",
+        "jenis_bukti": "eksternal",
+        "notes": "Matang susu berada di dalam rentang pembibitan hingga panen."
+      },
+      {
+        "claim_id": "PHC_052",
+        "disease": "PenyakitKaratDaunKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 44, blok DOC002_P044_B002",
+        "jenis_bukti": "eksternal",
+        "notes": "Rentang infeksi sampai menjelang panen mencakup fase generatif."
+      },
+      {
+        "claim_id": "PHC_053",
+        "disease": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 60-61 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_054",
+        "disease": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 61, blok DOC002_P061_B006",
+        "jenis_bukti": "eksternal",
+        "notes": "Dampak gejala pada pembentukan polong (fase generatif) disebut eksplisit."
+      },
+      {
+        "claim_id": "PHC_055",
+        "disease": "PenyakitLayuFusariumKedelai",
+        "plant": "Kedelai",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "SRC_EXT_038",
+        "locator": "Introduction",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit infeksi dapat terjadi pada semua fase; pembibitan termasuk di dalamnya."
+      },
+      {
+        "claim_id": "PHC_056",
+        "disease": "PenyakitLayuFusariumKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_038",
+        "locator": "Introduction",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit lebih sering pada fase vegetatif awal (V3)."
+      },
+      {
+        "claim_id": "PHC_057",
+        "disease": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 57, blok DOC002_P057_B008",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit menyerang sejak benih disemai; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_058",
+        "disease": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 57 menyebut serangan sejak benih disemai, tidak menyebut fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_059",
+        "disease": "PenyakitRebahKecambahKedelai",
+        "plant": "Kedelai",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "DOC002",
+        "locator": "hlm. 40, blok DOC002_P040_B005",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit infeksi sejak benih ditanam (pembibitan)."
+      },
+      {
+        "claim_id": "PHC_060",
+        "disease": "PenyakitRebahSemaiKedelai",
+        "plant": "Kedelai",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "DOC002",
+        "locator": "hlm. 38, blok DOC002_P038_B006",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit S. rolfsii pada persemaian dan rebah semai."
+      },
+      {
+        "claim_id": "PHC_061",
+        "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 59-60 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_062",
+        "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 60 menyebut gejala berkembang dengan bertambahnya umur, bukan pernyataan fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_063",
+        "disease": "PenyakitBercakKuningUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_064",
+        "disease": "PenyakitBercakKuningUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_065",
+        "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_066",
+        "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_067",
+        "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_068",
+        "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_069",
+        "disease": "PenyakitKudisUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_070",
+        "disease": "PenyakitKudisUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_071",
+        "disease": "LayuFusariumUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_072",
+        "disease": "LayuFusariumUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_073",
+        "disease": "AntraknosaUbiKayuBatang",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_013",
+        "locator": "Symptoms — CAD incidence on young cassava stems",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit batang muda; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_074",
+        "disease": "AntraknosaUbiKayuBatang",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_013",
+        "locator": "Symptoms — In older cassava stems",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit batang tua; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_075",
+        "disease": "AntraknosaUbiKayuDaun",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_013 dan SRC_EXT_029 tidak memuat pernyataan fase untuk antraknosa daun; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_076",
+        "disease": "AntraknosaUbiKayuDaun",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_013 dan SRC_EXT_029 tidak memuat pernyataan fase untuk antraknosa daun; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_077",
+        "disease": "BercakDaunCoklatUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_029",
+        "locator": "Brown and White Leaf Spot Diseases — Control",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit bercak muncul awal setelah tanam; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_078",
+        "disease": "BercakDaunCoklatUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_029 hanya menyebut bercak muncul awal setelah tanam/persepsi petani, bukan kerentanan fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_079",
+        "disease": "BercakDaunBaurUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_029 dan SRC_EXT_034 tidak memuat pernyataan fase untuk bercak daun baur; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_080",
+        "disease": "BercakDaunBaurUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_029 dan SRC_EXT_034 tidak memuat pernyataan fase untuk bercak daun baur; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_081",
+        "disease": "BercakDaunPutihUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_030 dan SRC_EXT_034 hanya menyebut daun tertua, bukan fase tanaman; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_082",
+        "disease": "BercakDaunPutihUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_030 dan SRC_EXT_034 hanya menyebut daun tertua, bukan fase tanaman; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_083",
+        "disease": "BusukUmbiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_029",
+        "locator": "Root Rot Diseases — Causes and Symptoms of Root Rot Diseases",
+        "jenis_bukti": "eksternal",
+        "notes": "Serangan umbi saat umbi tertinggal/menjelang panen; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_084",
+        "disease": "BusukUmbiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseMatangSusu",
+        "source_id": "SRC_EXT_029",
+        "locator": "Root Rot Diseases — Causes and Symptoms of Root Rot Diseases",
+        "jenis_bukti": "eksternal",
+        "notes": "Serangan umbi saat menjelang panen; dipetakan ke fase pemasakan (matang susu)."
+      },
+      {
+        "claim_id": "PHC_085",
+        "disease": "BusukAkarUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_036 hanya membedakan tanaman muda dan tua, tidak menyebut pembibitan; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_086",
+        "disease": "BusukAkarUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_036",
+        "locator": "Abstrak",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit gejala pada tanaman muda; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_087",
+        "disease": "BusukAkarUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_036",
+        "locator": "Abstrak",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit gejala pada tanaman tua; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_088",
+        "disease": "BusukAkarDanUmbiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_036 hanya membedakan tanaman muda dan tua, tidak menyebut pembibitan; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_089",
+        "disease": "BusukAkarDanUmbiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_036",
+        "locator": "Abstrak",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit gejala pada tanaman muda; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_090",
+        "disease": "BusukAkarDanUmbiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_036",
+        "locator": "Abstrak",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit gejala pada tanaman tua; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_091",
+        "disease": "BusukPangkalBatangUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_036 menempatkan busuk pangkal batang pada tanaman tua, bukan bibit; klaim bertentangan dan tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_092",
+        "disease": "BusukPangkalBatangUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_036 menempatkan busuk pangkal batang pada tanaman tua, bukan tanaman muda; klaim bertentangan dan tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_093",
+        "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_033 hanya menyebut gejala pada batang muda/umbi, bukan pernyataan fase tanaman; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_094",
+        "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_033",
+        "locator": "CBSD — Root symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala nekrosis umbi/akar; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_095",
+        "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseMatangSusu",
+        "source_id": "SRC_EXT_033",
+        "locator": "CBSD — Root symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala nekrosis umbi menjelang panen; dipetakan ke fase pemasakan."
+      },
+      {
+        "claim_id": "PHC_096",
+        "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_029",
+        "locator": "African Cassava Mosaic Disease — Causal Organism and Symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Infeksi awal dan gejala kerdil; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_097",
+        "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_029 dan SRC_EXT_033 tidak memuat pernyataan gejala mosaik pada fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_098",
+        "disease": "HawarBakteriUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_001",
+        "locator": "Disease incidence and severity",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala sistemik terukur pada 3 bulan pertama setelah tanam; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_099",
+        "disease": "HawarBakteriUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_001 hanya menyebut peningkatan keparahan 3–6 bulan setelah tanam, bukan fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_100",
+        "disease": "HawarDaunBakteriUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_001",
+        "locator": "Disease incidence and severity",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala sistemik terukur pada 3 bulan pertama setelah tanam; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_101",
+        "disease": "HawarDaunBakteriUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_001 hanya menyebut peningkatan keparahan 3–6 bulan setelah tanam, bukan fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_102",
+        "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_029 hanya menyebut penyebaran lewat stek dan gejala pada batang; tidak ada pernyataan fase pembibitan; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_103",
+        "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_029 tidak memuat pernyataan fase tanaman untuk nekrosis titik tunas; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_104",
+        "disease": "SapuSetanWitchesBroomUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_035",
+        "locator": "Materials and Methods — sampling",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit gejala sapu setan muncul paling awal pada tanaman 1–3 bulan; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_105",
+        "disease": "SapuSetanWitchesBroomUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_035 hanya menyebut gejala paling awal pada 1–3 bulan, tidak menyebut fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_106",
+        "disease": "SuperelongasiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 69, blok DOC002_P093_B006",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit tanaman muda; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_107",
+        "disease": "SuperelongasiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hanya menyebut tanaman muda, tidak memuat pernyataan fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_108",
+        "disease": "TanamanKerdilStuntUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hanya menyebut infeksi awal, tidak menyebut pembibitan; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_109",
+        "disease": "TanamanKerdilStuntUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 70, blok DOC002_P094_B002",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala kerdil dikaitkan dengan infeksi awal; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_110",
+        "disease": "TanamanKerdilStuntUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 tidak memuat pernyataan gejala kerdil pada fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_114",
+        "disease": "PenyakitBercakDaunKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_115",
+        "disease": "PenyakitLayuKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_118",
+        "disease": "PenyakitLayuKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_119",
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_120",
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_121",
+        "disease": "PenyakitKaratDaunKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_122",
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "."
+      },
+      {
+        "claim_id": "PHC_123",
+        "disease": "PenyakitBusukPelepahJagung",
+        "plant": "Jagung",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 100, blok DOC002_P100_B006",
+        "jenis_bukti": "eksternal",
+        "notes": "Ditambahkan dari bukti DOC002; “sebelum pembungaan” dipetakan ke fase vegetatif akhir. Menggantikan klaim pakar generatif/matang susu yang tidak didukung."
+      }
+    ],
+    "by_plant": {
+      "Jagung": {
+        "total": 9,
+        "external": 7,
+        "expert": 2
+      },
+      "KacangHijau": {
+        "total": 7,
+        "external": 0,
+        "expert": 7
+      },
+      "KacangTanah": {
+        "total": 10,
+        "external": 0,
+        "expert": 10
+      },
+      "Kedelai": {
+        "total": 30,
+        "external": 18,
+        "expert": 12
+      },
+      "Padi": {
+        "total": 13,
+        "external": 9,
+        "expert": 4
+      },
+      "UbiJalar": {
+        "total": 10,
+        "external": 0,
+        "expert": 10
+      },
+      "UbiKayu": {
+        "total": 38,
+        "external": 17,
+        "expert": 21
+      }
+    },
+    "external": 51,
+    "expert": 66
   },
   "metadata": [
     {

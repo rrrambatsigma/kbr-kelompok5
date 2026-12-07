@@ -14,6 +14,9 @@ Sumber yang diaudit: `00_sumber_data/05_PenyakitUtamaKedelai.md`, `00_sumber_dat
 | Baris audit metadata | 123 |
 | Unit sumber menyebut drainase | 3 |
 | Unit sumber menyebut rotasi/pergiliran | 26 |
+| Klaim fase penyakit | 117 |
+| Klaim fase dengan bukti eksternal | 51 |
+| Klaim fase kurasi pakar (belum bersumber) | 66 |
 
 ## Status metadata
 
@@ -27,6 +30,22 @@ Sumber yang diaudit: `00_sumber_data/05_PenyakitUtamaKedelai.md`, `00_sumber_dat
 ## Cakupan sumber eksternal
 
 Fakta lingkungan, fase, pengendalian, dan varietas eksternal diaudit di `reports/SUMBER_AUDIT.md`; setiap baris wajib punya `source_id`, locator, dan kutipan verbatim.
+
+## Cakupan bukti klaim fase
+
+Klaim fase bersumber eksternal hanya dihitung bila `source_id` terdaftar `verified`, `locator` terisi, dan `quote` verbatim. Klaim yang belum punya sumber tetap disimpan sebagai `kurasi_pakar`/`expert_pending` dan tidak dihitung sebagai bukti eksternal.
+
+| Tanaman | Klaim | Eksternal | Kurasi pakar |
+|---|---:|---:|---:|
+| Jagung | 9 | 7 | 2 |
+| KacangHijau | 7 | 0 | 7 |
+| KacangTanah | 10 | 0 | 10 |
+| Kedelai | 30 | 18 | 12 |
+| Padi | 13 | 9 | 4 |
+| UbiJalar | 10 | 0 | 10 |
+| UbiKayu | 38 | 17 | 21 |
+
+Klaim `kurasi_pakar` yang belum punya bukti: 66. Daftar lengkap ada di `curated/EXTERNAL_ENV/disease_phases.csv` (`jenis_bukti=kurasi_pakar`).
 
 ## Detail gap metadata
 
