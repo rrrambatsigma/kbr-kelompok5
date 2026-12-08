@@ -56,6 +56,7 @@ BASE_TTL = ONTO_DIR / "ontology.ttl"
 DEMO_CASES_TTL = ONTO_DIR / "demo_cases.ttl"
 OUTPUT_TTL = ONTO_DIR / "ontology_md.ttl"
 OUTPUT_OWL = ONTO_DIR / "ontology_md.owl"
+OUTPUT_RDF = ONTO_DIR / "ontology_md.rdf"
 REPORT_JSON = ONTO_DIR / "extraction_report_md.json"
 
 SCOPE_PLANTS = knowledge.PLANT_ORDER
@@ -933,6 +934,10 @@ def main() -> int:
     OUTPUT_OWL.write_text(
         graph.serialize(format="xml"), encoding="utf-8", newline=""
     )
+    # Ekstensi .rdf diminta dosen; formatnya RDF/XML seperti .owl, dari graf yang sama.
+    OUTPUT_RDF.write_text(
+        graph.serialize(format="xml"), encoding="utf-8", newline=""
+    )
     REPORT_JSON.write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
@@ -940,6 +945,7 @@ def main() -> int:
     )
     print(f"output: {OUTPUT_TTL}")
     print(f"output: {OUTPUT_OWL}")
+    print(f"output: {OUTPUT_RDF}")
     print(f"triples: {report['total_triples']} (base {report['base_triples']}, added {report['added_triples']})")
     print(f"facts: {report['facts']} entities: {report['entities']}")
     print(

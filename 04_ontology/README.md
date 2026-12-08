@@ -13,12 +13,13 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 | Artefak | Isi |
 |---|---|
-| `ontology.ttl` | Turtle kanonik, **22.088 triple**, **1.366 individu** |
+| `ontology.ttl` | Turtle kanonik, **22.219 triple**, **1.374 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk Protégé dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **33.117 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **33.248 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **38.754 triple** |
+| `ontology_md.rdf` | RDF/XML untuk permintaan ekstensi `.rdf` (graf sama dengan `.owl`) |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **38.885 triple** |
 | `swrl_rules.ttl` | 36 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
@@ -31,7 +32,7 @@ Ringkasan kanonik:
 - **7 tanaman**, **53 penyakit**, **78 tautan penyakit-patogen**.
 - **192 pengamatan gejala kanonik**, **0 belum dipetakan**.
 - **257 baris pengendalian disease-scope + 45 baris chapter-scope**.
-- **70 varietas**, **119 tautan fase pertumbuhan**.
+- **75 varietas**, **119 tautan fase pertumbuhan**.
 - **3 observasi lingkungan numerik** dan **7 kondisi kualitatif**.
 - **21 observasi gejala generik** memakai bagian `TidakSpesifik`.
 
@@ -82,7 +83,7 @@ kompatibel dengan Java 21; gunakan `KBR_REASONER=hermit` untuk beralih ke HermiT
 
 > **Peringatan:** `build_ontology.py` menimpa `ontology.ttl` dan `ontology.owl`.
 > Suntingan manual di Protégé akan hilang. Untuk enrichment, bangun ulang
-> `ontology_md.ttl`/`ontology_md.owl` saja.
+> `ontology_md.ttl`/`ontology_md.owl`/`ontology_md.rdf` saja.
 
 ## Namespace dan kebijakan IRI
 
@@ -194,9 +195,9 @@ Restriksi kunci:
 - **Lingkungan**: 3 observasi numerik (suhu/kelembapan) dengan `nilaiMin`,
   `nilaiMaks`, atau `nilaiTunggal`, operator, satuan, dan bukti; 7 kondisi
   kualitatif seperti `KondisiMusimHujan`/`KondisiSuhuRendah`.
-- **Varietas/fase**: 79 item varietas dan 118 tautan fase. Tautan `tahanTerhadap`
+- **Varietas/fase**: 79 item varietas dan 119 tautan fase. Tautan `tahanTerhadap`
   hanya ditulis bila sumber menyatakan tahan/toleran tanpa penanda rentan.
-- **Metadata terkurasi**: 50 baris eksplisit di
+- **Metadata terkurasi**: 62 baris eksplisit di
   `03_knowledge_tables/curated/metadata.csv` mengisi severity, fase, nama
   Inggris, dan relasi varietas rentan; setiap baris membawa kutipan sumber.
 
@@ -217,17 +218,17 @@ ditambah TBox/ABox enrichment. Kanonik tidak pernah ditulis ulang.
 
 | Item | Nilai |
 |---|---|
-| Triple total | **33.117** = base **22.088** + tambahan **11.029** |
+| Triple total | **33.248** = base **22.219** + tambahan **11.029** |
 | Fakta enrichment | **1.648** (internal 81 + external 878 + fase 108 + varietas 28 + kontrol 304 + praktik 249) |
 | Entitas yang dirujuk fakta | **640** (internal 92; external 220; varietas 14; kontrol 38; fase 27; praktik 249) |
 | Deskripsi `rdfs:comment` | **592** (internal 456 + external 136; `auto_ok` 291, `needs_review` 165, `verified` 136) |
-| Individu `owl:NamedIndividual` | **2.201** |
+| Individu `owl:NamedIndividual` | **2.209** |
 | Kelas dengan deskripsi | **147 dari 147** kelas PTP |
 | Individu tanpa deskripsi | **91** (lihat `reports/DOC002_description_gaps.md`) |
 | TBox tambahan | `memilikiKondisiTumbuh` (domain `TanamanPangan`, range `FaktorRisiko`) |
 
 Predikat utama pada `ontology_md`: `deskripsiPenyakit` 53, `deskripsiTanaman` 7,
-`dipengaruhiOleh` 94, `memilikiKondisiTumbuh` 26, `tingkatKeparahan` 14.
+`dipengaruhiOleh` 94, `memilikiKondisiTumbuh` 26, `tingkatKeparahan` 21.
 External menambahkan 878 fakta dari 68 observasi lingkungan, termasuk
 `menggambarkanKondisi` 92, `klasifikasiTurunan` 115, `didukungOleh` 1.872,
 `memengaruhiPenyakit` 90, dan `memilikiKondisiTumbuh` 26.
@@ -335,7 +336,8 @@ Kontrol eksternal tersimpan dengan bukti dan URL referensi.
 - `build_external_controls.py` - validasi/ekspor kontrol eksternal UbiKayu dari `curated/EXTERNAL_ENV/external_controls.csv`.
 - `build_ontology_md.py` — baca `ontology.ttl` (hanya baca), tambahkan TBox
   enrichment, entitas, fakta, deskripsi, kondisi tumbuh eksternal, dan SWRL →
-  tulis `ontology_md.ttl`, `ontology_md.owl`, `extraction_report_md.json`.
+  tulis `ontology_md.ttl`, `ontology_md.owl`, `ontology_md.rdf`,
+  `extraction_report_md.json`.
 - `tests/test_ontology.py` — test: snapshot dinamis, IRI hygiene, bukti,
   disjointness, SROIQ(D) termasuk transitive `bagianDari`, build gate, dan Pellet.
 - `tests/test_ontology_md.py` — test enrichment: properti, cakupan tanaman,

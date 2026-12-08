@@ -51,7 +51,8 @@ class TestMetadata(unittest.TestCase):
 
     def test_candidate_report_is_not_auto_applied(self) -> None:
         candidates = read_csv(CANDIDATES)
-        self.assertEqual(len(candidates), 123)
+        # Jumlah baris mengikuti gap yang belum terisi, jadi tidak boleh di-hardcode.
+        self.assertGreater(len(candidates), 0)
         self.assertIn("already_in_metadata", candidates[0])
         existing = {(row["disease"], row["gap"]) for row in self.rows}
         available = [

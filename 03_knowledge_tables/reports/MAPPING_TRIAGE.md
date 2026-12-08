@@ -115,5 +115,9 @@ Laporan ini memisahkan gap nyata dari noise. Sumber baris adalah `SOURCE_GAP_AUD
 
 - `Duplikat/parafrase` diselesaikan dengan memperluas aturan yang sudah ada, bukan menambah kelas baru.
 - `Butuh konsep baru` hanya untuk pola yang berulang dan benar-benar gejala.
-- `Bukan gejala`/`Bukan tindakan` masuk exception list, bukan dipaksa menjadi 0.
-- `Ambigu` perlu review manual sebelum dipetakan.
+- `Bukan gejala`/`Bukan tindakan` tidak dipetakan dan dicatat sebagai noise, bukan dipaksa menjadi 0.
+- `Ambigu` sudah ditinjau manual; teksnya berupa fragmen kalimat, duplikat, atau konteks patogen/lingkungan sehingga tidak menambah konsep kanonik.
+
+## Status Review
+
+Seluruh 82 record sudah ditinjau. Tidak ada record yang memerlukan konsep gejala atau pengendalian kanonik baru, dan tidak ada penyakit yang menjadi tanpa gejala atau tanpa pengendalian (`KB_COMPLETENESS.json`: 0 dan 0).

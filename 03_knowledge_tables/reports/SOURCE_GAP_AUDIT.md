@@ -11,7 +11,7 @@ Sumber yang diaudit: `00_sumber_data/05_PenyakitUtamaKedelai.md`, `00_sumber_dat
 | Penyakit | 53 |
 | Kalimat sumber: gejala belum dipetakan | 45 |
 | Kalimat sumber: pengendalian belum dipetakan | 37 |
-| Baris audit metadata | 80 |
+| Baris audit metadata | 72 |
 | Unit sumber menyebut drainase | 3 |
 | Unit sumber menyebut rotasi/pergiliran | 26 |
 | Klaim fase penyakit | 117 |
@@ -22,9 +22,9 @@ Sumber yang diaudit: `00_sumber_data/05_PenyakitUtamaKedelai.md`, `00_sumber_dat
 
 | Gap | available | partial | absent |
 |---|---:|---:|---:|
-| Severity | 24 | 5 | 10 |
+| Severity | 20 | 4 | 8 |
 | Fase | 0 | 0 | 0 |
-| Varietas tahan | 4 | 27 | 10 |
+| Varietas tahan | 4 | 26 | 10 |
 | Nama Inggris | 0 | 0 | 0 |
 
 ## Cakupan sumber eksternal
@@ -51,7 +51,6 @@ Klaim `kurasi_pakar` yang belum punya bukti: 50. Daftar lengkap ada di `curated/
 
 | Tanaman | Penyakit | Gap | Status | Alasan | Bukti/kutipan | Sumber |
 |---|---|---|---|---|---|---|
-| Jagung | Penyakit Busuk Pelepah | Severity | absent | Tidak ada kalimat severity di unit penyakit/tanaman. |  |  |
 | Jagung | Penyakit Busuk Pelepah | Varietas tahan | absent | Tidak ada varietas/kultivar yang disebut. |  |  |
 | Jagung | Penyakit Hawar Daun | Varietas tahan | available | Ada nama varietas/kultivar dengan status tahan/toleran/rentan. | selain itu juga dapat dilakukan dengan menggunakan varietas tahan terhadap hawar daun. | DOC002 DOC002_P102_B005 hal. 102 |
 | Jagung | Penyakit Layu Stewart | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | varietas jagung bersari bebas (lamuru, srikandi dan arjuna) dan hibrida (pioneer 21, bima 5, bisi 16, dekal b) menunjukkan respons yang beragam yaitu dari agak rentan hingga tahan, sedangkan varietas jagung manis (virginia, hawaii, s. huat, | DOC002 DOC002_P108_B003 hal. 108 |
@@ -59,7 +58,6 @@ Klaim `kurasi_pakar` yang belum punya bukti: 50. Daftar lengkap ada di `curated/
 | KacangHijau | Penyakit Layu | Severity | available | Ada angka kehilangan hasil/keparahan/intensitas. | kelembapan tanah juga mempengaruhi kejadian penyakit di lapang. | DOC005 DOC005_C064_01 hal. 64 |
 | KacangTanah | Penyakit Belang (Mottle) | Severity | partial | Ada pernyataan kualitatif (berat/ringan/merugikan), tanpa angka. | selain itu, upaya untuk mengurangi intensitas serangan pstv yaitu dengan menggunakan mulsa mengkilap. | DOC002 DOC002_P074_B002 hal. 74 |
 | KacangTanah | Penyakit Belang (Mottle) | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | penanaman varietas kacang tanah tahan pstv merupakan cara pengendalian yang efektif, murah, dan dapat dikombinasikan dengan cara pengendalian yang lain. | DOC002 DOC002_P073_B006 hal. 73 |
-| KacangTanah | Penyakit Layu Bakteri | Severity | absent | Tidak ada kalimat severity di unit penyakit/tanaman. |  |  |
 | KacangTanah | Penyakit Layu Bakteri | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | kacang tanah umumnya kurang rentan dibandingkan tomat, kentang, tembakau dan terung. | DOC002 DOC002_P074_B008 hal. 74 |
 | Kedelai | Penyakit Antraknosa | Severity | partial | Ada pernyataan kualitatif (berat/ringan/merugikan), tanpa angka. | benih terinfeksi berakibat kehilangan hasil lebih tinggi, dibandingkan infeksi pada batang. | DOC005 DOC005_C031_01 hal. 31 |
 | Kedelai | Penyakit Antraknosa | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | penentuan varietas yang digunakan sebaiknya merujuk pada sejarah lahan, jika lahan tersebut merupakan lahan endemik c. truncatum, maka pemilihan benih sehat dari varietas yang tahan merupakan pilihan yang tepat. | DOC005 DOC005_C031_01 hal. 31 |
@@ -67,7 +65,6 @@ Klaim `kurasi_pakar` yang belum punya bukti: 50. Daftar lengkap ada di `curated/
 | Kedelai | Penyakit Bakteri Pustul | Varietas tahan | absent | Tidak ada varietas/kultivar yang disebut. |  |  |
 | Kedelai | Penyakit Bercak Biji Ungu | Severity | available | Ada angka kehilangan hasil/keparahan/intensitas. | penyakit bercak biji ungu atau hawar daun cercospora merupakan penyakit yang penting juga pada tanaman kedelai karena dapat menyebabkan kehilangan hasil. | DOC002 DOC002_P053_B004 hal. 53 |
 | Kedelai | Penyakit Bercak Biji Ungu | Varietas tahan | absent | Tidak ada varietas/kultivar yang disebut. |  |  |
-| Kedelai | Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot) | Severity | available | Ada angka kehilangan hasil/keparahan/intensitas. | pada intensitas serangan yang bintik menjadi berkembang pada bagian daun hingga menutupi 30% bagian | DOC002 DOC002_P047_B009 hal. 47 |
 | Kedelai | Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot) | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | pengendalian penyakit ini dapat dilakukan dengan menanam varietas yang tahan terhadap patogen c. sojina (giesler, 2013). | DOC002 DOC002_P048_B005 hal. 48 |
 | Kedelai | Penyakit Bercak Target | Severity | absent | Tidak ada kalimat severity di unit penyakit/tanaman. |  |  |
 | Kedelai | Penyakit Bercak Target | Varietas tahan | absent | Tidak ada varietas/kultivar yang disebut. |  |  |
@@ -83,8 +80,6 @@ Klaim `kurasi_pakar` yang belum punya bukti: 50. Daftar lengkap ada di `curated/
 | Kedelai | Penyakit Mosaik Kedelai (Soybean Mosaic Virus) | Varietas tahan | absent | Tidak ada varietas/kultivar yang disebut. |  |  |
 | Kedelai | Penyakit Rebah Kecambah | Severity | available | Ada angka kehilangan hasil/keparahan/intensitas. | hasil penelitian yang dilakukan oleh fitria and masnilah, (2020) pada beberapa varietas kedelai terhadap patogen s. rolfsii diketahui bahwa varietas dena 1 tingkat keparahan penyakitnya lebih rendah dibandingkan dengan varietas anjasmoro, d | DOC002 DOC002_P040_B002 hal. 40 |
 | Kedelai | Penyakit Rebah Kecambah | Varietas tahan | available | Ada nama varietas/kultivar dengan status tahan/toleran/rentan. | pengendalian dengan varietas tahan menjadi salah satu pengendalian yang efektif. | DOC002 DOC002_P040_B002 hal. 40 |
-| Kedelai | Penyakit Rebah Semai | Severity | available | Ada angka kehilangan hasil/keparahan/intensitas. | hasil penelitian yang dilakukan oleh fitria and masnilah, (2020) pada beberapa varietas kedelai terhadap patogen s. rolfsii diketahui bahwa varietas dena 1 tingkat keparahan penyakitnya lebih rendah dibandingkan dengan varietas anjasmoro, d | DOC002 DOC002_P040_B002 hal. 40 |
-| Kedelai | Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus) | Severity | available | Ada angka kehilangan hasil/keparahan/intensitas. | virus) pada tanaman kedelai dengan skor keparahan penyakit 0: tidak ada | DOC002 DOC002_P059_B008 hal. 59 |
 | Kedelai | Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus) | Varietas tahan | available | Ada nama varietas/kultivar dengan status tahan/toleran/rentan. | hal ini dipengaruhi oleh faktor varietas tanaman yang ditanam, umur tanaman yang terinfeksi dan | DOC002 DOC002_P059_B011 hal. 59 |
 | Padi | Penyakit Blas | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | adapun bentuk, warna dan ukuran dari bercak dapat bervariasi tergantung dari umur dan ketahanan varietas tanaman serta umur dari bercak (ou 1985). | DOC002 DOC002_P030_B002 hal. 30 |
 | Padi | Penyakit Hawar Daun Bakteri | Varietas tahan | available | Ada nama varietas/kultivar dengan status tahan/toleran/rentan. | selain itu penanaman varietas tahan yang sesuai dengan patotipe patogen (sudir et al. (2012). | DOC002 DOC002_P028_B004 hal. 28 |
@@ -95,10 +90,8 @@ Klaim `kurasi_pakar` yang belum punya bukti: 50. Daftar lengkap ada di `curated/
 | UbiJalar | layu fusarium | Severity | absent | Tidak ada kalimat severity di unit penyakit/tanaman. |  |  |
 | UbiJalar | layu fusarium | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | ubi jalar yang terserang f. oxysporum f.sp. batatas terjadi degradasi atau pengurangan klorofil pada genotipe yang rentan dan sangat rentan (mousa et al., 2018) tetapi penurunan klorofil paling rendah pada genotipe yang resistan (dinu et al | DOC002 DOC002_P081_B009 hal. 81 |
 | UbiJalar | Penyakit bercak kuning | Severity | available | Ada angka kehilangan hasil/keparahan/intensitas. | kejadian penyakit akibat spfmv pun dapat berbeda tergantung daerah agrioekologinya (tugume, mukasa and valkonen, 2008). | DOC002 DOC002_P086_B003 hal. 86 |
-| UbiJalar | Penyakit bercak kuning | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | pengendalian yang dapat dilakukan dengan cara menggunakan varietas tahan, menggunakan bibit, setek atau bahan tanam yang bebas virus, rotasi tanaman, sanitasi dan eradikasi tanaman, serta mengendalikan serangga vektor (saleh et al., 2015). | DOC002 DOC002_P086_B006 hal. 86 |
 | UbiJalar | Penyakit busuk hitam (black rot) | Severity | partial | Ada pernyataan kualitatif (berat/ringan/merugikan), tanpa angka. | penyakit busuk hitam (black rot) disebabkan oleh jamur ceratocystis fimbriata menjadi salah satu ancaman produksi pada ubi jalar di dunia (muramoto et al., 2012) dan menyebabkan kerusakan parah selama penyimpanan pascapanen (baker et al., 2 | DOC002 DOC002_P087_B004 hal. 87 |
 | UbiJalar | Penyakit busuk hitam (black rot) | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | sterilisasi akar atau bahan sebelum ditanam di persemaian, sterilisasi tanah dan rotasi tanaman efektif untuk pencegahan menggunakan kultivar yang tahan (okada et al., 2017). | DOC002 DOC002_P087_B008 hal. 87 |
-| UbiJalar | Penyakit kudis | Severity | partial | Ada pernyataan kualitatif (berat/ringan/merugikan), tanpa angka. | daun menjadi tidak produktif dalam fotosintesis jika pada tingkat serangan berat, sehingga hasil ubi rendah dan bahkan tidak menghasilkan sama sekali (rukmana, 1997). | DOC002 DOC002_P083_B005 hal. 83 |
 | UbiKayu | Antraknosa | Severity | available | Ada angka kehilangan hasil/keparahan/intensitas. | salah satunya yaitu dengan tujuan mengurangi kehilangan hasil, khususnya kehilangan hasil yang disebabkan oleh serangan penyakit tanaman. | DOC002 DOC002_P090_B003 hal. 90 |
 | UbiKayu | Antraknosa | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | upaya untuk mengurangi kehilangan hasil panen atau penurunan produktivitas akibat serangan penyakit pada tanaman ubi kayu yaitu di antaranya dapat dilakukan melalui penggunaan tanaman tahan penyakit dan seleksi ketat terhadap bahan perbanya | DOC002 DOC002_P096_B008 hal. 96 |
 | UbiKayu | Antraknosa | Severity | available | Ada angka kehilangan hasil/keparahan/intensitas. | salah satunya yaitu dengan tujuan mengurangi kehilangan hasil, khususnya kehilangan hasil yang disebabkan oleh serangan penyakit tanaman. | DOC002 DOC002_P090_B003 hal. 90 |
@@ -127,7 +120,6 @@ Klaim `kurasi_pakar` yang belum punya bukti: 50. Daftar lengkap ada di `curated/
 | UbiKayu | Nekrosis pada titik tunas (Cassava bud necrosis) | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | upaya untuk mengurangi kehilangan hasil panen atau penurunan produktivitas akibat serangan penyakit pada tanaman ubi kayu yaitu di antaranya dapat dilakukan melalui penggunaan tanaman tahan penyakit dan seleksi ketat terhadap bahan perbanya | DOC002 DOC002_P096_B008 hal. 96 |
 | UbiKayu | Sapu setan (Witches broom) | Severity | available | Ada angka kehilangan hasil/keparahan/intensitas. | salah satunya yaitu dengan tujuan mengurangi kehilangan hasil, khususnya kehilangan hasil yang disebabkan oleh serangan penyakit tanaman. | DOC002 DOC002_P090_B003 hal. 90 |
 | UbiKayu | Sapu setan (Witches broom) | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | upaya untuk mengurangi kehilangan hasil panen atau penurunan produktivitas akibat serangan penyakit pada tanaman ubi kayu yaitu di antaranya dapat dilakukan melalui penggunaan tanaman tahan penyakit dan seleksi ketat terhadap bahan perbanya | DOC002 DOC002_P096_B008 hal. 96 |
-| UbiKayu | Superelongasi | Severity | available | Ada angka kehilangan hasil/keparahan/intensitas. | salah satunya yaitu dengan tujuan mengurangi kehilangan hasil, khususnya kehilangan hasil yang disebabkan oleh serangan penyakit tanaman. | DOC002 DOC002_P090_B003 hal. 90 |
 | UbiKayu | Superelongasi | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | upaya untuk mengurangi kehilangan hasil panen atau penurunan produktivitas akibat serangan penyakit pada tanaman ubi kayu yaitu di antaranya dapat dilakukan melalui penggunaan tanaman tahan penyakit dan seleksi ketat terhadap bahan perbanya | DOC002 DOC002_P096_B008 hal. 96 |
 | UbiKayu | Tanaman kerdil (stunt) | Severity | available | Ada angka kehilangan hasil/keparahan/intensitas. | salah satunya yaitu dengan tujuan mengurangi kehilangan hasil, khususnya kehilangan hasil yang disebabkan oleh serangan penyakit tanaman. | DOC002 DOC002_P090_B003 hal. 90 |
 | UbiKayu | Tanaman kerdil (stunt) | Varietas tahan | partial | Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas. | upaya untuk mengurangi kehilangan hasil panen atau penurunan produktivitas akibat serangan penyakit pada tanaman ubi kayu yaitu di antaranya dapat dilakukan melalui penggunaan tanaman tahan penyakit dan seleksi ketat terhadap bahan perbanya | DOC002 DOC002_P096_B008 hal. 96 |

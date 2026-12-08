@@ -1,6 +1,6 @@
 # Daftar Sumber Data — KBR TaniCare
 
-> Dibuat otomatis oleh `03_knowledge_tables/src/build_sources.py` pada 2026-12-07.
+> Dibuat otomatis oleh `03_knowledge_tables/src/build_sources.py` pada 2026-12-08.
 > Jangan diedit manual. Scope: 7 tanaman (Padi, Kedelai, Jagung, Ubi Jalar, Ubi Kayu, Kacang Tanah, Kacang Hijau).
 
 ## Ringkasan

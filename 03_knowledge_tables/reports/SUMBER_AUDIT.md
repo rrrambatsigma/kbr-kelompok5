@@ -1,6 +1,6 @@
 # Audit Sumber dan Provenance
 
-> Dibuat otomatis oleh `03_knowledge_tables/src/build_sources.py` pada 2026-12-07.
+> Dibuat otomatis oleh `03_knowledge_tables/src/build_sources.py` pada 2026-12-08.
 
 ## Ringkasan
 

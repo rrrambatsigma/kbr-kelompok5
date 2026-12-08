@@ -6,9 +6,9 @@
     "pathogen_links": 78,
     "control_records_disease": 257,
     "control_records_chapter": 45,
-    "metadata_rows": 50,
-    "named_individuals": 1366,
-    "triples": 22088,
+    "metadata_rows": 62,
+    "named_individuals": 1374,
+    "triples": 22219,
     "classes": 147,
     "object_properties": 46,
     "data_properties": 48
@@ -2285,7 +2285,7 @@
   },
   "definitions": {
     "filled": 369,
-    "missing": 1018,
+    "missing": 1026,
     "by_type": {
       "Angin": {
         "total": 0,
@@ -2348,9 +2348,9 @@
         "missing": 0
       },
       "BuktiSumber": {
-        "total": 172,
+        "total": 180,
         "filled": 0,
-        "missing": 172
+        "missing": 180
       },
       "Buku": {
         "total": 6,
@@ -3554,6 +3554,36 @@
         "name": "Vima 2",
         "plant": "KacangHijau",
         "disease": "PenyakitEmbunTepungKacangHijau"
+      },
+      {
+        "local": "VarietasMouwebsi",
+        "name": "Mouwebsi",
+        "plant": "UbiJalar",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "local": "VarietasWonembai",
+        "name": "Wonembai",
+        "plant": "UbiJalar",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "local": "VarietasKuyage2",
+        "name": "Kuyage-2",
+        "plant": "UbiJalar",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "local": "VarietasInanwatan4",
+        "name": "Inanwatan-4",
+        "plant": "UbiJalar",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "local": "VarietasAbomourow",
+        "name": "Abomourow",
+        "plant": "UbiJalar",
+        "disease": "PenyakitBercakKuningUbiJalar"
       }
     ],
     "resistant_links": [
@@ -3820,6 +3850,26 @@
       {
         "variety": "VarietasVima2",
         "disease": "PenyakitEmbunTepungKacangHijau"
+      },
+      {
+        "variety": "VarietasMouwebsi",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "variety": "VarietasWonembai",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "variety": "VarietasKuyage2",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "variety": "VarietasInanwatan4",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "variety": "VarietasAbomourow",
+        "disease": "PenyakitBercakKuningUbiJalar"
       }
     ],
     "susceptible_links": [
@@ -4613,6 +4663,78 @@
       "gap": "phase",
       "value": "FasePengisianPolong",
       "evidence": "BuktiMetadataPhasePenyakitBercakDaunKacangHijau2"
+    },
+    {
+      "disease": "PenyakitRebahSemaiKedelai",
+      "gap": "severity",
+      "value": "Hasil penelitian yang dilakukan oleh Fitria and Masnilah, (2020) pada beberapa varietas kedelai terhadap patogen S. rolfsii diketahui bahwa Varietas Dena 1 tingkat keparahan penyakitnya lebih rendah dibandingkan dengan varietas Anjasmoro, Devon 1, Dering 1, Grobogan, dan Dega 1 yaitu 30% yang termasuk ke dalam varietas tahan.",
+      "evidence": "BuktiMetadataSeverityPenyakitRebahSemaiKedelai"
+    },
+    {
+      "disease": "PenyakitLayuBakteriKacangTanah",
+      "gap": "severity",
+      "value": "Insiden penyakit 4-8% pada kultivar kacang tanah resisten dan 10-30% pada yang rentan.",
+      "evidence": "BuktiMetadataSeverityPenyakitLayuBakteriKacangTanah"
+    },
+    {
+      "disease": "PenyakitKudisUbiJalar",
+      "gap": "severity",
+      "value": "Penyakit ini termasuk penyakit penting pada ubi jalar dan pada klon yang rentan dapat menurunkan produksi umbi 20-50% (Ramsey et al., 1988 dalam Martanto, Tanati and Baan, 2016).",
+      "evidence": "BuktiMetadataSeverityPenyakitKudisUbiJalar"
+    },
+    {
+      "disease": "SuperelongasiUbiKayu",
+      "gap": "severity",
+      "value": "Penyakit superelongasi yaitu penyakit yang dapat menyebabkan kehilangan hasil sampai 80% dari total produksi tanaman muda.",
+      "evidence": "BuktiMetadataSeveritySuperelongasiUbiKayu"
+    },
+    {
+      "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+      "gap": "severity",
+      "value": "Akibat infeksi patogen CMMV pada pertanaman kedelai mampu menurunkan hasil produksi mencapai 14-18% (Saleh and Baliadi, 2006).",
+      "evidence": "BuktiMetadataSeverityPenyakitSamarKacangTunggakCowpeaMildMot"
+    },
+    {
+      "disease": "PenyakitBusukPelepahJagung",
+      "gap": "severity",
+      "value": "Djaenuddin et al., (2017) melaporkan bahwa pengendalian busuk pelepah menggunakan agens hayati Bacillus subtilis TM4 dapat menekan keparahan penyakit sebesar 63.4% dibandingkan dengan kontrol positif sebesar 83.5%.",
+      "evidence": "BuktiMetadataSeverityPenyakitBusukPelepahJagung"
+    },
+    {
+      "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+      "gap": "severity",
+      "value": "Pada intensitas serangan yang bintik menjadi berkembang pada bagian daun hingga menutupi 30% bagian",
+      "evidence": "BuktiMetadataSeverityPenyakitBercakDaunMataKatakFrogeyeLeafS"
+    },
+    {
+      "disease": "PenyakitBercakKuningUbiJalar",
+      "gap": "variety",
+      "value": "Mouwebsi",
+      "evidence": "BuktiMetadataVarietyPenyakitBercakKuningUbiJalar"
+    },
+    {
+      "disease": "PenyakitBercakKuningUbiJalar",
+      "gap": "variety",
+      "value": "Wonembai",
+      "evidence": "BuktiMetadataVarietyPenyakitBercakKuningUbiJalar"
+    },
+    {
+      "disease": "PenyakitBercakKuningUbiJalar",
+      "gap": "variety",
+      "value": "Kuyage-2",
+      "evidence": "BuktiMetadataVarietyPenyakitBercakKuningUbiJalar"
+    },
+    {
+      "disease": "PenyakitBercakKuningUbiJalar",
+      "gap": "variety",
+      "value": "Inanwatan-4",
+      "evidence": "BuktiMetadataVarietyPenyakitBercakKuningUbiJalar"
+    },
+    {
+      "disease": "PenyakitBercakKuningUbiJalar",
+      "gap": "variety",
+      "value": "Abomourow",
+      "evidence": "BuktiMetadataVarietyPenyakitBercakKuningUbiJalar"
     }
   ],
   "pathogen_links": [
@@ -5330,7 +5452,7 @@
     }
   ],
   "data_quality": {
-    "fragment_quotes": 222,
+    "fragment_quotes": 223,
     "unmapped_symptoms": 0,
     "unmapped_controls": 37,
     "unknown_pathogens": 0,

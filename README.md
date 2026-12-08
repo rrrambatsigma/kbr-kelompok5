@@ -38,23 +38,23 @@ menyimpan RDF dan melayani SPARQL read-only.
 
 ## Angka kunci
 
-- Ontologi kanonik: **22.088 triple**, **1.366 individu**, **147 kelas bernama**,
+- Ontologi kanonik: **22.219 triple**, **1.374 individu**, **147 kelas bernama**,
   **46 object property PTP**, **48 data property**, **53 penyakit**, **7 tanaman**,
   **78 tautan penyakit-patogen**.
-- `ontology_md.ttl`: **33.117 triple**; `ontology_md_inferred.ttl`: **38.754 triple**,
+- `ontology_md.ttl`: **33.248 triple**; `ontology_md_inferred.ttl`: **38.885 triple**,
   **36 aturan SWRL**, dan **53 diagnosis demo**; closure Pellet penuh termasuk kategori
   penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1).
 - **192 pengamatan gejala kanonik**; **0** pengamatan belum dipetakan.
 - **249 baris praktik budidaya**: 190 umum DOC004 + 59 spesifik DOC002/DOC005; semua
   punya node bukti dan locator/halaman sumber.
-- **79 tautan varietas**, **118 tautan fase**, **50 baris metadata terkurasi**.
-- **1.648 baris fakta enrichment/praktik** dan **593 deskripsi `rdfs:comment`**.
+- **79 varietas** (**86 tautan** tahan/rentan), **119 tautan fase**, **62 baris metadata terkurasi**.
+- **1.648 baris fakta enrichment/praktik** dan **592 deskripsi `rdfs:comment`**.
 - Registry sumber: **68 sumber** (59 dipakai), **0** dipakai tanpa node ontology,
   **0** sumber non-verified dipakai sebagai bukti; lihat
   `01_knowledge_sources/DAFTAR_SUMBER.md`.
 - Audit terbaru: **7/7 tanaman** punya lingkungan + tanah + praktik, **53/53 penyakit**
-  punya detail faktor risiko, **severity 39**, **varietas tahan 41**, dan
-  **nama Inggris 43** masih kosong. Angka ini best-effort, bukan target yang
+  punya detail faktor risiko, **severity 32**, **varietas tahan 40**, dan
+  **nama Inggris 0** masih kosong. Angka ini best-effort, bukan target yang
   dipaksakan.
 
 ## Menjalankan pipeline

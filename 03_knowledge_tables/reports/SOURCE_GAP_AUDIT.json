@@ -3,17 +3,17 @@
     "diseases": 53,
     "unmapped_source_symptoms": 45,
     "unmapped_source_controls": 37,
-    "metadata_rows": 80,
+    "metadata_rows": 72,
     "status_counts": {
       "severity": {
-        "absent": 10,
-        "available": 24,
-        "partial": 5
+        "available": 20,
+        "partial": 4,
+        "absent": 8
       },
       "variety": {
         "absent": 10,
         "available": 4,
-        "partial": 27
+        "partial": 26
       }
     },
     "symptom_errors": [],
@@ -1241,16 +1241,6 @@
       "plant": "Jagung",
       "disease": "PenyakitBusukPelepahJagung",
       "label": "Penyakit Busuk Pelepah",
-      "gap": "severity",
-      "status": "absent",
-      "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Jagung",
-      "disease": "PenyakitBusukPelepahJagung",
-      "label": "Penyakit Busuk Pelepah",
       "gap": "variety",
       "status": "absent",
       "reason": "Tidak ada varietas/kultivar yang disebut.",
@@ -1375,16 +1365,6 @@
       "plant": "KacangTanah",
       "disease": "PenyakitLayuBakteriKacangTanah",
       "label": "Penyakit Layu Bakteri",
-      "gap": "severity",
-      "status": "absent",
-      "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "KacangTanah",
-      "disease": "PenyakitLayuBakteriKacangTanah",
-      "label": "Penyakit Layu Bakteri",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1495,25 +1475,6 @@
       "reason": "Tidak ada varietas/kultivar yang disebut.",
       "candidate": {},
       "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
-      "label": "Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot)",
-      "gap": "severity",
-      "status": "available",
-      "reason": "Ada angka kehilangan hasil/keparahan/intensitas.",
-      "candidate": {
-        "text": "Pada intensitas serangan yang bintik menjadi berkembang pada bagian daun hingga menutupi 30% bagian",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P047_B009",
-        "page": "47",
-        "section": "",
-        "subsection": "2.2.7 Penyakit Bercak Daun Mata Katak (Frogeye Leaf",
-        "scope": "disease"
-      },
-      "candidate_count": "2"
     },
     {
       "plant": "Kedelai",
@@ -1712,44 +1673,6 @@
     },
     {
       "plant": "Kedelai",
-      "disease": "PenyakitRebahSemaiKedelai",
-      "label": "Penyakit Rebah Semai",
-      "gap": "severity",
-      "status": "available",
-      "reason": "Ada angka kehilangan hasil/keparahan/intensitas.",
-      "candidate": {
-        "text": "Hasil penelitian yang dilakukan oleh Fitria and Masnilah, (2020) pada beberapa varietas kedelai terhadap patogen S. rolfsii diketahui bahwa Varietas Dena 1 tingkat keparahan penyakitnya lebih rendah dibandingkan dengan varietas Anjasmoro, Devon 1, Dering 1, Grobogan, dan Dega 1 yaitu 30% yang termasuk ke dalam varietas tahan.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P040_B002",
-        "page": "40",
-        "section": "",
-        "subsection": "",
-        "scope": "disease_context"
-      },
-      "candidate_count": "2"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
-      "label": "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)",
-      "gap": "severity",
-      "status": "available",
-      "reason": "Ada angka kehilangan hasil/keparahan/intensitas.",
-      "candidate": {
-        "text": "Virus) pada Tanaman Kedelai dengan Skor Keparahan Penyakit 0: Tidak Ada",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P059_B008",
-        "page": "59",
-        "section": "",
-        "subsection": "2.4.2 Penyakit Samar Kacang Tunggak (Cowpea Mild",
-        "scope": "disease"
-      },
-      "candidate_count": "2"
-    },
-    {
-      "plant": "Kedelai",
       "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
       "label": "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)",
       "gap": "variety",
@@ -1895,25 +1818,6 @@
     },
     {
       "plant": "UbiJalar",
-      "disease": "PenyakitBercakKuningUbiJalar",
-      "label": "Penyakit bercak kuning",
-      "gap": "variety",
-      "status": "partial",
-      "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
-      "candidate": {
-        "text": "Pengendalian yang dapat dilakukan dengan cara menggunakan varietas tahan, menggunakan bibit, setek atau bahan tanam yang bebas virus, rotasi tanaman, sanitasi dan eradikasi tanaman, serta mengendalikan serangga vektor (Saleh et al., 2015).",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P086_B006",
-        "page": "86",
-        "section": "4.4 Sweet Potato Feathery Mottle Virus",
-        "subsection": "",
-        "scope": "disease"
-      },
-      "candidate_count": "1"
-    },
-    {
-      "plant": "UbiJalar",
       "disease": "PenyakitBusukHitamBlackRotUbiJalar",
       "label": "Penyakit busuk hitam (black rot)",
       "gap": "severity",
@@ -1945,25 +1849,6 @@
         "source_id": "DOC002_P087_B008",
         "page": "87",
         "section": "4.5 Ceratocystis Fimbriata",
-        "subsection": "",
-        "scope": "disease"
-      },
-      "candidate_count": "1"
-    },
-    {
-      "plant": "UbiJalar",
-      "disease": "PenyakitKudisUbiJalar",
-      "label": "Penyakit kudis",
-      "gap": "severity",
-      "status": "partial",
-      "reason": "Ada pernyataan kualitatif (berat/ringan/merugikan), tanpa angka.",
-      "candidate": {
-        "text": "Daun menjadi tidak produktif dalam fotosintesis jika pada tingkat serangan berat, sehingga hasil ubi rendah dan bahkan tidak menghasilkan sama sekali (Rukmana, 1997).",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P083_B005",
-        "page": "83",
-        "section": "4.3 Spaceloma batatas",
         "subsection": "",
         "scope": "disease"
       },
@@ -2500,25 +2385,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "SuperelongasiUbiKayu",
-      "label": "Superelongasi",
-      "gap": "severity",
-      "status": "available",
-      "reason": "Ada angka kehilangan hasil/keparahan/intensitas.",
-      "candidate": {
-        "text": "Salah satunya yaitu dengan tujuan mengurangi kehilangan hasil, khususnya kehilangan hasil yang disebabkan oleh serangan penyakit tanaman.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P090_B003",
-        "page": "90",
-        "section": "5.1 Pendahuluan",
-        "subsection": "",
-        "scope": "plant"
-      },
-      "candidate_count": "3"
     },
     {
       "plant": "UbiKayu",

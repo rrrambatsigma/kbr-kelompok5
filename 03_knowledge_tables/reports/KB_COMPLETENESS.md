@@ -15,10 +15,10 @@ Sumber: `04_ontology/ontology_md_inferred.ttl`
 | Memakai fallback pengendalian tanaman | 0 |
 | Tanpa pengendalian sama sekali | 0 |
 | Tanpa bagian tanaman | 0 |
-| Tanpa severity | 39 |
+| Tanpa severity | 32 |
 | Tanpa fase | 0 |
 | Tanaman tanpa fase pertumbuhan | 0 |
-| Tanpa varietas tahan | 41 |
+| Tanpa varietas tahan | 40 |
 | Tanpa deskripsi penyakit | 0 |
 | Tanpa nama Inggris | 0 |
 | Tanaman tanpa kondisi tumbuh | 0 |
@@ -37,10 +37,10 @@ Sumber: `04_ontology/ontology_md_inferred.ttl`
 | Tanaman tanpa kondisi tumbuh | 0 | Inti | DOC002/DOC005/EXTERNAL_ENV | Isi kondisi tumbuh |
 | Penyakit tanpa gejala | 0 | Mapping | DOC002/DOC005 | Triage lalu petakan/exception |
 | Penyakit tanpa pengendalian | 0 | Mapping | DOC002/DOC005 | Triage lalu petakan/exception |
-| Tanpa severity | 39 | Best-effort | DOC002/DOC005 | Isi bila sumber eksplisit |
+| Tanpa severity | 32 | Best-effort | DOC002/DOC005 | Isi bila sumber eksplisit |
 | Tanpa fase | 0 | Best-effort | DOC002/DOC005 | Isi bila sumber eksplisit |
 | Tanaman tanpa fase pertumbuhan | 0 | Best-effort | DOC002/DOC005/EXTERNAL_ENV | Isi fase pertumbuhan tanaman |
-| Tanpa varietas tahan | 41 | Best-effort | DOC002/DOC005 | Isi bila sumber eksplisit |
+| Tanpa varietas tahan | 40 | Best-effort | DOC002/DOC005 | Isi bila sumber eksplisit |
 | Tanpa nama Inggris | 0 | Best-effort | DOC002/DOC005/eksternal | Isi bila sumber eksplisit |
 
 ## Status per tanaman
@@ -80,13 +80,13 @@ Sumber: `04_ontology/ontology_md_inferred.ttl`
 | Kedelai | Penyakit Bercak Biji Ungu | 1 | ok | specific | 1 | - | ya | 4 | 0 | ya |
 | KacangHijau | Penyakit Bercak Daun | 2 | ok | specific | 1 | ya | ya | 3 | 0 | ya |
 | KacangTanah | Penyakit Bercak Daun | 4 | ok | specific | 1 | ya | ya | 7 | 6 | ya |
-| Kedelai | Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot) | 2 | ok | specific | 1 | - | ya | 2 | 0 | ya |
-| UbiJalar | Penyakit bercak kuning | 1 | ok | specific | 3 | - | ya | 7 | 0 | ya |
+| Kedelai | Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot) | 2 | ok | specific | 1 | ya | ya | 2 | 0 | ya |
+| UbiJalar | Penyakit bercak kuning | 1 | ok | specific | 3 | - | ya | 7 | 5 | ya |
 | Kedelai | Penyakit Bercak Target | 1 | ok | specific | 2 | - | ya | 3 | 0 | ya |
 | Padi | Penyakit Blas | 2 | ok | specific | 2 | ya | ya | 3 | 0 | ya |
 | Jagung | Penyakit Bulai | 2 | ok | specific | 2 | ya | ya | 4 | 3 | ya |
 | UbiJalar | Penyakit busuk hitam (black rot) | 1 | ok | specific | 3 | - | ya | 3 | 0 | ya |
-| Jagung | Penyakit Busuk Pelepah | 2 | ok | specific | 3 | - | ya | 2 | 0 | ya |
+| Jagung | Penyakit Busuk Pelepah | 2 | ok | specific | 3 | ya | ya | 2 | 0 | ya |
 | Kedelai | Penyakit Embun Palsu (Downy mildew) | 2 | ok | specific | 3 | ya | ya | 7 | 0 | ya |
 | KacangHijau | Penyakit Embun Tepung | 2 | ok | specific | 1 | ya | ya | 2 | 5 | ya |
 | Kedelai | Penyakit Embun Tepung (Powdery Mildew) | 2 | ok | specific | 1 | - | ya | 2 | 0 | ya |
@@ -99,18 +99,18 @@ Sumber: `04_ontology/ontology_md_inferred.ttl`
 | Kedelai | Penyakit Karat Daun | 3 | ok | specific | 1 | ya | ya | 6 | 6 | ya |
 | Kedelai | Penyakit Kerdil Kedelai (Soybean Stunt Virus) | 1 | ok | specific | 2 | - | ya | 3 | 0 | ya |
 | Padi | Penyakit Kerdil Rumput dan Kerdil Hampa | 1 | ok | specific | 2 | - | ya | 4 | 0 | ya |
-| UbiJalar | Penyakit kudis | 2 | ok | specific | 2 | - | ya | 3 | 12 | ya |
-| KacangTanah | Penyakit Layu Bakteri | 2 | ok | specific | 2 | - | ya | 2 | 0 | ya |
+| UbiJalar | Penyakit kudis | 2 | ok | specific | 2 | ya | ya | 3 | 12 | ya |
+| KacangTanah | Penyakit Layu Bakteri | 2 | ok | specific | 2 | ya | ya | 2 | 0 | ya |
 | Kedelai | Penyakit Layu Fusarium | 2 | ok | specific | 2 | - | ya | 4 | 0 | ya |
 | KacangHijau | Penyakit Layu | 2 | ok | specific | 3 | - | ya | 3 | 2 | ya |
 | Jagung | Penyakit Layu Stewart | 1 | ok | specific | 2 | ya | ya | 4 | 0 | ya |
 | Kedelai | Penyakit Mosaik Kedelai (Soybean Mosaic Virus) | 1 | ok | specific | 3 | - | ya | 5 | 0 | ya |
 | Kedelai | Penyakit Rebah Kecambah | 1 | ok | specific | 4 | - | ya | 7 | 0 | ya |
-| Kedelai | Penyakit Rebah Semai | 1 | ok | specific | 2 | - | ya | 4 | 6 | ya |
-| Kedelai | Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus) | 1 | ok | specific | 2 | - | ya | 4 | 0 | ya |
+| Kedelai | Penyakit Rebah Semai | 1 | ok | specific | 2 | ya | ya | 4 | 6 | ya |
+| Kedelai | Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus) | 1 | ok | specific | 2 | ya | ya | 4 | 0 | ya |
 | Padi | Penyakit Tungro | 1 | ok | specific | 3 | - | ya | 4 | 4 | ya |
 | UbiKayu | Sapu setan (Witches broom) | 1 | ok | specific | 1 | - | ya | 2 | 0 | ya |
-| UbiKayu | Superelongasi | 1 | ok | specific | 2 | - | ya | 2 | 0 | ya |
+| UbiKayu | Superelongasi | 1 | ok | specific | 2 | ya | ya | 2 | 0 | ya |
 | UbiKayu | Tanaman kerdil (stunt) | 1 | ok | specific | 1 | - | ya | 2 | 0 | ya |
 
 ## Patogen tanpa takson
