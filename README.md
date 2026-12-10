@@ -49,7 +49,7 @@ menyimpan RDF dan melayani SPARQL read-only.
   punya node bukti dan locator/halaman sumber.
 - **79 varietas** (**86 tautan** tahan/rentan), **119 tautan fase**, **62 baris metadata terkurasi**.
 - **1.648 baris fakta enrichment/praktik** dan **592 deskripsi `rdfs:comment`**.
-- Registry sumber: **68 sumber** (59 dipakai), **0** dipakai tanpa node ontology,
+- Registry sumber: **68 sumber** (60 dipakai), **0** dipakai tanpa node ontology,
   **0** sumber non-verified dipakai sebagai bukti; lihat
   `01_knowledge_sources/DAFTAR_SUMBER.md`.
 - Audit terbaru: **7/7 tanaman** punya lingkungan + tanah + praktik, **53/53 penyakit**
@@ -185,3 +185,12 @@ Detail konfigurasi, kontrak, dan troubleshooting ada di `06_backend/README.md`.
 - `03_knowledge_tables/reports/KB_COMPLETENESS.md` — dashboard gap KB.
 - `03_knowledge_tables/reports/SOURCE_GAP_AUDIT.md` — audit sumber per gap.
 - `03_knowledge_tables/reports/MAPPING_TRIAGE.md` — triage pemetaan gagal.
+- `03_knowledge_tables/reports/METADATA_CANDIDATES.md` — kandidat metadata dan status review.
+- `03_knowledge_tables/reports/SOURCE_CONFLICTS.md` — konflik antarsumber.
+
+## Lisensi
+
+Status: **belum ditetapkan** (menunggu keputusan tim). Jangan menganggap repo ini
+berlisensi terbuka sampai keputusan dicatat di sini. Sumber pihak ketiga tetap
+tunduk pada lisensi masing-masing.
+

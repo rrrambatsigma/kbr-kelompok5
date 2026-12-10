@@ -243,7 +243,7 @@ Narasi besar:
   - 19.326 triple enrichment
   - 1.367 individu enrichment
 - Rantai bukti di bawah: PDF → chunk → offset CSV → `BuktiSumber` → `prov:wasDerivedFrom`.
-- Angka pendukung: 899 node bukti; 1.600 tautan `didukungOleh`; 114 test ontology.
+- Angka pendukung: 899 node bukti; 1.600 tautan `didukungOleh`; 161 test ontology.
 
 **Poin di slide:**
 - Kanonik: 87 kelas, 32 object property, 34 data property.
@@ -484,8 +484,8 @@ Angka yang sering ditanyakan:
 - 7 tanaman.
 - 78 tautan penyakit-patogen.
 - 249 baris praktik budidaya.
-- 68 sumber terdaftar (59 dipakai).
-- 114 test ontology lulus.
+- 68 sumber terdaftar (60 dipakai).
+- 161 test ontology lulus.
 
 ---
 

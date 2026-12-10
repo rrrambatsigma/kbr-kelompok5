@@ -150,7 +150,10 @@ lingkungan, patogen/takson, jalur pengendalian, bagian tanaman, kondisi tumbuh,
 severity, fase, varietas, dan pemetaan gejala/kendali. Gap inti saat ini 0;
 severity/fase/varietas tetap best-effort dan dicatat apa adanya. Metadata
 eksplisit yang lolos verifikasi manual disimpan di `curated/metadata.csv`
-(62 baris: 12 severity, 11 fase, 1 nama Inggris, 38 relasi varietas).
+(62 baris: 12 severity, 11 fase, 1 nama Inggris, 38 relasi varietas). Kandidat
+yang belum terpakai ditinjau di `reports/METADATA_CANDIDATES.md`
+(`review_status`); konflik antarsumber dicatat di
+`reports/SOURCE_CONFLICTS.md`.
 
 `02_extraction/extracted_text/DOC005.chunks.jsonl` bersifat generated dan
 gitignored. Jalankan `python 02_extraction/build_doc005_chunks.py` sebelum
