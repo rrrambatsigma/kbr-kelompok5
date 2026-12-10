@@ -5831,6 +5831,20 @@ ptp:BuktiMetadataVarietyPenyakitEmbunTepungKacangHijau3 a ptp:BuktiSumber,
     skos:prefLabel "Bukti metadata variety Penyakit Embun Tepung (Kacang hijau)"@id ;
     prov:wasDerivedFrom ptp:BukuDOC005 .
 
+ptp:BuktiMetadataVarietyPenyakitKudisUbiJalar a ptp:BuktiSumber,
+        owl:NamedIndividual ;
+    rdfs:label "Bukti metadata variety Penyakit kudis (Ubi jalar)"@id ;
+    ptp:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ptp:dokumenSumber "DOC002" ;
+    ptp:halamanSumber "83" ;
+    ptp:identifierSumber "DOC002_P083_B008" ;
+    ptp:kutipanNormalisasi "kultivar Cangkuang dan Sukuh (kultivar tahan) memiliki kutikula yang tebal, mesofil yang tebal, ukuran stomata yang lebih kecil, dan kerapatan trikoma yang lebih tinggi"@id ;
+    ptp:kutipanSumber "kultivar Cangkuang dan Sukuh (kultivar tahan) memiliki kutikula yang tebal, mesofil yang tebal, ukuran stomata yang lebih kecil, dan kerapatan trikoma yang lebih tinggi"@id ;
+    dcterms:source "DOC002"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Bukti metadata variety Penyakit kudis (Ubi jalar)"@id ;
+    prov:wasDerivedFrom ptp:BukuDOC002 .
+
 ptp:BuktiPengendalianLayuFusariumUbiJalar3 a ptp:BuktiPengendalian,
         owl:NamedIndividual ;
     rdfs:label "Bukti pengendalian layu fusarium (Ubi jalar)"@id ;
@@ -8219,6 +8233,17 @@ ptp:VarietasCamar a ptp:Varietas,
     rdfs:comment "Varietas tanaman yang disebut pada sumber."@id ;
     skos:definition "Varietas Camar dari tanaman Kacang hijau; diketahui tahan terhadap penyakit Penyakit Embun Tepung."@id ;
     skos:prefLabel "Camar"@id .
+
+ptp:VarietasCangkuang a ptp:Varietas,
+        owl:NamedIndividual ;
+    rdfs:label "Cangkuang"@id ;
+    ptp:didukungOleh ptp:BuktiMetadataVarietyPenyakitKudisUbiJalar ;
+    ptp:merupakanVarietasDari ptp:UbiJalar ;
+    ptp:tahanTerhadap ptp:PenyakitKudisUbiJalar ;
+    dcterms:source "Turunan relasi ontology"@id ;
+    rdfs:comment "Varietas tanaman yang disebut pada sumber."@id ;
+    skos:definition "Varietas Cangkuang dari tanaman Ubi jalar; diketahui tahan terhadap penyakit Penyakit kudis."@id ;
+    skos:prefLabel "Cangkuang"@id .
 
 ptp:VarietasDega1 a ptp:Varietas,
         owl:NamedIndividual ;
@@ -20314,28 +20339,6 @@ ptp:Pupuk a owl:Class ;
     skos:definition "Subkelas Faktor Budidaya yang menghimpun jenis pupuk yang diaplikasikan."@id ;
     skos:prefLabel "Pupuk"@id .
 
-ptp:UbiJalar a ptp:UmbiUmbian,
-        owl:NamedIndividual ;
-    rdfs:label "Ubi jalar"@id ;
-    ptp:diserangPenyakit ptp:LayuFusariumUbiJalar,
-        ptp:PenyakitBercakKuningUbiJalar,
-        ptp:PenyakitBusukHitamBlackRotUbiJalar,
-        ptp:PenyakitKudisUbiJalar ;
-    ptp:identifierSumber "PLANT_004" ;
-    ptp:memilikiVarietas ptp:VarietasAbomourow,
-        ptp:VarietasBonsasarai,
-        ptp:VarietasInanwatan4,
-        ptp:VarietasKuyage2,
-        ptp:VarietasMouwebsi,
-        ptp:VarietasWonembai ;
-    ptp:namaIlmiah "Ipomoea batatas L. (Lam)" ;
-    dcterms:source "Kurasi pakar"@id ;
-    rdfs:comment "Tanaman pangan dalam ruang lingkup knowledge base."@id ;
-    skos:altLabel "Ipomoea batatas"@id,
-        "ubi jalar"@id ;
-    skos:definition "Tanaman pangan umbi-umbian penghasil umbi akar yang kaya karbohidrat."@id ;
-    skos:prefLabel "Ubi jalar"@id .
-
 ptp:ObservasiLingkungan a owl:Class ;
     rdfs:label "Observasi Lingkungan"@id ;
     dcterms:source "04_ontology/README.md - desain TBox"@id ;
@@ -20460,6 +20463,29 @@ ptp:PenyakitEmbunTepungPowderyMildewKedelai a ptp:Penyakit,
     skos:definition "Penyakit Embun Tepung (Powdery Mildew) pada tanaman Kedelai, disebabkan oleh Erysiphae diffusa, dengan gejala antara lain Bercak daun, Tepung pada daun."@id ;
     skos:prefLabel "Powdery Mildew"@en,
         "Penyakit Embun Tepung (Powdery Mildew)"@id .
+
+ptp:UbiJalar a ptp:UmbiUmbian,
+        owl:NamedIndividual ;
+    rdfs:label "Ubi jalar"@id ;
+    ptp:diserangPenyakit ptp:LayuFusariumUbiJalar,
+        ptp:PenyakitBercakKuningUbiJalar,
+        ptp:PenyakitBusukHitamBlackRotUbiJalar,
+        ptp:PenyakitKudisUbiJalar ;
+    ptp:identifierSumber "PLANT_004" ;
+    ptp:memilikiVarietas ptp:VarietasAbomourow,
+        ptp:VarietasBonsasarai,
+        ptp:VarietasCangkuang,
+        ptp:VarietasInanwatan4,
+        ptp:VarietasKuyage2,
+        ptp:VarietasMouwebsi,
+        ptp:VarietasWonembai ;
+    ptp:namaIlmiah "Ipomoea batatas L. (Lam)" ;
+    dcterms:source "Kurasi pakar"@id ;
+    rdfs:comment "Tanaman pangan dalam ruang lingkup knowledge base."@id ;
+    skos:altLabel "Ipomoea batatas"@id,
+        "ubi jalar"@id ;
+    skos:definition "Tanaman pangan umbi-umbian penghasil umbi akar yang kaya karbohidrat."@id ;
+    skos:prefLabel "Ubi jalar"@id .
 
 ptp:FaktorLingkungan a owl:Class ;
     rdfs:label "Faktor Lingkungan"@id ;

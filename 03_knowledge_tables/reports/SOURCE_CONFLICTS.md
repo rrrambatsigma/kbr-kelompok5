@@ -11,15 +11,22 @@ di tabel kurasi, lalu ontology dibangun ulang.
 | DOC002 | “kultivar Cangkuang dan Sukuh (kultivar tahan)” | `DOC002_P083_B008`, hlm. 83 |
 | `VEX_014` (`SRC_EXT_053`) | “Cangkuang 26,80 30,70 146 4,50 dan 3,90 Agak peka” → `rentan` | Tabel 3 |
 
-**Keputusan:** ontology mempertahankan `rentanTerhadap` dari `VEX_014`.
-Tabel respons varietas memberi penilaian langsung “Agak peka”, dan pemetaannya
-ke `rentan` sudah dicatat di baris kurasi. Klaim “tahan” dari DOC002 berasal dari
-studi anatomi (Pradana et al., 2017) dan tidak ditambahkan sebagai relasi kedua
-agar tidak ada dua relasi berlawanan pada individu yang sama.
+**Keputusan:** ontology memakai `tahanTerhadap` dari DOC002
+(`DOC002_P083_B008`, hlm. 83). Sumber buku menyatakan eksplisit bahwa Cangkuang
+termasuk kultivar tahan, dan kalimat itu masuk sebagai baris `metadata.csv`
+dengan kutipan verbatim.
 
-**Tindak lanjut:** verifikasi pakar. Bila pakar memilih DOC002, ubah baris
-`VEX_014`, tambahkan baris `metadata.csv` untuk Cangkuang dari
-`DOC002_P083_B008`, lalu bangun ulang ontology.
+Baris `VEX_014` dihapus dari `external_varieties.csv`, bukan diubah relasinya:
+kutipannya hanya “Agak peka” sehingga tidak bisa menopang klaim `tahan` tanpa
+fabrikasi. Jejak penilaian tabel tetap tercatat di dokumen ini dan di `note`
+baris metadata.
+
+Sukuh tidak ditambahkan lewat DOC002 karena sudah berstatus `tahan` dari
+`VEX_012` (`SRC_EXT_054`, “Sukuh ... Agak tahan boleng dan penyakit kudis”).
+Kalimat DOC002 dianggap menguatkan klaim yang sudah ada, bukan klaim baru.
+
+**Tindak lanjut:** bila pakar menilai “Agak peka” pada tabel lebih akurat,
+kembalikan `VEX_014`, hapus baris metadata Cangkuang, lalu bangun ulang.
 
 ## Catatan pemetaan eksternal
 

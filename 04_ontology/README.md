@@ -13,13 +13,13 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 | Artefak | Isi |
 |---|---|
-| `ontology.ttl` | Turtle kanonik, **22.219 triple**, **1.374 individu** |
+| `ontology.ttl` | Turtle kanonik, **22.243 triple**, **1.376 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk Protégé dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **33.248 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **33.263 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
 | `ontology_md.rdf` | RDF/XML untuk permintaan ekstensi `.rdf` (graf sama dengan `.owl`) |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **38.885 triple** |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **38.899 triple** |
 | `swrl_rules.ttl` | 36 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
@@ -197,13 +197,13 @@ Restriksi kunci:
   kualitatif seperti `KondisiMusimHujan`/`KondisiSuhuRendah`.
 - **Varietas/fase**: 79 item varietas dan 119 tautan fase. Tautan `tahanTerhadap`
   hanya ditulis bila sumber menyatakan tahan/toleran tanpa penanda rentan.
-- **Metadata terkurasi**: 62 baris eksplisit di
+- **Metadata terkurasi**: 63 baris eksplisit di
   `03_knowledge_tables/curated/metadata.csv` mengisi severity, fase, nama
-  Inggris, dan relasi varietas rentan; setiap baris membawa kutipan sumber.
+  Inggris, dan relasi varietas tahan/rentan; setiap baris membawa kutipan sumber.
 
 Data quality yang sengaja dilaporkan, bukan disembunyikan:
 
-- `fragment_quotes`: **215**
+- `fragment_quotes`: **224**
 - `unmapped_symptoms`: **0**
 - `unmapped_controls`: **37**
 - `unknown_pathogens`: **0**
@@ -218,11 +218,11 @@ ditambah TBox/ABox enrichment. Kanonik tidak pernah ditulis ulang.
 
 | Item | Nilai |
 |---|---|
-| Triple total | **33.248** = base **22.219** + tambahan **11.029** |
-| Fakta enrichment | **1.648** (internal 81 + external 878 + fase 108 + varietas 28 + kontrol 304 + praktik 249) |
-| Entitas yang dirujuk fakta | **640** (internal 92; external 220; varietas 14; kontrol 38; fase 27; praktik 249) |
-| Deskripsi `rdfs:comment` | **592** (internal 456 + external 136; `auto_ok` 291, `needs_review` 165, `verified` 136) |
-| Individu `owl:NamedIndividual` | **2.209** |
+| Triple total | **33.263** = base **22.243** + tambahan **11.020** |
+| Fakta enrichment | **1.646** (internal 81 + external 878 + fase 108 + varietas 26 + kontrol 304 + praktik 249) |
+| Entitas yang dirujuk fakta | **639** (internal 92; external 220; varietas 13; kontrol 38; fase 27; praktik 249) |
+| Deskripsi `rdfs:comment` | **593** (internal 457 + external 136; `auto_ok` 292, `needs_review` 165, `verified` 136) |
+| Individu `owl:NamedIndividual` | **2.210** |
 | Kelas dengan deskripsi | **147 dari 147** kelas PTP |
 | Individu tanpa deskripsi | **91** (lihat `reports/DOC002_description_gaps.md`) |
 | TBox tambahan | `memilikiKondisiTumbuh` (domain `TanamanPangan`, range `FaktorRisiko`) |

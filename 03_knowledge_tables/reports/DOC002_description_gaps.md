@@ -28,13 +28,13 @@ Sumber baris: `DOC002_descriptions.csv`; seluruh literal verbatim dari sumber.
 | Penyakit | 53 |
 | Serealia | 2 |
 | UmbiUmbian | 2 |
-| Varietas | 47 |
+| Varietas | 48 |
 | owl:Class | 86 |
-| **Total baris** | **456** |
+| **Total baris** | **457** |
 
 | Status verifikasi | Jumlah |
 |---|---:|
-| auto_ok | 291 |
+| auto_ok | 292 |
 | needs_review | 165 |
 
 | Asal baris | Jumlah |
@@ -42,14 +42,14 @@ Sumber baris: `DOC002_descriptions.csv`; seluruh literal verbatim dari sumber.
 | disalin dari deskripsi kanonik | 229 |
 | kalimat terkait istilah kelas, bukan definisi | 83 |
 | disalin dari fakta enrichment | 60 |
-| frasa kunci pada kalimat sumber | 49 |
+| frasa kunci pada kalimat sumber | 50 |
 | definisi kategori turunan | 11 |
 | fallback korpus dokumen penuh (di luar filter 7 tanaman) | 10 |
 | definisi sumber | 8 |
 | kata kunci, bukan frasa utuh | 5 |
 | bukti tautan kondisi | 1 |
 
-Individu sasaran: 172, terisi: 153, kosong: 19.
+Individu sasaran: 173, terisi: 154, kosong: 19.
 Kelas: 147, terisi: 86, kosong: 61.
 
 ## Individu tanpa deskripsi

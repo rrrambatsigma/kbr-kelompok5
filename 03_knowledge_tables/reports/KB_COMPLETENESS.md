@@ -99,7 +99,7 @@ Sumber: `04_ontology/ontology_md_inferred.ttl`
 | Kedelai | Penyakit Karat Daun | 3 | ok | specific | 1 | ya | ya | 6 | 6 | ya |
 | Kedelai | Penyakit Kerdil Kedelai (Soybean Stunt Virus) | 1 | ok | specific | 2 | - | ya | 3 | 0 | ya |
 | Padi | Penyakit Kerdil Rumput dan Kerdil Hampa | 1 | ok | specific | 2 | - | ya | 4 | 0 | ya |
-| UbiJalar | Penyakit kudis | 2 | ok | specific | 2 | ya | ya | 3 | 12 | ya |
+| UbiJalar | Penyakit kudis | 2 | ok | specific | 2 | ya | ya | 3 | 13 | ya |
 | KacangTanah | Penyakit Layu Bakteri | 2 | ok | specific | 2 | ya | ya | 2 | 0 | ya |
 | Kedelai | Penyakit Layu Fusarium | 2 | ok | specific | 2 | - | ya | 4 | 0 | ya |
 | KacangHijau | Penyakit Layu | 2 | ok | specific | 3 | - | ya | 3 | 2 | ya |

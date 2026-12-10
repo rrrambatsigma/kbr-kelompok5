@@ -150,7 +150,7 @@ lingkungan, patogen/takson, jalur pengendalian, bagian tanaman, kondisi tumbuh,
 severity, fase, varietas, dan pemetaan gejala/kendali. Gap inti saat ini 0;
 severity/fase/varietas tetap best-effort dan dicatat apa adanya. Metadata
 eksplisit yang lolos verifikasi manual disimpan di `curated/metadata.csv`
-(62 baris: 12 severity, 11 fase, 1 nama Inggris, 38 relasi varietas). Kandidat
+(63 baris: 12 severity, 11 fase, 1 nama Inggris, 39 relasi varietas). Kandidat
 yang belum terpakai ditinjau di `reports/METADATA_CANDIDATES.md`
 (`review_status`); konflik antarsumber dicatat di
 `reports/SOURCE_CONFLICTS.md`.

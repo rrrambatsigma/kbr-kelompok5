@@ -6,9 +6,9 @@
     "pathogen_links": 78,
     "control_records_disease": 257,
     "control_records_chapter": 45,
-    "metadata_rows": 62,
-    "named_individuals": 1374,
-    "triples": 22219,
+    "metadata_rows": 63,
+    "named_individuals": 1376,
+    "triples": 22243,
     "classes": 147,
     "object_properties": 46,
     "data_properties": 48
@@ -2284,8 +2284,8 @@
     "skipped_non_symptom": 45
   },
   "definitions": {
-    "filled": 369,
-    "missing": 1026,
+    "filled": 370,
+    "missing": 1027,
     "by_type": {
       "Angin": {
         "total": 0,
@@ -2348,9 +2348,9 @@
         "missing": 0
       },
       "BuktiSumber": {
-        "total": 180,
+        "total": 181,
         "filled": 0,
-        "missing": 180
+        "missing": 181
       },
       "Buku": {
         "total": 6,
@@ -2993,8 +2993,8 @@
         "missing": 0
       },
       "Varietas": {
-        "total": 65,
-        "filled": 65,
+        "total": 66,
+        "filled": 66,
         "missing": 0
       },
       "VarietasUnggul": {
@@ -3037,21 +3037,21 @@
       },
       {
         "disease": "PenyakitBulaiJagung",
-        "factor": "Suhu",
-        "min": "",
-        "max": "",
-        "value": "24",
-        "operator": "<",
-        "unit": "°C"
-      },
-      {
-        "disease": "PenyakitBulaiJagung",
         "factor": "Kelembapan",
         "min": "",
         "max": "",
         "value": "90",
         "operator": ">",
         "unit": "%"
+      },
+      {
+        "disease": "PenyakitBulaiJagung",
+        "factor": "Suhu",
+        "min": "",
+        "max": "",
+        "value": "24",
+        "operator": "<",
+        "unit": "°C"
       }
     ],
     "qualitative": [
@@ -3584,6 +3584,12 @@
         "name": "Abomourow",
         "plant": "UbiJalar",
         "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "local": "VarietasCangkuang",
+        "name": "Cangkuang",
+        "plant": "UbiJalar",
+        "disease": "PenyakitKudisUbiJalar"
       }
     ],
     "resistant_links": [
@@ -3870,6 +3876,10 @@
       {
         "variety": "VarietasAbomourow",
         "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "variety": "VarietasCangkuang",
+        "disease": "PenyakitKudisUbiJalar"
       }
     ],
     "susceptible_links": [
@@ -4735,6 +4745,12 @@
       "gap": "variety",
       "value": "Abomourow",
       "evidence": "BuktiMetadataVarietyPenyakitBercakKuningUbiJalar"
+    },
+    {
+      "disease": "PenyakitKudisUbiJalar",
+      "gap": "variety",
+      "value": "Cangkuang",
+      "evidence": "BuktiMetadataVarietyPenyakitKudisUbiJalar"
     }
   ],
   "pathogen_links": [
@@ -5452,7 +5468,7 @@
     }
   ],
   "data_quality": {
-    "fragment_quotes": 223,
+    "fragment_quotes": 224,
     "unmapped_symptoms": 0,
     "unmapped_controls": 37,
     "unknown_pathogens": 0,
