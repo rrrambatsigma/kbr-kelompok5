@@ -4,12 +4,11 @@ Dokumen ini adalah hasil audit langsung terhadap artefak ontologi enrichment,
 bukan salinan ringkasan README. Seluruh angka dihitung ulang dari graph dengan
 `rdflib` (baca-saja, tanpa menjalankan reasoner).
 
-> **Arsip (snapshot audit 21 November 2026).** Angka di dokumen ini adalah
-> kondisi artefak **saat audit**, bukan artefak final. Ontology final
-> (hasil merge RDF/Pellet) berisi **22.192 triple** di `ontology_md.ttl`,
-> **25.255 triple** di `ontology_md_inferred.ttl`, **1.557 individu**,
-> **70 kelas TBox PTP**, dan **7 aturan SWRL**. Untuk angka terkini lihat
-> `../README.md`; rincian per kelas/per properti di badan dokumen ini belum
+> **Arsip (snapshot audit 21 November 2026).** Angka di badan dokumen ini adalah
+> kondisi artefak **saat audit**, bukan artefak final. Untuk angka terkini:
+> `ontology_md.ttl` **33.248 triple**, `ontology_md_inferred.ttl` **38.885 triple**,
+> **2.209 individu**, **147 kelas TBox PTP**, dan **36 aturan SWRL** — lihat
+> `../README.md`. Rincian per kelas/per properti di badan dokumen ini belum
 > dihitung ulang.
 
 | Item | Nilai (saat audit) |

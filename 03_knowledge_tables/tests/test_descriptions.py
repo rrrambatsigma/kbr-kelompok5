@@ -41,22 +41,67 @@ EXPECTED_MISSING_INDIVIDUALS = [
     "VarietasSemar9",
 ]
 EXPECTED_MISSING_CLASSES = [
+    "BahanOrganikRendah",
+    "BahanOrganikTinggi",
+    "BasisData",
     "BuktiGejala",
     "BuktiPatogen",
     "BuktiPengendalian",
+    "BuktiPraktik",
     "BuktiSumber",
+    "DerajatKeasamanTanah",
     "FaktorRisiko",
     "GejalaKanonik",
+    "HaraKRendah",
+    "HaraKSedang",
+    "HaraKTinggi",
+    "HaraNRendah",
+    "HaraNSedang",
+    "HaraNTinggi",
+    "HaraPRendah",
+    "HaraPSedang",
+    "HaraPTinggi",
     "JurnalIlmiah",
+    "KelembapanTanahRendah",
+    "KelembapanTanahSedang",
+    "KelembapanTanahTinggi",
+    "KelembapanUdaraRendah",
+    "KelembapanUdaraSedang",
+    "KelembapanUdaraTinggi",
     "KetinggianTempat",
     "KondisiDrainase",
+    "KurasiPakar",
+    "ObjekObservasi",
     "Observasi",
     "ObservasiLingkungan",
+    "OntologiRujukan",
     "Oomycete",
+    "PemupukanOrganik",
+    "PemupukanPresisi",
     "PengendalianBiologis",
     "PengendalianFisik",
     "PenyakitOomycete",
+    "PenyakitRisikoCurahHujanTinggi",
+    "PenyakitRisikoDrainaseBuruk",
+    "PenyakitRisikoKelembapanTinggi",
+    "PenyakitRisikoMusimHujan",
+    "PenyakitRisikoPemupukanNBerlebih",
+    "PenyakitRisikoSuhuTinggi",
+    "PenyakitRisikoTanahLembap",
+    "PenyakitRisikoTanahMasam",
+    "PraktikRotasiTanaman",
     "PublikasiInstansi",
+    "PupukSP36",
+    "PupukUrea",
+    "RepositoriAkademik",
+    "StatusHara",
+    "TanahBerpasir",
+    "TanahHumus",
+    "TanahJenuhAir",
+    "TanahLempung",
+    "TanahLiat",
+    "pHMasam",
+    "pHNetral",
 ]
 
 
@@ -242,7 +287,7 @@ class TestDescriptionsCsv(unittest.TestCase):
             self.assertNotIn(local, self.by_subject)
 
     def test_derived_condition_definitions_are_explicit(self) -> None:
-        for local, comment in bd.DERIVED_CONDITION_COMMENTS.items():
+        for local, comment in ef.knowledge.CONDITION_COMMENTS.items():
             self.assertIn(local, self.by_subject)
             self.assertEqual(self.by_subject[local]["literal_value"], comment)
             self.assertEqual(self.by_subject[local]["source_type"], "controlled_vocabulary")

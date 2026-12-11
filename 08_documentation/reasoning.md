@@ -6,9 +6,9 @@ diubah menjadi kandidat penyakit, bagaimana peringkat dihitung, dan bagaimana
 hasilnya divalidasi.
 
 Ontology yang dipakai runtime adalah `04_ontology/ontology_md_inferred.ttl`
-(checksum `e36b0f43...`; 26.645 triple, 7 aturan SWRL, 53 diagnosis demo)
+(checksum `cd4bd939...`; 38.899 triple, 36 aturan SWRL, 53 diagnosis demo)
 untuk Java, Fuseki, dan Node. Artefak `04_ontology/ontology_md.ttl`
-(22.192 triple) tetap tersedia untuk Protégé/verifikasi dan fallback. Backend
+(33.263 triple) tetap tersedia untuk Protégé/verifikasi dan fallback. Backend
 tetap dibuat tahan ganti ontology:
 kosakata dipusatkan di `src/config/ontology.ts`, dan properti opsional boleh
 hilang tanpa mematikan diagnosis.
@@ -35,10 +35,10 @@ Yang tidak termasuk M5:
 
 | Item | Nilai |
 |---|---:|
-| Triple `ontology_md_inferred.ttl` (runtime) | 26.645 |
-| Triple `ontology_md.ttl` (Protégé/fallback) | 22.192 |
-| Kelas TBox PTP | 70 |
-| Individu | 1.557 |
+| Triple `ontology_md_inferred.ttl` (runtime) | 38.899 |
+| Triple `ontology_md.ttl` (Protégé/fallback) | 33.263 |
+| Kelas TBox PTP | 147 |
+| Individu | 2.210 |
 | Tanaman | 7 |
 | Penyakit | 53 |
 | Diagnosis demo | 53 |
@@ -46,8 +46,8 @@ Yang tidak termasuk M5:
 | Pengamatan dengan konsep kanonik | 192 |
 | Konsep kanonik terpakai | 27 dari 28 |
 | Tautan penyakit-patogen | 78 |
-| Tautan pengendalian | 277 |
-| Tautan faktor risiko (`dipengaruhiOleh`) | 82 |
+| Tautan pengendalian | 284 |
+| Tautan faktor risiko (`dipengaruhiOleh`) | 94 |
 | Individu fase pertumbuhan | 34 |
 | Tautan penyakit-fase (`menyerangFase`) | 118 |
 | `deskripsiPenyakit` | 53 |
@@ -285,8 +285,8 @@ Harness ada di `05_reasoning_tests/`.
 | Sanity | 53 | Satu kasus per penyakit; regression |
 | Negative | 5 | Validasi input/error |
 
-Hasil 4 Desember 2026 (runtime `ontology_md_inferred.ttl`, 26.645 triple,
-checksum `e36b0f43...`; harness sudah dijalankan ulang):
+Hasil 7 Desember 2026 (runtime `ontology_md_inferred.ttl`, 38.578 triple,
+checksum `d5cf3cfa...`; harness sudah dijalankan ulang):
 
 | Metrik | Baseline 0,7/0,3 | Model baru |
 |---|---:|---:|

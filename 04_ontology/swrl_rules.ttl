@@ -20,8 +20,12 @@
 :g2 a swrl:Variable .
 :gp2 a swrl:Variable .
 :v a swrl:Variable .
+:pat a swrl:Variable .
+:n a swrl:Variable .
+:n2 a swrl:Variable .
 :gn a swrl:Variable .
 :gn2 a swrl:Variable .
+:praktikDipilih a swrl:Variable .
 
 # R1: gejala kanonik yang cocok menghasilkan kandidat penyakit.
 :RuleKandidatGejala
@@ -302,3 +306,350 @@
           swrl:argument1 :d ;
           swrl:argument2 :p ]
     ) .
+
+# R8: penyakit kandidat menyerang fase pertumbuhan yang dipilih.
+:RuleFaseRentan
+    a swrl:Imp ;
+    rdfs:label "Penyakit rentan pada fase pertumbuhan terpilih"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :Diagnosis ;
+          swrl:argument1 :d ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :menghasilkanPenyakit ;
+          swrl:argument1 :d ;
+          swrl:argument2 :p ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :memilikiFase ;
+          swrl:argument1 :d ;
+          swrl:argument2 :f ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :menyerangFase ;
+          swrl:argument1 :p ;
+          swrl:argument2 :f ]
+    ) ;
+    swrl:head (
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :rentanPadaFase ;
+          swrl:argument1 :d ;
+          swrl:argument2 :p ]
+    ) .
+
+# R9: patogen penyebab penyakit kandidat.
+:RulePatogenKandidat
+    a swrl:Imp ;
+    rdfs:label "Patogen kandidat dari penyakit hasil diagnosis"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :Diagnosis ;
+          swrl:argument1 :d ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :menghasilkanPenyakit ;
+          swrl:argument1 :d ;
+          swrl:argument2 :p ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :disebabkanOleh ;
+          swrl:argument1 :p ;
+          swrl:argument2 :pat ]
+    ) ;
+    swrl:head (
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :mengidentifikasiPatogen ;
+          swrl:argument1 :d ;
+          swrl:argument2 :pat ]
+    ) .
+
+# R10: varietas rentan terhadap penyakit kandidat.
+:RuleVarietasRentan
+    a swrl:Imp ;
+    rdfs:label "Varietas rentan terhadap penyakit kandidat"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :Diagnosis ;
+          swrl:argument1 :d ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :memilikiTanaman ;
+          swrl:argument1 :d ;
+          swrl:argument2 :t ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :menghasilkanPenyakit ;
+          swrl:argument1 :d ;
+          swrl:argument2 :p ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :memilikiVarietas ;
+          swrl:argument1 :t ;
+          swrl:argument2 :v ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :rentanTerhadap ;
+          swrl:argument1 :v ;
+          swrl:argument2 :p ]
+    ) ;
+    swrl:head (
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :menandaiVarietasRentan ;
+          swrl:argument1 :d ;
+          swrl:argument2 :v ]
+    ) .
+
+# R11: penyakit yang berpotensi menyerang tanaman pada fase terpilih (M4).
+:RulePenyakitPadaFase
+    a swrl:Imp ;
+    rdfs:label "Penyakit pada fase pertumbuhan terpilih"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ;
+          swrl:classPredicate :Diagnosis ;
+          swrl:argument1 :d ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :memilikiTanaman ;
+          swrl:argument1 :d ;
+          swrl:argument2 :t ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :memilikiFase ;
+          swrl:argument1 :d ;
+          swrl:argument2 :f ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :menyerangTanaman ;
+          swrl:argument1 :p ;
+          swrl:argument2 :t ]
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :menyerangFase ;
+          swrl:argument1 :p ;
+          swrl:argument2 :f ]
+    ) ;
+    swrl:head (
+        [ a swrl:IndividualPropertyAtom ;
+          swrl:propertyPredicate :penyakitPadaFase ;
+          swrl:argument1 :d ;
+          swrl:argument2 :p ]
+    ) .
+
+# ---------------------------------------------------------------- klasifikasi
+:RuleSuhuRendah a swrl:Imp ;
+    rdfs:label "Klasifikasi suhu rendah"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :Suhu ; swrl:argument1 :f ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :n 20.0 ) ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :SuhuRendah ; swrl:argument1 :f ] ) .
+
+:RuleSuhuSedang a swrl:Imp ;
+    rdfs:label "Klasifikasi suhu sedang"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :Suhu ; swrl:argument1 :f ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :n 20.0 ) ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ; swrl:arguments ( :n 27.0 ) ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :SuhuSedang ; swrl:argument1 :f ] ) .
+
+:RuleSuhuTinggi a swrl:Imp ;
+    rdfs:label "Klasifikasi suhu tinggi"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :Suhu ; swrl:argument1 :f ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThan ; swrl:arguments ( :n 27.0 ) ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :SuhuTinggi ; swrl:argument1 :f ] ) .
+
+:RuleKelembapanUdaraRendah a swrl:Imp ;
+    rdfs:label "Klasifikasi kelembapan udara rendah"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanUdara ; swrl:argument1 :f ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :n 60.0 ) ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanUdaraRendah ; swrl:argument1 :f ] ) .
+
+:RuleKelembapanUdaraSedang a swrl:Imp ;
+    rdfs:label "Klasifikasi kelembapan udara sedang"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanUdara ; swrl:argument1 :f ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :n 60.0 ) ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ; swrl:arguments ( :n 80.0 ) ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanUdaraSedang ; swrl:argument1 :f ] ) .
+
+:RuleKelembapanUdaraTinggi a swrl:Imp ;
+    rdfs:label "Klasifikasi kelembapan udara tinggi"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanUdara ; swrl:argument1 :f ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThan ; swrl:arguments ( :n 80.0 ) ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanUdaraTinggi ; swrl:argument1 :f ] ) .
+
+:RuleKelembapanTanahRendah a swrl:Imp ;
+    rdfs:label "Klasifikasi kelembapan tanah rendah"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanTanah ; swrl:argument1 :f ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :n 40.0 ) ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanTanahRendah ; swrl:argument1 :f ] ) .
+
+:RuleKelembapanTanahSedang a swrl:Imp ;
+    rdfs:label "Klasifikasi kelembapan tanah sedang"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanTanah ; swrl:argument1 :f ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :n 40.0 ) ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ; swrl:arguments ( :n 70.0 ) ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanTanahSedang ; swrl:argument1 :f ] ) .
+
+:RuleKelembapanTanahTinggi a swrl:Imp ;
+    rdfs:label "Klasifikasi kelembapan tanah tinggi"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanTanah ; swrl:argument1 :f ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThan ; swrl:arguments ( :n 70.0 ) ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanTanahTinggi ; swrl:argument1 :f ] ) .
+
+:RulePHRendah a swrl:Imp ;
+    rdfs:label "Klasifikasi pH tanah masam"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :DerajatKeasamanTanah ; swrl:argument1 :f ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :n 6.5 ) ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :pHMasam ; swrl:argument1 :f ] ) .
+
+:RulePHNetral a swrl:Imp ;
+    rdfs:label "Klasifikasi pH tanah netral"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :DerajatKeasamanTanah ; swrl:argument1 :f ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :n 6.5 ) ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ; swrl:arguments ( :n 7.5 ) ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :pHNetral ; swrl:argument1 :f ] ) .
+
+:RulePHBasa a swrl:Imp ;
+    rdfs:label "Klasifikasi pH tanah basa"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :DerajatKeasamanTanah ; swrl:argument1 :f ]
+        [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+        [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThan ; swrl:arguments ( :n 7.5 ) ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :pHBasa ; swrl:argument1 :f ] ) .
+
+# ---------------------------------------------------------------- risiko penyakit
+:RuleRisikoSuhuTinggi a swrl:Imp ;
+    rdfs:label "Risiko penyakit suhu tinggi"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :Penyakit ; swrl:argument1 :p ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :dipengaruhiOleh ; swrl:argument1 :p ; swrl:argument2 :f ]
+        [ a swrl:ClassAtom ; swrl:classPredicate :SuhuTinggi ; swrl:argument1 :f ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :PenyakitRisikoSuhuTinggi ; swrl:argument1 :p ] ) .
+
+:RuleRisikoKelembapanTinggi a swrl:Imp ;
+    rdfs:label "Risiko penyakit kelembapan tinggi"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :Penyakit ; swrl:argument1 :p ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :dipengaruhiOleh ; swrl:argument1 :p ; swrl:argument2 :f ]
+        [ a swrl:ClassAtom ; swrl:classPredicate :KelembapanUdaraTinggi ; swrl:argument1 :f ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :PenyakitRisikoKelembapanTinggi ; swrl:argument1 :p ] ) .
+
+:RuleRisikoTanahLembap a swrl:Imp ;
+    rdfs:label "Risiko penyakit tanah lembap"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :Penyakit ; swrl:argument1 :p ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :dipengaruhiOleh ; swrl:argument1 :p ; swrl:argument2 :f ]
+        [ a swrl:ClassAtom ; swrl:classPredicate :TanahLembap ; swrl:argument1 :f ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :PenyakitRisikoTanahLembap ; swrl:argument1 :p ] ) .
+
+:RuleRisikoDrainaseBuruk a swrl:Imp ;
+    rdfs:label "Risiko penyakit drainase buruk"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :Penyakit ; swrl:argument1 :p ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :dipengaruhiOleh ; swrl:argument1 :p ; swrl:argument2 :f ]
+        [ a swrl:ClassAtom ; swrl:classPredicate :DrainaseBuruk ; swrl:argument1 :f ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :PenyakitRisikoDrainaseBuruk ; swrl:argument1 :p ] ) .
+
+:RuleRisikoTanahMasam a swrl:Imp ;
+    rdfs:label "Risiko penyakit tanah masam"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :Penyakit ; swrl:argument1 :p ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :dipengaruhiOleh ; swrl:argument1 :p ; swrl:argument2 :f ]
+        [ a swrl:ClassAtom ; swrl:classPredicate :pHMasam ; swrl:argument1 :f ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :PenyakitRisikoTanahMasam ; swrl:argument1 :p ] ) .
+
+:RuleRisikoPemupukanNBerlebih a swrl:Imp ;
+    rdfs:label "Risiko penyakit pemupukan nitrogen berlebih"@id ;
+    swrl:body (
+        [ a swrl:ClassAtom ; swrl:classPredicate :Penyakit ; swrl:argument1 :p ]
+        [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :dipengaruhiOleh ; swrl:argument1 :p ; swrl:argument2 :f ]
+        [ a swrl:ClassAtom ; swrl:classPredicate :PemupukanNitrogenBerlebih ; swrl:argument1 :f ]
+    ) ;
+    swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :PenyakitRisikoPemupukanNBerlebih ; swrl:argument1 :p ] ) .
+
+:RuleCurahHujanRendah a swrl:Imp ;
+  rdfs:label "Klasifikasi curah hujan rendah"@id ;
+  swrl:body (
+  [ a swrl:ClassAtom ; swrl:classPredicate :CurahHujan ; swrl:argument1 :f ]
+  [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+  [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThan ; swrl:arguments ( :n 1000.0 ) ]
+  ) ;
+  swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :CurahHujanRendah ; swrl:argument1 :f ] ) .
+
+:RuleCurahHujanSedang a swrl:Imp ;
+  rdfs:label "Klasifikasi curah hujan sedang"@id ;
+  swrl:body (
+  [ a swrl:ClassAtom ; swrl:classPredicate :CurahHujan ; swrl:argument1 :f ]
+  [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+  [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThanOrEqual ; swrl:arguments ( :n 1000.0 ) ]
+  [ a swrl:BuiltinAtom ; swrl:builtin swrlb:lessThanOrEqual ; swrl:arguments ( :n 2500.0 ) ]
+  ) ;
+  swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :CurahHujanSedang ; swrl:argument1 :f ] ) .
+
+:RuleCurahHujanTinggi a swrl:Imp ;
+  rdfs:label "Klasifikasi curah hujan tinggi"@id ;
+  swrl:body (
+  [ a swrl:ClassAtom ; swrl:classPredicate :CurahHujan ; swrl:argument1 :f ]
+  [ a swrl:DatavaluedPropertyAtom ; swrl:propertyPredicate :nilaiRataRata ; swrl:argument1 :f ; swrl:argument2 :n ]
+  [ a swrl:BuiltinAtom ; swrl:builtin swrlb:greaterThan ; swrl:arguments ( :n 2500.0 ) ]
+  ) ;
+  swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :CurahHujanTinggi ; swrl:argument1 :f ] ) .
+
+:RuleRisikoCurahHujanTinggi a swrl:Imp ;
+  rdfs:label "Risiko penyakit curah hujan tinggi"@id ;
+  swrl:body (
+  [ a swrl:ClassAtom ; swrl:classPredicate :Penyakit ; swrl:argument1 :p ]
+  [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :dipengaruhiOleh ; swrl:argument1 :p ; swrl:argument2 :f ]
+  [ a swrl:ClassAtom ; swrl:classPredicate :CurahHujanTinggi ; swrl:argument1 :f ]
+  ) ;
+  swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :PenyakitRisikoCurahHujanTinggi ; swrl:argument1 :p ] ) .
+
+:RuleRekomendasiPraktik a swrl:Imp ;
+  rdfs:label "Rekomendasi praktik budidaya tanaman"@id ;
+  swrl:body (
+  [ a swrl:ClassAtom ; swrl:classPredicate :Diagnosis ; swrl:argument1 :d ]
+  [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menghasilkanPenyakit ; swrl:argument1 :d ; swrl:argument2 :p ]
+  [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menyerangTanaman ; swrl:argument1 :p ; swrl:argument2 :t ]
+  [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiPraktikAnjuran ; swrl:argument1 :t ; swrl:argument2 :praktikDipilih ]
+  ) ;
+  swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :merekomendasikanPraktik ; swrl:argument1 :d ; swrl:argument2 :praktikDipilih ] ) .
+
+:RuleRisikoMusimHujan a swrl:Imp ;
+  rdfs:label "Risiko penyakit musim hujan"@id ;
+  swrl:body (
+  [ a swrl:ClassAtom ; swrl:classPredicate :Penyakit ; swrl:argument1 :p ]
+  [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :dipengaruhiOleh ; swrl:argument1 :p ; swrl:argument2 :KondisiMusimHujan ]
+  ) ;
+  swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :PenyakitRisikoMusimHujan ; swrl:argument1 :p ] ) .
+
+:RuleCurahHujanKualitatifTinggi a swrl:Imp ;
+  rdfs:label "Klasifikasi curah hujan tinggi dari kondisi kualitatif"@id ;
+  swrl:body (
+  [ a swrl:ClassAtom ; swrl:classPredicate :ObservasiLingkungan ; swrl:argument1 :f ]
+  [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menggambarkanKondisi ; swrl:argument1 :f ; swrl:argument2 :KondisiCurahHujanTinggi ]
+  ) ;
+  swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :CurahHujanTinggi ; swrl:argument1 :f ] ) .

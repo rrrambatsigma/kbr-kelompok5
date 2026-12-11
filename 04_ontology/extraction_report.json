@@ -6,12 +6,12 @@
     "pathogen_links": 78,
     "control_records_disease": 257,
     "control_records_chapter": 45,
-    "metadata_rows": 50,
-    "named_individuals": 1344,
-    "triples": 19472,
-    "classes": 70,
-    "object_properties": 34,
-    "data_properties": 33
+    "metadata_rows": 63,
+    "named_individuals": 1376,
+    "triples": 22243,
+    "classes": 147,
+    "object_properties": 46,
+    "data_properties": 48
   },
   "controls": {
     "disease": [
@@ -2284,20 +2284,140 @@
     "skipped_non_symptom": 45
   },
   "definitions": {
-    "filled": 296,
-    "missing": 0,
+    "filled": 370,
+    "missing": 1027,
     "by_type": {
-      "GejalaKanonik": {
-        "total": 28,
-        "filled": 28,
+      "Angin": {
+        "total": 0,
+        "filled": 0,
         "missing": 0
       },
-      "FasePembibitan": {
+      "BagianTanaman": {
+        "total": 10,
+        "filled": 10,
+        "missing": 0
+      },
+      "BahanOrganik": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "BahanOrganikRendah": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "BahanOrganikTinggi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "Bakteri": {
+        "total": 7,
+        "filled": 7,
+        "missing": 0
+      },
+      "BasisData": {
         "total": 1,
         "filled": 1,
         "missing": 0
       },
-      "FaseVegetatif": {
+      "BuktiGejala": {
+        "total": 195,
+        "filled": 0,
+        "missing": 195
+      },
+      "BuktiPatogen": {
+        "total": 78,
+        "filled": 0,
+        "missing": 78
+      },
+      "BuktiPengendalian": {
+        "total": 302,
+        "filled": 0,
+        "missing": 302
+      },
+      "BuktiPenyakit": {
+        "total": 57,
+        "filled": 0,
+        "missing": 57
+      },
+      "BuktiPraktik": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "BuktiSumber": {
+        "total": 181,
+        "filled": 0,
+        "missing": 181
+      },
+      "Buku": {
+        "total": 6,
+        "filled": 6,
+        "missing": 0
+      },
+      "CurahHujan": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "CurahHujanRendah": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "CurahHujanSedang": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "CurahHujanTinggi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "DerajatKeasamanTanah": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "Diagnosis": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "DrainaseBaik": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "DrainaseBuruk": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "FaktorBudidaya": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "FaktorLahan": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "FaktorLingkungan": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "FaktorRisiko": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "FaseAnakan": {
         "total": 1,
         "filled": 1,
         "missing": 0
@@ -2307,7 +2427,7 @@
         "filled": 2,
         "missing": 0
       },
-      "FaseAnakan": {
+      "FasePanen": {
         "total": 1,
         "filled": 1,
         "missing": 0
@@ -2317,49 +2437,19 @@
         "filled": 1,
         "missing": 0
       },
-      "FasePanen": {
+      "FasePembibitan": {
         "total": 1,
         "filled": 1,
         "missing": 0
       },
-      "BagianTanaman": {
-        "total": 10,
-        "filled": 10,
+      "FasePertumbuhan": {
+        "total": 0,
+        "filled": 0,
         "missing": 0
       },
-      "Serealia": {
-        "total": 2,
-        "filled": 2,
-        "missing": 0
-      },
-      "Legum": {
-        "total": 3,
-        "filled": 3,
-        "missing": 0
-      },
-      "UmbiUmbian": {
-        "total": 2,
-        "filled": 2,
-        "missing": 0
-      },
-      "Jamur": {
-        "total": 40,
-        "filled": 40,
-        "missing": 0
-      },
-      "Bakteri": {
-        "total": 7,
-        "filled": 7,
-        "missing": 0
-      },
-      "Virus": {
-        "total": 14,
-        "filled": 14,
-        "missing": 0
-      },
-      "Oomycete": {
-        "total": 2,
-        "filled": 2,
+      "FaseVegetatif": {
+        "total": 1,
+        "filled": 1,
         "missing": 0
       },
       "Fitoplasma": {
@@ -2367,9 +2457,284 @@
         "filled": 1,
         "missing": 0
       },
-      "Nematoda": {
+      "Gejala": {
+        "total": 21,
+        "filled": 0,
+        "missing": 21
+      },
+      "GejalaAkar": {
+        "total": 15,
+        "filled": 0,
+        "missing": 15
+      },
+      "GejalaBatang": {
+        "total": 37,
+        "filled": 0,
+        "missing": 37
+      },
+      "GejalaBiji": {
+        "total": 4,
+        "filled": 0,
+        "missing": 4
+      },
+      "GejalaBuah": {
+        "total": 3,
+        "filled": 0,
+        "missing": 3
+      },
+      "GejalaDaun": {
+        "total": 117,
+        "filled": 0,
+        "missing": 117
+      },
+      "GejalaKanonik": {
+        "total": 28,
+        "filled": 28,
+        "missing": 0
+      },
+      "GejalaMalai": {
+        "total": 3,
+        "filled": 0,
+        "missing": 3
+      },
+      "GejalaPolong": {
+        "total": 3,
+        "filled": 0,
+        "missing": 3
+      },
+      "GejalaPucuk": {
+        "total": 5,
+        "filled": 0,
+        "missing": 5
+      },
+      "GejalaUmbi": {
+        "total": 6,
+        "filled": 0,
+        "missing": 6
+      },
+      "HaraKRendah": {
         "total": 0,
         "filled": 0,
+        "missing": 0
+      },
+      "HaraKSedang": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "HaraKTinggi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "HaraNRendah": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "HaraNSedang": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "HaraNTinggi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "HaraPRendah": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "HaraPSedang": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "HaraPTinggi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "Iklim": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "IntensitasCahaya": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "Jamur": {
+        "total": 40,
+        "filled": 40,
+        "missing": 0
+      },
+      "JarakTanam": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "JenisTanah": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "JurnalIlmiah": {
+        "total": 20,
+        "filled": 20,
+        "missing": 0
+      },
+      "KelembapanTanah": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "KelembapanTanahRendah": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "KelembapanTanahSedang": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "KelembapanTanahTinggi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "KelembapanUdara": {
+        "total": 3,
+        "filled": 3,
+        "missing": 0
+      },
+      "KelembapanUdaraRendah": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "KelembapanUdaraSedang": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "KelembapanUdaraTinggi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "KetinggianTempat": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "Kompos": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "KondisiDrainase": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "KondisiTanah": {
+        "total": 1,
+        "filled": 1,
+        "missing": 0
+      },
+      "KurasiPakar": {
+        "total": 1,
+        "filled": 1,
+        "missing": 0
+      },
+      "Legum": {
+        "total": 3,
+        "filled": 3,
+        "missing": 0
+      },
+      "Mulsa": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "Musim": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "ObjekObservasi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "Observasi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "ObservasiLingkungan": {
+        "total": 3,
+        "filled": 3,
+        "missing": 0
+      },
+      "OntologiRujukan": {
+        "total": 3,
+        "filled": 3,
+        "missing": 0
+      },
+      "Oomycete": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "Patogen": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PemupukanNitrogenBerlebih": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PemupukanOrganik": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PemupukanPresisi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "Pengairan": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "Pengendalian": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PengendalianBiologis": {
+        "total": 9,
+        "filled": 9,
+        "missing": 0
+      },
+      "PengendalianFisik": {
+        "total": 5,
+        "filled": 5,
+        "missing": 0
+      },
+      "PengendalianKimiawi": {
+        "total": 8,
+        "filled": 8,
         "missing": 0
       },
       "PengendalianKulturTeknis": {
@@ -2382,29 +2747,14 @@
         "filled": 4,
         "missing": 0
       },
-      "PengendalianBiologis": {
-        "total": 9,
-        "filled": 9,
-        "missing": 0
-      },
-      "PengendalianKimiawi": {
-        "total": 8,
-        "filled": 8,
-        "missing": 0
-      },
-      "PengendalianFisik": {
-        "total": 5,
-        "filled": 5,
-        "missing": 0
-      },
       "PengendalianTerpadu": {
         "total": 2,
         "filled": 2,
         "missing": 0
       },
-      "Varietas": {
-        "total": 65,
-        "filled": 65,
+      "PengolahanTanah": {
+        "total": 0,
+        "filled": 0,
         "missing": 0
       },
       "Penyakit": {
@@ -2412,12 +2762,157 @@
         "filled": 53,
         "missing": 0
       },
-      "ObservasiLingkungan": {
-        "total": 3,
-        "filled": 3,
+      "PenyakitBakteri": {
+        "total": 0,
+        "filled": 0,
         "missing": 0
       },
-      "FaktorRisiko": {
+      "PenyakitFitoplasma": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PenyakitJamur": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PenyakitOomycete": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PenyakitRisiko": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PenyakitRisikoCurahHujanTinggi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PenyakitRisikoDrainaseBuruk": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PenyakitRisikoKelembapanTinggi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PenyakitRisikoMusimHujan": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PenyakitRisikoPemupukanNBerlebih": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PenyakitRisikoSuhuTinggi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PenyakitRisikoTanahLembap": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PenyakitRisikoTanahMasam": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PenyakitVirus": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PraktikPemupukanBerimbang": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PraktikPenggunaanBenihSehat": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PraktikRotasiTanaman": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PublikasiInstansi": {
+        "total": 36,
+        "filled": 36,
+        "missing": 0
+      },
+      "Pupuk": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PupukHayati": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PupukKCl": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PupukKandang": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PupukNPK": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PupukOrganikCair": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PupukSP36": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "PupukUrea": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "Referensi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "RepositoriAkademik": {
+        "total": 1,
+        "filled": 1,
+        "missing": 0
+      },
+      "Sanitasi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "Serealia": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "StatusHara": {
         "total": 0,
         "filled": 0,
         "missing": 0
@@ -2427,32 +2922,62 @@
         "filled": 4,
         "missing": 0
       },
-      "KelembapanUdara": {
-        "total": 3,
-        "filled": 3,
-        "missing": 0
-      },
-      "KelembapanTanah": {
+      "SuhuRendah": {
         "total": 0,
         "filled": 0,
         "missing": 0
       },
-      "CurahHujan": {
-        "total": 2,
-        "filled": 2,
-        "missing": 0
-      },
-      "Musim": {
-        "total": 2,
-        "filled": 2,
-        "missing": 0
-      },
-      "Iklim": {
+      "SuhuSedang": {
         "total": 0,
         "filled": 0,
         "missing": 0
       },
-      "KondisiTanah": {
+      "SuhuTinggi": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "TanahBerpasir": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "TanahGembur": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "TanahHumus": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "TanahJenuhAir": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "TanahKering": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "TanahLembap": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "TanahLempung": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "TanahLiat": {
+        "total": 0,
+        "filled": 0,
+        "missing": 0
+      },
+      "TanamanPangan": {
         "total": 0,
         "filled": 0,
         "missing": 0
@@ -2462,17 +2987,37 @@
         "filled": 0,
         "missing": 0
       },
-      "IntensitasCahaya": {
+      "UmbiUmbian": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "Varietas": {
+        "total": 66,
+        "filled": 66,
+        "missing": 0
+      },
+      "VarietasUnggul": {
+        "total": 2,
+        "filled": 2,
+        "missing": 0
+      },
+      "Virus": {
+        "total": 14,
+        "filled": 14,
+        "missing": 0
+      },
+      "pHBasa": {
         "total": 0,
         "filled": 0,
         "missing": 0
       },
-      "KetinggianTempat": {
+      "pHMasam": {
         "total": 0,
         "filled": 0,
         "missing": 0
       },
-      "KondisiDrainase": {
+      "pHNetral": {
         "total": 0,
         "filled": 0,
         "missing": 0
@@ -2511,8 +3056,36 @@
     ],
     "qualitative": [
       {
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "condition": "KondisiIklimBasah"
+      },
+      {
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "condition": "KondisiTanahBasa"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "condition": "KondisiIklimKering"
+      },
+      {
+        "disease": "LayuFusariumUbiJalar",
+        "condition": "KondisiIklimKering"
+      },
+      {
         "disease": "PenyakitKudisUbiJalar",
         "condition": "KondisiMusimHujan"
+      },
+      {
+        "disease": "PenyakitHawarDaunJagung",
+        "condition": "KondisiIklimBasah"
+      },
+      {
+        "disease": "PenyakitHawarDaunJagung",
+        "condition": "KondisiTanahBasa"
+      },
+      {
+        "disease": "PenyakitKaratDaunJagung",
+        "condition": "KondisiIklimBasah"
       },
       {
         "disease": "PenyakitKaratDaunJagung",
@@ -2523,12 +3096,32 @@
         "condition": "KondisiMusimKemarau"
       },
       {
+        "disease": "PenyakitKaratDaunKedelai",
+        "condition": "KondisiIklimKering"
+      },
+      {
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "condition": "KondisiIklimKering"
+      },
+      {
+        "disease": "PenyakitBlasPadi",
+        "condition": "KondisiIklimKering"
+      },
+      {
         "disease": "PenyakitBlasPadi",
         "condition": "KondisiMusimHujan"
       },
       {
         "disease": "PenyakitRebahKecambahKedelai",
         "condition": "KondisiMusimHujan"
+      },
+      {
+        "disease": "PenyakitLayuFusariumKedelai",
+        "condition": "KondisiIklimBasah"
+      },
+      {
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "condition": "KondisiIklimBasah"
       },
       {
         "disease": "PenyakitBelangMottleKacangTanah",
@@ -2961,6 +3554,42 @@
         "name": "Vima 2",
         "plant": "KacangHijau",
         "disease": "PenyakitEmbunTepungKacangHijau"
+      },
+      {
+        "local": "VarietasMouwebsi",
+        "name": "Mouwebsi",
+        "plant": "UbiJalar",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "local": "VarietasWonembai",
+        "name": "Wonembai",
+        "plant": "UbiJalar",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "local": "VarietasKuyage2",
+        "name": "Kuyage-2",
+        "plant": "UbiJalar",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "local": "VarietasInanwatan4",
+        "name": "Inanwatan-4",
+        "plant": "UbiJalar",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "local": "VarietasAbomourow",
+        "name": "Abomourow",
+        "plant": "UbiJalar",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "local": "VarietasCangkuang",
+        "name": "Cangkuang",
+        "plant": "UbiJalar",
+        "disease": "PenyakitKudisUbiJalar"
       }
     ],
     "resistant_links": [
@@ -3227,6 +3856,30 @@
       {
         "variety": "VarietasVima2",
         "disease": "PenyakitEmbunTepungKacangHijau"
+      },
+      {
+        "variety": "VarietasMouwebsi",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "variety": "VarietasWonembai",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "variety": "VarietasKuyage2",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "variety": "VarietasInanwatan4",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "variety": "VarietasAbomourow",
+        "disease": "PenyakitBercakKuningUbiJalar"
+      },
+      {
+        "variety": "VarietasCangkuang",
+        "disease": "PenyakitKudisUbiJalar"
       }
     ],
     "susceptible_links": [
@@ -3713,6 +4366,10 @@
       {
         "disease": "PenyakitLayuBakteriKacangTanah",
         "phase": "FaseMatangSusu"
+      },
+      {
+        "disease": "PenyakitBusukPelepahJagung",
+        "phase": "FaseVegetatifUmum"
       }
     ]
   },
@@ -4016,6 +4673,84 @@
       "gap": "phase",
       "value": "FasePengisianPolong",
       "evidence": "BuktiMetadataPhasePenyakitBercakDaunKacangHijau2"
+    },
+    {
+      "disease": "PenyakitRebahSemaiKedelai",
+      "gap": "severity",
+      "value": "Hasil penelitian yang dilakukan oleh Fitria and Masnilah, (2020) pada beberapa varietas kedelai terhadap patogen S. rolfsii diketahui bahwa Varietas Dena 1 tingkat keparahan penyakitnya lebih rendah dibandingkan dengan varietas Anjasmoro, Devon 1, Dering 1, Grobogan, dan Dega 1 yaitu 30% yang termasuk ke dalam varietas tahan.",
+      "evidence": "BuktiMetadataSeverityPenyakitRebahSemaiKedelai"
+    },
+    {
+      "disease": "PenyakitLayuBakteriKacangTanah",
+      "gap": "severity",
+      "value": "Insiden penyakit 4-8% pada kultivar kacang tanah resisten dan 10-30% pada yang rentan.",
+      "evidence": "BuktiMetadataSeverityPenyakitLayuBakteriKacangTanah"
+    },
+    {
+      "disease": "PenyakitKudisUbiJalar",
+      "gap": "severity",
+      "value": "Penyakit ini termasuk penyakit penting pada ubi jalar dan pada klon yang rentan dapat menurunkan produksi umbi 20-50% (Ramsey et al., 1988 dalam Martanto, Tanati and Baan, 2016).",
+      "evidence": "BuktiMetadataSeverityPenyakitKudisUbiJalar"
+    },
+    {
+      "disease": "SuperelongasiUbiKayu",
+      "gap": "severity",
+      "value": "Penyakit superelongasi yaitu penyakit yang dapat menyebabkan kehilangan hasil sampai 80% dari total produksi tanaman muda.",
+      "evidence": "BuktiMetadataSeveritySuperelongasiUbiKayu"
+    },
+    {
+      "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+      "gap": "severity",
+      "value": "Akibat infeksi patogen CMMV pada pertanaman kedelai mampu menurunkan hasil produksi mencapai 14-18% (Saleh and Baliadi, 2006).",
+      "evidence": "BuktiMetadataSeverityPenyakitSamarKacangTunggakCowpeaMildMot"
+    },
+    {
+      "disease": "PenyakitBusukPelepahJagung",
+      "gap": "severity",
+      "value": "Djaenuddin et al., (2017) melaporkan bahwa pengendalian busuk pelepah menggunakan agens hayati Bacillus subtilis TM4 dapat menekan keparahan penyakit sebesar 63.4% dibandingkan dengan kontrol positif sebesar 83.5%.",
+      "evidence": "BuktiMetadataSeverityPenyakitBusukPelepahJagung"
+    },
+    {
+      "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+      "gap": "severity",
+      "value": "Pada intensitas serangan yang bintik menjadi berkembang pada bagian daun hingga menutupi 30% bagian",
+      "evidence": "BuktiMetadataSeverityPenyakitBercakDaunMataKatakFrogeyeLeafS"
+    },
+    {
+      "disease": "PenyakitBercakKuningUbiJalar",
+      "gap": "variety",
+      "value": "Mouwebsi",
+      "evidence": "BuktiMetadataVarietyPenyakitBercakKuningUbiJalar"
+    },
+    {
+      "disease": "PenyakitBercakKuningUbiJalar",
+      "gap": "variety",
+      "value": "Wonembai",
+      "evidence": "BuktiMetadataVarietyPenyakitBercakKuningUbiJalar"
+    },
+    {
+      "disease": "PenyakitBercakKuningUbiJalar",
+      "gap": "variety",
+      "value": "Kuyage-2",
+      "evidence": "BuktiMetadataVarietyPenyakitBercakKuningUbiJalar"
+    },
+    {
+      "disease": "PenyakitBercakKuningUbiJalar",
+      "gap": "variety",
+      "value": "Inanwatan-4",
+      "evidence": "BuktiMetadataVarietyPenyakitBercakKuningUbiJalar"
+    },
+    {
+      "disease": "PenyakitBercakKuningUbiJalar",
+      "gap": "variety",
+      "value": "Abomourow",
+      "evidence": "BuktiMetadataVarietyPenyakitBercakKuningUbiJalar"
+    },
+    {
+      "disease": "PenyakitKudisUbiJalar",
+      "gap": "variety",
+      "value": "Cangkuang",
+      "evidence": "BuktiMetadataVarietyPenyakitKudisUbiJalar"
     }
   ],
   "pathogen_links": [
@@ -4733,7 +5468,7 @@
     }
   ],
   "data_quality": {
-    "fragment_quotes": 212,
+    "fragment_quotes": 224,
     "unmapped_symptoms": 0,
     "unmapped_controls": 37,
     "unknown_pathogens": 0,
@@ -4772,13 +5507,11 @@
       "CassavaMosaicBegomovirusCMBsUbiKayu",
       "HawarBakteriUbiKayu",
       "HawarDaunBakteriUbiKayu",
-      "LayuFusariumUbiJalar",
       "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
       "PenyakitAntraknosaKedelai",
       "PenyakitBakteriPustulKedelai",
       "PenyakitBercakBijiUnguKedelai",
       "PenyakitBercakDaunKacangHijau",
-      "PenyakitBercakDaunKacangTanah",
       "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
       "PenyakitBercakKuningUbiJalar",
       "PenyakitBercakTargetKedelai",
@@ -4788,14 +5521,11 @@
       "PenyakitEmbunTepungKacangHijau",
       "PenyakitEmbunTepungPowderyMildewKedelai",
       "PenyakitHawarBakteriBacterialBlightKedelai",
-      "PenyakitHawarDaunBakteriPadi",
-      "PenyakitHawarDaunJagung",
       "PenyakitHawarPelepahDaunPadi",
       "PenyakitKaratDaunKacangTanah",
       "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
       "PenyakitKerdilRumputDanKerdilHampaPadi",
       "PenyakitLayuBakteriKacangTanah",
-      "PenyakitLayuFusariumKedelai",
       "PenyakitLayuKacangHijau",
       "PenyakitLayuStewartJagung",
       "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",

@@ -37,8 +37,7 @@ CURATED5 = TABLE_DIR / "curated" / "DOC005"
 METADATA_CSV = TABLE_DIR / "curated" / "metadata.csv"
 DISEASE_PHASE_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "disease_phases.csv"
 AUTO_DIR = TABLE_DIR / "auto"
-META_PATH = PROJECT_ROOT / "01_knowledge_sources" / "source_metadata" / "manual_metadata.json"
-SOURCE_REGISTRY_CSV = PROJECT_ROOT / "01_knowledge_sources" / "external" / "source_registry.csv"
+SOURCES_CSV = PROJECT_ROOT / "01_knowledge_sources" / "sources.csv"
 DEFAULT_TTL = ONTO_DIR / "ontology.ttl"
 DEFAULT_OWL = ONTO_DIR / "ontology.owl"
 REPORT_PATH = ONTO_DIR / "extraction_report.json"
@@ -94,16 +93,39 @@ def pascal(text: str) -> str:
     return "".join(w[:1].upper() + w[1:] for w in re.split(r"[^0-9A-Za-z]+", text or "") if w)
 
 
+SOURCE_CLASS = {
+    "buku": ("Buku", "Buku"),
+    "jurnal": ("JurnalIlmiah", "Jurnal"),
+    "publikasi_instansi": ("PublikasiInstansi", "Publikasi"),
+    "basis_data": ("BasisData", "BasisData"),
+    "repositori_akademik": ("RepositoriAkademik", "Repositori"),
+    "ontologi": ("OntologiRujukan", "Ontologi"),
+    "kurasi_pakar": ("KurasiPakar", "Referensi"),
+    "lainnya": ("Referensi", "Referensi"),
+}
+SOURCE_BY_ID = (
+    {row["source_id"]: row for row in read_csv(SOURCES_CSV)}
+    if SOURCES_CSV.exists()
+    else {}
+)
+
+
+def source_reference(source: str) -> str:
+    source = (source or "").strip()
+    if not source:
+        return ""
+    if source.startswith("DOC"):
+        return f"Buku{source}"
+    if source == "KURASI_PAKAR":
+        return "ReferensiKurasiPakar"
+    row = SOURCE_BY_ID.get(source) or {}
+    cls_name, prefix = SOURCE_CLASS.get((row.get("kelompok") or "").strip(), SOURCE_CLASS["lainnya"])
+    return prefix + pascal(source)
+
+
 def significant_words(text: str, limit: int = 5) -> str:
     words = [w for w in re.findall(r"[A-Za-z0-9]+", text or "") if w.lower() not in VARIETY_STOPWORDS]
     return " ".join(words[:limit])
-
-
-IMPACT_MARKERS = re.compile(
-    r"\b(?:menyebabkan|mengakibatkan|berdampak|menurunkan|mengurangi|"
-    r"kehilangan hasil|defoliasi|pengurangan)\b",
-    re.I,
-)
 
 
 def compact_local(prefix: str, limit: int = 60) -> str:
@@ -163,29 +185,6 @@ def disease_qualifier(entry: dict[str, str]) -> str:
         return en
     sec = pascal(entry.get("section") or "")
     return sec or "Umum"
-
-
-DISEASE_LOCAL_ALIASES = {
-    "ANTRAKNOSAKedelai": "PenyakitAntraknosaKedelai",
-    "BERCAKDAUNKacangTanah": "PenyakitBercakDaunKacangTanah",
-    "KARATKedelai": "PenyakitKaratDaunKedelai",
-    "EMBUNBULUKedelai": "PenyakitEmbunPalsuDownyMildewKedelai",
-    "BERCAKDAUNKacangHijau": "PenyakitBercakDaunKacangHijau",
-    "EMBUNTEPUNGKacangHijau": "PenyakitEmbunTepungKacangHijau",
-    "KARATKacangTanah": "PenyakitKaratDaunKacangTanah",
-    "LAYUKacangHijau": "PenyakitLayuKacangHijau",
-}
-
-DISEASE_LABEL_ALIASES = {
-    "ANTRAKNOSAKedelai": "Penyakit Antraknosa",
-    "BERCAKDAUNKacangTanah": "Penyakit Bercak Daun",
-    "KARATKedelai": "Penyakit Karat Daun",
-    "EMBUNBULUKedelai": "Penyakit Embun Palsu (Downy mildew)",
-    "BERCAKDAUNKacangHijau": "Penyakit Bercak Daun",
-    "EMBUNTEPUNGKacangHijau": "Penyakit Embun Tepung",
-    "KARATKacangTanah": "Penyakit Karat Daun",
-    "LAYUKacangHijau": "Penyakit Layu",
-}
 
 
 def match_canonical_symptoms(text: str | None) -> list[str]:
@@ -554,12 +553,8 @@ class Builder:
         self.graph.add((uri, prop, target))
 
 
-NON_SYMPTOM_MARKERS = re.compile(
-    r"\b(kelembaban|kelembapan|suhu|angin|curah hujan|iklim|intensitas cahaya|naungan|ph)\b"
-    r"|\b(kejadian penyakit|insidensi|kehilangan hasil|fase (vegetatif|generatif|pembibitan|anakan|matang))\b"
-    r"|\b(hari setelah (infeksi|tanam|inokulasi)|musim|tingkat keparahan|bervariasi antara)\b"
-    r"|\d+\s*%",
-    re.I,
+NON_SYMPTOM_MARKERS = knowledge.TEXT_FILTERS.get(
+    "non_symptom_markers", re.compile(r"$^")
 )
 
 
@@ -573,16 +568,19 @@ def symptom_display(text: str | None) -> str:
     return normalize_quote(text)
 
 
+TBOX_SOURCE = "04_ontology/README.md - desain TBox"
+
+
 def apply_class_property_definitions(builder: Builder) -> None:
     for name, (_label, _parent, comment) in tbox.CLASSES.items():
         text = defs.CLASS_DEFINITIONS.get(name, comment)
-        builder.definition(KBR[name], text, "Dokumentasi TBox")
+        builder.definition(KBR[name], text, TBOX_SOURCE)
     for name, spec in tbox.OBJECT_PROPERTIES.items():
         text = defs.PROPERTY_DEFINITIONS.get(name, spec.get("comment"))
-        builder.definition(KBR[name], text, "Dokumentasi TBox")
+        builder.definition(KBR[name], text, TBOX_SOURCE)
     for name, spec in tbox.DATA_PROPERTIES.items():
         text = defs.PROPERTY_DEFINITIONS.get(name, spec.get("comment"))
-        builder.definition(KBR[name], text, "Dokumentasi TBox")
+        builder.definition(KBR[name], text, TBOX_SOURCE)
 
 
 def build_category_concepts(builder: Builder) -> None:
@@ -695,11 +693,11 @@ def penyakit_entries() -> list[dict[str, str]]:
             entry["local"] = entry["base"] + disease_qualifier(entry)
 
     for entry in entries:
-        canonical = DISEASE_LOCAL_ALIASES.get(entry["local"])
+        canonical = defs.DISEASE_LOCAL_ALIASES.get(entry["local"])
         if canonical:
             entry["legacy_local"] = entry["local"]
             entry["local"] = canonical
-            entry["label"] = DISEASE_LABEL_ALIASES.get(
+            entry["label"] = defs.DISEASE_LABEL_ALIASES.get(
                 entry["legacy_local"], entry["nama"]
             )
         else:
@@ -923,9 +921,13 @@ def make_evidence(
     builder.lang(uri, "kutipanNormalisasi", normalized)
     builder.plain(uri, "dokumenSumber", record.get("source"))
     builder.plain(uri, "identifierSumber", record.get("source_id"))
+    source_document = (record.get("source") or "").strip()
+    if source_document:
+        builder.graph.add((uri, DCTERMS.source, Literal(source_document, lang="id")))
     builder.plain(uri, "idChunkSumber", record.get("chunk_id") or record.get("evidence_chunk_id"))
     builder.plain(uri, "idBlokSumber", record.get("source_block_id"))
     builder.plain(uri, "halamanSumber", record.get("page"))
+    builder.plain(uri, "locatorSumber", record.get("locator"))
     if not is_complete_sentence(original):
         builder.lang(uri, "catatanKualitas", "Kutipan sumber berupa fragmen atau kalimat terpotong.")
         report["data_quality"]["fragment_quotes"] += 1
@@ -970,24 +972,29 @@ def build_disease_phases(
                 f"fase {disease}/{phase_local} tanpa source_id/quote"
             )
             continue
-
-        entry = by_local[disease]
-        reference_local = (
-            "ReferensiKurasiPakar"
-            if source_id == "KURASI_PAKAR"
-            else None
-        )
-        if reference_local is None:
+        locator = (row.get("locator") or "").strip()
+        if not locator:
             builder.errors.append(
-                f"referensi fase tidak dikenal: {source_id!r}"
+                f"fase {disease}/{phase_local} tanpa locator"
+            )
+            continue
+        if source_id not in SOURCE_BY_ID:
+            builder.errors.append(
+                f"referensi fase tidak terdaftar: {source_id!r}"
             )
             continue
 
+        entry = by_local[disease]
+        reference_local = source_reference(source_id)
+        block_match = re.search(r"DOC\d+_P\d+_B\d+", locator)
+        page_match = re.search(r"hlm\.\s*(\d+)", locator)
         record = {
             "text": quote,
             "source": source_id,
             "source_id": source_id,
-            "page": (row.get("page") or "").strip() or None,
+            "page": page_match.group(1) if page_match else None,
+            "locator": locator,
+            "source_block_id": block_match.group(0) if block_match else None,
             "kind": "disease_phase",
         }
         evidence = make_evidence(
@@ -1013,63 +1020,59 @@ def build_disease_phases(
 
 
 def build_referensi(builder: Builder) -> None:
-    kuri = builder.individual("ReferensiKurasiPakar", "Buku")
-    builder.label(kuri, "Kurasi pakar tim TaniCare")
-    builder.comment(kuri, "Rujukan kurasi pakar untuk pemetaan fase penyakit.")
-    builder.lang(kuri, "judulReferensi", "Kurasi pakar tim TaniCare")
-    builder.integer(kuri, "tahunTerbit", 2026)
-    builder.plain(kuri, "namaPenulis", "Tim TaniCare Kelompok 5")
-    builder.plain(kuri, "identifierSumber", "KURASI_PAKAR")
-
-    meta = json.loads(META_PATH.read_text(encoding="utf-8"))
-    for doc_id in ("DOC002", "DOC005"):
-        info = meta["documents"][doc_id]
-        local = f"Buku{doc_id}"
-        uri = builder.individual(local, "Buku")
-        builder.label(uri, info.get("title"))
-        builder.comment(uri, "Referensi buku yang menjadi sumber data.")
-        builder.lang(uri, "judulReferensi", info.get("title"))
-        builder.integer(uri, "tahunTerbit", info.get("publication_year"))
-        builder.plain(uri, "namaPenulis", ", ".join(info.get("authors") or []))
-        builder.plain(uri, "identifierSumber", doc_id)
-
-    doc006 = builder.individual("BukuDOC006", "Buku")
-    builder.label(doc006, "Penyakit-Penyakit Tanaman Hortikultura di Indonesia")
-    builder.comment(doc006, "Referensi glosarium istilah penyakit tanaman (DOC006).")
-    builder.lang(doc006, "judulReferensi", "Penyakit-Penyakit Tanaman Hortikultura di Indonesia")
-    builder.integer(doc006, "tahunTerbit", 1994)
-    builder.plain(doc006, "namaPenulis", "Haryono Semangun")
-    builder.plain(doc006, "identifierSumber", "DOC006")
-
-    if not SOURCE_REGISTRY_CSV.exists():
+    """Bangun individu sumber dari registry tunggal ``sources.csv``."""
+    if not SOURCES_CSV.exists():
         return
-    for row in read_csv(SOURCE_REGISTRY_CSV):
-        source_type = (row.get("source_type") or "").strip()
-        if source_type == "journal_article":
-            cls_name, prefix = "JurnalIlmiah", "Jurnal"
-        elif source_type == "book_chapter":
-            cls_name, prefix = "Buku", "Buku"
-        elif source_type in {"extension_publication", "extension_factsheet", "extension_article"}:
-            cls_name, prefix = "PublikasiInstansi", "Publikasi"
-        else:
-            continue
+
+    source_class = SOURCE_CLASS
+    internal_local = {
+        "DOC002": "BukuDOC002",
+        "DOC003": "BukuDOC003",
+        "DOC004": "BukuDOC004",
+        "DOC005": "BukuDOC005",
+        "DOC006": "BukuDOC006",
+        "KURASI_PAKAR": "ReferensiKurasiPakar",
+    }
+
+    for row in read_csv(SOURCES_CSV):
         source_id = (row.get("source_id") or "").strip()
         if not source_id:
             continue
-        local = prefix + pascal(source_id)
-        uri = builder.ensure_individual(local, cls_name)
-        title = (row.get("title") or "").strip()
+        kelompok = (row.get("kelompok") or "lainnya").strip()
+        cls_name, prefix = source_class.get(kelompok, source_class["lainnya"])
+        if source_id in internal_local:
+            local = internal_local[source_id]
+            cls_name = "Buku" if source_id.startswith("DOC") else "KurasiPakar"
+        else:
+            local = prefix + pascal(source_id)
+
+        title = (row.get("judul") or "").strip()
         if not title:
             continue
+        uri = builder.ensure_individual(local, cls_name)
         builder.label(uri, title)
-        builder.comment(uri, f"Referensi eksternal {cls_name.lower()} dari registry sumber.")
+        builder.comment(uri, f"Referensi {kelompok} dari registry sumber.")
+        builder.definition(
+            uri,
+            f"Sumber {kelompok}: {title}",
+            "01_knowledge_sources/sources.csv",
+        )
         builder.lang(uri, "judulReferensi", title)
-        builder.integer(uri, "tahunTerbit", (row.get("year") or "").strip())
-        builder.plain(uri, "namaPenulis", (row.get("authors") or "").strip())
+        year = (row.get("tahun") or "").strip()
+        if year.isdigit():
+            builder.integer(uri, "tahunTerbit", year)
+        builder.plain(uri, "namaPenulis", (row.get("penulis") or "").strip())
         builder.plain(uri, "identifierSumber", source_id)
+        builder.plain(uri, "penerbitReferensi", (row.get("penerbit") or "").strip())
+        builder.plain(uri, "doiReferensi", (row.get("doi") or "").strip())
+        builder.plain(uri, "lisensiReferensi", (row.get("lisensi") or "").strip())
+        builder.plain(uri, "tanggalAkses", (row.get("tanggal_akses") or "").strip())
+        builder.plain(uri, "statusVerifikasi", (row.get("status_verifikasi") or "").strip())
+        builder.integer(uri, "jumlahBukti", (row.get("jumlah_fakta") or "").strip())
         url = (row.get("url") or "").strip()
         if url:
             builder.graph.add((uri, KBR["urlReferensi"], Literal(url, datatype=XSD.anyURI)))
+
 
 
 def add_equivalences(builder: Builder) -> None:
@@ -1181,9 +1184,9 @@ def build_penyakit(builder: Builder, entries: list[dict[str, str]], report: dict
         uri = builder.individual(local, "Penyakit")
         builder.label(uri, canonical.get("label") or canonical["nama"])
         builder.comment(uri, "Data penyakit dari sumber; rincian bukti tersedia pada node BuktiSumber.")
-        builder.alt(uri, canonical["name_en"] or None)
-        builder.plain(uri, "namaInggrisPenyakit", canonical["name_en"] or None)
         english = canonical.get("name_en") or defs.DISEASE_ENGLISH_NAMES.get(local)
+        builder.alt(uri, canonical["name_en"] or None)
+        builder.plain(uri, "namaInggrisPenyakit", english or None)
         if english:
             builder.pref_label(uri, english, "en")
             builder.alt(uri, english, "en")
@@ -1204,7 +1207,7 @@ def build_penyakit(builder: Builder, entries: list[dict[str, str]], report: dict
                 builder.alt(uri, entry["nama"])
             builder.plain(uri, "identifierSumber", entry["disease_id"])
             builder.link(uri, "menyerangTanaman", KBR[entry["plant_local"]])
-            reference = "BukuDOC005" if entry["source"] == "DOC005" else "BukuDOC002"
+            reference = source_reference(entry["source"])
             builder.link(uri, "memilikiReferensi", KBR[reference])
             record = {
                 "text": entry["nama"] + (f". {entry['reference_verbatim']}" if entry["reference_verbatim"] else ""),
@@ -1277,7 +1280,7 @@ def build_patogen(builder: Builder, entries: list[dict[str, str]], records: list
         if plant_label:
             pathogen_plants.setdefault(local_by_key[key], set()).add(plant_label)
         builder.link(disease_uri, "disebabkanOleh", pathogen_uri)
-        reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+        reference = source_reference(record["source"])
         text = record["relation_note"] or row.get("verbatim_text") or row.get("scientific_name") or ""
         evidence_record = {
             "text": text,
@@ -1388,7 +1391,7 @@ def build_gejala(
                 description = safe_description(text)
             elif is_complete_sentence(text) and not is_complete_sentence(description):
                 description = safe_description(text)
-            reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+            reference = source_reference(record["source"])
             evidence = make_evidence(
                 builder,
                 "BuktiGejala" + entry["local"],
@@ -1427,7 +1430,7 @@ def build_gejala(
             builder.comment(uri, f"Gejala pada tanaman {plant_display(entry)}: {normalize_quote(description)}")
         else:
             builder.comment(uri, f"Gejala pada tanaman {plant_display(entry)}.")
-        reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+        reference = source_reference(record["source"])
         evidence = make_evidence(
             builder,
             "BuktiGejala" + entry["local"],
@@ -1511,7 +1514,7 @@ def build_pengendalian(
     for record in records:
         entry = entries_by_id[record["disease_id"]]
         actions = match_control_actions(record["text"], record["category"], record["source"])
-        reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+        reference = source_reference(record["source"])
         evidence = make_evidence(
             builder,
             "BuktiPengendalian" + entry["local"],
@@ -1582,7 +1585,7 @@ def build_varietas(
         names = extract_varieties(record["text"])
         if not names:
             continue
-        reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+        reference = source_reference(record["source"])
         evidence = make_evidence(
             builder,
             "BuktiVarietas" + entry["plant_local"],
@@ -1651,7 +1654,7 @@ def build_fase(
         phases = extract_phases(record["text"])
         if not phases:
             continue
-        reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+        reference = source_reference(record["source"])
         evidence = make_evidence(
             builder,
             "BuktiFase" + entry["local"],
@@ -1727,7 +1730,7 @@ def build_metadata(builder: Builder, entries: list[dict[str, str]], report: dict
             "page": page,
             "kind": "metadata",
         }
-        reference = "BukuDOC005" if source == "DOC005" else "BukuDOC002"
+        reference = source_reference(source)
         evidence = make_evidence(
             builder,
             "BuktiMetadata" + pascal(gap) + disease,
@@ -1822,7 +1825,7 @@ def build_lingkungan(
     condition_cache: dict[str, URIRef] = {}
     for record in records:
         entry = entries_by_id[record["disease_id"]]
-        reference = "BukuDOC005" if record["source"] == "DOC005" else "BukuDOC002"
+        reference = source_reference(record["source"])
         observations = parse_env_observations(record["text"])
         qualities = qualitative_matches(record["text"])
         if not observations and not qualities:
@@ -1861,6 +1864,18 @@ def build_lingkungan(
                     builder.decimal(uri, "nilaiMaks", obs["max"])
                 if obs.get("single") is not None:
                     builder.decimal(uri, "nilaiTunggal", obs["single"])
+                average = obs.get("single")
+                if average is None:
+                    low = obs.get("min")
+                    high = obs.get("max")
+                    if low is not None and high is not None:
+                        average = (low + high) / 2
+                    elif low is not None:
+                        average = low
+                    elif high is not None:
+                        average = high
+                if average is not None:
+                    builder.decimal(uri, "nilaiRataRata", average)
                 builder.plain(uri, "operatorNilai", obs["operator"])
                 builder.plain(uri, "satuan", obs["unit"])
                 if obs.get("condition"):
@@ -1973,46 +1988,11 @@ def build() -> tuple[Graph, dict, list[str], Builder]:
     build_disease_phases(builder, entries, report)
     build_lingkungan(builder, entries, all_context_records(symptom_rows, control_rows), report)
 
-    definition_types = [
-        "GejalaKanonik",
-        "FasePembibitan",
-        "FaseVegetatif",
-        "FaseGeneratif",
-        "FaseAnakan",
-        "FasePemasakan",
-        "FasePanen",
-        "BagianTanaman",
-        "Serealia",
-        "Legum",
-        "UmbiUmbian",
-        "Jamur",
-        "Bakteri",
-        "Virus",
-        "Oomycete",
-        "Fitoplasma",
-        "Nematoda",
-        "PengendalianKulturTeknis",
-        "PengendalianMekanis",
-        "PengendalianBiologis",
-        "PengendalianKimiawi",
-        "PengendalianFisik",
-        "PengendalianTerpadu",
-        "Varietas",
-        "Penyakit",
-        "ObservasiLingkungan",
-        "FaktorRisiko",
-        "Suhu",
-        "KelembapanUdara",
-        "KelembapanTanah",
-        "CurahHujan",
-        "Musim",
-        "Iklim",
-        "KondisiTanah",
-        "TeksturTanah",
-        "IntensitasCahaya",
-        "KetinggianTempat",
-        "KondisiDrainase",
-    ]
+    definition_types = sorted(
+        str(cls).split("#")[-1]
+        for cls in builder.graph.subjects(RDF.type, OWL.Class)
+        if isinstance(cls, URIRef)
+    )
     for type_name in definition_types:
         nodes = set(builder.graph.subjects(RDF.type, KBR[type_name]))
         filled = sum(1 for node in nodes if any(builder.graph.objects(node, SKOS.definition)))
@@ -2120,7 +2100,11 @@ def validate(graph: Graph, builder: Builder, entries: list[dict[str, str]]) -> l
             errors.append(f"kelas tanpa prefLabel: {local}")
         if not any(graph.objects(cls, RDFS.comment)):
             errors.append(f"kelas tanpa komentar: {local}")
-        if local not in tbox.TOP_DOMAINS and not any(graph.objects(cls, RDFS.subClassOf)):
+        if (
+            local not in tbox.TOP_DOMAINS
+            and local not in tbox.HELPER_CLASSES
+            and not any(graph.objects(cls, RDFS.subClassOf))
+        ):
             errors.append(f"kelas tanpa parent: {local}")
 
     for name, spec in tbox.OBJECT_PROPERTIES.items():

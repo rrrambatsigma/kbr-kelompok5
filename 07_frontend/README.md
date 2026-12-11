@@ -38,3 +38,16 @@ npm run build
 npm test
 npm run preview
 ```
+
+## Build production
+
+`npm run build:prod` mewajibkan `VITE_API_BASE_URL` berupa origin HTTPS tanpa
+path, lalu mengganti placeholder CSP di `dist/staticwebapp.config.json`.
+
+```powershell
+$env:VITE_API_BASE_URL = "https://api.<domain>"
+npm run build:prod
+```
+
+`staticwebapp.config.json` berada di `public/` agar otomatis ikut ke `dist/`.
+Jangan menyalin file itu secara manual.

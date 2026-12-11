@@ -26,6 +26,7 @@ sys.path.insert(0, str(ONTO_DIR))
 sys.path.insert(0, str(TABLE_DIR / "src"))
 
 import build_ontology as bo  # noqa: E402
+import knowledge  # noqa: E402
 from tbox import KBR  # noqa: E402
 
 CURATED2 = TABLE_DIR / "curated" / "DOC002"
@@ -43,31 +44,53 @@ FACTS_CSV = OUTPUT_DIR / "DOC002_enrichment_facts.csv"
 ENTITIES_CSV = OUTPUT_DIR / "DOC002_enrichment_entities.csv"
 REPORT_MD = TABLE_DIR / "reports" / "DOC002_enrichment_gaps.md"
 
-SCOPE_PLANTS = ["Padi", "Kedelai", "Jagung", "UbiJalar", "UbiKayu", "KacangTanah", "KacangHijau"]
-TABLE_PART = {"T5.1_DAUN": "daun", "T5.2_BATANG": "batang", "T5.3_AKAR": "akar"}
-PLANT_LABELS = {
-    "Padi": "Padi",
-    "Kedelai": "Kedelai",
-    "Jagung": "Jagung",
-    "UbiJalar": "Ubi jalar",
-    "UbiKayu": "Ubi kayu",
-    "KacangTanah": "Kacang tanah",
-    "KacangHijau": "Kacang hijau",
-}
+SCOPE_PLANTS = knowledge.PLANT_ORDER
+TABLE_PART = knowledge.TABLE_PART
+PLANT_LABELS = knowledge.PLANT_LABELS
 PLANT_LOCAL_BY_LABEL = {label: local for local, label in PLANT_LABELS.items()}
-DOC002_CHAPTER_PLANT = {
-    1: "Padi",
-    2: "Kedelai",
-    3: "KacangTanah",
-    4: "UbiJalar",
-    5: "UbiKayu",
-    6: "Jagung",
-}
-DOC005_PLANT_MAP = {
-    "kedelai": "Kedelai",
-    "kacang tanah": "KacangTanah",
-    "kacang hijau": "KacangHijau",
-}
+DOC002_CHAPTER_PLANT = knowledge.DOC002_CHAPTER_PLANT
+DOC005_PLANT_MAP = knowledge.DOC005_PLANT_MAP
+CHAPTER_MAP_JSON = TABLE_DIR / "config" / "chapter_map.json"
+_DOC002_CHAPTERS: list[dict] | None = None
+
+
+def doc002_chapters() -> list[dict]:
+    global _DOC002_CHAPTERS
+    if _DOC002_CHAPTERS is None:
+        if not CHAPTER_MAP_JSON.exists():
+            _DOC002_CHAPTERS = []
+        else:
+            data = json.loads(CHAPTER_MAP_JSON.read_text(encoding="utf-8"))
+            _DOC002_CHAPTERS = data.get("chapters", [])
+    return _DOC002_CHAPTERS
+
+
+def doc002_plant_for_page(page: str) -> str:
+    """Petakan halaman tabel DOC002 ke tanaman lewat chapter_map.json."""
+    try:
+        page_number = int(str(page).strip())
+    except (TypeError, ValueError):
+        return ""
+    for chapter in doc002_chapters():
+        start = int(chapter.get("page_start") or 0)
+        end = int(chapter.get("page_end") or 0)
+        if start <= page_number <= end:
+            number = int(chapter.get("chapter_number") or 0)
+            return DOC002_CHAPTER_PLANT.get(number, "")
+    return ""
+
+
+def doc005_plant_for_title(text: str) -> str:
+    """Petakan judul dokumen DOC005 ke tanaman lewat source_plant_map di katalog."""
+    title = (text.splitlines()[0] if text else "").lower()
+    matches = [
+        (label, local)
+        for label, local in DOC005_PLANT_MAP.items()
+        if label and label in title
+    ]
+    if not matches:
+        return ""
+    return max(matches, key=lambda item: len(item[0]))[1]
 
 FACT_COLUMNS = [
     "fact_id",
@@ -91,36 +114,7 @@ FACT_COLUMNS = [
 ]
 ENTITY_COLUMNS = ["entity_local", "entity_class", "label", "source_document", "source_id", "notes"]
 
-CONDITION_LABELS = {
-    "KondisiDataranRendah": "Dataran rendah",
-    "KondisiDataranTinggi": "Dataran tinggi",
-    "KondisiSuhuDingin": "Suhu dingin",
-    "KondisiSuhuSedang": "Suhu sedang",
-    "KondisiSuhuHangat": "Suhu hangat",
-    "KondisiCurahHujanRendah": "Curah hujan rendah",
-    "KondisiCurahHujanSedang": "Curah hujan sedang",
-    "KondisiCurahHujanTinggi": "Curah hujan tinggi",
-    "KondisiKelembapanUdaraRendah": "Kelembapan udara rendah",
-    "KondisiKelembapanUdaraSedang": "Kelembapan udara sedang",
-    "KondisiKelembapanUdaraTinggi": "Kelembapan udara tinggi",
-    "KondisiKelembapanTanahRendah": "Kelembapan tanah rendah",
-    "KondisiKelembapanTanahSedang": "Kelembapan tanah sedang",
-    "KondisiKelembapanTanahTinggi": "Kelembapan tanah tinggi",
-    "KondisiCahayaRendah": "Cahaya rendah",
-    "KondisiCahayaSedang": "Cahaya sedang",
-    "KondisiCahayaTinggi": "Cahaya tinggi",
-    "KondisiTanahSubur": "Tanah subur",
-    "KondisiTanahGembur": "Tanah gembur",
-    "KondisiTanahBerpasir": "Tanah berpasir",
-    "KondisiTanahLiat": "Tanah liat",
-    "KondisiTanahAsam": "Tanah asam",
-    "KondisiTanahNetral": "Tanah netral",
-    "KondisiTanahBasa": "Tanah basa",
-    "KondisiDrainaseBaik": "Drainase baik",
-    "KondisiDrainaseBuruk": "Drainase buruk",
-    "KondisiIklimKering": "Iklim kering",
-    "KondisiIklimBasah": "Iklim basah",
-}
+CONDITION_LABELS = knowledge.CONDITION_LABELS
 EXISTING_FACTOR_LABELS = {
     local: label for local, _cls, label, _pattern in bo.QUALITATIVE_RULES
 }
@@ -383,7 +377,7 @@ def load_doc005_md_units() -> list[Unit]:
                 chapter="KACANG HIJAU",
                 section="Pendahuluan",
                 subsection="",
-                plant="KacangHijau",
+                plant=doc005_plant_for_title(text),
                 disease="",
                 content_type="paragraph",
                 text=value,
@@ -505,58 +499,8 @@ def add_fact(
         fact.notes.append(notes)
 
 
-def temperature_bucket(low: float, high: float) -> str:
-    average = (low + high) / 2
-    if average < 20:
-        return "KondisiSuhuDingin"
-    if average <= 27:
-        return "KondisiSuhuSedang"
-    return "KondisiSuhuHangat"
-
-
-def rainfall_bucket(low: float, high: float) -> str:
-    average = (low + high) / 2
-    if average < 1000:
-        return "KondisiCurahHujanRendah"
-    if average <= 2500:
-        return "KondisiCurahHujanSedang"
-    return "KondisiCurahHujanTinggi"
-
-
-def humidity_bucket(low: float, high: float) -> str:
-    average = (low + high) / 2
-    if average < 60:
-        return "KondisiKelembapanUdaraRendah"
-    if average <= 80:
-        return "KondisiKelembapanUdaraSedang"
-    return "KondisiKelembapanUdaraTinggi"
-
-
-def light_bucket(low: float, high: float) -> str:
-    average = (low + high) / 2
-    if average < 8:
-        return "KondisiCahayaRendah"
-    if average <= 12:
-        return "KondisiCahayaSedang"
-    return "KondisiCahayaTinggi"
-
-
-def percent_light_bucket(low: float, high: float) -> str:
-    average = (low + high) / 2
-    if average < 50:
-        return "KondisiCahayaRendah"
-    if average <= 70:
-        return "KondisiCahayaSedang"
-    return "KondisiCahayaTinggi"
-
-
-def ph_bucket(low: float, high: float) -> str:
-    average = (low + high) / 2
-    if average < 6.5:
-        return "KondisiTanahAsam"
-    if average <= 7.5:
-        return "KondisiTanahNetral"
-    return "KondisiTanahBasa"
+def _classify(factor: str, low: float, high: float) -> str:
+    return knowledge.classify_numeric(factor, low, high)
 
 
 def parse_range(match: re.Match[str], group_a: int = 1, group_b: int = 2) -> tuple[float, float]:
@@ -577,85 +521,58 @@ def condition_locals(text: str) -> list[str]:
         if local not in found:
             found.append(local)
 
-    if "dataran rendah" in value:
-        add("KondisiDataranRendah")
-    if "dataran tinggi" in value:
-        add("KondisiDataranTinggi")
-
     temp_matches = list(
         re.finditer(r"suhu[^.]{0,100}?(\d{1,2})\s*[-–—]\s*(\d{1,3})\s*(?:°?\s*c|0c)", value)
     )
     if temp_matches:
         for match in temp_matches:
             low, high = parse_range(match)
-            add(temperature_bucket(low, high))
+            add(_classify("Suhu", low, high))
     else:
         match = re.search(r"suhu[^.]{0,60}?(\d{1,2})\s*(?:°?\s*c|0c)", value)
         if match:
             temp = float(match.group(1))
-            add(temperature_bucket(temp, temp))
+            add(_classify("Suhu", temp, temp))
 
-    for pattern, bucket in (
-        (r"(?:penyinaran|cahaya)[^.]{0,100}?(\d{1,2})\s*[-–—]\s*(\d{1,3})\s*jam", light_bucket),
-        (r"(?:penyinaran|cahaya)[^.]{0,100}?(\d{1,3})\s*[-–—]\s*(\d{1,3})\s*%", percent_light_bucket),
+    for pattern, factor in (
+        (r"(?:penyinaran|cahaya)[^.]{0,100}?(\d{1,2})\s*[-–—]\s*(\d{1,3})\s*jam", "Cahaya"),
+        (r"(?:penyinaran|cahaya)[^.]{0,100}?(\d{1,3})\s*[-–—]\s*(\d{1,3})\s*%", "CahayaPersen"),
     ):
         match = re.search(pattern, value)
         if match:
             low, high = parse_range(match)
-            add(bucket(low, high))
+            add(_classify(factor, low, high))
 
     match = re.search(r"kelembap\w*|kelembab\w*", value)
     if match:
         percent = re.search(r"(\d{1,3})\s*[-–—]\s*(\d{1,3})\s*%", value)
         if percent:
             low, high = parse_range(percent)
-            add(humidity_bucket(low, high))
+            add(_classify("KelembapanUdara", low, high))
 
     match = re.search(r"curah hujan[^.]{0,100}?(\d[\d.]*)\s*[-–—]\s*(\d[\d.]*)\s*mm", value)
     if match:
         low, high = parse_range(match)
-        add(rainfall_bucket(low, high))
+        add(_classify("CurahHujan", low, high))
     else:
         match = re.search(r"curah hujan[^.]{0,60}?(\d[\d.]*)\s*mm", value)
         if match:
             total = float(match.group(1).replace(".", ""))
-            add(rainfall_bucket(total, total))
-
-    for word, local in (
-        ("subur", "KondisiTanahSubur"),
-        ("gembur", "KondisiTanahGembur"),
-        ("berpasir", "KondisiTanahBerpasir"),
-        ("tanah liat", "KondisiTanahLiat"),
-        ("liat", "KondisiTanahLiat"),
-        ("asam", "KondisiTanahAsam"),
-        ("netral", "KondisiTanahNetral"),
-        ("basa", "KondisiTanahBasa"),
-    ):
-        if "tanah" in value and word in value:
-            add(local)
+            add(_classify("CurahHujan", total, total))
 
     match = re.search(r"ph[^.]{0,40}?(\d{1,2}(?:[.,]\d+)?)\s*[-–—]\s*(\d{1,2}(?:[.,]\d+)?)", value)
     if match:
         low = float(match.group(1).replace(",", "."))
         high = float(match.group(2).replace(",", "."))
-        add(ph_bucket(low, high))
+        add(_classify("pH", low, high))
     else:
         match = re.search(r"ph[^.]{0,40}?(\d{1,2}(?:[.,]\d+)?)", value)
         if match:
             value_ph = float(match.group(1).replace(",", "."))
-            add(ph_bucket(value_ph, value_ph))
+            add(_classify("pH", value_ph, value_ph))
 
-    if "drainase" in value:
-        if re.search(r"drainase[^.]{0,40}(?:baik|lancar)", value):
-            add("KondisiDrainaseBaik")
-        if re.search(r"drainase[^.]{0,40}(?:buruk|jelek|terganggu)", value):
-            add("KondisiDrainaseBuruk")
-
-    if "iklim" in value:
-        if "kering" in value:
-            add("KondisiIklimKering")
-        if "basah" in value or "hujan" in value:
-            add("KondisiIklimBasah")
+    for hit in knowledge.condition_hits(text):
+        add(hit["local"])
 
     return found
 
@@ -676,7 +593,7 @@ def extract_conditions(units: list[Unit], facts: dict[tuple, Fact]) -> None:
                     unit,
                     sentence,
                     object_local=local,
-                    object_class="FaktorLingkungan",
+                    object_class=knowledge.condition_class(local, knowledge.DEFAULT_ENV_CLASS),
                     confidence="high" if re.search(r"\d", sentence) else "medium",
                 )
 
@@ -798,15 +715,16 @@ def extract_table_descriptions(
         elif source_type == "table_row":
             notes.append("sel tabel terkurasi; belum ditemukan verbatim di MD/baseline")
 
+        page = (row.get("page") or "").strip()
         unit = Unit(
             document="DOC002",
             source_type=source_type,
             source_id=source_id,
-            page=(row.get("page") or "").strip(),
+            page=page,
             chapter="Bab 5",
             section="5.2 Patogen Pada Tanaman Ubi Kayu",
             subsection=(row.get("table_title") or "").strip(),
-            plant="UbiKayu",
+            plant=doc002_plant_for_page(page),
             disease=local,
             content_type="table",
             text=symptom,
@@ -840,9 +758,9 @@ def extract_risk_factors(units: list[Unit], facts: dict[tuple, Fact]) -> None:
             if not RISK_POSITIVE_RE.search(sentence):
                 continue
             for local, _cls, pattern in bo.ENV_PATTERNS:
-                if local == "KondisiSuhu":
-                    if not re.search(r"suhu[^.]{0,80}(?:\d|optimum|tinggi|rendah|dingin|hangat)", low):
-                        continue
+                context = knowledge.ENV_CONTEXT_PATTERNS.get(local)
+                if context and not context.search(low):
+                    continue
                 if pattern.search(sentence):
                     add_fact(
                         facts,
@@ -852,7 +770,7 @@ def extract_risk_factors(units: list[Unit], facts: dict[tuple, Fact]) -> None:
                         unit,
                         sentence,
                         object_local=local,
-                        object_class="FaktorRisiko",
+                        object_class=knowledge.condition_class(local, knowledge.DEFAULT_RISK_CLASS),
                         confidence="medium",
                     )
 
@@ -992,9 +910,10 @@ def entity_rows(facts: dict[tuple, Fact], entries: list[dict[str, str]]) -> list
             "notes": "",
         }
     for local, label in CONDITION_LABELS.items():
-        rows[(local, "FaktorLingkungan")] = {
+        cls = knowledge.condition_class(local, knowledge.DEFAULT_ENV_CLASS)
+        rows[(local, cls)] = {
             "entity_local": local,
-            "entity_class": "FaktorLingkungan",
+            "entity_class": cls,
             "label": label,
             "source_document": "derived",
             "source_id": "",
@@ -1002,18 +921,20 @@ def entity_rows(facts: dict[tuple, Fact], entries: list[dict[str, str]]) -> list
         }
     for fact in facts.values():
         if fact.predicate == "memilikiKondisiTumbuh":
-            rows[(fact.object_local, "FaktorLingkungan")] = {
+            cls = knowledge.condition_class(fact.object_local, knowledge.DEFAULT_ENV_CLASS)
+            rows[(fact.object_local, cls)] = {
                 "entity_local": fact.object_local,
-                "entity_class": "FaktorLingkungan",
+                "entity_class": cls,
                 "label": CONDITION_LABELS.get(fact.object_local, fact.object_local),
                 "source_document": "derived",
                 "source_id": "",
                 "notes": "kondisi tumbuh terkontrol",
             }
         if fact.predicate == "dipengaruhiOleh":
-            rows[(fact.object_local, "FaktorRisiko")] = {
+            cls = knowledge.condition_class(fact.object_local, knowledge.DEFAULT_RISK_CLASS)
+            rows[(fact.object_local, cls)] = {
                 "entity_local": fact.object_local,
-                "entity_class": "FaktorRisiko",
+                "entity_class": cls,
                 "label": EXISTING_FACTOR_LABELS.get(fact.object_local, fact.object_local),
                 "source_document": "ontology",
                 "source_id": "",
@@ -1094,7 +1015,7 @@ def build_report(
     lines: list[str] = [
         "# Gap dan cakupan enrichment DOC002/DOC005",
         "",
-        f"Scope: 7 tanaman utama. Fakta: **{len(rows)}**.",
+        f"Scope: 7 tanaman utama; fakta internal DOC002/DOC005. Kondisi dan praktik eksternal dihitung terpisah di `curated/EXTERNAL_ENV/` dan `reports/ENV_PRACTICE_GAP_AUDIT.md`. Fakta: **{len(rows)}**.",
         "",
         "## Ringkasan predikat",
         "",

@@ -17,7 +17,7 @@ menyimpan RDF dan melayani SPARQL read-only.
 | Knowledge tables + audit sumber | Selesai |
 | Ontologi OWL 2 kanonik | Selesai |
 | Enrichment + deskripsi + kondisi tumbuh | Selesai |
-| Reasoning Pellet + 7 aturan SWRL | Selesai |
+| Reasoning Pellet + 36 aturan SWRL | Selesai |
 | Backend Node + Java reasoning + Fuseki | Selesai |
 | Endpoint diagnosis + ranking + evaluasi | Selesai |
 | Frontend TaniCare (React/Vite) | MVP |
@@ -38,21 +38,23 @@ menyimpan RDF dan melayani SPARQL read-only.
 
 ## Angka kunci
 
-- Ontologi kanonik: **18.048 triple**, **1.214 individu**, **70 kelas**,
-  **34 object property**, **53 penyakit**, **7 tanaman**, **78 tautan penyakit-patogen**.
-- `ontology_md_inferred.ttl`: **26.645 triple**, **1.757 individu**, **7 aturan
-  SWRL**, dan **53 diagnosis demo**; closure Pellet penuh termasuk kategori
-  penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1). Dipakai
-  Fuseki, reasoning-api, dan Node sebagai satu sumber runtime.
-- `ontology_md.ttl`: **23.715 triple**; hasil enrichment + SWRL untuk
-  Protégé/verifikasi dan fallback offline.
+- Ontologi kanonik: **22.243 triple**, **1.376 individu**, **147 kelas bernama**,
+  **46 object property PTP**, **48 data property**, **53 penyakit**, **7 tanaman**,
+  **78 tautan penyakit-patogen**.
+- `ontology_md.ttl`: **33.263 triple**; `ontology_md_inferred.ttl`: **38.899 triple**,
+  **36 aturan SWRL**, dan **53 diagnosis demo**; closure Pellet penuh termasuk kategori
+  penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1).
 - **192 pengamatan gejala kanonik**; **0** pengamatan belum dipetakan.
-- **277 tautan `dikendalikanDengan`**; kontrol eksternal UbiKayu tersimpan dengan bukti.
-- **79 tautan varietas**, **118 tautan fase**, **50 baris metadata terkurasi**.
-- **117 observasi lingkungan** dan **115 tautan klasifikasi kondisi**.
-- **1.334 fakta enrichment** dan **561 deskripsi `rdfs:comment`**.
-- Audit terbaru: **severity 39**, **fase lengkap 53/53 penyakit**, **varietas tahan 45**, dan
-  **nama Inggris 43** masih kosong. Angka ini best-effort, bukan target yang
+- **249 baris praktik budidaya**: 190 umum DOC004 + 59 spesifik DOC002/DOC005; semua
+  punya node bukti dan locator/halaman sumber.
+- **79 varietas** (**86 tautan** tahan/rentan), **119 tautan fase**, **63 baris metadata terkurasi**.
+- **1.646 baris fakta enrichment/praktik** dan **593 deskripsi `rdfs:comment`**.
+- Registry sumber: **68 sumber** (60 dipakai), **0** dipakai tanpa node ontology,
+  **0** sumber non-verified dipakai sebagai bukti; lihat
+  `01_knowledge_sources/DAFTAR_SUMBER.md`.
+- Audit terbaru: **7/7 tanaman** punya lingkungan + tanah + praktik, **53/53 penyakit**
+  punya detail faktor risiko, **severity 32**, **varietas tahan 40**, dan
+  **nama Inggris 0** masih kosong. Angka ini best-effort, bukan target yang
   dipaksakan.
 
 ## Menjalankan pipeline
@@ -64,8 +66,10 @@ pip install -r 04_ontology/requirements.txt
 
 # bahan teks dan tabel pengetahuan
 python 02_extraction/build_doc005_chunks.py
+python 03_knowledge_tables/src/build_sources.py
 python 03_knowledge_tables/src/build_source_gap_audit.py
 python 03_knowledge_tables/src/build_external_env_facts.py
+python 03_knowledge_tables/src/build_practice_facts.py
 python 03_knowledge_tables/src/build_coverage_matrix.py
 
 # ontologi kanonik
@@ -78,6 +82,8 @@ python 04_ontology/build_ontology_md.py
 python 04_ontology/materialize_inferred.py
 
 # audit akhir
+python 03_knowledge_tables/src/build_sources.py
+python 03_knowledge_tables/src/build_env_practice_gap_audit.py
 python 03_knowledge_tables/src/build_kb_completeness_report.py
 python 03_knowledge_tables/src/build_mapping_triage.py
 ```
@@ -100,8 +106,8 @@ python -m unittest discover -s tests -p "test_*.py"
 
 Status terakhir:
 
-- `03_knowledge_tables`: **115 test OK**, 8 skipped.
-- `04_ontology`: **101 test OK**, termasuk test Pellet/SWRL.
+- `03_knowledge_tables`: **156 test** (101 lulus, 55 skip).
+- `04_ontology`: **161 test OK**, termasuk test Pellet/SWRL.
 
 Test SWRL membutuhkan Java dan `owlready2`. Jika Java tidak tersedia, test
 reasoning di-skip.
@@ -148,7 +154,7 @@ Detail konfigurasi, kontrak, dan troubleshooting ada di `06_backend/README.md`.
   Lihat `08_documentation/node-java-contract.md` dan
   `08_documentation/node-java-runbook.md`.
 - **M7 - Pengujian dan evaluasi:** 65 test Node, 27 test frontend, 4 test Java,
-  115 test `03_knowledge_tables` (8 skip), 101 test `04_ontology`,
+  156 test `03_knowledge_tables` (55 skip), 161 test `04_ontology`,
   smoke/integration test (termasuk fase pertumbuhan), 75 kasus evaluasi, dan
   uji ketahanan.
   Lihat `08_documentation/backend-test-report.md`.
@@ -162,11 +168,11 @@ Detail konfigurasi, kontrak, dan troubleshooting ada di `06_backend/README.md`.
 - Kondisi lingkungan diagnosis memakai grup `klasifikasiTurunan` faktor
   `dipengaruhiOleh`; tidak ada input numerik bebas.
 - Ranking dan scoring diagnosis dijalankan di Node
-  (`forward-chaining-cf-v1`); Java tidak menghitung skor.
+  (`rule-match-v2`); Java tidak menghitung skor.
 - Metadata severity/fase/varietas/nama Inggris hanya diisi bila sumber
   menyatakan secara eksplisit.
-- Pengendalian 17 penyakit ubi kayu memakai fallback `pengendalianUmum`
-  tingkat tanaman.
+- Semua penyakit memiliki tautan pengendalian spesifik; `pengendalianUmum`
+  tingkat tanaman tetap tersedia sebagai fallback bila tautan spesifik tidak ada.
 - `00_sumber_data/02_PenyakitTanamanPangan.md` adalah pratinjau; teks lengkap
   DOC002 yang dipakai audit ada di `02_extraction/llamaparse/baseline/`.
 
@@ -179,3 +185,12 @@ Detail konfigurasi, kontrak, dan troubleshooting ada di `06_backend/README.md`.
 - `03_knowledge_tables/reports/KB_COMPLETENESS.md` — dashboard gap KB.
 - `03_knowledge_tables/reports/SOURCE_GAP_AUDIT.md` — audit sumber per gap.
 - `03_knowledge_tables/reports/MAPPING_TRIAGE.md` — triage pemetaan gagal.
+- `03_knowledge_tables/reports/METADATA_CANDIDATES.md` — kandidat metadata dan status review.
+- `03_knowledge_tables/reports/SOURCE_CONFLICTS.md` — konflik antarsumber.
+
+## Lisensi
+
+Status: **belum ditetapkan** (menunggu keputusan tim). Jangan menganggap repo ini
+berlisensi terbuka sampai keputusan dicatat di sini. Sumber pihak ketiga tetap
+tunduk pada lisensi masing-masing.
+

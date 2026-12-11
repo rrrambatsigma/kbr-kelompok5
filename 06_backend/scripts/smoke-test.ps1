@@ -1,5 +1,6 @@
 param(
-    [string]$BaseUrl = "http://127.0.0.1:3000"
+    [string]$BaseUrl = "http://127.0.0.1:3000",
+    [int]$ExpectedTriples = 38578
 )
 
 $ErrorActionPreference = "Stop"
@@ -27,7 +28,7 @@ Assert-Equal $ready.data.dependencies.fuseki.status "UP" "fuseki readiness"
 Assert-Equal $ready.data.dependencies.reasoning.status "UP" "reasoning readiness"
 
 $fuseki = Invoke-RestMethod "$BaseUrl/api/health/fuseki"
-Assert-Equal $fuseki.data.totalTriples 25255 "triple count"
+Assert-Equal $fuseki.data.totalTriples $ExpectedTriples "triple count"
 
 $plants = Invoke-RestMethod "$BaseUrl/api/plants"
 Assert-Equal $plants.data.count 7 "plant count"
@@ -51,20 +52,21 @@ Assert-Equal $m3.data.summary.resistant 4 "M3 resistant count"
 Assert-Equal $m3.data.summary.total 4 "M3 total varieties"
 
 $m4 = Invoke-RestMethod "$BaseUrl/api/modules/kerentanan-fase?plantId=Padi&phaseId=FaseAnakan"
-Assert-Equal $m4.data.selectedPhase.diseaseCount 1 "M4 Padi FaseAnakan"
+Assert-Equal $m4.data.selectedPhase.diseaseCount 2 "M4 Padi FaseAnakan"
 
 $m5 = Invoke-RestMethod "$BaseUrl/api/modules/rekomendasi-pengendalian?diseaseId=PenyakitBlasPadi"
-Assert-Equal $m5.data.summary.total 14 "M5 Blas control count"
+Assert-Equal $m5.data.summary.total 13 "M5 Blas control count"
 
 $m5f = Invoke-RestMethod "$BaseUrl/api/modules/rekomendasi-pengendalian?diseaseId=SuperelongasiUbiKayu"
-Assert-Equal $m5f.data.summary.fallbackUsed $true "M5 fallback"
-Assert-Equal $m5f.data.summary.generalCount 11 "M5 general controls"
+Assert-Equal $m5f.data.summary.total 6 "M5 Superelongasi specific controls"
+Assert-Equal $m5f.data.summary.fallbackUsed $false "M5 Superelongasi fallback"
+Assert-Equal $m5f.data.summary.generalCount 10 "M5 general controls"
 
 $symptoms = Invoke-RestMethod "$BaseUrl/api/symptoms?plantId=Padi"
 Assert-Equal $symptoms.data.count 13 "Padi symptom concept count"
 
 $phases = Invoke-RestMethod "$BaseUrl/api/phases?plantId=Padi"
-Assert-Equal $phases.data.count 6 "Padi phase count"
+Assert-Equal $phases.data.count 5 "Padi phase count"
 
 $varieties = Invoke-RestMethod "$BaseUrl/api/varieties?plantId=Padi"
 Assert-Equal $varieties.data.count 4 "Padi variety count"

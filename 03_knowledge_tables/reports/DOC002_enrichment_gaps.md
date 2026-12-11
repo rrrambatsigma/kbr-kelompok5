@@ -1,6 +1,6 @@
 # Gap dan cakupan enrichment DOC002/DOC005
 
-Scope: 7 tanaman utama. Fakta: **81**.
+Scope: 7 tanaman utama; fakta internal DOC002/DOC005. Kondisi dan praktik eksternal dihitung terpisah di `curated/EXTERNAL_ENV/` dan `reports/ENV_PRACTICE_GAP_AUDIT.md`. Fakta: **81**.
 
 ## Ringkasan predikat
 

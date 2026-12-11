@@ -14,21 +14,15 @@ ONTO_DIR = PROJECT_ROOT / "04_ontology"
 sys.path.insert(0, str(ONTO_DIR))
 
 from tbox import KBR  # noqa: E402
+import knowledge  # noqa: E402
+import runtime_audit  # noqa: E402
 
-ONTOLOGY_TTL = ONTO_DIR / "ontology_md.ttl"
+ONTOLOGY_TTL = runtime_audit.INFERRED_TTL
 INTERNAL_FACTS = TABLE_DIR / "auto" / "DOC002_md" / "DOC002_enrichment_facts.csv"
 EXTERNAL_FACTS = TABLE_DIR / "auto" / "EXTERNAL_ENV" / "EXTERNAL_ENV_facts.csv"
 OUTPUT_CSV = TABLE_DIR / "reports" / "EXTERNAL_ENV" / "coverage_matrix.csv"
 
-PLANT_ORDER = {
-    "Padi": 0,
-    "Kedelai": 1,
-    "Jagung": 2,
-    "UbiJalar": 3,
-    "UbiKayu": 4,
-    "KacangTanah": 5,
-    "KacangHijau": 6,
-}
+PLANT_ORDER = {local: index for index, local in enumerate(knowledge.PLANT_ORDER)}
 
 COLUMNS = [
     "plant",
@@ -120,9 +114,6 @@ def build() -> list[dict[str, str]]:
                 notes = "baseline internal saja"
             else:
                 notes = "baseline ontology"
-        elif plant == "Kedelai":
-            status = "pending_3c"
-            notes = "belum diverifikasi"
         else:
             status = "no_verified_source"
             notes = "belum ada sumber spesifik"
@@ -151,6 +142,8 @@ def build() -> list[dict[str, str]]:
 
 
 def main() -> int:
+    global ONTOLOGY_TTL
+    ONTOLOGY_TTL = runtime_audit.ontology_path(runtime_audit.parse_ontology_argument())
     rows = build()
     OUTPUT_CSV.parent.mkdir(parents=True, exist_ok=True)
     with open(OUTPUT_CSV, "w", encoding="utf-8-sig", newline="") as handle:

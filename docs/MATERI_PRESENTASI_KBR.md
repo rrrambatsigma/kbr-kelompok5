@@ -7,6 +7,12 @@
 
 > Catatan: PDF `docs/Progress - A - 5.pdf` tidak dapat dibaca langsung oleh model ini. Materi disusun dari `README.md`, `04_ontology/README.md`, `03_knowledge_tables/README.md`, `06_backend/README.md`, `tbox.py`, dan `swrl_rules.ttl`.
 
+> **Status 7 Desember 2026:** dokumen ini adalah materi presentasi snapshot
+> pra-frontend. Status terkini: frontend tersedia, model ranking
+> `rule-match-v2`, seluruh penyakit memiliki tautan pengendalian spesifik,
+> dan ontology runtime berisi 38.899 triple. Untuk angka dan status terbaru,
+> gunakan `README.md` serta `05_reasoning_tests/results.md`.
+
 ---
 
 ## 0. Ringkasan alur presentasi
@@ -237,7 +243,7 @@ Narasi besar:
   - 19.326 triple enrichment
   - 1.367 individu enrichment
 - Rantai bukti di bawah: PDF → chunk → offset CSV → `BuktiSumber` → `prov:wasDerivedFrom`.
-- Angka pendukung: 783 node bukti; 1.407 tautan `didukungOleh`; 78 test ontology.
+- Angka pendukung: 899 node bukti; 1.600 tautan `didukungOleh`; 161 test ontology.
 
 **Poin di slide:**
 - Kanonik: 87 kelas, 32 object property, 34 data property.
@@ -266,7 +272,7 @@ Narasi besar:
 - Status:
   - Knowledge tables + audit: Selesai
   - Ontologi OWL 2 + enrichment: Selesai
-  - Reasoning Pellet + 7 SWRL: Selesai
+  - Reasoning Pellet + 29 SWRL: Selesai
   - Inferred graph + endpoint diagnosis: Selesai
   - Frontend: Belum
 - Gap:
@@ -315,7 +321,7 @@ Narasi besar:
 
 ## A.1 TBox
 
-TBox adalah bagian terminologi. Di proyek ini TBox didefinisikan manual di `04_ontology/tbox.py`.
+TBox adalah bagian terminologi. Di proyek ini TBox didefinisikan di `04_ontology/kb/tbox.ttl` (dan `kb/tbox_md.ttl` untuk properti enrichment); `tbox.py` hanya loader/derivasi.
 
 Isi utama:
 
@@ -446,7 +452,7 @@ Catatan:
 |---|---|
 | Ringkasan proyek | `README.md` |
 | Statistik ontologi | `04_ontology/README.md` |
-| Definisi TBox | `04_ontology/tbox.py` |
+| Definisi TBox | `04_ontology/kb/tbox.ttl` |
 | Generator ABox | `04_ontology/build_ontology.py` |
 | Enrichment + SWRL | `04_ontology/build_ontology_md.py` |
 | Aturan SWRL | `04_ontology/swrl_rules.ttl` |
@@ -457,25 +463,29 @@ Catatan:
 | Report build enrichment | `04_ontology/extraction_report_md.json` |
 | Aturan verbatim + audit | `03_knowledge_tables/README.md` |
 | Registry sumber eksternal | `01_knowledge_sources/external/source_registry.csv` |
+| Daftar sumber lengkap (untuk dosen) | `01_knowledge_sources/DAFTAR_SUMBER.md` |
+| Audit sumber | `03_knowledge_tables/reports/SUMBER_AUDIT.md` |
 | Backend + batas integrasi | `06_backend/README.md` |
 | Diagram alur block | `docs/DIAGRAM_ALUR_KBR_BLOCK.drawio` |
 
 Angka yang sering ditanyakan:
 
-- 87 kelas.
-- 32 object property.
-- 34 data property.
-- 1.205 individu kanonik.
-- 16.812 triple kanonik.
-- 1.367 individu enrichment.
-- 19.326 triple enrichment.
-- 21.601 triple inferred.
-- 50 demo diagnosis.
+- 145 kelas bernama.
+- 46 object property.
+- 46 data property.
+- 1.365 individu kanonik.
+- 20.791 triple kanonik.
+- 1.951 individu enrichment.
+- 27.229 triple enrichment.
+- 30.885 triple inferred.
+- 53 demo diagnosis.
+- 29 aturan SWRL.
 - 53 penyakit.
 - 7 tanaman.
-- 78 tautan penyakit–patogen.
-- 783 node bukti.
-- 78 test ontology lulus.
+- 78 tautan penyakit-patogen.
+- 249 baris praktik budidaya.
+- 68 sumber terdaftar (60 dipakai).
+- 161 test ontology lulus.
 
 ---
 

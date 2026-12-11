@@ -53,8 +53,8 @@ Alur: `auto` → `review` → `curated`. Baris `auto` tidak pernah ditimpa kuras
 | `auto/ubi_kayu_table_rows.csv` | baris tabel 5.1–5.3 termasuk penanda celah |
 | `auto/DOC002_md/DOC002_md_chunks.csv` | 31 chunk MD DOC002 (prosa dan tabel, nomor baris) |
 | `auto/DOC002_md/DOC002_enrichment_facts.csv` | 81 fakta enrichment berformat panjang + jejak sumber |
-| `auto/DOC002_md/DOC002_enrichment_entities.csv` | 93 individu hasil fakta (tanaman, penyakit, faktor) |
-| `auto/DOC002_md/DOC002_descriptions.csv` | 425 deskripsi + jejak sumber |
+| `auto/DOC002_md/DOC002_enrichment_entities.csv` | 92 individu hasil fakta (tanaman, penyakit, faktor) |
+| `auto/DOC002_md/DOC002_descriptions.csv` | 457 deskripsi + jejak sumber |
 | `review/curation_decisions.json` | keputusan manusia penyakit: kutipan + alasan |
 | `review/pathogen_decisions.json` | keputusan manusia patogen: tolak, takson, catatan |
 | `review/curation_log.csv` / `pathogen_log.csv` | log per field yang berubah |
@@ -82,7 +82,14 @@ Alur: `auto` → `review` → `curated`. Baris `auto` tidak pernah ditimpa kuras
 | `reports/EXTERNAL_ENV/external_env_report.json` | hasil validasi dan hitungan relasi eksternal |
 | `src/build_coverage_matrix.py` | matriks cakupan penyakit terhadap sumber eksternal/internal |
 | `reports/EXTERNAL_ENV/coverage_matrix.csv` | status, jumlah observasi, dan sumber per penyakit |
-| `curated/EXTERNAL_ENV/plant_growth_conditions.csv` | kondisi tumbuh 7 tanaman dari sumber eksternal |
+| `curated/EXTERNAL_ENV/plant_growth_conditions.csv` | kondisi tumbuh 7 tanaman dari sumber eksternal + pernyataan umum DOC004 |
+| `curated/EXTERNAL_ENV/plant_practices.csv` | 249 baris praktik: 190 umum DOC004 + 59 spesifik DOC002/DOC005 |
+| `curated/EXTERNAL_ENV/disease_factor_details.csv` | 68 baris detail faktor risiko (suhu, musim, RH) + provenance |
+| `reports/METADATA_CANDIDATES.md` / `.csv` | 123 kandidat gap metadata untuk direview (tidak auto-isi) |
+| `curated/EXTERNAL_ENV/variety_suitability.csv` | kesesuaian varietas eksplisit (kosong bila sumber tidak menyatakan) |
+| `src/build_practice_facts.py` | builder tabel praktik dari DOC004 |
+| `src/build_sources.py` | builder registry sumber, `DAFTAR_SUMBER.md`, dan audit provenance |
+| `reports/SUMBER_AUDIT.md` / `.json` | audit pemakaian, node ontology, dan kelengkapan metadata sumber |
 | `src/build_kb_completeness_report.py` | audit kelengkapan KB lintas dimensi |
 | `reports/KB_COMPLETENESS.md` / `.json` | dashboard gap lingkungan, patogen, kendali, bagian, dan kondisi tumbuh |
 | `tests/test_external_env_facts.py` | 13 gate test kontrak lingkungan eksternal |
@@ -121,7 +128,7 @@ python 03_knowledge_tables/src/build_coverage_matrix.py
 python 03_knowledge_tables/src/build_kb_completeness_report.py
 
 # dari folder ini
-python -m unittest discover -s tests -p "test_*.py"   # 115 test, 8 skip
+python -m unittest discover -s tests -p "test_*.py"   # 156 test, 55 skip
 ```
 
 Test yang membutuhkan artefak `02_extraction/extracted_text/*.jsonl` akan
@@ -143,7 +150,10 @@ lingkungan, patogen/takson, jalur pengendalian, bagian tanaman, kondisi tumbuh,
 severity, fase, varietas, dan pemetaan gejala/kendali. Gap inti saat ini 0;
 severity/fase/varietas tetap best-effort dan dicatat apa adanya. Metadata
 eksplisit yang lolos verifikasi manual disimpan di `curated/metadata.csv`
-(17 baris: 5 severity, 9 fase, 1 nama Inggris, 2 relasi varietas rentan).
+(63 baris: 12 severity, 11 fase, 1 nama Inggris, 39 relasi varietas). Kandidat
+yang belum terpakai ditinjau di `reports/METADATA_CANDIDATES.md`
+(`review_status`); konflik antarsumber dicatat di
+`reports/SOURCE_CONFLICTS.md`.
 
 `02_extraction/extracted_text/DOC005.chunks.jsonl` bersifat generated dan
 gitignored. Jalankan `python 02_extraction/build_doc005_chunks.py` sebelum

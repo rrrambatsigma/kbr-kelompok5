@@ -60,6 +60,28 @@ function readBool(name: string, fallback: boolean): boolean {
   );
 }
 
+function readDatabaseUrl(name: string): string {
+  const raw = process.env[name]?.trim() || "";
+  if (raw === "") {
+    return "";
+  }
+
+  try {
+    const url = new URL(raw);
+    if (url.protocol !== "postgres:" && url.protocol !== "postgresql:") {
+      throw new Error("protokol harus postgres atau postgresql");
+    }
+    if (url.hostname === "") {
+      throw new Error("hostname kosong");
+    }
+    return raw;
+  } catch {
+    throw new Error(
+      `Konfigurasi ${name} tidak valid. Gunakan URL postgres/postgresql.`
+    );
+  }
+}
+
 function readUrl(name: string, fallback: string): string {
   const raw = process.env[name];
 
@@ -88,8 +110,21 @@ export const env = {
   port: readInt("PORT", 3000, 1, 65535),
   trustProxy: readBool("TRUST_PROXY", false),
 
-  databaseUrl: process.env.DATABASE_URL?.trim() || "",
+  databaseUrl: readDatabaseUrl("DATABASE_URL"),
   databaseSsl: readBool("DATABASE_SSL", nodeEnv === "production"),
+  databaseSslRejectUnauthorized: readBool(
+    "DATABASE_SSL_REJECT_UNAUTHORIZED",
+    true
+  ),
+  databaseSslCaPath:
+    process.env.DATABASE_SSL_CA_PATH?.trim() || "",
+  databasePoolMax: readInt("DATABASE_POOL_MAX", 10, 1, 50),
+  databaseConnectionTimeoutMs: readInt(
+    "DATABASE_CONNECTION_TIMEOUT_MS",
+    5000,
+    100,
+    60000
+  ),
   sessionCookieName:
     process.env.SESSION_COOKIE_NAME?.trim() || "tanicare_session",
   sessionCookieDomain:

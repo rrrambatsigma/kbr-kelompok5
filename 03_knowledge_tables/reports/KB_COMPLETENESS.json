@@ -1,25 +1,25 @@
 {
   "summary": {
-    "ontology": "04_ontology/ontology_md.ttl",
+    "ontology": "04_ontology/ontology_md_inferred.ttl",
     "diseases": 53,
     "plants": 7,
     "environment_missing": 0,
     "pathogen_missing": 0,
     "pathogen_unknown_taxon": 0,
     "pathogen_unknown_taxon_unique": 0,
-    "control_specific_missing": 17,
-    "control_fallback": 17,
+    "control_specific_missing": 0,
+    "control_fallback": 0,
     "control_missing": 0,
     "part_missing": 0,
-    "severity_missing": 39,
-    "phase_missing": 42,
-    "resistant_variety_missing": 41,
+    "severity_missing": 32,
+    "phase_missing": 0,
+    "resistant_variety_missing": 40,
     "description_missing": 0,
-    "english_name_missing": 43,
+    "english_name_missing": 0,
     "growth_conditions_missing_plants": 0,
     "plant_phase_missing": 0,
-    "unmapped_symptoms": 51,
-    "unmapped_controls": 37,
+    "diseases_without_symptoms": 0,
+    "diseases_without_controls": 0,
     "unknown_pathogens_report": 0
   },
   "rows": [
@@ -30,14 +30,14 @@
       "environment": 1,
       "pathogen": "ok",
       "pathogen_count": 1,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
-      "symptom_count": 1,
+      "phase": true,
+      "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -46,14 +46,14 @@
       "environment": 1,
       "pathogen": "ok",
       "pathogen_count": 1,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
-      "symptom_count": 1,
+      "phase": true,
+      "symptom_count": 3,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -62,14 +62,14 @@
       "environment": 1,
       "pathogen": "ok",
       "pathogen_count": 1,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
-      "symptom_count": 1,
+      "phase": true,
+      "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -78,14 +78,14 @@
       "environment": 1,
       "pathogen": "ok",
       "pathogen_count": 2,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
-      "symptom_count": 1,
+      "phase": true,
+      "symptom_count": 2,
       "resistant_varieties": 2,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -94,14 +94,14 @@
       "environment": 2,
       "pathogen": "ok",
       "pathogen_count": 1,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
-      "symptom_count": 1,
+      "phase": true,
+      "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -110,14 +110,14 @@
       "environment": 1,
       "pathogen": "ok",
       "pathogen_count": 4,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 2,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -126,14 +126,14 @@
       "environment": 1,
       "pathogen": "ok",
       "pathogen_count": 1,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 4,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -142,14 +142,14 @@
       "environment": 2,
       "pathogen": "ok",
       "pathogen_count": 5,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -158,14 +158,14 @@
       "environment": 1,
       "pathogen": "ok",
       "pathogen_count": 1,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -174,14 +174,14 @@
       "environment": 2,
       "pathogen": "ok",
       "pathogen_count": 1,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -190,14 +190,14 @@
       "environment": 1,
       "pathogen": "ok",
       "pathogen_count": 1,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -205,15 +205,15 @@
       "disease_label": "Hawar bakteri",
       "environment": 3,
       "pathogen": "ok",
-      "pathogen_count": 1,
-      "control": "fallback",
+      "pathogen_count": 2,
+      "control": "specific",
       "part_count": 2,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -221,31 +221,31 @@
       "disease_label": "Hawar daun bakteri",
       "environment": 3,
       "pathogen": "ok",
-      "pathogen_count": 1,
-      "control": "fallback",
+      "pathogen_count": 2,
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 4,
       "resistant_varieties": 4,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiJalar",
       "disease_local": "LayuFusariumUbiJalar",
       "disease_label": "layu fusarium",
-      "environment": 2,
+      "environment": 3,
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
-      "part_count": 2,
+      "part_count": 3,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 8,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -254,14 +254,14 @@
       "environment": 2,
       "pathogen": "ok",
       "pathogen_count": 1,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Kedelai",
@@ -271,13 +271,13 @@
       "pathogen": "ok",
       "pathogen_count": 2,
       "control": "specific",
-      "part_count": 2,
+      "part_count": 3,
       "severity": false,
       "phase": true,
-      "symptom_count": 8,
+      "symptom_count": 7,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Kedelai",
@@ -287,13 +287,13 @@
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
-      "part_count": 1,
+      "part_count": 2,
       "severity": false,
-      "phase": false,
-      "symptom_count": 5,
+      "phase": true,
+      "symptom_count": 4,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "KacangTanah",
@@ -303,10 +303,10 @@
       "pathogen": "ok",
       "pathogen_count": 2,
       "control": "specific",
-      "part_count": 1,
+      "part_count": 2,
       "severity": false,
-      "phase": false,
-      "symptom_count": 6,
+      "phase": true,
+      "symptom_count": 4,
       "resistant_varieties": 0,
       "description": true,
       "english_name": true
@@ -321,11 +321,11 @@
       "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
-      "symptom_count": 8,
+      "phase": true,
+      "symptom_count": 4,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "KacangHijau",
@@ -338,26 +338,26 @@
       "part_count": 1,
       "severity": true,
       "phase": true,
-      "symptom_count": 2,
+      "symptom_count": 3,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "KacangTanah",
       "disease_local": "PenyakitBercakDaunKacangTanah",
       "disease_label": "Penyakit Bercak Daun",
-      "environment": 2,
+      "environment": 4,
       "pathogen": "ok",
       "pathogen_count": 3,
       "control": "specific",
       "part_count": 1,
       "severity": true,
       "phase": true,
-      "symptom_count": 9,
+      "symptom_count": 7,
       "resistant_varieties": 6,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Kedelai",
@@ -368,9 +368,9 @@
       "pathogen_count": 1,
       "control": "specific",
       "part_count": 1,
-      "severity": false,
-      "phase": false,
-      "symptom_count": 3,
+      "severity": true,
+      "phase": true,
+      "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
       "english_name": true
@@ -383,13 +383,13 @@
       "pathogen": "ok",
       "pathogen_count": 3,
       "control": "specific",
-      "part_count": 2,
+      "part_count": 3,
       "severity": false,
-      "phase": false,
-      "symptom_count": 9,
-      "resistant_varieties": 0,
+      "phase": true,
+      "symptom_count": 7,
+      "resistant_varieties": 5,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Kedelai",
@@ -399,29 +399,29 @@
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
-      "part_count": 1,
+      "part_count": 2,
       "severity": false,
-      "phase": false,
-      "symptom_count": 4,
+      "phase": true,
+      "symptom_count": 3,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Padi",
       "disease_local": "PenyakitBlasPadi",
       "disease_label": "Penyakit Blas",
-      "environment": 1,
+      "environment": 2,
       "pathogen": "ok",
       "pathogen_count": 3,
       "control": "specific",
       "part_count": 2,
       "severity": true,
-      "phase": false,
+      "phase": true,
       "symptom_count": 3,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Jagung",
@@ -434,10 +434,10 @@
       "part_count": 2,
       "severity": true,
       "phase": true,
-      "symptom_count": 8,
+      "symptom_count": 4,
       "resistant_varieties": 3,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiJalar",
@@ -447,10 +447,10 @@
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
-      "part_count": 2,
+      "part_count": 3,
       "severity": false,
-      "phase": false,
-      "symptom_count": 6,
+      "phase": true,
+      "symptom_count": 3,
       "resistant_varieties": 0,
       "description": true,
       "english_name": true
@@ -464,12 +464,12 @@
       "pathogen_count": 1,
       "control": "specific",
       "part_count": 3,
-      "severity": false,
-      "phase": false,
+      "severity": true,
+      "phase": true,
       "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Kedelai",
@@ -479,10 +479,10 @@
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
-      "part_count": 2,
+      "part_count": 3,
       "severity": true,
-      "phase": false,
-      "symptom_count": 9,
+      "phase": true,
+      "symptom_count": 7,
       "resistant_varieties": 0,
       "description": true,
       "english_name": true
@@ -497,11 +497,11 @@
       "control": "specific",
       "part_count": 1,
       "severity": true,
-      "phase": false,
-      "symptom_count": 1,
+      "phase": true,
+      "symptom_count": 2,
       "resistant_varieties": 5,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Kedelai",
@@ -513,7 +513,7 @@
       "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
@@ -527,10 +527,10 @@
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
-      "part_count": 2,
+      "part_count": 3,
       "severity": true,
       "phase": true,
-      "symptom_count": 7,
+      "symptom_count": 6,
       "resistant_varieties": 0,
       "description": true,
       "english_name": true
@@ -539,23 +539,23 @@
       "plant": "Padi",
       "disease_local": "PenyakitHawarDaunBakteriPadi",
       "disease_label": "Penyakit Hawar Daun Bakteri",
-      "environment": 3,
+      "environment": 6,
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
       "part_count": 1,
       "severity": true,
-      "phase": false,
+      "phase": true,
       "symptom_count": 8,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Jagung",
       "disease_local": "PenyakitHawarDaunJagung",
       "disease_label": "Penyakit Hawar Daun",
-      "environment": 2,
+      "environment": 4,
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
@@ -565,7 +565,7 @@
       "symptom_count": 4,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Padi",
@@ -578,26 +578,26 @@
       "part_count": 1,
       "severity": true,
       "phase": true,
-      "symptom_count": 5,
+      "symptom_count": 3,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Jagung",
       "disease_local": "PenyakitKaratDaunJagung",
       "disease_label": "Penyakit Karat Daun",
-      "environment": 2,
+      "environment": 3,
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
       "part_count": 1,
       "severity": true,
       "phase": true,
-      "symptom_count": 10,
+      "symptom_count": 2,
       "resistant_varieties": 25,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "KacangTanah",
@@ -609,27 +609,27 @@
       "control": "specific",
       "part_count": 1,
       "severity": true,
-      "phase": false,
+      "phase": true,
       "symptom_count": 5,
       "resistant_varieties": 2,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Kedelai",
       "disease_local": "PenyakitKaratDaunKedelai",
       "disease_label": "Penyakit Karat Daun",
-      "environment": 2,
+      "environment": 3,
       "pathogen": "ok",
       "pathogen_count": 3,
       "control": "specific",
       "part_count": 1,
       "severity": true,
-      "phase": false,
-      "symptom_count": 8,
+      "phase": true,
+      "symptom_count": 6,
       "resistant_varieties": 6,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Kedelai",
@@ -641,8 +641,8 @@
       "control": "specific",
       "part_count": 2,
       "severity": false,
-      "phase": false,
-      "symptom_count": 4,
+      "phase": true,
+      "symptom_count": 3,
       "resistant_varieties": 0,
       "description": true,
       "english_name": true
@@ -657,11 +657,11 @@
       "control": "specific",
       "part_count": 2,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 4,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiJalar",
@@ -671,13 +671,13 @@
       "pathogen": "ok",
       "pathogen_count": 2,
       "control": "specific",
-      "part_count": 1,
-      "severity": false,
-      "phase": false,
-      "symptom_count": 7,
-      "resistant_varieties": 12,
+      "part_count": 2,
+      "severity": true,
+      "phase": true,
+      "symptom_count": 3,
+      "resistant_varieties": 13,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "KacangTanah",
@@ -687,29 +687,29 @@
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
-      "part_count": 1,
-      "severity": false,
-      "phase": false,
+      "part_count": 2,
+      "severity": true,
+      "phase": true,
       "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Kedelai",
       "disease_local": "PenyakitLayuFusariumKedelai",
       "disease_label": "Penyakit Layu Fusarium",
-      "environment": 1,
+      "environment": 2,
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
       "part_count": 2,
       "severity": false,
-      "phase": false,
-      "symptom_count": 5,
+      "phase": true,
+      "symptom_count": 4,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "KacangHijau",
@@ -719,13 +719,13 @@
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
-      "part_count": 2,
+      "part_count": 3,
       "severity": false,
       "phase": true,
       "symptom_count": 3,
       "resistant_varieties": 2,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Jagung",
@@ -741,7 +741,7 @@
       "symptom_count": 4,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Kedelai",
@@ -751,10 +751,10 @@
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
-      "part_count": 2,
+      "part_count": 3,
       "severity": false,
-      "phase": false,
-      "symptom_count": 7,
+      "phase": true,
+      "symptom_count": 5,
       "resistant_varieties": 0,
       "description": true,
       "english_name": true
@@ -767,13 +767,13 @@
       "pathogen": "ok",
       "pathogen_count": 1,
       "control": "specific",
-      "part_count": 3,
+      "part_count": 4,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 7,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Kedelai",
@@ -784,12 +784,12 @@
       "pathogen_count": 1,
       "control": "specific",
       "part_count": 2,
-      "severity": false,
+      "severity": true,
       "phase": true,
-      "symptom_count": 5,
+      "symptom_count": 4,
       "resistant_varieties": 6,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "Kedelai",
@@ -800,9 +800,9 @@
       "pathogen_count": 1,
       "control": "specific",
       "part_count": 2,
-      "severity": false,
-      "phase": false,
-      "symptom_count": 5,
+      "severity": true,
+      "phase": true,
+      "symptom_count": 4,
       "resistant_varieties": 0,
       "description": true,
       "english_name": true
@@ -817,11 +817,11 @@
       "control": "specific",
       "part_count": 3,
       "severity": false,
-      "phase": false,
+      "phase": true,
       "symptom_count": 4,
       "resistant_varieties": 4,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -830,11 +830,11 @@
       "environment": 1,
       "pathogen": "ok",
       "pathogen_count": 1,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
-      "symptom_count": 1,
+      "phase": true,
+      "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
       "english_name": true
@@ -846,14 +846,14 @@
       "environment": 1,
       "pathogen": "ok",
       "pathogen_count": 1,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 2,
-      "severity": false,
-      "phase": false,
-      "symptom_count": 1,
+      "severity": true,
+      "phase": true,
+      "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     },
     {
       "plant": "UbiKayu",
@@ -862,63 +862,63 @@
       "environment": 1,
       "pathogen": "ok",
       "pathogen_count": 1,
-      "control": "fallback",
+      "control": "specific",
       "part_count": 1,
       "severity": false,
-      "phase": false,
-      "symptom_count": 1,
+      "phase": true,
+      "symptom_count": 2,
       "resistant_varieties": 0,
       "description": true,
-      "english_name": false
+      "english_name": true
     }
   ],
   "plants": [
     {
       "plant": "Padi",
       "diseases": 5,
-      "growth_conditions": 1,
+      "growth_conditions": 3,
       "general_controls": 0,
       "phases": 3
     },
     {
       "plant": "Kedelai",
       "diseases": 15,
-      "growth_conditions": 3,
+      "growth_conditions": 6,
       "general_controls": 0,
       "phases": 6
     },
     {
       "plant": "Jagung",
       "diseases": 5,
-      "growth_conditions": 1,
+      "growth_conditions": 3,
       "general_controls": 0,
       "phases": 4
     },
     {
       "plant": "UbiJalar",
       "diseases": 4,
-      "growth_conditions": 1,
+      "growth_conditions": 3,
       "general_controls": 0,
       "phases": 2
     },
     {
       "plant": "UbiKayu",
       "diseases": 17,
-      "growth_conditions": 1,
-      "general_controls": 10,
+      "growth_conditions": 5,
+      "general_controls": 11,
       "phases": 4
     },
     {
       "plant": "KacangTanah",
       "diseases": 4,
-      "growth_conditions": 1,
+      "growth_conditions": 3,
       "general_controls": 12,
       "phases": 4
     },
     {
       "plant": "KacangHijau",
       "diseases": 3,
-      "growth_conditions": 1,
+      "growth_conditions": 3,
       "general_controls": 0,
       "phases": 4
     }
@@ -960,6 +960,16 @@
       "diseases": [
         "PenyakitLayuKacangHijau",
         "PenyakitRebahSemaiKedelai"
+      ]
+    },
+    {
+      "pathogens": [
+        "XanthomonasCampestrisPvManihotis",
+        "XanthomonasCampestrispvManihotis"
+      ],
+      "diseases": [
+        "HawarBakteriUbiKayu",
+        "HawarDaunBakteriUbiKayu"
       ]
     }
   ],

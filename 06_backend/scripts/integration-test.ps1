@@ -42,12 +42,12 @@ Assert-Equal $health.data.checks.fileMatchesJava $true "checksum file vs Java"
 Assert-Equal $health.data.checks.fusekiHasV2Fingerprint $true "fingerprint Fuseki"
 Assert-Equal $health.data.java.checksum $health.data.file.sha256 "checksum detail"
 
-# 4. Enam kelas fase selalu tersedia, dengan diseaseCount per tanaman
+# 4. Kelas fase yang relevan per tanaman, dengan diseaseCount per tanaman
 $phases = Invoke-RestMethod "$BaseUrl/api/phases?plantId=Padi"
-Assert-Equal $phases.data.count 6 "Padi phase count"
+Assert-Equal $phases.data.count 5 "Padi phase count"
 Assert-Equal $phases.data.items[0].id "FasePembibitan" "first Padi phase"
 $emptyPhases = Invoke-RestMethod "$BaseUrl/api/phases?plantId=UbiKayu"
-Assert-Equal $emptyPhases.data.count 6 "UbiKayu phase count"
+Assert-Equal $emptyPhases.data.count 5 "UbiKayu phase count"
 
 # 5. Diagnosis nyata: Blas harus dapat kategori dari Java
 $body = @{
@@ -64,7 +64,7 @@ $diagnosis = Invoke-RestMethod "$BaseUrl/api/diagnosis" `
     -Method Post -ContentType "application/json" -Body $body
 
 Assert-Equal $diagnosis.data.reasoning.status "UP" "reasoning diagnosis"
-Assert-Equal $diagnosis.data.reasoning.modelVersion "forward-chaining-cf-v1" "model version"
+Assert-Equal $diagnosis.data.reasoning.modelVersion "rule-match-v2" "model version"
 Assert-Equal $diagnosis.data.candidates[0].diseaseId "PenyakitBlasPadi" "top candidate"
 Assert-Equal $diagnosis.data.candidates[0].category "PenyakitJamur" "category from Java"
 $riskFactors = @($diagnosis.data.candidates[0].riskFactors)

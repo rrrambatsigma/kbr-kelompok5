@@ -1,64 +1,1242 @@
 {
   "summary": {
     "diseases": 53,
-    "unmapped_symptoms": 51,
-    "unmapped_controls": 37,
-    "metadata_rows": 169,
+    "unmapped_source_symptoms": 45,
+    "unmapped_source_controls": 37,
+    "metadata_rows": 72,
     "status_counts": {
-      "english": {
-        "absent": 22,
-        "partial": 21
-      },
-      "phase": {
-        "absent": 40,
-        "partial": 2
-      },
       "severity": {
-        "absent": 10,
-        "available": 24,
-        "partial": 5
+        "available": 20,
+        "partial": 4,
+        "absent": 8
       },
       "variety": {
         "absent": 10,
         "available": 4,
-        "partial": 31
+        "partial": 26
       }
     },
     "symptom_errors": [],
     "drainage_units": 3,
-    "rotation_units": 26
+    "rotation_units": 26,
+    "phase_claims": 117,
+    "phase_external": 67,
+    "phase_expert": 50
+  },
+  "phase_claims": {
+    "rows": [
+      {
+        "claim_id": "PHC_001",
+        "disease": "PenyakitBlasPadi",
+        "plant": "Padi",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Blas daun dan blas leher.; Tidak didukung sumber: tidak ada pernyataan fase untuk blas padi di DOC002, EPPO PYRIOR, maupun IRRI (akses gagal)."
+      },
+      {
+        "claim_id": "PHC_002",
+        "disease": "PenyakitBlasPadi",
+        "plant": "Padi",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Blas leher.; Tidak didukung sumber: tidak ada pernyataan fase untuk blas padi di DOC002, EPPO PYRIOR, maupun IRRI (akses gagal)."
+      },
+      {
+        "claim_id": "PHC_003",
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "plant": "Padi",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "SRC_EXT_018",
+        "locator": "Detection and identification > Symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit seed bed stage; dipetakan ke FasePembibitanTanaman."
+      },
+      {
+        "claim_id": "PHC_004",
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "plant": "Padi",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_018",
+        "locator": "Detection and identification > Symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Tanaman muda setelah tanam dipetakan ke fase vegetatif awal."
+      },
+      {
+        "claim_id": "PHC_005",
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "plant": "Padi",
+        "phase": "FaseAnakanTanaman",
+        "source_id": "SRC_EXT_018",
+        "locator": "Detection and identification > Symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit tillering stage pada tanaman yang lebih tua."
+      },
+      {
+        "claim_id": "PHC_006",
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "plant": "Padi",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_018",
+        "locator": "Detection and identification > Symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala pada malai dan bulir dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_007",
+        "disease": "PenyakitHawarDaunBakteriPadi",
+        "plant": "Padi",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": ".; Tidak didukung sumber: XANTOR hanya menyebut gejala pada malai/bulir, bukan fase matang susu."
+      },
+      {
+        "claim_id": "PHC_008",
+        "disease": "PenyakitHawarPelepahDaunPadi",
+        "plant": "Padi",
+        "phase": "FaseAnakanTanaman",
+        "source_id": "DOC002",
+        "locator": "hlm. 32, blok DOC002_P032_B005",
+        "jenis_bukti": "eksternal",
+        "notes": "Kutipan eksplisit fase anakan sampai fase matang susu."
+      },
+      {
+        "claim_id": "PHC_009",
+        "disease": "PenyakitHawarPelepahDaunPadi",
+        "plant": "Padi",
+        "phase": "FaseMatangSusu",
+        "source_id": "DOC002",
+        "locator": "hlm. 32, blok DOC002_P032_B005",
+        "jenis_bukti": "eksternal",
+        "notes": "Kutipan eksplisit fase anakan sampai fase matang susu."
+      },
+      {
+        "claim_id": "PHC_010",
+        "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
+        "plant": "Padi",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 35, blok DOC002_P035_B006",
+        "jenis_bukti": "eksternal",
+        "notes": "Tanaman masih muda dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_011",
+        "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
+        "plant": "Padi",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": ".; Tidak didukung sumber: DOC002 hanya menyebut tanaman masih muda dan daun bendera; tidak ada pernyataan gejala pada fase generatif."
+      },
+      {
+        "claim_id": "PHC_012",
+        "disease": "PenyakitTungroPadi",
+        "plant": "Padi",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_019",
+        "locator": "Epidemiology",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit vegetative stage."
+      },
+      {
+        "claim_id": "PHC_013",
+        "disease": "PenyakitTungroPadi",
+        "plant": "Padi",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_019",
+        "locator": "Symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala pada pembungaan dan malai dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_014",
+        "disease": "PenyakitBulaiJagung",
+        "plant": "Jagung",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "DOC002",
+        "locator": "hlm. 99, blok DOC002_P099_B007",
+        "jenis_bukti": "eksternal",
+        "notes": "Tanaman masih muda dipetakan ke fase pembibitan."
+      },
+      {
+        "claim_id": "PHC_015",
+        "disease": "PenyakitBulaiJagung",
+        "plant": "Jagung",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 105, blok DOC002_P105_B006",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_016",
+        "disease": "PenyakitBusukPelepahJagung",
+        "plant": "Jagung",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": ".; Tidak didukung sumber dan bertentangan dengan DOC002_P100_B006: “biasanya terjadi sebelum pembungaan”."
+      },
+      {
+        "claim_id": "PHC_017",
+        "disease": "PenyakitBusukPelepahJagung",
+        "plant": "Jagung",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": ".; Tidak didukung sumber dan bertentangan dengan DOC002_P100_B006: “biasanya terjadi sebelum pembungaan”."
+      },
+      {
+        "claim_id": "PHC_018",
+        "disease": "PenyakitHawarDaunJagung",
+        "plant": "Jagung",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 102, blok DOC002_P102_B003",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit fase generatif."
+      },
+      {
+        "claim_id": "PHC_019",
+        "disease": "PenyakitKaratDaunJagung",
+        "plant": "Jagung",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 104, blok DOC002_P104_B003",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit masa generatif."
+      },
+      {
+        "claim_id": "PHC_020",
+        "disease": "PenyakitLayuStewartJagung",
+        "plant": "Jagung",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_007",
+        "locator": "Pendahuluan (sebelum Identification)",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit semua fase pertumbuhan; relasi rentan tetap klaim pakar."
+      },
+      {
+        "claim_id": "PHC_021",
+        "disease": "PenyakitLayuStewartJagung",
+        "plant": "Jagung",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_007",
+        "locator": "Pendahuluan (sebelum Identification)",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit semua fase pertumbuhan; relasi gejala didukung pernyataan gejala."
+      },
+      {
+        "claim_id": "PHC_022",
+        "disease": "PenyakitBercakDaunKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC005",
+        "locator": "hlm. 59, chunk DOC005_C059_01",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit infeksi mulai pada fase generatif."
+      },
+      {
+        "claim_id": "PHC_023",
+        "disease": "PenyakitEmbunTepungKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_017",
+        "locator": "Bagian dampak penyakit (paragraf 'Recent research')",
+        "jenis_bukti": "eksternal",
+        "notes": "Infeksi sebelum pembungaan menurunkan hasil hingga 40%; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_024",
+        "disease": "PenyakitEmbunTepungKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_017",
+        "locator": "Bagian pengelolaan (paragraf 'Sowing early in summer')",
+        "jenis_bukti": "eksternal",
+        "notes": "Embun tepung meluas saat tanaman mencapai fase polong hijau; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_025",
+        "disease": "PenyakitLayuKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC005",
+        "locator": "hlm. 64, chunk DOC005_C064_01",
+        "jenis_bukti": "eksternal",
+        "notes": "Infeksi dapat terjadi hingga fase generatif akhir; klaim generatif didukung pernyataan ini."
+      },
+      {
+        "claim_id": "PHC_026",
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC005",
+        "locator": "hlm. 14-15, bagian Pendahuluan",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan umum infeksi virus pada aneka kacang: infeksi umur awal menyebabkan kerdil; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_027",
+        "disease": "PenyakitBelangMottleKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC005",
+        "locator": "hlm. 15, bagian Pendahuluan",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan umum infeksi virus pada aneka kacang: infeksi umur lanjut/fase generatif menimbulkan gejala ringan; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_028",
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC005",
+        "locator": "hlm. 44, chunk DOC005_C044_01",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit fase generatif dan serangan terparah saat pengisian polong."
+      },
+      {
+        "claim_id": "PHC_029",
+        "disease": "PenyakitKaratDaunKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC005_C038_01 hanya menyebut umur 10-90 hari (umumnya 30-50 hari), bukan fase generatif; SRC_EXT_015 dan SRC_EXT_016 tidak memuat pernyataan fase. Klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_030",
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC005",
+        "locator": "hlm. 14, bagian Pendahuluan",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan umum infeksi cendawan/bakteri pada aneka kacang: layu/mati dapat terjadi di awal pertumbuhan; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_031",
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC005",
+        "locator": "hlm. 14, bagian Pendahuluan",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan umum infeksi cendawan/bakteri pada aneka kacang: layu/mati dapat terjadi pada fase pertumbuhan lanjut; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_032",
+        "disease": "PenyakitAntraknosaKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 50, blok DOC002_P050_B002",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit semua tahapan perkembangan; mencakup fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_033",
+        "disease": "PenyakitAntraknosaKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 50, blok DOC002_P050_B002",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit semua tahapan perkembangan; mencakup fase generatif."
+      },
+      {
+        "claim_id": "PHC_034",
+        "disease": "PenyakitBakteriPustulKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_002 (abstrak), SRC_EXT_012, dan DOC002 hlm. 56 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_035",
+        "disease": "PenyakitBakteriPustulKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_002 (abstrak), SRC_EXT_012, dan DOC002 hlm. 56 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_036",
+        "disease": "PenyakitBercakBijiUnguKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_012",
+        "locator": "Cercospora leaf blight > Important facts",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit rentan sejak pembungaan sampai matang; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_037",
+        "disease": "PenyakitBercakBijiUnguKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseMatangSusu",
+        "source_id": "SRC_EXT_012",
+        "locator": "Cercospora leaf blight > Important facts",
+        "jenis_bukti": "eksternal",
+        "notes": "Rentang rentan mencakup pembungaan sampai matang; matang susu berada di dalam rentang."
+      },
+      {
+        "claim_id": "PHC_038",
+        "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_010",
+        "locator": "Pathogen",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit dapat menyerang semua fase; fase vegetatif termasuk di dalamnya."
+      },
+      {
+        "claim_id": "PHC_039",
+        "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_010",
+        "locator": "Pathogen",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala paling sering pada fase reproduktif/generatif."
+      },
+      {
+        "claim_id": "PHC_040",
+        "disease": "PenyakitBercakTargetKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_011 hanya menyebut pengamatan R3-R5, bukan pernyataan kerentanan fase; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_041",
+        "disease": "PenyakitBercakTargetKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_011 hanya menyebut pengamatan R3-R5, bukan pernyataan kerentanan fase; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_042",
+        "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
+        "plant": "Kedelai",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 46 dan SRC_EXT_012 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_043",
+        "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 46 dan SRC_EXT_012 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_044",
+        "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 46 dan SRC_EXT_012 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_045",
+        "disease": "PenyakitEmbunTepungPowderyMildewKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_012 menyebut muncul akhir musim, bukan fase vegetatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_046",
+        "disease": "PenyakitEmbunTepungPowderyMildewKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_012",
+        "locator": "Powdery mildew > Important facts",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit muncul pada akhir musim tanam; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_047",
+        "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+        "plant": "Kedelai",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "DOC002",
+        "locator": "hlm. 55, blok DOC002_P055_B004",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit infeksi sejak fase pembibitan."
+      },
+      {
+        "claim_id": "PHC_048",
+        "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 55, blok DOC002_P055_B004",
+        "jenis_bukti": "eksternal",
+        "notes": "Rentang infeksi pembibitan hingga panen mencakup fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_049",
+        "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 55, blok DOC002_P055_B004",
+        "jenis_bukti": "eksternal",
+        "notes": "Rentang infeksi pembibitan hingga panen mencakup fase generatif."
+      },
+      {
+        "claim_id": "PHC_050",
+        "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseMatangSusu",
+        "source_id": "DOC002",
+        "locator": "hlm. 55, blok DOC002_P055_B004",
+        "jenis_bukti": "eksternal",
+        "notes": "Matang susu berada di dalam rentang pembibitan hingga panen."
+      },
+      {
+        "claim_id": "PHC_052",
+        "disease": "PenyakitKaratDaunKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 44, blok DOC002_P044_B002",
+        "jenis_bukti": "eksternal",
+        "notes": "Rentang infeksi sampai menjelang panen mencakup fase generatif."
+      },
+      {
+        "claim_id": "PHC_053",
+        "disease": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 60-61 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_054",
+        "disease": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 61, blok DOC002_P061_B006",
+        "jenis_bukti": "eksternal",
+        "notes": "Dampak gejala pada pembentukan polong (fase generatif) disebut eksplisit."
+      },
+      {
+        "claim_id": "PHC_055",
+        "disease": "PenyakitLayuFusariumKedelai",
+        "plant": "Kedelai",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "SRC_EXT_038",
+        "locator": "Introduction",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit infeksi dapat terjadi pada semua fase; pembibitan termasuk di dalamnya."
+      },
+      {
+        "claim_id": "PHC_056",
+        "disease": "PenyakitLayuFusariumKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_038",
+        "locator": "Introduction",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit lebih sering pada fase vegetatif awal (V3)."
+      },
+      {
+        "claim_id": "PHC_057",
+        "disease": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 57, blok DOC002_P057_B008",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit menyerang sejak benih disemai; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_058",
+        "disease": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 57 menyebut serangan sejak benih disemai, tidak menyebut fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_059",
+        "disease": "PenyakitRebahKecambahKedelai",
+        "plant": "Kedelai",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "DOC002",
+        "locator": "hlm. 40, blok DOC002_P040_B005",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit infeksi sejak benih ditanam (pembibitan)."
+      },
+      {
+        "claim_id": "PHC_060",
+        "disease": "PenyakitRebahSemaiKedelai",
+        "plant": "Kedelai",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "DOC002",
+        "locator": "hlm. 38, blok DOC002_P038_B006",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit S. rolfsii pada persemaian dan rebah semai."
+      },
+      {
+        "claim_id": "PHC_061",
+        "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 59-60 tidak memuat kalimat fase eksplisit; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_062",
+        "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+        "plant": "Kedelai",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hlm. 60 menyebut gejala berkembang dengan bertambahnya umur, bukan pernyataan fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_063",
+        "disease": "PenyakitBercakKuningUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_025 memantau gejala 2-12 minggu setelah inokulasi tanpa pernyataan fase vegetatif; SRC_EXT_049 dan SRC_EXT_053 tidak membahas fase penyakit virus. Klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_064",
+        "disease": "PenyakitBercakKuningUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_025 memantau gejala 2-12 minggu setelah inokulasi tanpa pernyataan fase generatif; SRC_EXT_049 dan SRC_EXT_053 tidak membahas fase penyakit virus. Klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_065",
+        "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "SRC_EXT_022",
+        "locator": "Identification",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala pada bibit/sprouts di bedengan; dipetakan ke fase pembibitan."
+      },
+      {
+        "claim_id": "PHC_066",
+        "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_022",
+        "locator": "Identification",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala dapat muncul setelah tanam; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_067",
+        "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_022 menyebut gejala umumnya terlihat saat panen, bukan fase generatif; SRC_EXT_042 tidak memuat pernyataan fase busuk hitam. Klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_068",
+        "disease": "PenyakitBusukHitamBlackRotUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_022 menyebut gejala saat panen/pascapanen, bukan fase matang susu; SRC_EXT_042 tidak memuat pernyataan fase busuk hitam. Klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_069",
+        "disease": "PenyakitKudisUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_049 dan SRC_EXT_053 hanya menyebut ketahanan varietas terhadap kudis, tanpa fase tanaman. Klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_070",
+        "disease": "PenyakitKudisUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_049 dan SRC_EXT_053 hanya menyebut ketahanan varietas terhadap kudis, tanpa fase tanaman. Klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_071",
+        "disease": "LayuFusariumUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "SRC_EXT_023",
+        "locator": "Biology and ecology",
+        "jenis_bukti": "eksternal",
+        "notes": "Tanaman dari bibit terinfeksi mati pada fase awal; dipetakan ke fase pembibitan."
+      },
+      {
+        "claim_id": "PHC_072",
+        "disease": "LayuFusariumUbiJalar",
+        "plant": "UbiJalar",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_023",
+        "locator": "Biology and ecology",
+        "jenis_bukti": "eksternal",
+        "notes": "Penyakit dapat menyerang pada setiap fase perkembangan, termasuk vegetatif."
+      },
+      {
+        "claim_id": "PHC_073",
+        "disease": "AntraknosaUbiKayuBatang",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_013",
+        "locator": "Symptoms — CAD incidence on young cassava stems",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit batang muda; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_074",
+        "disease": "AntraknosaUbiKayuBatang",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_013",
+        "locator": "Symptoms — In older cassava stems",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit batang tua; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_075",
+        "disease": "AntraknosaUbiKayuDaun",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_013 dan SRC_EXT_029 tidak memuat pernyataan fase untuk antraknosa daun; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_076",
+        "disease": "AntraknosaUbiKayuDaun",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_013 dan SRC_EXT_029 tidak memuat pernyataan fase untuk antraknosa daun; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_077",
+        "disease": "BercakDaunCoklatUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_029",
+        "locator": "Brown and White Leaf Spot Diseases — Control",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit bercak muncul awal setelah tanam; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_078",
+        "disease": "BercakDaunCoklatUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_029 hanya menyebut bercak muncul awal setelah tanam/persepsi petani, bukan kerentanan fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_079",
+        "disease": "BercakDaunBaurUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_029 dan SRC_EXT_034 tidak memuat pernyataan fase untuk bercak daun baur; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_080",
+        "disease": "BercakDaunBaurUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_029 dan SRC_EXT_034 tidak memuat pernyataan fase untuk bercak daun baur; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_081",
+        "disease": "BercakDaunPutihUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_030 dan SRC_EXT_034 hanya menyebut daun tertua, bukan fase tanaman; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_082",
+        "disease": "BercakDaunPutihUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_030 dan SRC_EXT_034 hanya menyebut daun tertua, bukan fase tanaman; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_083",
+        "disease": "BusukUmbiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_029",
+        "locator": "Root Rot Diseases — Causes and Symptoms of Root Rot Diseases",
+        "jenis_bukti": "eksternal",
+        "notes": "Serangan umbi saat umbi tertinggal/menjelang panen; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_084",
+        "disease": "BusukUmbiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseMatangSusu",
+        "source_id": "SRC_EXT_029",
+        "locator": "Root Rot Diseases — Causes and Symptoms of Root Rot Diseases",
+        "jenis_bukti": "eksternal",
+        "notes": "Serangan umbi saat menjelang panen; dipetakan ke fase pemasakan (matang susu)."
+      },
+      {
+        "claim_id": "PHC_085",
+        "disease": "BusukAkarUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_036 hanya membedakan tanaman muda dan tua, tidak menyebut pembibitan; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_086",
+        "disease": "BusukAkarUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_036",
+        "locator": "Abstrak",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit gejala pada tanaman muda; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_087",
+        "disease": "BusukAkarUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_036",
+        "locator": "Abstrak",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit gejala pada tanaman tua; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_088",
+        "disease": "BusukAkarDanUmbiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_036 hanya membedakan tanaman muda dan tua, tidak menyebut pembibitan; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_089",
+        "disease": "BusukAkarDanUmbiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_036",
+        "locator": "Abstrak",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit gejala pada tanaman muda; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_090",
+        "disease": "BusukAkarDanUmbiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_036",
+        "locator": "Abstrak",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit gejala pada tanaman tua; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_091",
+        "disease": "BusukPangkalBatangUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_036 menempatkan busuk pangkal batang pada tanaman tua, bukan bibit; klaim bertentangan dan tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_092",
+        "disease": "BusukPangkalBatangUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_036 menempatkan busuk pangkal batang pada tanaman tua, bukan tanaman muda; klaim bertentangan dan tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_093",
+        "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_033 hanya menyebut gejala pada batang muda/umbi, bukan pernyataan fase tanaman; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_094",
+        "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "SRC_EXT_033",
+        "locator": "CBSD — Root symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala nekrosis umbi/akar; dipetakan ke fase generatif."
+      },
+      {
+        "claim_id": "PHC_095",
+        "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseMatangSusu",
+        "source_id": "SRC_EXT_033",
+        "locator": "CBSD — Root symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala nekrosis umbi menjelang panen; dipetakan ke fase pemasakan."
+      },
+      {
+        "claim_id": "PHC_096",
+        "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_029",
+        "locator": "African Cassava Mosaic Disease — Causal Organism and Symptoms",
+        "jenis_bukti": "eksternal",
+        "notes": "Infeksi awal dan gejala kerdil; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_097",
+        "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_029 dan SRC_EXT_033 tidak memuat pernyataan gejala mosaik pada fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_098",
+        "disease": "HawarBakteriUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_001",
+        "locator": "Disease incidence and severity",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala sistemik terukur pada 3 bulan pertama setelah tanam; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_099",
+        "disease": "HawarBakteriUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_001 hanya menyebut peningkatan keparahan 3–6 bulan setelah tanam, bukan fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_100",
+        "disease": "HawarDaunBakteriUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_001",
+        "locator": "Disease incidence and severity",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala sistemik terukur pada 3 bulan pertama setelah tanam; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_101",
+        "disease": "HawarDaunBakteriUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_001 hanya menyebut peningkatan keparahan 3–6 bulan setelah tanam, bukan fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_102",
+        "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_029 hanya menyebut penyebaran lewat stek dan gejala pada batang; tidak ada pernyataan fase pembibitan; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_103",
+        "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_029 tidak memuat pernyataan fase tanaman untuk nekrosis titik tunas; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_104",
+        "disease": "SapuSetanWitchesBroomUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "SRC_EXT_035",
+        "locator": "Materials and Methods — sampling",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit gejala sapu setan muncul paling awal pada tanaman 1–3 bulan; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_105",
+        "disease": "SapuSetanWitchesBroomUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: SRC_EXT_035 hanya menyebut gejala paling awal pada 1–3 bulan, tidak menyebut fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_106",
+        "disease": "SuperelongasiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 69, blok DOC002_P093_B006",
+        "jenis_bukti": "eksternal",
+        "notes": "Pernyataan eksplisit tanaman muda; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_107",
+        "disease": "SuperelongasiUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hanya menyebut tanaman muda, tidak memuat pernyataan fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_108",
+        "disease": "TanamanKerdilStuntUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 hanya menyebut infeksi awal, tidak menyebut pembibitan; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_109",
+        "disease": "TanamanKerdilStuntUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 70, blok DOC002_P094_B002",
+        "jenis_bukti": "eksternal",
+        "notes": "Gejala kerdil dikaitkan dengan infeksi awal; dipetakan ke fase vegetatif."
+      },
+      {
+        "claim_id": "PHC_110",
+        "disease": "TanamanKerdilStuntUbiKayu",
+        "plant": "UbiKayu",
+        "phase": "FaseGeneratifUmum",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC002 tidak memuat pernyataan gejala kerdil pada fase generatif; klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_114",
+        "disease": "PenyakitBercakDaunKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FaseMatangSusu",
+        "source_id": "DOC005",
+        "locator": "hlm. 59, chunk DOC005_C059_01",
+        "jenis_bukti": "eksternal",
+        "notes": "Bercak bertambah sampai fase pengisian polong; pengisian polong dipetakan ke fase matang susu."
+      },
+      {
+        "claim_id": "PHC_115",
+        "disease": "PenyakitLayuKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC005_C064_01 menyebut infeksi hingga fase generatif akhir, tidak menyebut fase pengisian polong/matang susu. Klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_118",
+        "disease": "PenyakitLayuKacangHijau",
+        "plant": "KacangHijau",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "DOC005",
+        "locator": "hlm. 64, chunk DOC005_C064_01",
+        "jenis_bukti": "eksternal",
+        "notes": "Fase awal pertumbuhan dinyatakan sebagai fase rentan; dipetakan ke fase pembibitan."
+      },
+      {
+        "claim_id": "PHC_119",
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FasePembibitanTanaman",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC005 hanya menyebut Ralstonia solanacearum pada kacang tanah tanpa fase; SRC_EXT_050 mencantumkan layu bakteri tanpa fase; SRC_EXT_043 tidak membahas layu bakteri. Klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_120",
+        "disease": "PenyakitBercakDaunKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseMatangSusu",
+        "source_id": "DOC005",
+        "locator": "hlm. 44, chunk DOC005_C044_01",
+        "jenis_bukti": "eksternal",
+        "notes": "Serangan terparah pada fase pengisian polong; pengisian polong dipetakan ke fase matang susu."
+      },
+      {
+        "claim_id": "PHC_121",
+        "disease": "PenyakitKaratDaunKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC005_C038_01 hanya menyebut rentang umur 10-90 hari, tidak menyebut fase pemasakan; SRC_EXT_015 dan SRC_EXT_016 tidak memuat pernyataan fase. Klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_122",
+        "disease": "PenyakitLayuBakteriKacangTanah",
+        "plant": "KacangTanah",
+        "phase": "FaseMatangSusu",
+        "source_id": "KURASI_PAKAR",
+        "locator": "Kurasi pakar tim TaniCare (tanpa halaman sumber)",
+        "jenis_bukti": "kurasi_pakar",
+        "notes": "Diperiksa 2026-12-07: DOC005 menyebut layu bakteri tanpa fase; SRC_EXT_050 hanya mencantumkan penyakit dan waktu aplikasi fungisida, bukan fase tanaman. Klaim tetap kurasi pakar."
+      },
+      {
+        "claim_id": "PHC_123",
+        "disease": "PenyakitBusukPelepahJagung",
+        "plant": "Jagung",
+        "phase": "FaseVegetatifUmum",
+        "source_id": "DOC002",
+        "locator": "hlm. 100, blok DOC002_P100_B006",
+        "jenis_bukti": "eksternal",
+        "notes": "Ditambahkan dari bukti DOC002; “sebelum pembungaan” dipetakan ke fase vegetatif akhir. Menggantikan klaim pakar generatif/matang susu yang tidak didukung."
+      }
+    ],
+    "by_plant": {
+      "Jagung": {
+        "total": 9,
+        "external": 7,
+        "expert": 2
+      },
+      "KacangHijau": {
+        "total": 7,
+        "external": 6,
+        "expert": 1
+      },
+      "KacangTanah": {
+        "total": 10,
+        "external": 6,
+        "expert": 4
+      },
+      "Kedelai": {
+        "total": 30,
+        "external": 18,
+        "expert": 12
+      },
+      "Padi": {
+        "total": 13,
+        "external": 9,
+        "expert": 4
+      },
+      "UbiJalar": {
+        "total": 10,
+        "external": 4,
+        "expert": 6
+      },
+      "UbiKayu": {
+        "total": 38,
+        "external": 17,
+        "expert": 21
+      }
+    },
+    "external": 67,
+    "expert": 50
   },
   "metadata": [
-    {
-      "plant": "Jagung",
-      "disease": "PenyakitBulaiJagung",
-      "label": "Penyakit Bulai",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Jagung",
-      "disease": "PenyakitBusukPelepahJagung",
-      "label": "Penyakit Busuk Pelepah",
-      "gap": "severity",
-      "status": "absent",
-      "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Jagung",
-      "disease": "PenyakitBusukPelepahJagung",
-      "label": "Penyakit Busuk Pelepah",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
     {
       "plant": "Jagung",
       "disease": "PenyakitBusukPelepahJagung",
@@ -66,16 +1244,6 @@
       "gap": "variety",
       "status": "absent",
       "reason": "Tidak ada varietas/kultivar yang disebut.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Jagung",
-      "disease": "PenyakitBusukPelepahJagung",
-      "label": "Penyakit Busuk Pelepah",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -100,45 +1268,6 @@
     },
     {
       "plant": "Jagung",
-      "disease": "PenyakitHawarDaunJagung",
-      "label": "Penyakit Hawar Daun",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Jagung",
-      "disease": "PenyakitKaratDaunJagung",
-      "label": "Penyakit Karat Daun",
-      "gap": "variety",
-      "status": "partial",
-      "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
-      "candidate": {
-        "text": "Selain itu, penggunaan varietas tahan juga dapat dilakukan untuk menekan perkembangan penyakit karat daun jagung.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P104_B005",
-        "page": "104",
-        "section": "",
-        "subsection": "",
-        "scope": "disease_context"
-      },
-      "candidate_count": "2"
-    },
-    {
-      "plant": "Jagung",
-      "disease": "PenyakitKaratDaunJagung",
-      "label": "Penyakit Karat Daun",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Jagung",
       "disease": "PenyakitLayuStewartJagung",
       "label": "Penyakit Layu Stewart",
       "gap": "variety",
@@ -155,16 +1284,6 @@
         "scope": "disease_context"
       },
       "candidate_count": "1"
-    },
-    {
-      "plant": "Jagung",
-      "disease": "PenyakitLayuStewartJagung",
-      "label": "Penyakit Layu Stewart",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
     },
     {
       "plant": "KacangHijau",
@@ -187,55 +1306,6 @@
     },
     {
       "plant": "KacangHijau",
-      "disease": "PenyakitBercakDaunKacangHijau",
-      "label": "Penyakit Bercak Daun",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "KacangHijau",
-      "disease": "PenyakitEmbunTepungKacangHijau",
-      "label": "Penyakit Embun Tepung",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "KacangHijau",
-      "disease": "PenyakitEmbunTepungKacangHijau",
-      "label": "Penyakit Embun Tepung",
-      "gap": "variety",
-      "status": "partial",
-      "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
-      "candidate": {
-        "text": "Faktor-faktor yang Mempengaruhi\n\n### a) Faktor Lingkungan\n\nAdanya tanaman inang rentan, inokulum yang agresif, dan kondisi cuaca yang sesuai sangat mendukung perkembangan penyakit.",
-        "document": "DOC005",
-        "source_type": "doc005_chunk",
-        "source_id": "DOC005_C052_01",
-        "page": "52",
-        "section": "1. PENYAKIT EMBUN TEPUNG",
-        "subsection": "",
-        "scope": "disease"
-      },
-      "candidate_count": "3"
-    },
-    {
-      "plant": "KacangHijau",
-      "disease": "PenyakitEmbunTepungKacangHijau",
-      "label": "Penyakit Embun Tepung",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "KacangHijau",
       "disease": "PenyakitLayuKacangHijau",
       "label": "Penyakit Layu",
       "gap": "severity",
@@ -243,25 +1313,6 @@
       "reason": "Ada angka kehilangan hasil/keparahan/intensitas.",
       "candidate": {
         "text": "Kelembapan tanah juga mempengaruhi kejadian penyakit di lapang.",
-        "document": "DOC005",
-        "source_type": "doc005_chunk",
-        "source_id": "DOC005_C064_01",
-        "page": "64",
-        "section": "3. PENYAKIT LAYU",
-        "subsection": "",
-        "scope": "disease"
-      },
-      "candidate_count": "3"
-    },
-    {
-      "plant": "KacangHijau",
-      "disease": "PenyakitLayuKacangHijau",
-      "label": "Penyakit Layu",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "Patogen Colletotrichum truncatum dan Soybean mosaic virus terbawa benih kedelai dan pengendaliannya.",
         "document": "DOC005",
         "source_type": "doc005_chunk",
         "source_id": "DOC005_C064_01",
@@ -295,25 +1346,6 @@
       "plant": "KacangTanah",
       "disease": "PenyakitBelangMottleKacangTanah",
       "label": "Penyakit Belang (Mottle)",
-      "gap": "phase",
-      "status": "partial",
-      "reason": "Ada istilah masa/saat/periode, tetapi bukan label fase eksplisit.",
-      "candidate": {
-        "text": "Infeksi benih 2-5% dapat menyebabkan endemis penyakit saat panen.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P073_B008",
-        "page": "73",
-        "section": "",
-        "subsection": "3.3.1 Pengendalian Penyakit Belang (Mottle)",
-        "scope": "disease"
-      },
-      "candidate_count": "1"
-    },
-    {
-      "plant": "KacangTanah",
-      "disease": "PenyakitBelangMottleKacangTanah",
-      "label": "Penyakit Belang (Mottle)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -328,56 +1360,6 @@
         "scope": "disease"
       },
       "candidate_count": "3"
-    },
-    {
-      "plant": "KacangTanah",
-      "disease": "PenyakitBercakDaunKacangTanah",
-      "label": "Penyakit Bercak Daun",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "KacangTanah",
-      "disease": "PenyakitKaratDaunKacangTanah",
-      "label": "Penyakit Karat Daun",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "KacangTanah",
-      "disease": "PenyakitKaratDaunKacangTanah",
-      "label": "Penyakit Karat Daun",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "KacangTanah",
-      "disease": "PenyakitLayuBakteriKacangTanah",
-      "label": "Penyakit Layu Bakteri",
-      "gap": "severity",
-      "status": "absent",
-      "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "KacangTanah",
-      "disease": "PenyakitLayuBakteriKacangTanah",
-      "label": "Penyakit Layu Bakteri",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
     },
     {
       "plant": "KacangTanah",
@@ -397,16 +1379,6 @@
         "scope": "disease"
       },
       "candidate_count": "3"
-    },
-    {
-      "plant": "KacangTanah",
-      "disease": "PenyakitLayuBakteriKacangTanah",
-      "label": "Penyakit Layu Bakteri",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
     },
     {
       "plant": "Kedelai",
@@ -448,16 +1420,6 @@
     },
     {
       "plant": "Kedelai",
-      "disease": "PenyakitAntraknosaKedelai",
-      "label": "Penyakit Antraknosa",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
       "disease": "PenyakitBakteriPustulKedelai",
       "label": "Penyakit Bakteri Pustul",
       "gap": "severity",
@@ -479,29 +1441,9 @@
       "plant": "Kedelai",
       "disease": "PenyakitBakteriPustulKedelai",
       "label": "Penyakit Bakteri Pustul",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBakteriPustulKedelai",
-      "label": "Penyakit Bakteri Pustul",
       "gap": "variety",
       "status": "absent",
       "reason": "Tidak ada varietas/kultivar yang disebut.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBakteriPustulKedelai",
-      "label": "Penyakit Bakteri Pustul",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -528,58 +1470,9 @@
       "plant": "Kedelai",
       "disease": "PenyakitBercakBijiUnguKedelai",
       "label": "Penyakit Bercak Biji Ungu",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBercakBijiUnguKedelai",
-      "label": "Penyakit Bercak Biji Ungu",
       "gap": "variety",
       "status": "absent",
       "reason": "Tidak ada varietas/kultivar yang disebut.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBercakBijiUnguKedelai",
-      "label": "Penyakit Bercak Biji Ungu",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
-      "label": "Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot)",
-      "gap": "severity",
-      "status": "available",
-      "reason": "Ada angka kehilangan hasil/keparahan/intensitas.",
-      "candidate": {
-        "text": "Pada intensitas serangan yang bintik menjadi berkembang pada bagian daun hingga menutupi 30% bagian",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P047_B009",
-        "page": "47",
-        "section": "",
-        "subsection": "2.2.7 Penyakit Bercak Daun Mata Katak (Frogeye Leaf",
-        "scope": "disease"
-      },
-      "candidate_count": "2"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
-      "label": "Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -616,39 +1509,9 @@
       "plant": "Kedelai",
       "disease": "PenyakitBercakTargetKedelai",
       "label": "Penyakit Bercak Target",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBercakTargetKedelai",
-      "label": "Penyakit Bercak Target",
       "gap": "variety",
       "status": "absent",
       "reason": "Tidak ada varietas/kultivar yang disebut.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitBercakTargetKedelai",
-      "label": "Penyakit Bercak Target",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
-      "label": "Penyakit Embun Palsu (Downy mildew)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -669,16 +1532,6 @@
       "gap": "severity",
       "status": "absent",
       "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitEmbunTepungPowderyMildewKedelai",
-      "label": "Penyakit Embun Tepung (Powdery Mildew)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -713,41 +1566,11 @@
     },
     {
       "plant": "Kedelai",
-      "disease": "PenyakitKaratDaunKedelai",
-      "label": "Penyakit Karat Daun",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitKaratDaunKedelai",
-      "label": "Penyakit Karat Daun",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
       "disease": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
       "label": "Penyakit Kerdil Kedelai (Soybean Stunt Virus)",
       "gap": "severity",
       "status": "absent",
       "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
-      "label": "Penyakit Kerdil Kedelai (Soybean Stunt Virus)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -784,29 +1607,9 @@
       "plant": "Kedelai",
       "disease": "PenyakitLayuFusariumKedelai",
       "label": "Penyakit Layu Fusarium",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitLayuFusariumKedelai",
-      "label": "Penyakit Layu Fusarium",
       "gap": "variety",
       "status": "absent",
       "reason": "Tidak ada varietas/kultivar yang disebut.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitLayuFusariumKedelai",
-      "label": "Penyakit Layu Fusarium",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -817,16 +1620,6 @@
       "gap": "severity",
       "status": "absent",
       "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
-      "label": "Penyakit Mosaik Kedelai (Soybean Mosaic Virus)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -858,16 +1651,6 @@
         "scope": "disease_context"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitRebahKecambahKedelai",
-      "label": "Penyakit Rebah Kecambah",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
     },
     {
       "plant": "Kedelai",
@@ -887,83 +1670,6 @@
         "scope": "disease_context"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitRebahKecambahKedelai",
-      "label": "Penyakit Rebah Kecambah",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "| Category         | Item                                                       |\n| ---------------- | ---------------------------------------------------------- |\n| DISEASE SYMPTOMS | Hypocotyl rot                                              |\n|                  | Post-emergence damping off                                 |\n|                  | Root rot                                                   |\n|                  | Pre-emergence damping off                                  |\n| INOCULUM SOURCE  | Debris from infected plant in previous season, weeds, soil |\n|                  | Sclerotia                                                  |\n|                  | Mycelia                                                    |\n|                  | Basidiospores?",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C011_01",
-        "page": "",
-        "section": "2.2",
-        "subsection": "2.2.2 Penyakit Rebah Kecambah",
-        "scope": "disease"
-      },
-      "candidate_count": "1"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitRebahSemaiKedelai",
-      "label": "Penyakit Rebah Semai",
-      "gap": "severity",
-      "status": "available",
-      "reason": "Ada angka kehilangan hasil/keparahan/intensitas.",
-      "candidate": {
-        "text": "Hasil penelitian yang dilakukan oleh Fitria and Masnilah, (2020) pada beberapa varietas kedelai terhadap patogen S. rolfsii diketahui bahwa Varietas Dena 1 tingkat keparahan penyakitnya lebih rendah dibandingkan dengan varietas Anjasmoro, Devon 1, Dering 1, Grobogan, dan Dega 1 yaitu 30% yang termasuk ke dalam varietas tahan.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P040_B002",
-        "page": "40",
-        "section": "",
-        "subsection": "",
-        "scope": "disease_context"
-      },
-      "candidate_count": "2"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitRebahSemaiKedelai",
-      "label": "Penyakit Rebah Semai",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
-      "label": "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)",
-      "gap": "severity",
-      "status": "available",
-      "reason": "Ada angka kehilangan hasil/keparahan/intensitas.",
-      "candidate": {
-        "text": "Virus) pada Tanaman Kedelai dengan Skor Keparahan Penyakit 0: Tidak Ada",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P059_B008",
-        "page": "59",
-        "section": "",
-        "subsection": "2.4.2 Penyakit Samar Kacang Tunggak (Cowpea Mild",
-        "scope": "disease"
-      },
-      "candidate_count": "2"
-    },
-    {
-      "plant": "Kedelai",
-      "disease": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
-      "label": "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
     },
     {
       "plant": "Kedelai",
@@ -988,16 +1694,6 @@
       "plant": "Padi",
       "disease": "PenyakitBlasPadi",
       "label": "Penyakit Blas",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Padi",
-      "disease": "PenyakitBlasPadi",
-      "label": "Penyakit Blas",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1012,26 +1708,6 @@
         "scope": "disease"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "Padi",
-      "disease": "PenyakitBlasPadi",
-      "label": "Penyakit Blas",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Padi",
-      "disease": "PenyakitHawarDaunBakteriPadi",
-      "label": "Penyakit Hawar Daun Bakteri",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
     },
     {
       "plant": "Padi",
@@ -1054,16 +1730,6 @@
     },
     {
       "plant": "Padi",
-      "disease": "PenyakitHawarDaunBakteriPadi",
-      "label": "Penyakit Hawar Daun Bakteri",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Padi",
       "disease": "PenyakitHawarPelepahDaunPadi",
       "label": "Penyakit Hawar Pelepah Daun",
       "gap": "variety",
@@ -1074,31 +1740,11 @@
     },
     {
       "plant": "Padi",
-      "disease": "PenyakitHawarPelepahDaunPadi",
-      "label": "Penyakit Hawar Pelepah Daun",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Padi",
       "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
       "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
       "gap": "severity",
       "status": "absent",
       "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Padi",
-      "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
-      "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
       "candidate": {},
       "candidate_count": "0"
     },
@@ -1114,25 +1760,6 @@
     },
     {
       "plant": "Padi",
-      "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
-      "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "Kedua virus tersebut dapat ditularkan oleh wereng coklat (Nilaparvata lugens) (Senewe et al. 2020).",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P034_B010",
-        "page": "34",
-        "section": "1.6 Penyakit Kerdil Rumput dan Kerdil",
-        "subsection": "1.6.1 Penyebab Penyakit Kerdil Rumput dan Kerdil Hampa",
-        "scope": "disease"
-      },
-      "candidate_count": "1"
-    },
-    {
-      "plant": "Padi",
       "disease": "PenyakitTungroPadi",
       "label": "Penyakit Tungro",
       "gap": "severity",
@@ -1140,35 +1767,6 @@
       "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
       "candidate": {},
       "candidate_count": "0"
-    },
-    {
-      "plant": "Padi",
-      "disease": "PenyakitTungroPadi",
-      "label": "Penyakit Tungro",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "Padi",
-      "disease": "PenyakitTungroPadi",
-      "label": "Penyakit Tungro",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "Kedua virus tersebut memiliki ciri yang berbeda, di mana RTBV memiliki bentuk berupa batang dengan panjang 150 nm dan lebar 35 nm.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P033_B007",
-        "page": "33",
-        "section": "1.5 Penyakit Tungro",
-        "subsection": "1.5.1 Penyebab Penyakit Tungro",
-        "scope": "disease"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiJalar",
@@ -1179,25 +1777,6 @@
       "reason": "Tidak ada kalimat severity di unit penyakit/tanaman.",
       "candidate": {},
       "candidate_count": "0"
-    },
-    {
-      "plant": "UbiJalar",
-      "disease": "LayuFusariumUbiJalar",
-      "label": "layu fusarium",
-      "gap": "phase",
-      "status": "partial",
-      "reason": "Ada istilah masa/saat/periode, tetapi bukan label fase eksplisit.",
-      "candidate": {
-        "text": "Saat panen, produsen sering memanen ubi jalar di bawah suhu dan kelembaban relatif dan pengeringan dilakukan di lapangan dengan kisaran suhu optimum 29 – 32° C dengan kelembaban 85%, di mana kondisi tersebut memungkinkan penyembuhan periderm secara cepat dan lengkap (Nielsen and Johnson, 1974).",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P082_B007",
-        "page": "82",
-        "section": "",
-        "subsection": "",
-        "scope": "disease_context"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiJalar",
@@ -1220,16 +1799,6 @@
     },
     {
       "plant": "UbiJalar",
-      "disease": "LayuFusariumUbiJalar",
-      "label": "layu fusarium",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiJalar",
       "disease": "PenyakitBercakKuningUbiJalar",
       "label": "Penyakit bercak kuning",
       "gap": "severity",
@@ -1241,54 +1810,6 @@
         "source_type": "baseline_block",
         "source_id": "DOC002_P086_B003",
         "page": "86",
-        "section": "4.4 Sweet Potato Feathery Mottle Virus",
-        "subsection": "",
-        "scope": "disease"
-      },
-      "candidate_count": "1"
-    },
-    {
-      "plant": "UbiJalar",
-      "disease": "PenyakitBercakKuningUbiJalar",
-      "label": "Penyakit bercak kuning",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiJalar",
-      "disease": "PenyakitBercakKuningUbiJalar",
-      "label": "Penyakit bercak kuning",
-      "gap": "variety",
-      "status": "partial",
-      "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
-      "candidate": {
-        "text": "Pengendalian yang dapat dilakukan dengan cara menggunakan varietas tahan, menggunakan bibit, setek atau bahan tanam yang bebas virus, rotasi tanaman, sanitasi dan eradikasi tanaman, serta mengendalikan serangga vektor (Saleh et al., 2015).",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P086_B006",
-        "page": "86",
-        "section": "4.4 Sweet Potato Feathery Mottle Virus",
-        "subsection": "",
-        "scope": "disease"
-      },
-      "candidate_count": "1"
-    },
-    {
-      "plant": "UbiJalar",
-      "disease": "PenyakitBercakKuningUbiJalar",
-      "label": "Penyakit bercak kuning",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "Beberapa virus sudah dilaporkan dapat menginfeksi ubi jalar di antaranya Sweet Potato Feathery Mottle Virus (SPFMV), Sweet Potato Mild Mottle Virus (SPMMV), Sweet Potato Chlorotic Fleck Virus (SPCFV), Sweet Potato Latent Potyvirus (SPLV), Sweet potato virus-6 dan Sweet potato virus-8 (Saleh et al 2015).",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P085_B006",
-        "page": "85",
         "section": "4.4 Sweet Potato Feathery Mottle Virus",
         "subsection": "",
         "scope": "disease"
@@ -1318,16 +1839,6 @@
       "plant": "UbiJalar",
       "disease": "PenyakitBusukHitamBlackRotUbiJalar",
       "label": "Penyakit busuk hitam (black rot)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiJalar",
-      "disease": "PenyakitBusukHitamBlackRotUbiJalar",
-      "label": "Penyakit busuk hitam (black rot)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1344,45 +1855,6 @@
       "candidate_count": "1"
     },
     {
-      "plant": "UbiJalar",
-      "disease": "PenyakitKudisUbiJalar",
-      "label": "Penyakit kudis",
-      "gap": "severity",
-      "status": "partial",
-      "reason": "Ada pernyataan kualitatif (berat/ringan/merugikan), tanpa angka.",
-      "candidate": {
-        "text": "Daun menjadi tidak produktif dalam fotosintesis jika pada tingkat serangan berat, sehingga hasil ubi rendah dan bahkan tidak menghasilkan sama sekali (Rukmana, 1997).",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P083_B005",
-        "page": "83",
-        "section": "4.3 Spaceloma batatas",
-        "subsection": "",
-        "scope": "disease"
-      },
-      "candidate_count": "1"
-    },
-    {
-      "plant": "UbiJalar",
-      "disease": "PenyakitKudisUbiJalar",
-      "label": "Penyakit kudis",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiJalar",
-      "disease": "PenyakitKudisUbiJalar",
-      "label": "Penyakit kudis",
-      "gap": "english",
-      "status": "absent",
-      "reason": "Tidak ada nama Inggris eksplisit di sumber dalam scope.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
       "plant": "UbiKayu",
       "disease": "AntraknosaUbiKayuBatang",
       "label": "Antraknosa",
@@ -1405,16 +1877,6 @@
       "plant": "UbiKayu",
       "disease": "AntraknosaUbiKayuBatang",
       "label": "Antraknosa",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "AntraknosaUbiKayuBatang",
-      "label": "Antraknosa",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1429,25 +1891,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "AntraknosaUbiKayuBatang",
-      "label": "Antraknosa",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -1472,16 +1915,6 @@
       "plant": "UbiKayu",
       "disease": "AntraknosaUbiKayuDaun",
       "label": "Antraknosa",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "AntraknosaUbiKayuDaun",
-      "label": "Antraknosa",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1496,25 +1929,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "AntraknosaUbiKayuDaun",
-      "label": "Antraknosa",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -1539,16 +1953,6 @@
       "plant": "UbiKayu",
       "disease": "BercakDaunBaurUbiKayu",
       "label": "Bercak daun baur",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BercakDaunBaurUbiKayu",
-      "label": "Bercak daun baur",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1563,25 +1967,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BercakDaunBaurUbiKayu",
-      "label": "Bercak daun baur",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -1601,54 +1986,6 @@
         "scope": "plant"
       },
       "candidate_count": "3"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BercakDaunCoklatUbiKayu",
-      "label": "Bercak daun Coklat",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BercakDaunCoklatUbiKayu",
-      "label": "Bercak daun Coklat",
-      "gap": "variety",
-      "status": "partial",
-      "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
-      "candidate": {
-        "text": "Upaya untuk mengurangi kehilangan hasil panen atau penurunan produktivitas akibat serangan penyakit pada tanaman ubi kayu yaitu di antaranya dapat dilakukan melalui penggunaan tanaman tahan penyakit dan seleksi ketat terhadap bahan perbanyakan vegetatif tanaman.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P096_B008",
-        "page": "96",
-        "section": "5.3 Pengendalian Penyakit Pada",
-        "subsection": "",
-        "scope": "plant"
-      },
-      "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BercakDaunCoklatUbiKayu",
-      "label": "Bercak daun Coklat",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -1673,16 +2010,6 @@
       "plant": "UbiKayu",
       "disease": "BercakDaunPutihUbiKayu",
       "label": "Bercak daun putih",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BercakDaunPutihUbiKayu",
-      "label": "Bercak daun putih",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1697,25 +2024,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BercakDaunPutihUbiKayu",
-      "label": "Bercak daun putih",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -1740,16 +2048,6 @@
       "plant": "UbiKayu",
       "disease": "BusukAkarDanUmbiUbiKayu",
       "label": "Busuk akar dan umbi",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BusukAkarDanUmbiUbiKayu",
-      "label": "Busuk akar dan umbi",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1764,25 +2062,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BusukAkarDanUmbiUbiKayu",
-      "label": "Busuk akar dan umbi",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -1807,16 +2086,6 @@
       "plant": "UbiKayu",
       "disease": "BusukAkarUbiKayu",
       "label": "Busuk akar",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BusukAkarUbiKayu",
-      "label": "Busuk akar",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1831,25 +2100,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BusukAkarUbiKayu",
-      "label": "Busuk akar",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -1874,16 +2124,6 @@
       "plant": "UbiKayu",
       "disease": "BusukPangkalBatangUbiKayu",
       "label": "Busuk pangkal batang",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BusukPangkalBatangUbiKayu",
-      "label": "Busuk pangkal batang",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1898,25 +2138,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BusukPangkalBatangUbiKayu",
-      "label": "Busuk pangkal batang",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -1941,16 +2162,6 @@
       "plant": "UbiKayu",
       "disease": "BusukUmbiUbiKayu",
       "label": "Busuk Umbi",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BusukUmbiUbiKayu",
-      "label": "Busuk Umbi",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -1965,25 +2176,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "BusukUmbiUbiKayu",
-      "label": "Busuk Umbi",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -2008,16 +2200,6 @@
       "plant": "UbiKayu",
       "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
       "label": "Cassava Brown Streak Disease (CBSD)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
-      "label": "Cassava Brown Streak Disease (CBSD)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2032,25 +2214,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "CassavaBrownStreakDiseaseCBSDUbiKayu",
-      "label": "Cassava Brown Streak Disease (CBSD)",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -2075,16 +2238,6 @@
       "plant": "UbiKayu",
       "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
       "label": "Cassava Mosaic Begomovirus (CMBs)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
-      "label": "Cassava Mosaic Begomovirus (CMBs)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2099,25 +2252,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "CassavaMosaicBegomovirusCMBsUbiKayu",
-      "label": "Cassava Mosaic Begomovirus (CMBs)",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -2142,16 +2276,6 @@
       "plant": "UbiKayu",
       "disease": "HawarBakteriUbiKayu",
       "label": "Hawar bakteri",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "HawarBakteriUbiKayu",
-      "label": "Hawar bakteri",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2166,25 +2290,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "HawarBakteriUbiKayu",
-      "label": "Hawar bakteri",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -2204,54 +2309,6 @@
         "scope": "plant"
       },
       "candidate_count": "3"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "HawarDaunBakteriUbiKayu",
-      "label": "Hawar daun bakteri",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "HawarDaunBakteriUbiKayu",
-      "label": "Hawar daun bakteri",
-      "gap": "variety",
-      "status": "partial",
-      "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
-      "candidate": {
-        "text": "Upaya untuk mengurangi kehilangan hasil panen atau penurunan produktivitas akibat serangan penyakit pada tanaman ubi kayu yaitu di antaranya dapat dilakukan melalui penggunaan tanaman tahan penyakit dan seleksi ketat terhadap bahan perbanyakan vegetatif tanaman.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P096_B008",
-        "page": "96",
-        "section": "5.3 Pengendalian Penyakit Pada",
-        "subsection": "",
-        "scope": "plant"
-      },
-      "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "HawarDaunBakteriUbiKayu",
-      "label": "Hawar daun bakteri",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -2276,16 +2333,6 @@
       "plant": "UbiKayu",
       "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
       "label": "Nekrosis pada titik tunas (Cassava bud necrosis)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
-      "label": "Nekrosis pada titik tunas (Cassava bud necrosis)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2300,25 +2347,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
-      "label": "Nekrosis pada titik tunas (Cassava bud necrosis)",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -2343,16 +2371,6 @@
       "plant": "UbiKayu",
       "disease": "SapuSetanWitchesBroomUbiKayu",
       "label": "Sapu setan (Witches broom)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "SapuSetanWitchesBroomUbiKayu",
-      "label": "Sapu setan (Witches broom)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2372,35 +2390,6 @@
       "plant": "UbiKayu",
       "disease": "SuperelongasiUbiKayu",
       "label": "Superelongasi",
-      "gap": "severity",
-      "status": "available",
-      "reason": "Ada angka kehilangan hasil/keparahan/intensitas.",
-      "candidate": {
-        "text": "Salah satunya yaitu dengan tujuan mengurangi kehilangan hasil, khususnya kehilangan hasil yang disebabkan oleh serangan penyakit tanaman.",
-        "document": "DOC002",
-        "source_type": "baseline_block",
-        "source_id": "DOC002_P090_B003",
-        "page": "90",
-        "section": "5.1 Pendahuluan",
-        "subsection": "",
-        "scope": "plant"
-      },
-      "candidate_count": "3"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "SuperelongasiUbiKayu",
-      "label": "Superelongasi",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "SuperelongasiUbiKayu",
-      "label": "Superelongasi",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2415,25 +2404,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "SuperelongasiUbiKayu",
-      "label": "Superelongasi",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     },
     {
       "plant": "UbiKayu",
@@ -2458,16 +2428,6 @@
       "plant": "UbiKayu",
       "disease": "TanamanKerdilStuntUbiKayu",
       "label": "Tanaman kerdil (stunt)",
-      "gap": "phase",
-      "status": "absent",
-      "reason": "Tidak ada penyebutan fase tanaman.",
-      "candidate": {},
-      "candidate_count": "0"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "TanamanKerdilStuntUbiKayu",
-      "label": "Tanaman kerdil (stunt)",
       "gap": "variety",
       "status": "partial",
       "reason": "Ada pernyataan tahan/toleran/rentan, tetapi nama varietas tidak jelas.",
@@ -2482,25 +2442,6 @@
         "scope": "plant"
       },
       "candidate_count": "2"
-    },
-    {
-      "plant": "UbiKayu",
-      "disease": "TanamanKerdilStuntUbiKayu",
-      "label": "Tanaman kerdil (stunt)",
-      "gap": "english",
-      "status": "partial",
-      "reason": "Ada frasa Inggris di sumber; perlu verifikasi sebagai nama penyakit.",
-      "candidate": {
-        "text": "|\n| 8  | Sapu setan (Witches broom)          | Fitoplasma                          | Tanaman tumbuh kerdil (dwarf), ruas batang memendek, pada ujung tanaman tumbuh tunas yang banyak menyerupai sapu                                                                                                                                                                                                                     |\n| 9  | Cassava Mosaic Begomovirus (CMBs)   | Begomovirus                         | Tampak motif mosaik berwarna kuning atau pun keputihan pada daun hijau,serta menyebabkan daun keriting atau ukuran daun mengecil                                                                                                                                                                                                     |\n| 10 | Cassava Brown Streak Disease (CBSD) | Ipomovirus                          | Bercak klorosis pada daun                                                                                                                                                                                                                                                                                                            |",
-        "document": "DOC002",
-        "source_type": "md_chunk",
-        "source_id": "DOC002_MD_C014_01",
-        "page": "",
-        "section": "5.2",
-        "subsection": "5.2.1 Penyakit Pada Daun Tanaman Ubi Kayu",
-        "scope": "plant"
-      },
-      "candidate_count": "1"
     }
   ],
   "mapping": [
@@ -2533,22 +2474,6 @@
       "subsection": "",
       "text": "Gejala tersebut dapat ditemukan pada padi fase anakan sampai fase matang susu.",
       "triage": "ambigu",
-      "status": "available",
-      "note": "Teks sumber tersedia; status triage masih awal."
-    },
-    {
-      "kind": "gejala",
-      "plant": "Padi",
-      "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
-      "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
-      "source": "DOC002",
-      "source_id": "SYM_032",
-      "chunk_id": "DOC002_C035_01",
-      "page": "35",
-      "section": "",
-      "subsection": "",
-      "text": "Infeksi pada daun bendera dapat menyebabkan daun menjadi abnormal di mana daun akan terpelintir dan memendek seperti pada Gambar 1.8.",
-      "triage": "bukan_gejala",
       "status": "available",
       "note": "Teks sumber tersedia; status triage masih awal."
     },
@@ -2629,22 +2554,6 @@
       "subsection": "",
       "text": "Gejala yang muncul pada tanaman yang terinfeksi P.",
       "triage": "ambigu",
-      "status": "available",
-      "note": "Teks sumber tersedia; status triage masih awal."
-    },
-    {
-      "kind": "gejala",
-      "plant": "Kedelai",
-      "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
-      "label": "Penyakit Embun Palsu (Downy mildew)",
-      "source": "DOC002",
-      "source_id": "SYM_066",
-      "chunk_id": "DOC002_C046_02",
-      "page": "46",
-      "section": "",
-      "subsection": "",
-      "text": "Daun menjadi kaku seperti gejala tanaman yang terinfeksi virus.",
-      "triage": "bukan_gejala",
       "status": "available",
       "note": "Teks sumber tersedia; status triage masih awal."
     },
@@ -2756,22 +2665,6 @@
       "section": "",
       "subsection": "",
       "text": "Gejala tanaman yang disebabkan oleh patogen P.",
-      "triage": "bukan_gejala",
-      "status": "available",
-      "note": "Teks sumber tersedia; status triage masih awal."
-    },
-    {
-      "kind": "gejala",
-      "plant": "Kedelai",
-      "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
-      "label": "Penyakit Hawar Bakteri (Bacterial Blight)",
-      "source": "DOC002",
-      "source_id": "SYM_100",
-      "chunk_id": "DOC002_C054_03",
-      "page": "54",
-      "section": "",
-      "subsection": "",
-      "text": "akibat serangan patogen ini maka benih yang dihasilkan menjadi berukuran kecil dan warnanya akan berubah.",
       "triage": "bukan_gejala",
       "status": "available",
       "note": "Teks sumber tersedia; status triage masih awal."
@@ -2916,22 +2809,6 @@
       "section": "",
       "subsection": "",
       "text": "Gejala serangan dan makroskopis ditunjukkan Gambar 4.",
-      "triage": "bukan_gejala",
-      "status": "available",
-      "note": "Teks sumber tersedia; status triage masih awal."
-    },
-    {
-      "kind": "gejala",
-      "plant": "UbiJalar",
-      "disease": "LayuFusariumUbiJalar",
-      "label": "layu fusarium",
-      "source": "DOC002",
-      "source_id": "SYM_159",
-      "chunk_id": "DOC002_C080_01",
-      "page": "80",
-      "section": "",
-      "subsection": "",
-      "text": "Gejala serangan Fusarium pada umbi ubi jalar berupa kanker melingkar permukaan yang minimal memengaruhi jaringan di bawahnya, berwarna coklat pucat sampai kehitaman kering, rerata diameter awalnya 2-4 mm, luka dapat tumbuh dan berkembang menghasilkan area gelap yang lebih luas (Gambar 2A).",
       "triage": "bukan_gejala",
       "status": "available",
       "note": "Teks sumber tersedia; status triage masih awal."
@@ -3285,38 +3162,6 @@
       "subsection": "",
       "text": "Gejala penyakit antraknosa pada kedelai dapat ditemukan pada bagian batang, tangkai daun, daun, dan polong.",
       "triage": "butuh_konsep_baru",
-      "status": "available",
-      "note": "Teks sumber tersedia; status triage masih awal."
-    },
-    {
-      "kind": "gejala",
-      "plant": "KacangHijau",
-      "disease": "PenyakitBercakDaunKacangHijau",
-      "label": "Penyakit Bercak Daun",
-      "source": "DOC005",
-      "source_id": "SYM_623",
-      "chunk_id": "DOC005_C059_02",
-      "page": "59",
-      "section": "",
-      "subsection": "",
-      "text": "Pada varietas rentan menyebabkan gejala defoliasi prematur pengurangan ukuran polong dan biji (Grewal et al. 1980).",
-      "triage": "bukan_gejala",
-      "status": "available",
-      "note": "Teks sumber tersedia; status triage masih awal."
-    },
-    {
-      "kind": "gejala",
-      "plant": "UbiKayu",
-      "disease": "TanamanKerdilStuntUbiKayu",
-      "label": "Tanaman kerdil (stunt)",
-      "source": "DOC002",
-      "source_id": "T5.2_BATANG#4",
-      "chunk_id": "",
-      "page": "94",
-      "section": "",
-      "subsection": "",
-      "text": "Tanaman tidak tumbuh secara normal, gejala ini umumnya terjadi pada tanaman yang mengalami infeksi awal oleh virus ini. Tanaman yang terinfeksi virus ini umumnya akan memiliki batang yang berukuran kecil",
-      "triage": "bukan_gejala",
       "status": "available",
       "note": "Teks sumber tersedia; status triage masih awal."
     },

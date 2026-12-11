@@ -70,6 +70,15 @@ VARIETY_STOPWORDS: set[str] = set()
 PLANT_WORDS: set[str] = set()
 VARIETY_PATTERNS: dict[str, str] = {}
 CONDITION_CLASS_RULES: list[tuple[str, str]] = []
+DOC002_CHAPTER_PLANT: dict[int, str] = {}
+DOC005_PLANT_MAP: dict[str, str] = {}
+CONDITION_LABELS: dict[str, str] = {}
+NUMERIC_THRESHOLDS: dict[str, dict] = {}
+PRACTICE_MAP: dict[str, str] = {}
+CONDITION_WORDS: list[dict[str, str]] = []
+CONDITION_COMMENTS: dict[str, str] = {}
+DEFAULT_CLASSES: dict[str, str] = {}
+ENV_CONTEXT_PATTERNS: dict[str, re.Pattern[str]] = {}
 
 _plant_order_items: list[tuple[int, str]] = []
 for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
@@ -152,6 +161,77 @@ for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
         cls = _literal(CATALOG, node, KBR["conditionClass"]).split("#")[-1]
         if prefix and cls:
             CONDITION_CLASS_RULES.append((prefix, cls))
+    elif kind == "source_plant_map":
+        target = _local(CATALOG.value(node, KBR["plantTarget"]))
+        document = _literal(CATALOG, node, KBR["sourceDocument"])
+        chapter = _literal(CATALOG, node, KBR["chapterNumber"])
+        label = _literal(CATALOG, node, KBR["sourceLabel"])
+        if document == "DOC002" and chapter:
+            DOC002_CHAPTER_PLANT[int(chapter)] = target
+        elif document == "DOC005" and label:
+            DOC005_PLANT_MAP[label.lower()] = target
+    elif kind == "condition_label":
+        CONDITION_LABELS[local] = _literal(CATALOG, node, RDFS.label) or local
+    elif kind == "numeric_threshold_group":
+        factor = _literal(CATALOG, node, KBR["faktor"])
+        if factor:
+            group = NUMERIC_THRESHOLDS.setdefault(
+                factor, {"unit": "", "default": "", "rules": []}
+            )
+            group["unit"] = _literal(CATALOG, node, KBR["satuan"])
+            default = CATALOG.value(node, KBR["defaultClass"])
+            if default is not None:
+                group["default"] = _local(default)
+    elif kind == "numeric_threshold":
+        factor = _literal(CATALOG, node, KBR["faktor"])
+        operator = _literal(CATALOG, node, KBR["operatorNilai"])
+        raw_value = _literal(CATALOG, node, KBR["nilaiTunggal"])
+        target = CATALOG.value(node, KBR["conditionClass"])
+        if factor and operator and raw_value and target is not None:
+            group = NUMERIC_THRESHOLDS.setdefault(
+                factor, {"unit": "", "default": "", "rules": []}
+            )
+            group["rules"].append(
+                {
+                    "local": local,
+                    "operator": operator,
+                    "value": float(raw_value),
+                    "target": _local(target),
+                }
+            )
+    elif kind == "practice_mapping":
+        label = _literal(CATALOG, node, KBR["sourceLabel"]).strip().lower()
+        cls = _local(CATALOG.value(node, KBR["practiceClass"]))
+        if label and cls:
+            PRACTICE_MAP[label] = cls
+    elif kind == "default_class":
+        key = _literal(CATALOG, node, KBR["defaultClassFor"]).strip().lower()
+        target = CATALOG.value(node, KBR["defaultClass"])
+        if key and target is not None:
+            DEFAULT_CLASSES[key] = _local(target)
+    elif kind == "env_pattern_context":
+        local = _literal(CATALOG, node, KBR["targetLocal"]).strip()
+        pattern = _literal(CATALOG, node, KBR["pattern"])
+        if local and pattern:
+            ENV_CONTEXT_PATTERNS[local] = re.compile(pattern, re.I)
+
+# Node kondisi bisa punya lebih dari satu knowledgeType (mis. qualitative_rule
+# + condition_label); _kind() hanya mengembalikan satu nilai, jadi label
+# kondisi dibaca langsung dari triple knowledgeType.
+for node in set(CATALOG.subjects(KBR["knowledgeType"], None)):
+    kinds = {str(value) for value in CATALOG.objects(node, KBR["knowledgeType"])}
+    if "condition_label" in kinds:
+        local = _local(node)
+        CONDITION_LABELS[local] = _literal(CATALOG, node, RDFS.label) or local
+        comment = _literal(CATALOG, node, RDFS.comment)
+        if comment:
+            CONDITION_COMMENTS[local] = comment
+
+for _group in NUMERIC_THRESHOLDS.values():
+    _group["rules"].sort(key=lambda item: item["value"])
+
+DEFAULT_ENV_CLASS = DEFAULT_CLASSES.get("env") or "FaktorLingkungan"
+DEFAULT_RISK_CLASS = DEFAULT_CLASSES.get("risk") or "FaktorRisiko"
 
 PLANT_ORDER = [local for _order, local in sorted(_plant_order_items)]
 ENV_PATTERNS: list[tuple[str, str, re.Pattern[str]]] = [
@@ -166,10 +246,35 @@ VARIETY_FALLBACK_RE = re.compile(VARIETY_PATTERNS.get("fallbackRegex", r"$^"), r
 
 
 def condition_class(local: str, default: str) -> str:
-    for prefix, class_name in CONDITION_CLASS_RULES:
-        if local.startswith(prefix):
-            return class_name
-    return default
+    matches = [
+        (prefix, class_name)
+        for prefix, class_name in CONDITION_CLASS_RULES
+        if local.startswith(prefix)
+    ]
+    if not matches:
+        return default
+    # Prefix paling spesifik menang, tidak bergantung urutan iterasi graph.
+    return max(matches, key=lambda item: len(item[0]))[1]
+
+
+def classify_numeric(factor: str, low: float, high: float) -> str:
+    """Klasifikasikan nilai numerik memakai ambang dari katalog RDF."""
+    group = NUMERIC_THRESHOLDS.get(factor)
+    if not group or not group["rules"]:
+        raise KeyError(f"tidak ada ambang numerik untuk faktor {factor!r}")
+    average = (low + high) / 2
+    for rule in group["rules"]:
+        operator = rule["operator"]
+        value = rule["value"]
+        matched = (
+            (operator == "<" and average < value)
+            or (operator == "<=" and average <= value)
+            or (operator == ">" and average > value)
+            or (operator == ">=" and average >= value)
+        )
+        if matched:
+            return rule["target"]
+    return group["default"] or group["rules"][-1]["target"]
 
 
 def _norm(text: str | None) -> str:
@@ -214,6 +319,33 @@ for node in set(MAPPINGS.subjects(KBR["knowledgeType"], None)):
                     _literal(MAPPINGS, node, KBR["conditionLabel"]),
                 ),
             )
+
+
+for node in set(MAPPINGS.subjects(KBR["conditionKeyword"], None)):
+    text = _norm(_literal(MAPPINGS, node, KBR["sourceText"]))
+    condition = MAPPINGS.value(node, KBR["condition"])
+    if not text or condition is None:
+        continue
+    CONDITION_WORDS.append(
+        {
+            "text": text,
+            "context": _norm(_literal(MAPPINGS, node, KBR["contextWord"])),
+            "local": _local(condition),
+            "class": _literal(MAPPINGS, node, KBR["conditionClass"]),
+            "label": _literal(MAPPINGS, node, KBR["conditionLabel"]),
+        }
+    )
+
+
+def condition_hits(text: str) -> list[dict[str, str]]:
+    """Cocokkan kata kunci kondisi dari mappings.ttl pada teks."""
+    key = _norm(text)
+    hits: dict[str, dict[str, str]] = {}
+    for item in CONDITION_WORDS:
+        context = item["context"]
+        if item["text"] in key and (not context or context in key):
+            hits.setdefault(item["local"], item)
+    return list(hits.values())
 
 
 def _strip_parenthetical(text: str) -> str:
