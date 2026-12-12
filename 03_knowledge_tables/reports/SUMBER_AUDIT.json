@@ -1,7 +1,7 @@
 {
   "summary": {
-    "registered": 68,
-    "used": 60,
+    "registered": 72,
+    "used": 64,
     "unused": 8,
     "used_not_registered": [],
     "non_verified_used": [],
@@ -12,7 +12,7 @@
       "SRC_EXT_036",
       "SRC_EXT_053"
     ],
-    "total_usage_rows": 2310
+    "total_usage_rows": 2316
   },
   "sources": [
     {
@@ -28,7 +28,7 @@
       "bahasa": "id",
       "lisensi": "",
       "status_verifikasi": "verified",
-      "path_lokal": "02_extraction/llamaparse/baseline/DOC002.blocks.jsonl",
+      "path_lokal": "02_extraction/extracted_text/DOC002.blocks.jsonl",
       "sha256": "fb503f92c2bbad7b2605bf7e037ec6756613c33b7f82fb04ed7f58e6a050c466",
       "jumlah_halaman": "274",
       "digunakan_untuk": "faktor_risiko; fase; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman",
@@ -512,7 +512,7 @@
       "sha256": "",
       "jumlah_halaman": "",
       "digunakan_untuk": "varietas",
-      "jumlah_fakta": "4",
+      "jumlah_fakta": "3",
       "catatan": "Tabel 3 ketahanan kudis ubi jalar. | Jurnal Litbang Pertanian 26(4):131-138, 2007; tidak ditemukan DOI di Crossref.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv"
     },
     {
@@ -1256,6 +1256,46 @@
       "catatan": "Cassava temperature, rainfall, and soil requirements. | Dari halaman repositori UMY (arsip 2019): Febrian Dwi Prasetyo, 11 Oktober 2019; berkas yang dipakai adalah BAB II.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv"
     },
     {
+      "source_id": "SRC_EXT_062",
+      "kelompok": "publikasi_instansi",
+      "judul": "Cercospora Leaf Blight of Soybean",
+      "penulis": "Sarah Cochran; Lindsey Thiessen",
+      "tahun": "2020",
+      "penerbit": "NC State Extension",
+      "doi": "",
+      "url": "https://content.ces.ncsu.edu/cercospora-blight-of-soybean",
+      "tanggal_akses": "2026-12-12",
+      "bahasa": "en",
+      "lisensi": "All rights reserved",
+      "status_verifikasi": "verified",
+      "path_lokal": "",
+      "sha256": "",
+      "jumlah_halaman": "",
+      "digunakan_untuk": "patogen",
+      "jumlah_fakta": "2",
+      "catatan": "Pathogen, disease cycle, and management sections.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv"
+    },
+    {
+      "source_id": "SRC_EXT_063",
+      "kelompok": "publikasi_instansi",
+      "judul": "Cercospora leaf blight and purple seed stain on soybean",
+      "penulis": "Dean Malvick",
+      "tahun": "2018",
+      "penerbit": "University of Minnesota Extension",
+      "doi": "",
+      "url": "https://extension.umn.edu/agriculture/crop-production/soybean/cercospora-leaf-blight-and-purple-seed-stain-on-soybean",
+      "tanggal_akses": "2026-12-12",
+      "bahasa": "en",
+      "lisensi": "All rights reserved",
+      "status_verifikasi": "verified",
+      "path_lokal": "",
+      "sha256": "",
+      "jumlah_halaman": "",
+      "digunakan_untuk": "patogen",
+      "jumlah_fakta": "2",
+      "catatan": "Causal pathogen, symptoms, conditions, and management; reviewed 2018.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv"
+    },
+    {
       "source_id": "SRC_EXT_018",
       "kelompok": "basis_data",
       "judul": "Xanthomonas oryzae pv. oryzae (XANTOR) datasheet",
@@ -1274,6 +1314,46 @@
       "digunakan_untuk": "faktor_risiko; fase; lingkungan",
       "jumlah_fakta": "10",
       "catatan": "Full HTML accessible; BIOLOGY section used for bacterial leaf blight. | Penulis korporat: EPPO (European and Mediterranean Plant Protection Organization).; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv"
+    },
+    {
+      "source_id": "SRC_EXT_060",
+      "kelompok": "basis_data",
+      "judul": "Cercospora kikuchii (CERCKI)",
+      "penulis": "EPPO",
+      "tahun": "2026",
+      "penerbit": "EPPO Global Database",
+      "doi": "",
+      "url": "https://gd.eppo.int/taxon/CERCKI",
+      "tanggal_akses": "2026-12-12",
+      "bahasa": "en",
+      "lisensi": "All rights reserved",
+      "status_verifikasi": "verified",
+      "path_lokal": "",
+      "sha256": "",
+      "jumlah_halaman": "",
+      "digunakan_untuk": "patogen",
+      "jumlah_fakta": "2",
+      "catatan": "Overview: taxonomy and common names.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv"
+    },
+    {
+      "source_id": "SRC_EXT_061",
+      "kelompok": "basis_data",
+      "judul": "Cercospora kikuchii (Tak. Matsumoto & Tomoy.) M.W. Gardner",
+      "penulis": "Index Fungorum; Royal Botanic Gardens, Kew",
+      "tahun": "2026",
+      "penerbit": "Index Fungorum",
+      "doi": "",
+      "url": "https://www.indexfungorum.org/Names/NamesRecord.asp?RecordID=252873",
+      "tanggal_akses": "2026-12-12",
+      "bahasa": "en",
+      "lisensi": "All rights reserved",
+      "status_verifikasi": "verified",
+      "path_lokal": "",
+      "sha256": "",
+      "jumlah_halaman": "",
+      "digunakan_untuk": "patogen",
+      "jumlah_fakta": "1",
+      "catatan": "Position in classification and basionym.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv"
     },
     {
       "source_id": "SRC_EXT_046",

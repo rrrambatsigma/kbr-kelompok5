@@ -46,8 +46,8 @@ Ontology final dipisah menjadi dua artefak:
 
 | Artefak | Isi | Dipakai oleh |
 |---|---|---|
-| `04_ontology/ontology_md_inferred.ttl` | **38.899 triple**, **2.210 individu**, **147 kelas TBox PTP**, **36 aturan SWRL**, dan **53 diagnosis demo**. Closure Pellet penuh: hasil SWRL, kategori penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1), tipe superclass, dan `owl:disjointWith`. | **Runtime**: Fuseki (`load-ontology.ps1`) **dan** Java/Node (`ONTOLOGY_FILE_PATH`) |
-| `04_ontology/ontology_md.ttl` | **33.263 triple**: asserted + hasil enrichment + SWRL. Artefak untuk Protégé/inspeksi dan fallback offline; tidak dipakai runtime. | Protégé, verifikasi manual, fallback |
+| `04_ontology/ontology_md_inferred.ttl` | **39.241 triple**, **2.221 individu**, **147 kelas TBox PTP**, **37 aturan SWRL**, dan **53 diagnosis demo**. Closure Pellet penuh: hasil SWRL, kategori penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1), tipe superclass, dan `owl:disjointWith`. | **Runtime**: Fuseki (`load-ontology.ps1`) **dan** Java/Node (`ONTOLOGY_FILE_PATH`) |
+| `04_ontology/ontology_md.ttl` | **33.528 triple**: asserted + hasil enrichment + SWRL. Artefak untuk Protégé/inspeksi dan fallback offline; tidak dipakai runtime. | Protégé, verifikasi manual, fallback |
 
 Runtime memakai satu sumber, yaitu `ontology_md_inferred.ttl`. Java memuat
 file yang sama dengan Fuseki sehingga checksum Node, Java, dan dataset
@@ -225,7 +225,7 @@ Error:
 | GET | `/api/diseases/:id` | Detail penyakit, gejala, pengendalian, patogen, kondisi tumbuh |
 | GET | `/api/diseases/:id/reasoning` | Fakta inferred dari Fuseki: kategori + bagian terdampak |
 | GET | `/api/diseases/:id/recommendations` | Rekomendasi turunan SWRL (varietas, penyakit terkait, pengendalian umum) |
-| GET | `/api/modules/identifikasi-patogen` | Patogen penyebab + inang + gejala + referensi; query `?diseaseId=` |
+| GET | `/api/modules/identifikasi-patogen` | Patogen penyebab + profil (deskripsi, nama umum, taksonomi, inang, bukti) + gejala + referensi; query `?diseaseId=` |
 | POST | `/api/modules/rekomendasi-varietas` | Rekomendasi varietas + karakteristik berdasarkan tanaman/lingkungan/budidaya |
 | GET | `/api/modules/kerentanan-fase` | Penyakit per fase pertumbuhan; query `?plantId=&phaseId=` |
 | GET | `/api/modules/rekomendasi-pengendalian` | Pengendalian per penyakit + fallback pengendalian umum; query `?diseaseId=` |

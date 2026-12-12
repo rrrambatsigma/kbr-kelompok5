@@ -33,7 +33,9 @@ badge di samping label input.
 - penyakit terkait per patogen;
 - tanaman inang;
 - gejala per bagian + definisi singkat + kode kanonik;
-- referensi.
+- referensi;
+- dialog detail patogen saat seluruh kartu diklik: deskripsi, nama umum,
+  taksonomi, inang hasil SWRL, dan kutipan sumber per klaim.
 
 ## Data
 
@@ -41,6 +43,9 @@ badge di samping label input.
 - 53/53 penyakit memiliki `disebabkanOleh`.
 - 53/53 penyakit memiliki referensi.
 - Distribusi patogen per penyakit: 1–5.
+- Profil naratif terverifikasi: 1 patogen pilot (`Cercospora kikuchii`);
+  patogen lain tetap tampil dengan data dasar dan ditandai sebagai gap sampai
+  bukti sumbernya ditambahkan.
 
 ## File
 
@@ -48,10 +53,11 @@ badge di samping label input.
 - `IdentifikasiPatogenResultPage.tsx` (hasil)
 - `api.ts`
 - `types.ts`
-- `components/PathogenCard.tsx`
-- `components/SymptomList.tsx`
-- `components/HostPlantList.tsx`
-- `components/ReferenceList.tsx`
+- `../shared/PathogenCard.tsx`
+- `../shared/PathogenDetailDialog.tsx`
+- `../../types/pathogen.ts`
+- `../shared/SymptomList.tsx`
+- `../shared/ReferenceList.tsx`
 
 ## Test
 

@@ -467,7 +467,7 @@ ptp:JurnalSRCEXT053 a ptp:JurnalIlmiah,
     rdfs:label "Ketersediaan Teknologi dan Potensi Pengembangan Ubi Jalar di Papua"@id ;
     ptp:identifierSumber "SRC_EXT_053" ;
     ptp:judulReferensi "Ketersediaan Teknologi dan Potensi Pengembangan Ubi Jalar di Papua"@id ;
-    ptp:jumlahBukti 4 ;
+    ptp:jumlahBukti 3 ;
     ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Jermia Limbongan; Alberth Soplanit" ;
     ptp:penerbitReferensi "Jurnal Litbang Pertanian" ;
@@ -1650,6 +1650,15 @@ ptp:deskripsiGejala a owl:DatatypeProperty ;
     skos:definition "Deskripsi pengamatan gejala menurut sumber."@id ;
     skos:prefLabel "deskripsi gejala"@id .
 
+ptp:deskripsiPatogen a owl:DatatypeProperty ;
+    rdfs:label "deskripsi patogen"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Narasi profil patogen yang didukung sumber."@id ;
+    rdfs:domain ptp:Patogen ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:definition "Narasi profil patogen yang didukung sumber."@id ;
+    skos:prefLabel "deskripsi patogen"@id .
+
 ptp:deskripsiPengendalian a owl:DatatypeProperty ;
     rdfs:label "deskripsi pengendalian"@id ;
     dcterms:source "04_ontology/README.md - desain TBox"@id ;
@@ -1712,6 +1721,24 @@ ptp:dosis a owl:DatatypeProperty ;
     skos:definition "Dosis aplikasi praktik budidaya/pupuk."@id ;
     skos:prefLabel "dosis"@id .
 
+ptp:familiPatogen a owl:DatatypeProperty ;
+    rdfs:label "famili patogen"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Famili taksonomi patogen menurut sumber."@id ;
+    rdfs:domain ptp:Patogen ;
+    rdfs:range xsd:string ;
+    skos:definition "Famili taksonomi patogen menurut sumber."@id ;
+    skos:prefLabel "famili patogen"@id .
+
+ptp:filumPatogen a owl:DatatypeProperty ;
+    rdfs:label "filum patogen"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Filum taksonomi patogen menurut sumber."@id ;
+    rdfs:domain ptp:Patogen ;
+    rdfs:range xsd:string ;
+    skos:definition "Filum taksonomi patogen menurut sumber."@id ;
+    skos:prefLabel "filum patogen"@id .
+
 ptp:frekuensi a owl:DatatypeProperty ;
     rdfs:label "frekuensi"@id ;
     dcterms:source "04_ontology/README.md - desain TBox"@id ;
@@ -1720,6 +1747,15 @@ ptp:frekuensi a owl:DatatypeProperty ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Frekuensi aplikasi praktik budidaya."@id ;
     skos:prefLabel "frekuensi"@id .
+
+ptp:genusPatogen a owl:DatatypeProperty ;
+    rdfs:label "genus patogen"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Genus taksonomi patogen menurut sumber."@id ;
+    rdfs:domain ptp:Patogen ;
+    rdfs:range xsd:string ;
+    skos:definition "Genus taksonomi patogen menurut sumber."@id ;
+    skos:prefLabel "genus patogen"@id .
 
 ptp:halamanSumber a owl:DatatypeProperty ;
     rdfs:label "halaman sumber"@id ;
@@ -1791,6 +1827,24 @@ ptp:kandunganHara a owl:DatatypeProperty ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Kandungan unsur hara pada pupuk."@id ;
     skos:prefLabel "kandungan hara"@id .
+
+ptp:kelasPatogen a owl:DatatypeProperty ;
+    rdfs:label "kelas patogen"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Kelas taksonomi patogen menurut sumber."@id ;
+    rdfs:domain ptp:Patogen ;
+    rdfs:range xsd:string ;
+    skos:definition "Kelas taksonomi patogen menurut sumber."@id ;
+    skos:prefLabel "kelas patogen"@id .
+
+ptp:kerajaanPatogen a owl:DatatypeProperty ;
+    rdfs:label "kerajaan patogen"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Kerajaan taksonomi patogen menurut sumber."@id ;
+    rdfs:domain ptp:Patogen ;
+    rdfs:range xsd:string ;
+    skos:definition "Kerajaan taksonomi patogen menurut sumber."@id ;
+    skos:prefLabel "kerajaan patogen"@id .
 
 ptp:keterangan a owl:DatatypeProperty ;
     rdfs:label "keterangan"@id ;
@@ -1873,6 +1927,15 @@ ptp:memilikiFase a owl:FunctionalProperty,
     rdfs:range ptp:FasePertumbuhan ;
     skos:definition "Diagnosis memiliki fase pertumbuhan yang dipilih pengguna."@id ;
     skos:prefLabel "memiliki fase"@id .
+
+ptp:memilikiInang a owl:ObjectProperty ;
+    rdfs:label "memiliki inang"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Patogen memiliki tanaman inang yang diturunkan dari penyakit yang disebabkan."@id ;
+    rdfs:domain ptp:Patogen ;
+    rdfs:range ptp:TanamanPangan ;
+    skos:definition "Patogen memiliki tanaman inang yang diturunkan dari penyakit yang disebabkan."@id ;
+    skos:prefLabel "memiliki inang"@id .
 
 ptp:memilikiKebutuhanLingkungan a owl:ObjectProperty ;
     rdfs:label "memiliki kebutuhan lingkungan"@id ;
@@ -2113,6 +2176,15 @@ ptp:operatorNilai a owl:DatatypeProperty ;
     skos:definition "Operator pembanding pada observasi lingkungan."@id ;
     skos:prefLabel "operator nilai"@id .
 
+ptp:ordoPatogen a owl:DatatypeProperty ;
+    rdfs:label "ordo patogen"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Ordo taksonomi patogen menurut sumber."@id ;
+    rdfs:domain ptp:Patogen ;
+    rdfs:range xsd:string ;
+    skos:definition "Ordo taksonomi patogen menurut sumber."@id ;
+    skos:prefLabel "ordo patogen"@id .
+
 ptp:pHBasa a owl:Class ;
     rdfs:label "pH Basa"@id ;
     dcterms:source "04_ontology/README.md - desain TBox"@id ;
@@ -2299,6 +2371,116 @@ ptp:waktuAplikasi a owl:DatatypeProperty ;
     rdfs:range rdf:PlainLiteral ;
     skos:definition "Waktu aplikasi praktik budidaya."@id ;
     skos:prefLabel "waktu aplikasi"@id .
+
+ptp:BasisDataSRCEXT061 a ptp:BasisData,
+        owl:NamedIndividual ;
+    rdfs:label "Cercospora kikuchii (Tak. Matsumoto & Tomoy.) M.W. Gardner"@id ;
+    ptp:identifierSumber "SRC_EXT_061" ;
+    ptp:judulReferensi "Cercospora kikuchii (Tak. Matsumoto & Tomoy.) M.W. Gardner"@id ;
+    ptp:jumlahBukti 1 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:namaPenulis "Index Fungorum; Royal Botanic Gardens, Kew" ;
+    ptp:penerbitReferensi "Index Fungorum" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tahunTerbit 2026 ;
+    ptp:tanggalAkses "2026-12-12" ;
+    ptp:urlReferensi "https://www.indexfungorum.org/Names/NamesRecord.asp?RecordID=252873"^^xsd:anyURI ;
+    dcterms:source "01_knowledge_sources/sources.csv"@id ;
+    rdfs:comment "Referensi basis_data dari registry sumber."@id ;
+    skos:definition "Sumber basis_data: Cercospora kikuchii (Tak. Matsumoto & Tomoy.) M.W. Gardner"@id ;
+    skos:prefLabel "Cercospora kikuchii (Tak. Matsumoto & Tomoy.) M.W. Gardner"@id .
+
+ptp:BuktiDetailPatogenCercosporaKikuchii a ptp:BuktiPatogen,
+        owl:NamedIndividual ;
+    rdfs:label "Detail patogen Cercospora kikuchii (taksonomi)"@id ;
+    ptp:dokumenSumber "SRC_EXT_060" ;
+    ptp:identifierSumber "PAT_016:taksonomi" ;
+    ptp:kutipanNormalisasi "Preferred name: Cercospora kikuchii; Authority: (Matsumoto & Tomoyasu) Gardner; Kingdom Fungi; Phylum Ascomycota; Class Dothideomycetes; Order Mycosphaerellales; Family Mycosphaerellaceae; Genus Cercospora; Species Cercospora kikuchii."@id ;
+    ptp:kutipanSumber "Preferred name: Cercospora kikuchii; Authority: (Matsumoto & Tomoyasu) Gardner; Kingdom Fungi; Phylum Ascomycota; Class Dothideomycetes; Order Mycosphaerellales; Family Mycosphaerellaceae; Genus Cercospora; Species Cercospora kikuchii."@id ;
+    ptp:locatorSumber "Overview" ;
+    dcterms:source "SRC_EXT_060"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Detail patogen Cercospora kikuchii (taksonomi)"@id ;
+    prov:wasDerivedFrom ptp:BasisDataSRCEXT060 .
+
+ptp:BuktiDetailPatogenCercosporaKikuchii2 a ptp:BuktiPatogen,
+        owl:NamedIndividual ;
+    rdfs:label "Detail patogen Cercospora kikuchii (nama umum)"@id ;
+    ptp:catatanKualitas "Kutipan sumber berupa fragmen atau kalimat terpotong."@id ;
+    ptp:dokumenSumber "SRC_EXT_060" ;
+    ptp:identifierSumber "PAT_016:nama umum" ;
+    ptp:kutipanNormalisasi "purple blotch of soybean; purple seed stain of soybean; purple speck of soybean."@id ;
+    ptp:kutipanSumber "purple blotch of soybean; purple seed stain of soybean; purple speck of soybean."@id ;
+    ptp:locatorSumber "Common names" ;
+    dcterms:source "SRC_EXT_060"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Detail patogen Cercospora kikuchii (nama umum)"@id ;
+    prov:wasDerivedFrom ptp:BasisDataSRCEXT060 .
+
+ptp:BuktiDetailPatogenCercosporaKikuchii3 a ptp:BuktiPatogen,
+        owl:NamedIndividual ;
+    rdfs:label "Detail patogen Cercospora kikuchii (klasifikasi)"@id ;
+    ptp:dokumenSumber "SRC_EXT_061" ;
+    ptp:identifierSumber "PAT_016:klasifikasi" ;
+    ptp:kutipanNormalisasi "Position in classification: Mycosphaerellaceae, Mycosphaerellales, Dothideomycetidae, Dothideomycetes, Pezizomycotina, Ascomycota, Fungi."@id ;
+    ptp:kutipanSumber "Position in classification: Mycosphaerellaceae, Mycosphaerellales, Dothideomycetidae, Dothideomycetes, Pezizomycotina, Ascomycota, Fungi."@id ;
+    ptp:locatorSumber "Position in classification" ;
+    dcterms:source "SRC_EXT_061"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Detail patogen Cercospora kikuchii (klasifikasi)"@id ;
+    prov:wasDerivedFrom ptp:BasisDataSRCEXT061 .
+
+ptp:BuktiDetailPatogenCercosporaKikuchii4 a ptp:BuktiPatogen,
+        owl:NamedIndividual ;
+    rdfs:label "Detail patogen Cercospora kikuchii (deskripsi)"@id ;
+    ptp:dokumenSumber "SRC_EXT_062" ;
+    ptp:identifierSumber "PAT_016:deskripsi" ;
+    ptp:kutipanNormalisasi "Cercospora leaf blight is a foliar disease caused by the pathogen Cercospora kikuchii, the causal agent of purple seed stain."@id ;
+    ptp:kutipanSumber "Cercospora leaf blight is a foliar disease caused by the pathogen Cercospora kikuchii, the causal agent of purple seed stain."@id ;
+    ptp:locatorSumber "Pathogen" ;
+    dcterms:source "SRC_EXT_062"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Detail patogen Cercospora kikuchii (deskripsi)"@id ;
+    prov:wasDerivedFrom ptp:PublikasiSRCEXT062 .
+
+ptp:BuktiDetailPatogenCercosporaKikuchii5 a ptp:BuktiPatogen,
+        owl:NamedIndividual ;
+    rdfs:label "Detail patogen Cercospora kikuchii (siklus penyakit)"@id ;
+    ptp:dokumenSumber "SRC_EXT_062" ;
+    ptp:identifierSumber "PAT_016:siklus penyakit" ;
+    ptp:kutipanNormalisasi "C. kikuchii survives in leftover, infected crop debris in soybean fields or in alternative weed hosts. Wind and water disperse spores from crop debris and other hosts onto young, susceptible soybean plants."@id ;
+    ptp:kutipanSumber "C. kikuchii survives in leftover, infected crop debris in soybean fields or in alternative weed hosts. Wind and water disperse spores from crop debris and other hosts onto young, susceptible soybean plants."@id ;
+    ptp:locatorSumber "Disease Cycle and Conditions Favorable for Disease" ;
+    dcterms:source "SRC_EXT_062"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Detail patogen Cercospora kikuchii (siklus penyakit)"@id ;
+    prov:wasDerivedFrom ptp:PublikasiSRCEXT062 .
+
+ptp:BuktiDetailPatogenCercosporaKikuchii6 a ptp:BuktiPatogen,
+        owl:NamedIndividual ;
+    rdfs:label "Detail patogen Cercospora kikuchii (gejala dan kondisi)"@id ;
+    ptp:dokumenSumber "SRC_EXT_063" ;
+    ptp:identifierSumber "PAT_016:gejala dan kondisi" ;
+    ptp:kutipanNormalisasi "Cercospora leaf blight is caused by the fungus Cercospora kikuchii. The pathogen overwinters on infested debris or seed. The same pathogen causes purple seed stain."@id ;
+    ptp:kutipanSumber "Cercospora leaf blight is caused by the fungus Cercospora kikuchii. The pathogen overwinters on infested debris or seed. The same pathogen causes purple seed stain."@id ;
+    ptp:locatorSumber "Causal pathogen" ;
+    dcterms:source "SRC_EXT_063"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Detail patogen Cercospora kikuchii (gejala dan kondisi)"@id ;
+    prov:wasDerivedFrom ptp:PublikasiSRCEXT063 .
+
+ptp:BuktiDetailPatogenCercosporaKikuchii7 a ptp:BuktiPatogen,
+        owl:NamedIndividual ;
+    rdfs:label "Detail patogen Cercospora kikuchii (kondisi infeksi)"@id ;
+    ptp:dokumenSumber "SRC_EXT_063" ;
+    ptp:identifierSumber "PAT_016:kondisi infeksi" ;
+    ptp:kutipanNormalisasi "Infection and disease development is favored by high humidity and warm temperatures. Plants are susceptible from flowering to maturity."@id ;
+    ptp:kutipanSumber "Infection and disease development is favored by high humidity and warm temperatures. Plants are susceptible from flowering to maturity."@id ;
+    ptp:locatorSumber "Conditions and timing that favor disease" ;
+    dcterms:source "SRC_EXT_063"@id ;
+    rdfs:comment "Node bukti yang menyimpan kutipan dan lokasi sumber."@id ;
+    skos:prefLabel "Detail patogen Cercospora kikuchii (kondisi infeksi)"@id ;
+    prov:wasDerivedFrom ptp:PublikasiSRCEXT063 .
 
 ptp:BuktiFaseAntraknosaUbiKayuBatangFaseGeneratifUmum a ptp:BuktiSumber,
         owl:NamedIndividual ;
@@ -7322,12 +7504,27 @@ ptp:CercosporaCruenta a ptp:Jamur,
 ptp:CercosporaKikuchii a ptp:Jamur,
         owl:NamedIndividual ;
     rdfs:label "Cercospora kikuchii"@id ;
-    ptp:didukungOleh ptp:BuktiPatogenPenyakitBercakBijiUnguKedelai ;
+    ptp:deskripsiPatogen "Cercospora kikuchii adalah jamur Ascomycota yang menyebabkan hawar daun Cercospora dan bercak biji ungu pada kedelai. Patogen bertahan pada sisa tanaman dan biji terinfeksi; spora menyebar melalui angin dan air, dan infeksi lebih kuat pada kelembapan tinggi serta suhu hangat."@id ;
+    ptp:didukungOleh ptp:BuktiDetailPatogenCercosporaKikuchii,
+        ptp:BuktiDetailPatogenCercosporaKikuchii2,
+        ptp:BuktiDetailPatogenCercosporaKikuchii3,
+        ptp:BuktiDetailPatogenCercosporaKikuchii4,
+        ptp:BuktiDetailPatogenCercosporaKikuchii5,
+        ptp:BuktiDetailPatogenCercosporaKikuchii6,
+        ptp:BuktiDetailPatogenCercosporaKikuchii7,
+        ptp:BuktiPatogenPenyakitBercakBijiUnguKedelai ;
+    ptp:familiPatogen "Mycosphaerellaceae" ;
+    ptp:filumPatogen "Ascomycota" ;
+    ptp:genusPatogen "Cercospora" ;
     ptp:identifierSumber "PAT_016" ;
+    ptp:kelasPatogen "Dothideomycetes" ;
+    ptp:kerajaanPatogen "Fungi" ;
     ptp:menyebabkanPenyakit ptp:PenyakitBercakBijiUnguKedelai ;
     ptp:namaIlmiahPatogen "Cercospora kikuchii" ;
+    ptp:ordoPatogen "Mycosphaerellales" ;
     dcterms:source "Turunan relasi ontology"@id ;
     rdfs:comment "Patogen yang tercatat pada sumber."@id ;
+    skos:altLabel "purple seed stain of soybean"@en ;
     skos:definition "Jamur Cercospora kikuchii yang menyebabkan penyakit Penyakit Bercak Biji Ungu pada tanaman Kedelai."@id ;
     skos:prefLabel "Cercospora kikuchii"@id .
 
@@ -8943,13 +9140,23 @@ ptp:BahanOrganik a owl:Class ;
     skos:definition "Subkelas Faktor Lahan yang menghimpun kandungan bahan organik tanah."@id ;
     skos:prefLabel "Bahan Organik"@id .
 
-ptp:BasisData a owl:Class ;
-    rdfs:label "Basis Data"@id ;
-    dcterms:source "04_ontology/README.md - desain TBox"@id ;
-    rdfs:comment "Sumber berupa basis data atau datasheet."@id ;
-    rdfs:subClassOf ptp:Referensi ;
-    skos:definition "Subkelas Referensi untuk sumber berupa basis data atau datasheet."@id ;
-    skos:prefLabel "Basis Data"@id .
+ptp:BasisDataSRCEXT060 a ptp:BasisData,
+        owl:NamedIndividual ;
+    rdfs:label "Cercospora kikuchii (CERCKI)"@id ;
+    ptp:identifierSumber "SRC_EXT_060" ;
+    ptp:judulReferensi "Cercospora kikuchii (CERCKI)"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:namaPenulis "EPPO" ;
+    ptp:penerbitReferensi "EPPO Global Database" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tahunTerbit 2026 ;
+    ptp:tanggalAkses "2026-12-12" ;
+    ptp:urlReferensi "https://gd.eppo.int/taxon/CERCKI"^^xsd:anyURI ;
+    dcterms:source "01_knowledge_sources/sources.csv"@id ;
+    rdfs:comment "Referensi basis_data dari registry sumber."@id ;
+    skos:definition "Sumber basis_data: Cercospora kikuchii (CERCKI)"@id ;
+    skos:prefLabel "Cercospora kikuchii (CERCKI)"@id .
 
 ptp:Begomovirus a ptp:Virus,
         owl:NamedIndividual ;
@@ -16525,6 +16732,42 @@ ptp:PublikasiSRCEXT038 a ptp:PublikasiInstansi,
     skos:definition "Sumber publikasi_instansi: Fusarium Wilt of Soybean"@id ;
     skos:prefLabel "Fusarium Wilt of Soybean"@id .
 
+ptp:PublikasiSRCEXT062 a ptp:PublikasiInstansi,
+        owl:NamedIndividual ;
+    rdfs:label "Cercospora Leaf Blight of Soybean"@id ;
+    ptp:identifierSumber "SRC_EXT_062" ;
+    ptp:judulReferensi "Cercospora Leaf Blight of Soybean"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:namaPenulis "Sarah Cochran; Lindsey Thiessen" ;
+    ptp:penerbitReferensi "NC State Extension" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tahunTerbit 2020 ;
+    ptp:tanggalAkses "2026-12-12" ;
+    ptp:urlReferensi "https://content.ces.ncsu.edu/cercospora-blight-of-soybean"^^xsd:anyURI ;
+    dcterms:source "01_knowledge_sources/sources.csv"@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
+    skos:definition "Sumber publikasi_instansi: Cercospora Leaf Blight of Soybean"@id ;
+    skos:prefLabel "Cercospora Leaf Blight of Soybean"@id .
+
+ptp:PublikasiSRCEXT063 a ptp:PublikasiInstansi,
+        owl:NamedIndividual ;
+    rdfs:label "Cercospora leaf blight and purple seed stain on soybean"@id ;
+    ptp:identifierSumber "SRC_EXT_063" ;
+    ptp:judulReferensi "Cercospora leaf blight and purple seed stain on soybean"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:namaPenulis "Dean Malvick" ;
+    ptp:penerbitReferensi "University of Minnesota Extension" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tahunTerbit 2018 ;
+    ptp:tanggalAkses "2026-12-12" ;
+    ptp:urlReferensi "https://extension.umn.edu/agriculture/crop-production/soybean/cercospora-leaf-blight-and-purple-seed-stain-on-soybean"^^xsd:anyURI ;
+    dcterms:source "01_knowledge_sources/sources.csv"@id ;
+    rdfs:comment "Referensi publikasi_instansi dari registry sumber."@id ;
+    skos:definition "Sumber publikasi_instansi: Cercospora leaf blight and purple seed stain on soybean"@id ;
+    skos:prefLabel "Cercospora leaf blight and purple seed stain on soybean"@id .
+
 ptp:PucciniaArachidis a ptp:Jamur,
         owl:NamedIndividual ;
     rdfs:label "Puccinia arachidis"@id ;
@@ -18002,6 +18245,14 @@ ptp:memilikiGejala a owl:ObjectProperty ;
     owl:inverseOf ptp:merupakanGejalaDari ;
     skos:definition "Menghubungkan penyakit dengan pengamatan gejala yang didukung sumber."@id ;
     skos:prefLabel "memiliki gejala"@id .
+
+ptp:BasisData a owl:Class ;
+    rdfs:label "Basis Data"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Sumber berupa basis data atau datasheet."@id ;
+    rdfs:subClassOf ptp:Referensi ;
+    skos:definition "Subkelas Referensi untuk sumber berupa basis data atau datasheet."@id ;
+    skos:prefLabel "Basis Data"@id .
 
 ptp:BasisDataSRCEXT018 a ptp:BasisData,
         owl:NamedIndividual ;
@@ -22221,26 +22472,6 @@ ptp:PerlakuanBenih a ptp:PengendalianKulturTeknis,
     skos:definition "Memperlakukan benih sebelum tanam, misalnya dengan fungisida atau air panas, untuk mencegah infeksi awal."@id ;
     skos:prefLabel "Perlakuan benih"@id .
 
-ptp:Patogen a owl:Class ;
-    rdfs:label "Patogen"@id ;
-    dcterms:source "04_ontology/README.md - desain TBox"@id ;
-    rdfs:comment "Organisme penyebab penyakit tanaman."@id ;
-    owl:disjointWith ptp:BagianTanaman,
-        ptp:BuktiSumber,
-        ptp:Diagnosis,
-        ptp:FaktorRisiko,
-        ptp:FasePertumbuhan,
-        ptp:Gejala,
-        ptp:GejalaKanonik,
-        ptp:Observasi,
-        ptp:Pengendalian,
-        ptp:Penyakit,
-        ptp:Referensi,
-        ptp:TanamanPangan,
-        ptp:Varietas ;
-    skos:definition "Organisme penyebab penyakit tanaman, seperti jamur, bakteri, virus, atau oomycete."@id ;
-    skos:prefLabel "Patogen"@id .
-
 ptp:PenyakitBercakKuningUbiJalar a ptp:Penyakit,
         owl:NamedIndividual ;
     rdfs:label "Penyakit bercak kuning"@id ;
@@ -22730,6 +22961,26 @@ ptp:Kedelai a ptp:Legum,
     skos:definition "Tanaman pangan legum penghasil biji kedelai yang kaya protein, dibudidayakan sebagai tanaman pangan dan bahan baku olahan."@id ;
     skos:prefLabel "Kedelai"@id .
 
+ptp:FasePertumbuhan a owl:Class ;
+    rdfs:label "Fase Pertumbuhan"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Fase pertumbuhan tanaman."@id ;
+    owl:disjointWith ptp:BagianTanaman,
+        ptp:BuktiSumber,
+        ptp:Diagnosis,
+        ptp:FaktorRisiko,
+        ptp:Gejala,
+        ptp:GejalaKanonik,
+        ptp:Observasi,
+        ptp:Patogen,
+        ptp:Pengendalian,
+        ptp:Penyakit,
+        ptp:Referensi,
+        ptp:TanamanPangan,
+        ptp:Varietas ;
+    skos:definition "Tahap perkembangan tanaman yang dapat menjadi periode rentan penyakit."@id ;
+    skos:prefLabel "Fase Pertumbuhan"@id .
+
 ptp:TanamanPangan a owl:Class ;
     rdfs:label "Tanaman Pangan"@id ;
     dcterms:source "04_ontology/README.md - desain TBox"@id ;
@@ -22750,25 +23001,25 @@ ptp:TanamanPangan a owl:Class ;
     skos:definition "Kelas tanaman pangan dalam ruang lingkup knowledge base."@id ;
     skos:prefLabel "Tanaman Pangan"@id .
 
-ptp:FasePertumbuhan a owl:Class ;
-    rdfs:label "Fase Pertumbuhan"@id ;
+ptp:Patogen a owl:Class ;
+    rdfs:label "Patogen"@id ;
     dcterms:source "04_ontology/README.md - desain TBox"@id ;
-    rdfs:comment "Fase pertumbuhan tanaman."@id ;
+    rdfs:comment "Organisme penyebab penyakit tanaman."@id ;
     owl:disjointWith ptp:BagianTanaman,
         ptp:BuktiSumber,
         ptp:Diagnosis,
         ptp:FaktorRisiko,
+        ptp:FasePertumbuhan,
         ptp:Gejala,
         ptp:GejalaKanonik,
         ptp:Observasi,
-        ptp:Patogen,
         ptp:Pengendalian,
         ptp:Penyakit,
         ptp:Referensi,
         ptp:TanamanPangan,
         ptp:Varietas ;
-    skos:definition "Tahap perkembangan tanaman yang dapat menjadi periode rentan penyakit."@id ;
-    skos:prefLabel "Fase Pertumbuhan"@id .
+    skos:definition "Organisme penyebab penyakit tanaman, seperti jamur, bakteri, virus, atau oomycete."@id ;
+    skos:prefLabel "Patogen"@id .
 
 ptp:PenggunaanFungisida a ptp:PengendalianKimiawi,
         owl:NamedIndividual ;
@@ -23056,14 +23307,6 @@ ptp:GejalaBatang a owl:Class ;
     skos:definition "Subkelas Gejala yang merepresentasikan gejala yang diamati pada batang."@id ;
     skos:prefLabel "Gejala Batang"@id .
 
-ptp:PublikasiInstansi a owl:Class ;
-    rdfs:label "Publikasi Instansi"@id ;
-    dcterms:source "04_ontology/README.md - desain TBox"@id ;
-    rdfs:comment "Referensi terbitan instansi."@id ;
-    rdfs:subClassOf ptp:Referensi ;
-    skos:definition "Subkelas Referensi untuk terbitan instansi."@id ;
-    skos:prefLabel "Publikasi Instansi"@id .
-
 ptp:PenggunaanAgensHayati a ptp:PengendalianBiologis,
         owl:NamedIndividual ;
     rdfs:label "Penggunaan agens hayati"@id ;
@@ -23202,6 +23445,14 @@ ptp:PenyakitKaratDaunJagung a ptp:Penyakit,
     skos:definition "Penyakit Karat Daun pada tanaman Jagung, disebabkan oleh Puccinia polysora, dengan gejala antara lain Bercak pada tanaman, Klorosis daun."@id ;
     skos:prefLabel "Rust"@en,
         "Penyakit Karat Daun"@id .
+
+ptp:PublikasiInstansi a owl:Class ;
+    rdfs:label "Publikasi Instansi"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Referensi terbitan instansi."@id ;
+    rdfs:subClassOf ptp:Referensi ;
+    skos:definition "Subkelas Referensi untuk terbitan instansi."@id ;
+    skos:prefLabel "Publikasi Instansi"@id .
 
 ptp:FaseVegetatifUmum a ptp:FaseVegetatif,
         owl:NamedIndividual ;

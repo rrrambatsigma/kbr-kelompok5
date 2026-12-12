@@ -1,6 +1,6 @@
 # Daftar Sumber Data — KBR TaniCare
 
-> Dibuat otomatis oleh `03_knowledge_tables/src/build_sources.py` pada 2026-12-08.
+> Dibuat otomatis oleh `03_knowledge_tables/src/build_sources.py` pada 2026-12-12.
 > Jangan diedit manual. Scope: 7 tanaman (Padi, Kedelai, Jagung, Ubi Jalar, Ubi Kayu, Kacang Tanah, Kacang Hijau).
 
 ## Ringkasan
@@ -8,15 +8,15 @@
 | Kelompok | Terdaftar | Terpakai | Baris/fakta |
 |---|---:|---:|---:|
 | Buku dan Dokumen Lokal | 6 | 5 | 2000 |
-| Artikel Jurnal | 20 | 18 | 84 |
-| Publikasi Instansi / Extension | 36 | 34 | 160 |
-| Basis Data | 1 | 1 | 10 |
+| Artikel Jurnal | 20 | 18 | 83 |
+| Publikasi Instansi / Extension | 38 | 36 | 164 |
+| Basis Data | 3 | 3 | 13 |
 | Repositori Akademik | 1 | 1 | 6 |
 | Ontologi Rujukan | 3 | 0 | 0 |
 | Kurasi Pakar | 1 | 1 | 50 |
-| **Total** | **68** | **60** | **2310** |
+| **Total** | **72** | **64** | **2316** |
 
-Status verifikasi: `binary_pdf` = 1, `blocked_403` = 1, `excluded` = 1, `verified` = 64, `verified_access_vector_only` = 1
+Status verifikasi: `binary_pdf` = 1, `blocked_403` = 1, `excluded` = 1, `verified` = 68, `verified_access_vector_only` = 1
 
 Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia adalah artefak ekstraksi teks di `02_extraction/` dan `00_sumber_data/`.
 
@@ -27,7 +27,7 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 - **Sitasi:** Evan Purnama Ramdan; Lina Budiarti; Nur Kholida Wulansari; Resti Fajarfika; Riana Murti Handayani; Ratna Dwi Hirma Windriyati; Junairiah; Dwiwiyati Nurul Septariani; Arsi; Muzayyanah Rahmiyah; Wenni Tania Defriyanti; Muh. Adiwena; Akhmad Faisal Malik; Ankardiansyah Pandu Pradana; Muhammad Asril (2021). *Penyakit Tanaman dan Pengendaliannya*. Yayasan Kita Menulis. Diakses 2026-10-31.
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; fase; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman (1641 baris)
-- **Artefak lokal:** `02_extraction/llamaparse/baseline/DOC002.blocks.jsonl`
+- **Artefak lokal:** `02_extraction/extracted_text/DOC002.blocks.jsonl`
 - **Catatan:** Disalin dari halaman hak cipta PDF (halaman 6); ISBN 978-623-342-079-2; Cetakan 1, Mei 2021; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC002_cost_effective_full-fb503f92_fbfce257; quality_status:warning; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC002/controls.csv; 03_knowledge_tables/curated/DOC002/disease_pathogen.csv; 03_knowledge_tables/curated/DOC002/diseases.csv; 03_knowledge_tables/curated/DOC002/pathogens.csv; 03_knowledge_tables/curated/DOC002/symptoms.csv; 03_knowledge_tables/curated/DOC002/ubi_kayu_tabel_5.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv
 
 ### DOC003 — Tanaman Porang: Pengenalan, Budidaya, dan Pemanfaatannya
@@ -202,7 +202,7 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Jermia Limbongan; Alberth Soplanit (2007). *Ketersediaan Teknologi dan Potensi Pengembangan Ubi Jalar di Papua*. Jurnal Litbang Pertanian. https://repository.pertanian.go.id/bitstreams/df1126df-d63b-4ef0-8913-315af6f825c0/download. Diakses 2026-11-25.
 - **Status:** `verified`
-- **Dipakai untuk:** varietas (4 baris)
+- **Dipakai untuk:** varietas (3 baris)
 - **Catatan:** Tabel 3 ketahanan kudis ubi jalar. | Jurnal Litbang Pertanian 26(4):131-138, 2007; tidak ditemukan DOI di Crossref.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv
 
 ### SRC_EXT_055 — Seleksi ubi kayu berdasarkan perbedaan waktu panen dan inisiasi kultur in vitro
@@ -466,6 +466,20 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 - **Dipakai untuk:** lingkungan; tanah (3 baris)
 - **Catatan:** Cassava temperature, rainfall, and soil requirements. | Dari halaman repositori UMY (arsip 2019): Febrian Dwi Prasetyo, 11 Oktober 2019; berkas yang dipakai adalah BAB II.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
+### SRC_EXT_062 — Cercospora Leaf Blight of Soybean
+
+- **Sitasi:** Sarah Cochran; Lindsey Thiessen (2020). *Cercospora Leaf Blight of Soybean*. NC State Extension. https://content.ces.ncsu.edu/cercospora-blight-of-soybean. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Pathogen, disease cycle, and management sections.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_063 — Cercospora leaf blight and purple seed stain on soybean
+
+- **Sitasi:** Dean Malvick (2018). *Cercospora leaf blight and purple seed stain on soybean*. University of Minnesota Extension. https://extension.umn.edu/agriculture/crop-production/soybean/cercospora-leaf-blight-and-purple-seed-stain-on-soybean. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Causal pathogen, symptoms, conditions, and management; reviewed 2018.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
 ## Basis Data
 
 ### SRC_EXT_018 — Xanthomonas oryzae pv. oryzae (XANTOR) datasheet
@@ -474,6 +488,20 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; fase; lingkungan (10 baris)
 - **Catatan:** Full HTML accessible; BIOLOGY section used for bacterial leaf blight. | Penulis korporat: EPPO (European and Mediterranean Plant Protection Organization).; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+
+### SRC_EXT_060 — Cercospora kikuchii (CERCKI)
+
+- **Sitasi:** EPPO (2026). *Cercospora kikuchii (CERCKI)*. EPPO Global Database. https://gd.eppo.int/taxon/CERCKI. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Overview: taxonomy and common names.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_061 — Cercospora kikuchii (Tak. Matsumoto & Tomoy.) M.W. Gardner
+
+- **Sitasi:** Index Fungorum; Royal Botanic Gardens, Kew (2026). *Cercospora kikuchii (Tak. Matsumoto & Tomoy.) M.W. Gardner*. Index Fungorum. https://www.indexfungorum.org/Names/NamesRecord.asp?RecordID=252873. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Position in classification and basionym.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
 
 ## Repositori Akademik
 

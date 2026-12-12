@@ -30,10 +30,37 @@ export interface M2Context {
   note: string | null;
 }
 
+export interface M2PathogenTaxonomy {
+  kingdom: string | null;
+  phylum: string | null;
+  class: string | null;
+  order: string | null;
+  family: string | null;
+  genus: string | null;
+}
+
+export interface M2PathogenEvidence {
+  id: string;
+  claim: string | null;
+  quote: string | null;
+  document: string | null;
+  page: string | null;
+  locator: string | null;
+  sourceTitle: string | null;
+  sourceUrl: string | null;
+  sourceYear: string | null;
+  sourceAuthor: string | null;
+}
+
 export interface M2Pathogen extends M2Entity {
   scientificName: string | null;
   taxon: string | null;
+  description: string | null;
+  commonNames: string[];
+  taxonomy: M2PathogenTaxonomy;
+  hostPlants: M2Plant[];
   relatedDiseases: M2Entity[];
+  evidence: M2PathogenEvidence[];
 }
 
 export interface M2Symptom extends M2Entity {

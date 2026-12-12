@@ -1,19 +1,19 @@
 # Audit Sumber dan Provenance
 
-> Dibuat otomatis oleh `03_knowledge_tables/src/build_sources.py` pada 2026-12-08.
+> Dibuat otomatis oleh `03_knowledge_tables/src/build_sources.py` pada 2026-12-12.
 
 ## Ringkasan
 
 | Metrik | Nilai |
 |---|---:|
-| Sumber terdaftar | 68 |
-| Sumber dipakai | 60 |
+| Sumber terdaftar | 72 |
+| Sumber dipakai | 64 |
 | Sumber terdaftar tapi belum dipakai | 8 |
 | Dipakai tapi tidak terdaftar | 0 |
 | Sumber non-verified yang dipakai | 0 |
 | Sumber dipakai tanpa node ontology | 0 |
 | Metadata bibliografi belum lengkap | 0 |
-| Total baris/fakta yang merujuk sumber | 2310 |
+| Total baris/fakta yang merujuk sumber | 2316 |
 
 ## Dipakai tapi tidak terdaftar
 
@@ -89,13 +89,17 @@ Tidak ada.
 | SRC_EXT_050 | `verified` | 4 | ya | fase |
 | SRC_EXT_051 | `verified` | 4 | ya | fase |
 | SRC_EXT_052 | `verified` | 7 | ya | varietas |
-| SRC_EXT_053 | `verified` | 4 | ya | varietas |
+| SRC_EXT_053 | `verified` | 3 | ya | varietas |
 | SRC_EXT_054 | `verified` | 3 | ya | varietas |
 | SRC_EXT_055 | `verified` | 2 | ya | fase |
 | SRC_EXT_056 | `verified` | 6 | ya | pengendalian |
 | SRC_EXT_057 | `verified` | 1 | ya | lingkungan; tanah |
 | SRC_EXT_058 | `verified` | 2 | ya | lingkungan; tanah |
 | SRC_EXT_059 | `verified` | 3 | ya | lingkungan; tanah |
+| SRC_EXT_060 | `verified` | 2 | ya | patogen |
+| SRC_EXT_061 | `verified` | 1 | ya | patogen |
+| SRC_EXT_062 | `verified` | 2 | ya | patogen |
+| SRC_EXT_063 | `verified` | 2 | ya | patogen |
 | SRC_ONTO_GRIP | `verified` | 0 | ya | - |
 | SRC_ONTO_PSO | `verified` | 0 | ya | - |
 | SRC_ONTO_RICEDO | `verified` | 0 | ya | - |

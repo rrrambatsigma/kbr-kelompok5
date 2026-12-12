@@ -653,3 +653,12 @@
   [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menggambarkanKondisi ; swrl:argument1 :f ; swrl:argument2 :KondisiCurahHujanTinggi ]
   ) ;
   swrl:head ( [ a swrl:ClassAtom ; swrl:classPredicate :CurahHujanTinggi ; swrl:argument1 :f ] ) .
+
+:RulePatogenInang a swrl:Imp ;
+  rdfs:label "Inang patogen dari penyakit yang disebabkan"@id ;
+  swrl:body (
+  [ a swrl:ClassAtom ; swrl:classPredicate :Patogen ; swrl:argument1 :pat ]
+  [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menyebabkanPenyakit ; swrl:argument1 :pat ; swrl:argument2 :p ]
+  [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :menyerangTanaman ; swrl:argument1 :p ; swrl:argument2 :t ]
+  ) ;
+  swrl:head ( [ a swrl:IndividualPropertyAtom ; swrl:propertyPredicate :memilikiInang ; swrl:argument1 :pat ; swrl:argument2 :t ] ) .

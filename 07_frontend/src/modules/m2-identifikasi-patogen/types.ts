@@ -1,4 +1,9 @@
 import type { EntityImage, NamedEntity } from "../../types/api";
+import type {
+  PathogenDetailFields,
+  PathogenEvidence,
+  PathogenTaxonomy,
+} from "../../types/pathogen";
 
 export interface M2Plant extends NamedEntity {
   scientificName: string | null;
@@ -18,10 +23,15 @@ export interface M2Context {
   note: string | null;
 }
 
-export interface M2Pathogen extends NamedEntity {
+export interface M2Pathogen extends NamedEntity, PathogenDetailFields {
   scientificName: string | null;
   taxon: string | null;
+  description: string | null;
+  commonNames: string[];
+  taxonomy: PathogenTaxonomy;
+  hostPlants: M2Plant[];
   relatedDiseases: NamedEntity[];
+  evidence: PathogenEvidence[];
 }
 
 export interface M2Symptom extends NamedEntity {

@@ -36,6 +36,9 @@ CURATED2 = TABLE_DIR / "curated" / "DOC002"
 CURATED5 = TABLE_DIR / "curated" / "DOC005"
 METADATA_CSV = TABLE_DIR / "curated" / "metadata.csv"
 DISEASE_PHASE_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "disease_phases.csv"
+PATHOGEN_PROFILE_DIR = TABLE_DIR / "curated" / "PATHOGEN"
+PATHOGEN_PROFILES_CSV = PATHOGEN_PROFILE_DIR / "pathogen_profiles.csv"
+PATHOGEN_PROFILE_EVIDENCE_CSV = PATHOGEN_PROFILE_DIR / "pathogen_profile_evidence.csv"
 AUTO_DIR = TABLE_DIR / "auto"
 SOURCES_CSV = PROJECT_ROOT / "01_knowledge_sources" / "sources.csv"
 DEFAULT_TTL = ONTO_DIR / "ontology.ttl"
@@ -1231,8 +1234,37 @@ def build_penyakit(builder: Builder, entries: list[dict[str, str]], report: dict
             builder.link(uri, "didukungOleh", evidence)
 
 
+def pathogen_profile_data() -> tuple[dict[str, dict[str, str]], dict[str, list[dict[str, str]]]]:
+    """Baca profil patogen terkurasi dan bukti per klaim.
+
+    Profil hanya dipakai bila review_status-nya verified/auto_ok. Ini menjaga
+    agar patogen yang belum diaudit tidak menampilkan klaim yang belum terbukti.
+    """
+    profiles: dict[str, dict[str, str]] = {}
+    if PATHOGEN_PROFILES_CSV.exists():
+        for row in read_csv(PATHOGEN_PROFILES_CSV):
+            pathogen_id = (row.get("pathogen_id") or "").strip()
+            if pathogen_id:
+                profiles[pathogen_id] = row
+
+    evidence: dict[str, list[dict[str, str]]] = {}
+    if PATHOGEN_PROFILE_EVIDENCE_CSV.exists():
+        for row in read_csv(PATHOGEN_PROFILE_EVIDENCE_CSV):
+            pathogen_id = (row.get("pathogen_id") or "").strip()
+            if pathogen_id:
+                evidence.setdefault(pathogen_id, []).append(row)
+    return profiles, evidence
+
+
 def build_patogen(builder: Builder, entries: list[dict[str, str]], records: list[dict], report: dict) -> None:
     entries_by_id = {e["disease_id"]: e for e in entries}
+    profiles, profile_evidence = pathogen_profile_data()
+    report["pathogen_profiles"] = {
+        "profiles": len(profiles),
+        "verified_profiles": 0,
+        "evidence_rows": sum(len(rows) for rows in profile_evidence.values()),
+        "evidence_links": 0,
+    }
     groups: dict[str, list[dict]] = {}
     for record in records:
         row = record["row"]
@@ -1242,6 +1274,7 @@ def build_patogen(builder: Builder, entries: list[dict[str, str]], records: list
     used_bases: dict[str, list[str]] = {}
     representative: dict[str, dict] = {}
     taxon_by_key: dict[str, str] = {}
+    pathogen_ids: dict[str, str] = {}
     for key, group in groups.items():
         representative[key] = max(group, key=lambda r: TAXON_PRIORITY.get((r["row"].get("taxon_group") or "").strip().lower(), 0))
         taxon_by_key[key] = (representative[key]["row"].get("taxon_group") or "").strip().lower()
@@ -1263,6 +1296,27 @@ def build_patogen(builder: Builder, entries: list[dict[str, str]], records: list
         builder.comment(uri, "Patogen yang tercatat pada sumber.")
         builder.plain(uri, "namaIlmiahPatogen", row.get("scientific_name") or None)
         builder.plain(uri, "identifierSumber", row.get("pathogen_id") or None)
+        pathogen_id = (row.get("pathogen_id") or "").strip()
+        pathogen_ids[key] = pathogen_id
+        profile = profiles.get(pathogen_id)
+        if profile is not None and (profile.get("review_status") or "").strip().lower() in {
+            "verified",
+            "auto_ok",
+        }:
+            report["pathogen_profiles"]["verified_profiles"] += 1
+            builder.lang(uri, "deskripsiPatogen", profile.get("description"))
+            common_name = (profile.get("common_name_en") or "").strip()
+            if common_name:
+                builder.alt(uri, common_name, lang="en")
+            for prop, column in (
+                ("kerajaanPatogen", "taxon_kingdom"),
+                ("filumPatogen", "taxon_phylum"),
+                ("kelasPatogen", "taxon_class"),
+                ("ordoPatogen", "taxon_order"),
+                ("familiPatogen", "taxon_family"),
+                ("genusPatogen", "taxon_genus"),
+            ):
+                builder.plain(uri, prop, profile.get(column))
         if taxon not in TAXON_CLASS:
             report["data_quality"]["unknown_pathogens"] += 1
     cache: dict[tuple, URIRef] = {}
@@ -1305,6 +1359,48 @@ def build_patogen(builder: Builder, entries: list[dict[str, str]], records: list
         report["pathogen_links"].append(
             {"disease": entry["local"], "pathogen": local_by_key[key], "taxon": taxon_by_key[key]}
         )
+
+    for key, local in local_by_key.items():
+        row = representative[key]["row"]
+        scientific = row.get("scientific_name") or local
+        pathogen_id = pathogen_ids.get(key, "")
+        for evidence_row in profile_evidence.get(pathogen_id, []):
+            if (evidence_row.get("review_status") or "").strip().lower() not in {
+                "verified",
+                "auto_ok",
+            }:
+                continue
+            source_id = (evidence_row.get("source_id") or "").strip()
+            if not source_id:
+                builder.errors.append(f"bukti profil {pathogen_id} tanpa source_id")
+                continue
+            if source_id not in SOURCE_BY_ID:
+                builder.errors.append(
+                    f"source_id {source_id} pada profil {pathogen_id} tidak ada di sources.csv"
+                )
+                continue
+            claim = (evidence_row.get("claim") or "profil").strip()
+            evidence_record = {
+                "text": evidence_row.get("quote"),
+                "source": source_id,
+                "source_id": f"{pathogen_id}:{claim}",
+                "chunk_id": "",
+                "page": "",
+                "locator": evidence_row.get("locator") or claim,
+                "kind": "patogen_detail",
+            }
+            evidence = make_evidence(
+                builder,
+                "BuktiDetailPatogen" + local,
+                evidence_record,
+                "BuktiPatogen",
+                source_reference(source_id),
+                f"Detail patogen {scientific} ({claim})",
+                cache,
+                report,
+            )
+            builder.link(KBR[local], "didukungOleh", evidence)
+            report["pathogen_profiles"]["evidence_links"] += 1
 
     for key, local in local_by_key.items():
         row = representative[key]["row"]

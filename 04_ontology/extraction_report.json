@@ -7,11 +7,11 @@
     "control_records_disease": 257,
     "control_records_chapter": 45,
     "metadata_rows": 63,
-    "named_individuals": 1376,
-    "triples": 22243,
+    "named_individuals": 1387,
+    "triples": 22475,
     "classes": 147,
-    "object_properties": 46,
-    "data_properties": 48
+    "object_properties": 47,
+    "data_properties": 55
   },
   "controls": {
     "disease": [
@@ -2284,8 +2284,8 @@
     "skipped_non_symptom": 45
   },
   "definitions": {
-    "filled": 370,
-    "missing": 1027,
+    "filled": 374,
+    "missing": 1034,
     "by_type": {
       "Angin": {
         "total": 0,
@@ -2318,8 +2318,8 @@
         "missing": 0
       },
       "BasisData": {
-        "total": 1,
-        "filled": 1,
+        "total": 3,
+        "filled": 3,
         "missing": 0
       },
       "BuktiGejala": {
@@ -2328,9 +2328,9 @@
         "missing": 195
       },
       "BuktiPatogen": {
-        "total": 78,
+        "total": 85,
         "filled": 0,
-        "missing": 78
+        "missing": 85
       },
       "BuktiPengendalian": {
         "total": 302,
@@ -2848,8 +2848,8 @@
         "missing": 0
       },
       "PublikasiInstansi": {
-        "total": 36,
-        "filled": 36,
+        "total": 38,
+        "filled": 38,
         "missing": 0
       },
       "Pupuk": {
@@ -3037,21 +3037,21 @@
       },
       {
         "disease": "PenyakitBulaiJagung",
-        "factor": "Suhu",
-        "min": "",
-        "max": "",
-        "value": "24",
-        "operator": "<",
-        "unit": "°C"
-      },
-      {
-        "disease": "PenyakitBulaiJagung",
         "factor": "Kelembapan",
         "min": "",
         "max": "",
         "value": "90",
         "operator": ">",
         "unit": "%"
+      },
+      {
+        "disease": "PenyakitBulaiJagung",
+        "factor": "Suhu",
+        "min": "",
+        "max": "",
+        "value": "24",
+        "operator": "<",
+        "unit": "°C"
       }
     ],
     "qualitative": [
@@ -5468,7 +5468,7 @@
     }
   ],
   "data_quality": {
-    "fragment_quotes": 224,
+    "fragment_quotes": 225,
     "unmapped_symptoms": 0,
     "unmapped_controls": 37,
     "unknown_pathogens": 0,
@@ -5537,6 +5537,12 @@
       "TanamanKerdilStuntUbiKayu"
     ],
     "diseases_without_scientific_name": []
+  },
+  "pathogen_profiles": {
+    "profiles": 1,
+    "verified_profiles": 1,
+    "evidence_rows": 7,
+    "evidence_links": 7
   },
   "coverage": {
     "Padi": {

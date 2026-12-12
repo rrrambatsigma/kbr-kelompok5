@@ -619,6 +619,13 @@ kbr:competencyQuestion a owl:AnnotationProperty ;
     rdfs:range rdf:PlainLiteral ;
     skos:prefLabel "deskripsi penyakit"@id .
 
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#deskripsiPatogen> a owl:DatatypeProperty ;
+    rdfs:label "deskripsi patogen"@id ;
+    rdfs:comment "Narasi profil patogen yang didukung sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    rdfs:range rdf:PlainLiteral ;
+    skos:prefLabel "deskripsi patogen"@id .
+
 <http://kbr.kelompok5.org/penyakit-tanaman-pangan#deskripsiTanaman> a owl:DatatypeProperty ;
     rdfs:label "deskripsi tanaman"@id ;
     rdfs:comment "Deskripsi tanaman pangan menurut sumber."@id ;
@@ -754,6 +761,13 @@ kbr:competencyQuestion a owl:AnnotationProperty ;
     rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#FasePertumbuhan> ;
     skos:prefLabel "memiliki fase"@id .
 
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiInang> a owl:ObjectProperty ;
+    rdfs:label "memiliki inang"@id ;
+    rdfs:comment "Patogen memiliki tanaman inang yang diturunkan dari penyakit yang disebabkan."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    rdfs:range <http://kbr.kelompok5.org/penyakit-tanaman-pangan#TanamanPangan> ;
+    skos:prefLabel "memiliki inang"@id .
+
 <http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiKebutuhanLingkungan> a owl:ObjectProperty ;
     rdfs:label "memiliki kebutuhan lingkungan"@id ;
     rdfs:comment "Tanaman pangan memiliki kebutuhan/kesesuaian faktor lingkungan."@id ;
@@ -875,6 +889,48 @@ kbr:competencyQuestion a owl:AnnotationProperty ;
     rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
     rdfs:range xsd:string ;
     skos:prefLabel "nama ilmiah patogen"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#familiPatogen> a owl:DatatypeProperty ;
+    rdfs:label "famili patogen"@id ;
+    rdfs:comment "Famili taksonomi patogen menurut sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "famili patogen"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#filumPatogen> a owl:DatatypeProperty ;
+    rdfs:label "filum patogen"@id ;
+    rdfs:comment "Filum taksonomi patogen menurut sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "filum patogen"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#genusPatogen> a owl:DatatypeProperty ;
+    rdfs:label "genus patogen"@id ;
+    rdfs:comment "Genus taksonomi patogen menurut sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "genus patogen"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#kelasPatogen> a owl:DatatypeProperty ;
+    rdfs:label "kelas patogen"@id ;
+    rdfs:comment "Kelas taksonomi patogen menurut sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "kelas patogen"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#kerajaanPatogen> a owl:DatatypeProperty ;
+    rdfs:label "kerajaan patogen"@id ;
+    rdfs:comment "Kerajaan taksonomi patogen menurut sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "kerajaan patogen"@id .
+
+<http://kbr.kelompok5.org/penyakit-tanaman-pangan#ordoPatogen> a owl:DatatypeProperty ;
+    rdfs:label "ordo patogen"@id ;
+    rdfs:comment "Ordo taksonomi patogen menurut sumber."@id ;
+    rdfs:domain <http://kbr.kelompok5.org/penyakit-tanaman-pangan#Patogen> ;
+    rdfs:range xsd:string ;
+    skos:prefLabel "ordo patogen"@id .
 
 <http://kbr.kelompok5.org/penyakit-tanaman-pangan#namaInggrisPenyakit> a owl:DatatypeProperty ;
     rdfs:label "nama Inggris penyakit"@id ;
