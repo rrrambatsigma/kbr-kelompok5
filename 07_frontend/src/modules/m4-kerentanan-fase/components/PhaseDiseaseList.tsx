@@ -19,12 +19,30 @@ function pathogenSummary(disease: M4Disease): string | null {
     .join(" · ");
 }
 
-function DiseaseCard({ disease }: { disease: M4Disease }) {
+function DiseaseCard({
+  disease,
+  highlighted,
+}: {
+  disease: M4Disease;
+  highlighted: boolean;
+}) {
   const pathogens = pathogenSummary(disease);
   const symptoms = disease.symptoms.slice(0, 3);
 
   return (
-    <li className="card space-y-3 p-4">
+    <li
+      id={`penyakit-${disease.id}`}
+      className={`card space-y-3 p-4 ${
+        highlighted
+          ? "border-primary-container ring-2 ring-primary-soft/60"
+          : ""
+      }`}
+    >
+      {highlighted && (
+        <p className="inline-flex rounded-full bg-primary-container/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary">
+          Dari rekomendasi pengendalian
+        </p>
+      )}
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <h3 className="font-heading text-sm font-bold text-foreground">
@@ -106,7 +124,13 @@ function DiseaseCard({ disease }: { disease: M4Disease }) {
   );
 }
 
-export function PhaseDiseaseList({ phase }: { phase: M4Phase }) {
+export function PhaseDiseaseList({
+  phase,
+  highlightDiseaseId = null,
+}: {
+  phase: M4Phase;
+  highlightDiseaseId?: string | null;
+}) {
   if (phase.diseases.length === 0) {
     return (
       <p className="rounded-xl border border-border bg-surface-low p-4 text-sm text-muted">
@@ -118,7 +142,14 @@ export function PhaseDiseaseList({ phase }: { phase: M4Phase }) {
   return (
     <ul className="space-y-3">
       {phase.diseases.map((disease) => (
-        <DiseaseCard disease={disease} key={disease.id} />
+        <DiseaseCard
+          disease={disease}
+          key={disease.id}
+          highlighted={
+            highlightDiseaseId === disease.id ||
+            highlightDiseaseId === disease.iri
+          }
+        />
       ))}
     </ul>
   );

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -133,6 +133,44 @@ describe("KerentananFasePage", () => {
     expect(document.querySelectorAll('input[type="text"], textarea')).toHaveLength(
       0
     );
+  });
+
+  it("memilih fase otomatis dari tautan penyakit M5", async () => {
+    render(
+      <MemoryRouter
+        initialEntries={[
+          "/kerentanan-fase/result?plantId=Padi&diseaseId=PenyakitHawarPelepahDaunPadi",
+        ]}
+      >
+        <KerentananFaseResultPage />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText("Penyakit pada Fase Anakan")).toBeTruthy();
+    expect(
+      screen.getByText("Dari rekomendasi pengendalian")
+    ).toBeTruthy();
+  });
+
+  it("mengganti fase saat kartu fase diklik", async () => {
+    render(
+      <MemoryRouter
+        initialEntries={[
+          "/kerentanan-fase/result?plantId=Padi&phaseId=FaseAnakan",
+        ]}
+      >
+        <KerentananFaseResultPage />
+      </MemoryRouter>
+    );
+
+    const generatif = await screen.findByRole("button", {
+      name: /Fase Generatif/,
+    });
+    fireEvent.click(generatif);
+
+    expect(
+      await screen.findByText(/Belum ada penyakit terverifikasi/)
+    ).toBeTruthy();
   });
 
   it("menampilkan pesan jika fase pada tautan tidak ditemukan", async () => {

@@ -1,4 +1,4 @@
-import { CalendarRange, Leaf, ListChecks } from "lucide-react";
+import { CalendarRange, Leaf, ListChecks, Microscope } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 
@@ -29,9 +29,10 @@ function inputHref(plantId: string | null, phaseId: string | null): string {
 }
 
 export function KerentananFaseResultPage() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const plantId = searchParams.get("plantId");
   const phaseId = searchParams.get("phaseId");
+  const diseaseId = searchParams.get("diseaseId");
 
   const [result, setResult] = useState<KerentananFaseResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -74,6 +75,31 @@ export function KerentananFaseResultPage() {
     };
   }, [plantId, phaseId]);
 
+  useEffect(() => {
+    if (
+      result === null ||
+      diseaseId === null ||
+      phaseId !== null ||
+      plantId === null
+    ) {
+      return;
+    }
+
+    const phase = result.phases.find((item) =>
+      item.diseases.some(
+        (disease) => disease.id === diseaseId || disease.iri === diseaseId
+      )
+    );
+    if (phase === undefined) {
+      return;
+    }
+
+    const params = new URLSearchParams(searchParams);
+    params.set("plantId", plantId);
+    params.set("phaseId", phase.id);
+    setSearchParams(params, { replace: true });
+  }, [result, diseaseId, phaseId, plantId, searchParams, setSearchParams]);
+
   const retry = () => {
     if (plantId === null) {
       return;
@@ -96,6 +122,45 @@ export function KerentananFaseResultPage() {
     null;
   const selectedWindow =
     selectedPhase === null ? null : phaseWindowLabel(selectedPhase);
+  const contextDisease =
+    diseaseId === null
+      ? null
+      : (result?.phases
+          .flatMap((phase) => phase.diseases)
+          .find(
+            (disease) => disease.id === diseaseId || disease.iri === diseaseId
+          ) ?? null);
+
+  useEffect(() => {
+    if (loading || selectedPhase === null || diseaseId === null) {
+      return;
+    }
+
+    const target =
+      document.getElementById(`penyakit-${diseaseId}`) ??
+      document.getElementById(`fase-${selectedPhase.id}`);
+    if (target === null) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      const top =
+        target.getBoundingClientRect().top + window.scrollY - 88;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }, 120);
+    return () => window.clearTimeout(timer);
+  }, [loading, selectedPhase?.id, diseaseId]);
+
+  const selectPhase = (nextPhaseId: string) => {
+    if (plantId === null) {
+      return;
+    }
+    const params = new URLSearchParams(searchParams);
+    params.set("plantId", plantId);
+    params.set("phaseId", nextPhaseId);
+    params.delete("diseaseId");
+    setSearchParams(params);
+  };
   return (
     <ModulePage
       taskNo={4}
@@ -138,6 +203,15 @@ export function KerentananFaseResultPage() {
                         : `${selectedPhase.label} · ${selectedWindow}`,
                   icon: CalendarRange,
                 },
+                ...(contextDisease !== null
+                  ? [
+                      {
+                        label: "Penyakit",
+                        value: contextDisease.label,
+                        icon: Microscope,
+                      },
+                    ]
+                  : []),
               ]}
             />
           ) : undefined
@@ -171,6 +245,12 @@ export function KerentananFaseResultPage() {
 
       {!loading && error === null && result !== null && (
         <>
+          {diseaseId !== null && contextDisease === null && (
+            <p className="rounded-xl border border-warning/25 bg-warning/5 p-3 text-xs leading-5 text-warning">
+              Penyakit dari tautan belum memiliki relasi fase pada tanaman ini.
+              Pilih fase secara manual di bawah.
+            </p>
+          )}
           <div className="grid gap-5 lg:grid-cols-12">
             <div className="space-y-5 lg:col-span-12">
               <section className="card space-y-4 p-5 sm:p-6">
@@ -178,7 +258,7 @@ export function KerentananFaseResultPage() {
                   icon={CalendarRange}
                   title="Peta fase pertumbuhan"
                   count={`${result.phases.length} fase`}
-                  description="Fase yang dipilih ditandai. Untuk mengganti fase, gunakan tombol Ubah input."
+                  description="Klik kartu fase untuk melihat penyakit yang berpotensi menyerang pada fase tersebut."
                 />
                 <div className="grid gap-3 sm:grid-cols-2">
                   {result.phases.map((phase) => (
@@ -186,6 +266,7 @@ export function KerentananFaseResultPage() {
                       key={phase.id}
                       phase={phase}
                       selected={phaseId === phase.id}
+                      onSelect={() => selectPhase(phase.id)}
                     />
                   ))}
                 </div>
@@ -197,7 +278,10 @@ export function KerentananFaseResultPage() {
                   description="Klik salah satu fase di atas untuk melihat penyakit yang berpotensi menyerang."
                 />
               ) : (
-                <section className="card space-y-4 p-5 sm:p-6">
+                <section
+                  id={`fase-${selectedPhase.id}`}
+                  className="card space-y-4 p-5 sm:p-6"
+                >
                   <SectionHeader
                     icon={Leaf}
                     title={`Penyakit pada ${selectedPhase.label}`}
@@ -208,7 +292,10 @@ export function KerentananFaseResultPage() {
                         .join(" · ") || undefined
                     }
                   />
-                  <PhaseDiseaseList phase={selectedPhase} />
+                  <PhaseDiseaseList
+                    phase={selectedPhase}
+                    highlightDiseaseId={diseaseId}
+                  />
                 </section>
               )}
             </div>

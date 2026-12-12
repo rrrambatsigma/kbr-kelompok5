@@ -31,7 +31,17 @@ Status wajib/opsional tampil sebagai badge di samping label input.
 - penyakit + tanaman;
 - kontrol spesifik + tipe + deskripsi + bukti;
 - pengendalian umum tanaman;
-- ringkasan dan catatan gap.
+- ringkasan dan catatan gap;
+- ?Modul terkait? hanya menampilkan **Lihat patogen** dan
+  **Kerentanan fase & penyakit**. Link M4 membawa `plantId` + `diseaseId`
+  agar fase dan penyakit yang relevan langsung dipilih.
+
+## Navigasi lintas modul
+
+- M5 ? M4: `/kerentanan-fase/result?plantId=...&diseaseId=...`
+- M5 ? M2: `/identifikasi-patogen/result?diseaseId=...`
+- Tombol ?Rekomendasi varietas? dan ?Diagnosis dengan gejala? dihapus dari
+  kartu Modul terkait karena tidak relevan dengan konteks pengendalian.
 
 ## Fallback
 
