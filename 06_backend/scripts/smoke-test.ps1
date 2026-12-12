@@ -1,6 +1,6 @@
 param(
     [string]$BaseUrl = "http://127.0.0.1:3000",
-    [int]$ExpectedTriples = 38578
+    [int]$ExpectedTriples = 38899
 )
 
 $ErrorActionPreference = "Stop"
@@ -50,6 +50,18 @@ $m3 = Invoke-RestMethod "$BaseUrl/api/modules/rekomendasi-varietas" `
     -Method Post -ContentType "application/json" -Body $m3Body
 Assert-Equal $m3.data.summary.resistant 4 "M3 resistant count"
 Assert-Equal $m3.data.summary.total 4 "M3 total varieties"
+
+$environmentOptions = Invoke-RestMethod "$BaseUrl/api/conditions/options"
+Assert-True ($environmentOptions.data.count -ge 3) "M3 environment option groups"
+
+$m3EnvironmentBody = @{
+    plantId = "Padi"
+    conditionIds = @("KondisiCurahHujanTinggi", "KondisiSuhuHangat")
+} | ConvertTo-Json -Depth 5
+$m3Environment = Invoke-RestMethod "$BaseUrl/api/modules/rekomendasi-varietas" `
+    -Method Post -ContentType "application/json" -Body $m3EnvironmentBody
+Assert-True ($m3Environment.data.environmentAssessment.Count -ge 1) "M3 environment assessment"
+Assert-True ($m3Environment.data.environmentRisk.Count -ge 1) "M3 environment risk"
 
 $m4 = Invoke-RestMethod "$BaseUrl/api/modules/kerentanan-fase?plantId=Padi&phaseId=FaseAnakan"
 Assert-Equal $m4.data.selectedPhase.diseaseCount 2 "M4 Padi FaseAnakan"

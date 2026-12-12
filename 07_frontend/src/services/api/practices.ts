@@ -6,7 +6,15 @@ interface PracticeListResponse {
   items: PracticeOption[];
 }
 
-export async function listPractices(): Promise<PracticeOption[]> {
-  const response = await apiRequest<PracticeListResponse>("/api/practices");
+export async function listPractices(
+  plantId?: string
+): Promise<PracticeOption[]> {
+  const query =
+    plantId === undefined || plantId.trim() === ""
+      ? ""
+      : `?plantId=${encodeURIComponent(plantId.trim())}`;
+  const response = await apiRequest<PracticeListResponse>(
+    `/api/practices${query}`
+  );
   return response.items;
 }

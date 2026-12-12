@@ -32,7 +32,7 @@ Ringkasan kanonik:
 - **7 tanaman**, **53 penyakit**, **78 tautan penyakit-patogen**.
 - **192 pengamatan gejala kanonik**, **0 belum dipetakan**.
 - **257 baris pengendalian disease-scope + 45 baris chapter-scope**.
-- **75 varietas**, **119 tautan fase pertumbuhan**.
+- **79 varietas**, **119 tautan fase pertumbuhan**.
 - **3 observasi lingkungan numerik** dan **7 kondisi kualitatif**.
 - **21 observasi gejala generik** memakai bagian `TidakSpesifik`.
 
@@ -44,9 +44,9 @@ eksplisit; seluruhnya muncul dari `owl:equivalentClass`.
 ## Header dan pertanyaan kompetensi
 
 Header `owl:Ontology` memuat `owl:versionIRI`
-`http://kbr.kelompok5.org/penyakit-tanaman-pangan/1.0.0`, `owl:versionInfo`
-`1.0.0`, `dcterms:creator`, `dcterms:created` (2026-10-31), `dcterms:modified`
-(2026-12-07), dan `dcterms:rights`. Lisensi belum ditetapkan, jadi tidak ada
+`http://kbr.kelompok5.org/penyakit-tanaman-pangan/1.1.0`, `owl:versionInfo`
+`1.1.0`, `dcterms:creator`, `dcterms:created` (2026-10-31), `dcterms:modified`
+(2026-12-11), dan `dcterms:rights`. Lisensi belum ditetapkan, jadi tidak ada
 klaim lisensi yang ditulis.
 
 Sembilan pertanyaan kompetensi ditautkan lewat properti anotasi
@@ -110,7 +110,7 @@ mentah. Label manusiawi memakai `rdfs:label`, `skos:prefLabel`, dan
 - **Fase**: individu spesifik, mis. `FaseAnakanTanaman`, `FaseMatangSusu`,
   `FaseVegetatifUmum`; kelasnya `FaseAnakan`, `FasePemasakan`, `FaseVegetatif`.
 - **Gejala**: pengamatan adalah individu dari subclass `Gejala*`; konsep
-  kanonik adalah individu `GejalaKanonik` (25 konsep).
+  kanonik adalah individu `GejalaKanonik` (28 konsep).
 - **Pengendalian**: aksi kanonik adalah individu dari subclass `Pengendalian*`
   (48 aksi kanonik).
 - **Observasi eksternal**: ID semantik, mis.

@@ -46,8 +46,8 @@ Ontology final dipisah menjadi dua artefak:
 
 | Artefak | Isi | Dipakai oleh |
 |---|---|---|
-| `04_ontology/ontology_md_inferred.ttl` | **38.754 triple**, **2.201 individu**, **147 kelas TBox PTP**, **36 aturan SWRL**, dan **53 diagnosis demo**. Closure Pellet penuh: hasil SWRL, kategori penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1), tipe superclass, dan `owl:disjointWith`. | **Runtime**: Fuseki (`load-ontology.ps1`) **dan** Java/Node (`ONTOLOGY_FILE_PATH`) |
-| `04_ontology/ontology_md.ttl` | **33.117 triple**: asserted + hasil enrichment + SWRL. Artefak untuk Protégé/inspeksi dan fallback offline; tidak dipakai runtime. | Protégé, verifikasi manual, fallback |
+| `04_ontology/ontology_md_inferred.ttl` | **38.899 triple**, **2.210 individu**, **147 kelas TBox PTP**, **36 aturan SWRL**, dan **53 diagnosis demo**. Closure Pellet penuh: hasil SWRL, kategori penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1), tipe superclass, dan `owl:disjointWith`. | **Runtime**: Fuseki (`load-ontology.ps1`) **dan** Java/Node (`ONTOLOGY_FILE_PATH`) |
+| `04_ontology/ontology_md.ttl` | **33.263 triple**: asserted + hasil enrichment + SWRL. Artefak untuk Protégé/inspeksi dan fallback offline; tidak dipakai runtime. | Protégé, verifikasi manual, fallback |
 
 Runtime memakai satu sumber, yaitu `ontology_md_inferred.ttl`. Java memuat
 file yang sama dengan Fuseki sehingga checksum Node, Java, dan dataset
@@ -233,7 +233,8 @@ Error:
 | GET | `/api/phases` | Daftar fase pertumbuhan; filter `?plantId=Padi` |
 | GET | `/api/varieties` | Daftar varietas + catatan tahan/rentan; filter `?plantId=Padi` |
 | GET | `/api/conditions?plantId=Padi` | Grup kondisi lingkungan untuk diagnosis dan rekomendasi varietas |
-| GET | `/api/practices` | Daftar teknik budidaya untuk konteks rekomendasi varietas |
+| GET | `/api/conditions/options` | Pilihan kuesioner lingkungan dari individu `Kondisi*` ontology |
+| GET | `/api/practices?plantId=Padi` | Kelas praktik budidaya yang tercatat untuk tanaman; tanpa `plantId` memakai daftar umum |
 | GET | `/api/knowledge/stats` | Statistik global ontology (tanaman, penyakit, gejala, varietas, triple) |
 
 `:id` menerima local name (`Padi`, `PenyakitBlasPadi`) atau IRI penuh.
@@ -259,6 +260,12 @@ Setiap konsep membawa `code` (dari `kodeGejala`) dan `isGeneric` (bagian
 `BuktiPengendalian` milik penyakit tersebut. Deskripsi global
 `ptp:deskripsiPengendalian` hanya dipakai sebagai fallback, sehingga
 pengendalian tidak menampilkan kalimat dari penyakit atau tanaman lain.
+
+`riskFactors[]` memuat `category` dari `ptp:klasifikasiTurunan`, `description`
+dari `ptp:kondisi` (fallback `skos:definition`), dan `evidence` dari
+`BuktiSumber` (`quote`, `source`, `locator`, `quality`). Frontend memakai field
+ini untuk menjelaskan faktor risiko; tidak ada ambang atau angka yang
+dikarang.
 
 ### Diagnosis
 
@@ -355,22 +362,41 @@ Skenario demo: `../08_documentation/demo-m5.md`.
 {
   "plantId": "Padi",
   "varietyId": "VarietasBondoyudo",
-  "conditionIds": ["Curah hujan tinggi"],
-  "practiceIds": ["PemupukanBerimbang"]
+  "conditionIds": ["KondisiCurahHujanTinggi", "KondisiSuhuHangat"],
+  "practiceIds": ["PraktikPemupukanBerimbang"]
 }
 ```
 
 - `plantId` wajib.
 - `diseaseId` opsional; dipertahankan untuk kompatibilitas.
 - `varietyId` opsional sebagai varietas pembanding.
-- `conditionIds` opsional; divalidasi terhadap `memilikiKondisiTumbuh` tanaman.
-- `practiceIds` opsional; divalidasi terhadap daftar `/api/practices`.
+- `conditionIds` opsional; menerima `id`, `iri`, atau `label`, divalidasi
+  terhadap pilihan lingkungan dari `/api/conditions/options` dan
+  `memilikiKondisiTumbuh` tanaman (kompatibilitas deep link lama).
+- `practiceIds` opsional; divalidasi terhadap `memilikiPraktikAnjuran` tanaman
+  (kelas praktik dari `/api/practices?plantId=`).
 
 Response memuat `characteristics[]` per varietas (`umurPanen`, `potensiHasil`,
-`pemasakan`, `tinggiTanaman`, `ketahananPenyakit`, `lingkungan`,
-`teknikBudidaya`) dengan status `recorded`/`not_recorded`, `environment[]`,
-`practices[]`, `recommendationScore`, dan bukti sumber. Karakteristik
-agronomis yang belum ada di sumber ditandai `not_recorded`, bukan dikarang.
+`pemasakan`, `tinggiTanaman`, `ketahananPenyakit`) dengan status
+`recorded`/`not_recorded`, `recommendationScore`, dan bukti sumber.
+`environmentAssessment[]` membandingkan jawaban lingkungan dengan kondisi
+tumbuh tanaman; `environmentRisk[]` berisi penyakit yang berisiko muncul pada
+kondisi terpilih. Keduanya memengaruhi peringkat melalui ketahanan varietas.
+Setiap item `environmentAssessment[]` juga memuat `riskDiseases[]`,
+`varietyImpact`, `explanation`, dan `rules[]`. `explanation` disusun backend
+dari data ontology; `rules[]` menunjuk label SWRL
+(`RuleRisikoLingkungan`, `RuleRekomendasiVarietasTahan`) sebagai dasar, bukan
+teks bebas dari reasoner. `varieties[].recommendationReasons[]` menjelaskan
+alasan peringkat tiap varietas.
+`context.practices[]` berisi praktik yang dipilih, sedangkan
+`context.recommendedPractices[]` berisi praktik anjuran tanaman sebagai
+konteks. Praktik belum memengaruhi peringkat karena belum ada relasi langsung
+praktik → varietas di ontology.
+
+`/api/practices?plantId=` menandai kelas subtree `Pupuk` dengan
+`isInput: true`; frontend M3 tidak menampilkan kelas tersebut sebagai
+pertanyaan praktik. Karakteristik agronomis yang belum ada di sumber ditandai
+`not_recorded`, bukan dikarang.
 
 ### Reasoning (Java)
 

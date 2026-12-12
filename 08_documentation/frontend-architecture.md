@@ -74,9 +74,9 @@ Status input yang berlaku:
 
 | Modul | Wajib | Opsional |
 |---|---|---|
-| M1 | tanaman, gejala (min. 1) | varietas, fase, jumlah kandidat |
+| M1 | tanaman, gejala (min. 1) | varietas, jumlah kandidat |
 | M2 | penyakit | tanaman (filter) |
-| M3 | tanaman | varietas pembanding, kondisi lingkungan, teknik budidaya |
+| M3 | tanaman | varietas pembanding, kuesioner lingkungan, praktik budidaya |
 | M4 | tanaman, fase | — |
 | M5 | penyakit | tanaman (filter) |
 
@@ -98,7 +98,7 @@ Jika backend gagal, UI menampilkan `ErrorState` dengan tombol coba lagi.
 `DiagnosisContext` menyimpan:
 
 - tanaman terpilih
-- fase pertumbuhan terpilih (opsional)
+- varietas terpilih (opsional)
 - gejala terpilih
 - `topN`
 - hasil diagnosis terakhir
@@ -151,10 +151,16 @@ tidak mengubah ranking.
 
 ## Batasan yang disengaja
 
-- Wizard diagnosis: tanaman, varietas opsional, fase tumbuh opsional, gejala,
-  lalu konfirmasi.
-- Fase pertumbuhan didukung lewat `phaseId`; M3 memakai varietas, kondisi
-  lingkungan, dan teknik budidaya sebagai input rekomendasi.
+- Wizard diagnosis: tanaman, varietas opsional, gejala, lalu konfirmasi.
+  Tidak ada input fase pertumbuhan di UI.
+- M3 memakai kuesioner lingkungan dan praktik budidaya. Pilihan lingkungan
+  berasal dari `/api/conditions/options`; praktik berasal dari
+  `/api/practices?plantId=`. Lingkungan memengaruhi peringkat lewat penyakit
+  risiko, sedangkan praktik ditampilkan sebagai konteks. Hasil M3 menampilkan
+  penjelasan per kelompok lingkungan (`explanation`, `riskDiseases`,
+  `varietyImpact`, `rules`) dan alasan per varietas
+  (`recommendationReasons` + detail bukti). Label aturan SWRL dipakai sebagai
+  provenance, bukan sebagai teks naratif dari reasoner.
 - M1 tidak memakai kondisi lingkungan; kondisi lingkungan hanya ada di M3.
 - Tidak ada filter tipe patogen di katalog karena list endpoint tidak membawa
   field tersebut.

@@ -2,9 +2,17 @@ import { Router } from "express";
 
 import { InvalidRequestError } from "../lib/errors.js";
 import { ok } from "../lib/response.js";
-import { listConditionGroups } from "../services/knowledge.service.js";
+import {
+  listConditionGroups,
+  listEnvironmentOptions,
+} from "../services/knowledge.service.js";
 
 const router = Router();
+
+router.get("/options", async (_req, res) => {
+  const groups = await listEnvironmentOptions();
+  res.json(ok(res, { count: groups.length, items: groups }));
+});
 
 router.get("/", async (req, res) => {
   const plantId = req.query["plantId"];

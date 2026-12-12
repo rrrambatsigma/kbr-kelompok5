@@ -1,13 +1,29 @@
 # Modul M3 — Rekomendasi Varietas
 
 Modul mandiri untuk merekomendasikan varietas tanaman pangan beserta
-karakteristiknya, dengan konteks kondisi lingkungan dan teknik budidaya.
+karakteristiknya. Lingkungan dan budidaya diisi lewat kuesioner, bukan
+checkbox level tanaman.
 
 ## Route
 
-- `/rekomendasi-varietas` — input
+- `/rekomendasi-varietas` — input kuesioner
 - `/rekomendasi-varietas/result` — hasil
-- Deep link: `/rekomendasi-varietas/result?plantId=Padi&varietyId=VarietasBondoyudo`
+- Deep link hasil:
+  `/rekomendasi-varietas/result?plantId=Padi&conditionIds=KondisiCurahHujanTinggi&practiceIds=PraktikPemupukanBerimbang`
+
+## Alur input
+
+1. **Tanaman** — wajib.
+2. **Lingkungan** — kuesioner opsional: curah hujan, suhu, kondisi tanah,
+   kelembapan udara, dan intensitas cahaya.
+3. **Budidaya** — pertanyaan ya/tidak untuk praktik anjuran tanaman.
+4. **Konfirmasi** — ringkasan sebelum hasil.
+
+Pilihan lingkungan berasal dari individu ontology `Kondisi*` melalui
+`GET /api/conditions/options`. Daftar praktik berasal dari
+`GET /api/practices?plantId=` dan hanya memakai kelas praktik; subtree
+`Pupuk` (mis. Urea, NPK, KCl) ditandai `isInput` dan tidak ditampilkan sebagai
+pertanyaan.
 
 ## API
 
@@ -17,46 +33,54 @@ karakteristiknya, dengan konteks kondisi lingkungan dan teknik budidaya.
 {
   "plantId": "Padi",
   "varietyId": "VarietasBondoyudo",
-  "conditionIds": ["Curah hujan tinggi"],
-  "practiceIds": ["PemupukanBerimbang"]
+  "conditionIds": ["KondisiCurahHujanTinggi", "KondisiSuhuHangat"],
+  "practiceIds": ["PraktikPemupukanBerimbang"]
 }
 ```
 
 `diseaseId` masih diterima untuk kompatibilitas, tetapi tidak lagi wajib dan
-tidak dipakai UI baru.
-
-## Input
-
-- tanaman dari `GET /api/plants` — **wajib**;
-- varietas dari `GET /api/varieties?plantId=` — **opsional** (pembanding);
-- kondisi lingkungan dari `GET /api/conditions?plantId=` — **opsional**
-  (hanya grup `kind: growth`);
-- teknik budidaya dari `GET /api/practices` — **opsional**.
-
-Status wajib/opsional tampil sebagai badge di samping label input.
+tidak dipakai UI baru. `conditionIds` menerima `id`, `iri`, atau `label`
+(tidak peka urutan) agar deep link lama tetap bekerja. `practiceIds` menerima
+`id`, `iri`, atau `label`.
 
 ## Output
 
-- daftar rekomendasi varietas, diurutkan dari kelengkapan data, bukti, dan
-  varietas pembanding;
-- karakteristik per varietas:
-  - umur panen,
-  - potensi hasil,
-  - tinggi tanaman,
-  - ketahanan penyakit,
-  - kesesuaian lingkungan,
-  - teknik budidaya;
-- status `recorded` / `not_recorded` untuk setiap karakteristik;
-- bukti sumber;
-- catatan gap data.
+- daftar rekomendasi varietas, diurutkan dari kelengkapan data, bukti,
+  ketahanan, dan ketahanan terhadap penyakit risiko lingkungan;
+- karakteristik per varietas: umur panen, potensi hasil, tinggi tanaman,
+  dan ketahanan penyakit;
+- `environmentAssessment[]`: jawaban lingkungan, kondisi tumbuh tanaman,
+  status `sesuai` / `tidak_sesuai` / `belum_diisi` / `tidak_tercatat`, serta
+  `explanation`, `riskDiseases[]`, `varietyImpact`, dan `rules[]`;
+- `environmentRisk[]`: penyakit yang berisiko muncul pada kondisi lingkungan
+  terpilih, beserta kondisi yang memengaruhinya;
+- `recommendationReasons[]` per varietas: alasan ketahanan terhadap penyakit
+  risiko, kelengkapan karakteristik, dan dukungan sumber;
+- `context.practices[]`: praktik yang dipilih pengguna;
+- `context.recommendedPractices[]`: praktik anjuran tanaman sebagai konteks;
+- bukti sumber dan catatan gap data.
+
+Penjelasan per bagian lingkungan disusun backend dari data ontology. Label
+`RuleRisikoLingkungan` dan `RuleRekomendasiVarietasTahan` ditampilkan sebagai
+dasar aturan; SWRL menghasilkan relasi, bukan teks naratif. Tidak ada ambang
+atau klaim baru yang dikarang. Kartu varietas juga menyediakan bagian
+**Detail & sumber** berisi catatan varietas dan kutipan bukti.
+
+## Pengaruh ke peringkat
+
+- Lingkungan memengaruhi peringkat melalui `ptp:diserangPenyakit` →
+  `ptp:dipengaruhiOleh` → `ptp:menggambarkanKondisi`. Varietas yang tahan
+  terhadap penyakit risiko mendapat nilai lebih tinggi.
+- Praktik budidaya belum punya relasi langsung ke varietas di ontology,
+  sehingga ditampilkan sebagai konteks/gap dan tidak mengubah peringkat.
 
 ## Batasan data
 
 - 79 varietas, 76 punya `tahanTerhadap`, 4 punya `rentanTerhadap`.
 - Karakteristik agronomis baru sedikit yang tercatat eksplisit di sumber.
   Contoh: Vima 2 tercatat “hasil tinggi, umur genjah, masak serempak”.
-- Belum ada relasi varietas × kondisi lingkungan atau varietas × teknik
-  budidaya. Kesesuaian lingkungan/budidaya masih level tanaman.
+- Belum ada relasi varietas → kondisi lingkungan atau varietas → praktik
+  budidaya. Kesesuaian lingkungan masih level tanaman.
 - Nilai yang tidak ada di sumber ditampilkan “Belum tercatat”; tidak dikarang.
 
 ## File

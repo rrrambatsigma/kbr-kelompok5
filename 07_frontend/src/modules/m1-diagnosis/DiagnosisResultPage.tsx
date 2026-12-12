@@ -20,7 +20,12 @@ import { EmptyState } from "../../components/common/EmptyState";
 import { EntityPhoto } from "../../components/common/EntityPhoto";
 import { PageHeader } from "../../components/common/PageHeader";
 import { getDisease } from "../../services/api/diseases";
-import type { Control, DiseaseDetail, EntityImage } from "../../types/api";
+import type {
+  Control,
+  DiseaseDetail,
+  EntityImage,
+  RiskFactor,
+} from "../../types/api";
 import {
   categoryLabel,
   formatRiskFactorLabel,
@@ -37,18 +42,6 @@ function evidenceLabel(evidence: ReasoningEvidence): string {
   return "Cocok persis dengan pengamatan";
 }
 
-function phaseMatchLabel(
-  match: DiagnosisCandidate["phaseMatch"]
-): string {
-  if (match === "match") {
-    return "Sesuai fase";
-  }
-  if (match === "mismatch") {
-    return "Fase berbeda";
-  }
-  return "Fase belum tercatat";
-}
-
 function EvidenceRow({
   evidence,
   definition,
@@ -60,13 +53,15 @@ function EvidenceRow({
 }) {
   return (
     <li className="flex items-start gap-2 rounded-xl border border-border bg-white p-3">
-      <EntityPhoto
-        image={image}
-        alt={`Gejala ${evidence.symptomLabel}`}
-        className="h-11 w-11 shrink-0"
-        rounded="rounded-lg"
-        fallback={<Leaf className="h-4 w-4" aria-hidden="true" />}
-      />
+      {image && (
+        <EntityPhoto
+          image={image}
+          alt={`Gejala ${evidence.symptomLabel}`}
+          className="h-11 w-11 shrink-0"
+          rounded="rounded-lg"
+          fallback={<Leaf className="h-4 w-4" aria-hidden="true" />}
+        />
+      )}
       {evidence.type === "exact" ? (
         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
       ) : (
@@ -90,11 +85,9 @@ function EvidenceRow({
 function CandidateCard({
   candidate,
   rank,
-  showPhase,
 }: {
   candidate: DiagnosisCandidate;
   rank: number;
-  showPhase: boolean;
 }) {
   return (
     <article className="card flex flex-col gap-3 p-4">
@@ -110,12 +103,6 @@ function CandidateCard({
             <p className="mt-0.5 text-[11px] text-muted">
               {categoryLabel(candidate.category)}
             </p>
-            {showPhase && (
-              <p className="mt-1 text-[11px] font-semibold text-secondary">
-                {phaseMatchLabel(candidate.phaseMatch)}
-              </p>
-            )}
-
           </div>
         </div>
         <Badge tone={candidate.matchedCount === candidate.selectedCount ? "success" : "neutral"}>
@@ -185,21 +172,30 @@ export function DiagnosisResultPage() {
     }));
   }, [detail, topCandidate]);
 
-  const riskFactors = useMemo(() => {
+  const riskFactors: RiskFactor[] = useMemo(() => {
     const candidateFactors = topCandidate?.riskFactors ?? [];
-    const source =
-      candidateFactors.length > 0
-        ? candidateFactors
-        : (detail?.riskFactors ?? []);
+    const detailFactors = detail?.riskFactors ?? [];
+    const detailById = new Map(detailFactors.map((factor) => [factor.id, factor]));
+    const source = candidateFactors.length > 0 ? candidateFactors : detailFactors;
     const seen = new Set<string>();
 
-    return source.filter((factor) => {
-      if (seen.has(factor.id)) {
-        return false;
-      }
-      seen.add(factor.id);
-      return true;
-    });
+    return source
+      .filter((factor) => {
+        if (seen.has(factor.id)) {
+          return false;
+        }
+        seen.add(factor.id);
+        return true;
+      })
+      .map(
+        (factor) =>
+          detailById.get(factor.id) ?? {
+            ...factor,
+            category: null,
+            description: null,
+            evidence: null,
+          }
+      );
   }, [detail, topCandidate]);
 
   const symptomsById = useMemo(() => {
@@ -212,6 +208,16 @@ export function DiagnosisResultPage() {
     }
     return symptoms;
   }, [result]);
+
+  const representativeSymptom = useMemo(() => {
+    for (const evidence of topCandidate?.evidence ?? []) {
+      const symptom = symptomsById.get(evidence.symptomId);
+      if (symptom?.image) {
+        return symptom;
+      }
+    }
+    return null;
+  }, [symptomsById, topCandidate]);
 
   if (result === null || topCandidate === null) {
     return (
@@ -283,12 +289,6 @@ export function DiagnosisResultPage() {
               Varietas: {result.input.varietyLabel}
             </Badge>
           )}
-          {result.input.phaseLabel !== null && (
-            <Badge tone="neutral">
-              <Leaf className="h-3 w-3" aria-hidden="true" />
-              Fase: {result.input.phaseLabel}
-            </Badge>
-          )}
           <Badge tone="neutral">{result.input.symptoms.length} gejala</Badge>
           <Badge tone="neutral">
             {result.input.topN} kemungkinan ditampilkan
@@ -300,13 +300,15 @@ export function DiagnosisResultPage() {
               key={symptom.id}
               className="flex items-start gap-2 rounded-xl bg-surface-low px-3 py-2 text-[11px] text-foreground"
             >
-              <EntityPhoto
-                image={symptom.image}
-                alt={`Gejala ${symptom.label}`}
-                className="h-11 w-11 shrink-0"
-                rounded="rounded-lg"
-                fallback={<Leaf className="h-3.5 w-3.5" aria-hidden="true" />}
-              />
+              {symptom.image && (
+                <EntityPhoto
+                  image={symptom.image}
+                  alt={`Gejala ${symptom.label}`}
+                  className="h-11 w-11 shrink-0"
+                  rounded="rounded-lg"
+                  fallback={<Leaf className="h-3.5 w-3.5" aria-hidden="true" />}
+                />
+              )}
               <span className="min-w-0">
                 <span className="block font-medium">{symptom.label}</span>
                 {symptom.definition && (
@@ -356,14 +358,20 @@ export function DiagnosisResultPage() {
           <div className="rounded-2xl bg-gradient-to-br from-[#174b35] via-[#1d5f43] to-[#2f7a52] p-5 text-white">
             <div className="mb-4 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
               <EntityPhoto
-                image={detail?.image}
-                alt={`Ilustrasi gejala ${topCandidate.label}`}
+                image={representativeSymptom?.image ?? null}
+                alt={
+                  representativeSymptom
+                    ? `Foto gejala ${representativeSymptom.label}`
+                    : `Foto gejala ${topCandidate.label} belum tersedia`
+                }
                 className="h-40 w-full"
                 rounded="rounded-2xl"
                 fallback={<Microscope className="h-7 w-7" aria-hidden="true" />}
               />
               <p className="px-3 py-2 text-[10px] text-white/55">
-                Foto gejala representatif
+                {representativeSymptom?.image
+                  ? `Foto gejala: ${representativeSymptom.label}`
+                  : "Foto gejala belum tersedia"}
               </p>
             </div>
             <p className="text-[11px] font-semibold uppercase tracking-wider text-white/70">
@@ -387,12 +395,6 @@ export function DiagnosisResultPage() {
                 {topCandidate.matchedCount}/{topCandidate.selectedCount} gejala
                 terpilih
               </span>
-              {result.input.phaseLabel !== null && (
-                <span className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-semibold">
-                  {phaseMatchLabel(topCandidate.phaseMatch)}
-                </span>
-              )}
-
             </div>
           </div>
 
@@ -468,7 +470,12 @@ export function DiagnosisResultPage() {
             {topCandidate.unmatchedSelectedSymptoms.length > 0 && (
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted">
-                  Gejala belum dijelaskan kandidat ini
+                  Gejala yang tidak dijelaskan kandidat ini
+                </p>
+                <p className="mt-1 text-[11px] leading-5 text-muted">
+                  Gejala ini Anda pilih, tetapi tidak tercatat sebagai gejala
+                  penyakit ini. Bisa jadi gejala umum, gejala penyakit lain, atau
+                  data ontology belum lengkap.
                 </p>
                 <ul className="mt-2 space-y-1.5">
                   {topCandidate.unmatchedSelectedSymptoms.map((symptom) => (
@@ -476,13 +483,6 @@ export function DiagnosisResultPage() {
                       key={symptom.id}
                       className="flex items-start gap-2 text-xs text-muted"
                     >
-                      <EntityPhoto
-                        image={symptom.image}
-                        alt={`Gejala ${symptom.label}`}
-                        className="h-11 w-11 shrink-0"
-                        rounded="rounded-lg"
-                        fallback={<Leaf className="h-3.5 w-3.5" aria-hidden="true" />}
-                      />
                       <XCircle
                         className="mt-0.5 h-3.5 w-3.5 shrink-0 text-warning"
                         aria-hidden="true"
@@ -530,9 +530,30 @@ export function DiagnosisResultPage() {
                       className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-warning"
                       aria-hidden="true"
                     />
-                    <span className="text-sm leading-6 text-foreground">
-                      {formatRiskFactorLabel(factor.label)}
-                    </span>
+                    <div className="min-w-0 space-y-1">
+                      <p className="text-sm font-medium leading-6 text-foreground">
+                        {factor.category?.trim() ||
+                          formatRiskFactorLabel(factor.label)}
+                      </p>
+                      {factor.description && (
+                        <p className="text-xs leading-5 text-muted first-letter:uppercase">
+                          {factor.description}
+                        </p>
+                      )}
+                      {factor.evidence?.quote && (
+                        <blockquote className="border-l-2 border-warning/30 pl-2 text-[11px] italic leading-5 text-muted">
+                          “{factor.evidence.quote}”
+                        </blockquote>
+                      )}
+                      {factor.evidence?.source && (
+                        <p className="text-[10px] leading-4 text-muted">
+                          Sumber: {factor.evidence.source}
+                          {factor.evidence.locator
+                            ? ` · ${factor.evidence.locator}`
+                            : ""}
+                        </p>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -600,7 +621,6 @@ export function DiagnosisResultPage() {
                     key={candidate.diseaseId}
                     candidate={candidate}
                     rank={index + 2}
-                    showPhase={result.input.phaseId !== null}
                   />
                 ))}
               </div>

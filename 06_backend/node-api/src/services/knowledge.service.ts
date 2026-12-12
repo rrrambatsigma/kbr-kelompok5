@@ -91,13 +91,26 @@ export interface PathogenSummary extends NamedEntity {
   scientificName: string | null;
 }
 
+export interface RiskFactorEvidence {
+  quote: string | null;
+  source: string | null;
+  locator: string | null;
+  quality: string | null;
+}
+
+export interface RiskFactorSummary extends NamedEntity {
+  category: string | null;
+  description: string | null;
+  evidence: RiskFactorEvidence | null;
+}
+
 export interface DiseaseDetail extends DiseaseSummary {
   symptoms: SymptomSummary[];
   controls: ControlSummary[];
   pathogens: PathogenSummary[];
   parts: NamedEntity[];
   phases: NamedEntity[];
-  riskFactors: NamedEntity[];
+  riskFactors: RiskFactorSummary[];
   plantGrowthConditions: NamedEntity[];
 }
 
@@ -136,6 +149,143 @@ export interface ConditionGroup {
   label: string;
   kind: "risk" | "growth";
   diseaseCount: number;
+}
+
+export interface PracticeSummary extends NamedEntity {
+  definition: string | null;
+  /**
+   * true untuk kelas sarana produksi (subtree `Pupuk`, mis. Pupuk Urea).
+   * Frontend M3 hanya menampilkan praktik budidaya, bukan jenis pupuk.
+   */
+  isInput: boolean;
+}
+
+export interface EnvironmentOptionGroup {
+  key: string;
+  label: string;
+  options: NamedEntity[];
+}
+
+/**
+ * Dimensi kuesioner lingkungan M3. ID diambil dari individu ontology
+ * `Kondisi*`; label/IRI tetap dibaca dari Fuseki, bukan dikarang di UI.
+ */
+const ENVIRONMENT_OPTION_GROUPS: Array<{
+  key: string;
+  label: string;
+  ids: string[];
+}> = [
+  {
+    key: "curahHujan",
+    label: "Curah hujan",
+    ids: [
+      "KondisiCurahHujanRendah",
+      "KondisiCurahHujanSedang",
+      "KondisiCurahHujanTinggi",
+    ],
+  },
+  {
+    key: "suhu",
+    label: "Suhu udara",
+    ids: [
+      "KondisiSuhuDingin",
+      "KondisiSuhuSedang",
+      "KondisiSuhuHangat",
+    ],
+  },
+  {
+    key: "tanah",
+    label: "Kondisi tanah",
+    ids: [
+      "KondisiTanahAsam",
+      "KondisiTanahNetral",
+      "KondisiTanahBasa",
+    ],
+  },
+  {
+    key: "kelembapanUdara",
+    label: "Kelembapan udara",
+    ids: [
+      "KondisiKelembapanUdaraRendah",
+      "KondisiKelembapanUdaraSedang",
+      "KondisiKelembapanUdaraTinggi",
+    ],
+  },
+  {
+    key: "cahaya",
+    label: "Intensitas cahaya",
+    ids: [
+      "KondisiCahayaRendah",
+      "KondisiCahayaSedang",
+      "KondisiCahayaTinggi",
+    ],
+  },
+];
+
+export function environmentGroupForCondition(conditionId: string): string | null {
+  const normalized = conditionId.trim();
+  if (normalized === "") {
+    return null;
+  }
+  for (const group of ENVIRONMENT_OPTION_GROUPS) {
+    if (group.ids.includes(normalized)) {
+      return group.key;
+    }
+  }
+  return null;
+}
+
+export async function listEnvironmentOptions(): Promise<
+  EnvironmentOptionGroup[]
+> {
+  const allIds = ENVIRONMENT_OPTION_GROUPS.flatMap((group) => group.ids);
+  const values = allIds.map((id) => `<${toIri(id)}>`).join(" ");
+
+  const result = await select(`
+    ${PREFIXES}
+    SELECT ?condition ?label ?definition
+    WHERE {
+      VALUES ?condition { ${values} }
+      OPTIONAL { ?condition rdfs:label ?label }
+      OPTIONAL { ?condition rdfs:comment ?definition }
+    }
+  `);
+
+  const byIri = new Map<
+    string,
+    { id: string; iri: string; label: string; definition: string | null }
+  >();
+
+  for (const row of result.results.bindings) {
+    const iri = termValue(row, "condition");
+    if (iri === undefined) {
+      continue;
+    }
+    byIri.set(iri, {
+      id: localName(iri),
+      iri,
+      label: labelOrFallback(row, iri),
+      definition: termValue(row, "definition") ?? null,
+    });
+  }
+
+  return ENVIRONMENT_OPTION_GROUPS.map((group) => ({
+    key: group.key,
+    label: group.label,
+    options: group.ids
+      .map((id) => byIri.get(toIri(id)))
+      .filter(
+        (
+          item
+        ): item is {
+          id: string;
+          iri: string;
+          label: string;
+          definition: string | null;
+        } => item !== undefined
+      )
+      .map(({ id, iri, label }) => ({ id, iri, label })),
+  })).filter((group) => group.options.length > 0);
 }
 
 export interface KnowledgeStats {
@@ -815,12 +965,31 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
       `),
       rows(`
         ${PREFIXES}
-        SELECT DISTINCT ?factor ?label
+        SELECT ?factor
+               (SAMPLE(?label) AS ?label)
+               (SAMPLE(?category) AS ?category)
+               (SAMPLE(?condition) AS ?condition)
+               (SAMPLE(?definition) AS ?definition)
+               (SAMPLE(?quote) AS ?quote)
+               (SAMPLE(?source) AS ?source)
+               (SAMPLE(?locator) AS ?locator)
+               (SAMPLE(?quality) AS ?quality)
         WHERE {
           VALUES ?disease { <${iri}> }
           ?disease ptp:dipengaruhiOleh ?factor .
           OPTIONAL { ?factor rdfs:label ?label }
+          OPTIONAL { ?factor ptp:klasifikasiTurunan ?category }
+          OPTIONAL { ?factor ptp:kondisi ?condition }
+          OPTIONAL { ?factor skos:definition ?definition }
+          OPTIONAL {
+            ?factor ptp:didukungOleh ?evidence .
+            OPTIONAL { ?evidence ptp:kutipanSumber ?quote }
+            OPTIONAL { ?evidence ptp:dokumenSumber ?source }
+            OPTIONAL { ?evidence ptp:identifierSumber ?locator }
+            OPTIONAL { ?evidence ptp:catatanKualitas ?quality }
+          }
         }
+        GROUP BY ?factor
         ORDER BY ?label
       `),
       rows(`
@@ -904,7 +1073,7 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
     }),
     parts: namedEntities(partRows, "part"),
     phases: namedEntities(phaseRows, "phase"),
-    riskFactors: namedEntities(riskRows, "factor"),
+    riskFactors: riskFactors(riskRows),
     plantGrowthConditions: namedEntities(growthRows, "condition"),
   };
 }
@@ -935,6 +1104,30 @@ function namedEntities(
       id: localName(iri),
       iri,
       label: labelOrFallback(binding, iri),
+    };
+  });
+}
+
+function riskFactors(bindings: SparqlBinding[]): RiskFactorSummary[] {
+  return bindings.map((binding) => {
+    const iri = requireTerm(binding, "factor", "faktor risiko");
+    const quote = termValue(binding, "quote") ?? null;
+    const source = termValue(binding, "source") ?? null;
+    const locator = termValue(binding, "locator") ?? null;
+    const quality = termValue(binding, "quality") ?? null;
+    const hasEvidence =
+      quote !== null || source !== null || locator !== null || quality !== null;
+
+    return {
+      id: localName(iri),
+      iri,
+      label: labelOrFallback(binding, iri),
+      category: termValue(binding, "category") ?? null,
+      description:
+        termValue(binding, "condition") ??
+        termValue(binding, "definition") ??
+        null,
+      evidence: hasEvidence ? { quote, source, locator, quality } : null,
     };
   });
 }
@@ -1367,6 +1560,75 @@ export async function listConditionGroups(
 ): Promise<ConditionGroup[]> {
   const dataset = await getDiagnosisDataset(plantId);
   return dataset.conditionOptions;
+}
+
+/**
+ * Praktik budidaya yang tercatat untuk satu tanaman melalui ontology:
+ * `TanamanPangan ptp:memilikiPraktikAnjuran ?practice`,
+ * lalu ambil kelas `FaktorBudidaya` dari praktik tersebut.
+ *
+ * Yang dikembalikan adalah kelas praktik (mis. Pemupukan Berimbang, Jarak
+ * Tanam), bukan daftar praktik umum yang tidak terkait tanaman.
+ */
+export async function listPlantPractices(
+  plantId: string
+): Promise<PracticeSummary[]> {
+  const plantIri = toIri(plantId);
+
+  if (!(await plantExists(plantId))) {
+    throw new NotFoundError(`Tanaman tidak ditemukan: ${plantId}`);
+  }
+
+  const [result, inputClasses] = await Promise.all([
+    rows(`
+      ${PREFIXES}
+      SELECT DISTINCT ?practiceClass ?label ?definition
+      WHERE {
+        <${plantIri}> ptp:memilikiPraktikAnjuran ?practice .
+        ?practice a ?practiceClass .
+        ?practiceClass rdfs:subClassOf* ptp:FaktorBudidaya .
+        FILTER(?practiceClass != ptp:FaktorBudidaya)
+        OPTIONAL { ?practiceClass rdfs:label ?label }
+        OPTIONAL { ?practiceClass rdfs:comment ?definition }
+      }
+      ORDER BY ?label
+    `),
+    rows(`
+      ${PREFIXES}
+      SELECT DISTINCT ?practiceClass
+      WHERE {
+        ?practiceClass rdfs:subClassOf* <${toIri("Pupuk")}> .
+      }
+    `),
+  ]);
+
+  const inputIris = new Set(
+    inputClasses
+      .map((row) => termValue(row, "practiceClass"))
+      .filter((iri): iri is string => iri !== undefined)
+  );
+
+  const practices: PracticeSummary[] = [];
+  const seen = new Set<string>();
+
+  for (const row of result) {
+    const iri = termValue(row, "practiceClass");
+    if (iri === undefined || seen.has(iri)) {
+      continue;
+    }
+    seen.add(iri);
+    practices.push({
+      id: localName(iri),
+      iri,
+      label: labelOrFallback(row, iri),
+      definition: termValue(row, "definition") ?? null,
+      isInput: inputIris.has(iri),
+    });
+  }
+
+  return practices.sort((left, right) =>
+    left.label.localeCompare(right.label, "id")
+  );
 }
 
 export interface DiseaseRecommendations {

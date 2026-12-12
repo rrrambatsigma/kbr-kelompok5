@@ -1,7 +1,7 @@
 # Modul M1 — Diagnosis Penyakit
 
-Modul mandiri untuk identifikasi kemungkinan penyakit dari tanaman, varietas,
-fase pertumbuhan, dan gejala.
+Modul mandiri untuk mengidentifikasi kemungkinan penyakit dari tanaman,
+varietas (opsional), dan gejala. Tidak ada input fase pertumbuhan di UI.
 
 ## Route
 
@@ -13,15 +13,17 @@ fase pertumbuhan, dan gejala.
 - `POST /api/modules/diagnosis`
 - Alias lama: `POST /api/diagnosis`
 
+Backend masih menerima `phaseId` untuk kompatibilitas kontrak lama, tetapi
+frontend tidak mengirim dan tidak menampilkan input fase.
+
 ## Input
 
 Semua input **selection-only**; user hanya memilih opsi yang disediakan:
 
 - tanaman dari `GET /api/plants` — **wajib**;
 - varietas dari `GET /api/varieties?plantId=` — **opsional**;
-- fase dari `GET /api/phases?plantId=` — **opsional**;
 - gejala dari `GET /api/symptoms?plantId=` (konsep kanonik + definisi
-  singkat; definisi ikut dicari) — **wajib**, minimal satu;
+  singkat) — **wajib**, minimal satu;
 - jumlah kandidat 3/5/10 — **opsional** (default 5).
 
 Status wajib/opsional ditampilkan sebagai badge di samping label setiap input.
@@ -32,9 +34,17 @@ Kotak pencarian hanya memfilter daftar; tidak membuat opsi baru.
 
 - kandidat penyakit berperingkat + hitungan kecocokan aturan;
 - gejala cocok/tidak cocok dengan definisi singkat;
+- bagian **gejala yang tidak dijelaskan kandidat**: gejala yang dipilih user
+  tetapi tidak tercatat pada kandidat tersebut. Ini bukan error; bagian ini
+  menunjukkan ketidakpastian dan alasan skor kecocokan turun. Relasi ontology
+  hanya ditambah bila valid dan punya sumber;
 - bukti exact/kanonik;
-- pengendalian dan faktor risiko;
-- kecocokan fase.
+- pengendalian dan faktor risiko. Faktor risiko memakai deskripsi dari
+  `kbr:kondisi` dan kutipan `BuktiSumber` bila tersedia, bukan ambang yang
+  dikarang;
+- foto utama diambil dari gejala yang benar-benar cocok. Gejala yang tidak
+  dijelaskan tidak menampilkan thumbnail agar tidak terlihat seperti foto
+  yang rusak.
 
 ## File
 

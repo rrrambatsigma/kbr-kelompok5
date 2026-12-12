@@ -17,18 +17,36 @@ export interface M3Evidence {
   page: string | null;
 }
 
+export interface M3RuleRef {
+  id: string;
+  label: string;
+}
+
+export type M3ReasonTone = "positive" | "warning" | "neutral";
+
+export interface M3VarietyReason {
+  id: string;
+  label: string;
+  detail: string;
+  tone: M3ReasonTone;
+}
+
+export interface M3VarietyImpact {
+  total: number;
+  resistant: number;
+  susceptible: number;
+  unknown: number;
+  resistantLabels: string[];
+  susceptibleLabels: string[];
+  unknownLabels: string[];
+}
+
 export interface M3Characteristic {
   id: string;
   label: string;
   value: string;
   status: "recorded" | "not_recorded";
   source: string | null;
-}
-
-export interface M3Match {
-  id: string;
-  label: string;
-  matched: boolean;
 }
 
 export interface M3Variety extends NamedEntity {
@@ -38,9 +56,30 @@ export interface M3Variety extends NamedEntity {
   comment: string | null;
   evidence: M3Evidence[];
   characteristics: M3Characteristic[];
-  environment: M3Match[];
-  practices: M3Match[];
   recommendationScore: number;
+  recommendationReasons: M3VarietyReason[];
+}
+
+export type EnvironmentAssessmentStatus =
+  | "sesuai"
+  | "tidak_sesuai"
+  | "belum_diisi"
+  | "tidak_tercatat";
+
+export interface M3EnvironmentAssessment {
+  key: string;
+  label: string;
+  selected: NamedEntity[];
+  suitable: NamedEntity[];
+  status: EnvironmentAssessmentStatus;
+  riskDiseases: M3EnvironmentRisk[];
+  varietyImpact: M3VarietyImpact | null;
+  explanation: string;
+  rules: M3RuleRef[];
+}
+
+export interface M3EnvironmentRisk extends NamedEntity {
+  conditions: NamedEntity[];
 }
 
 export interface RekomendasiVarietasResult {
@@ -51,8 +90,11 @@ export interface RekomendasiVarietasResult {
     varietyLabel: string | null;
     conditions: NamedEntity[];
     practices: NamedEntity[];
+    recommendedPractices: NamedEntity[];
     note: string | null;
   };
+  environmentAssessment: M3EnvironmentAssessment[];
+  environmentRisk: M3EnvironmentRisk[];
   varieties: M3Variety[];
   summary: {
     total: number;
