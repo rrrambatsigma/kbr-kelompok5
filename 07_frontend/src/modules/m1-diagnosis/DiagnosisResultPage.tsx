@@ -245,7 +245,7 @@ export function DiagnosisResultPage() {
     <ModulePage taskNo={1} label="Diagnosis" status="ready">
       <PageHeader
         eyebrow="Hasil Diagnosis"
-        title="Hasil Diagnosis & Rekomendasi Penanganan"
+        title="Hasil Diagnosis"
         description="Berdasarkan tanaman dan gejala yang dipilih, berikut kemungkinan penyakit beserta bukti dan pengendaliannya."
         actions={
           <Button variant="secondary" onClick={() => window.print()}>
@@ -420,13 +420,6 @@ export function DiagnosisResultPage() {
                 Identifikasi patogen
               </ModuleLink>
               <ModuleLink
-                moduleId="m3-rekomendasi-varietas"
-                to={`/rekomendasi-varietas/result?plantId=${encodeURIComponent(result.input.plantId)}`}
-                className="btn-secondary min-h-10 px-3 text-xs"
-              >
-                Rekomendasi varietas
-              </ModuleLink>
-              <ModuleLink
                 moduleId="m5-rekomendasi-pengendalian"
                 to={`/rekomendasi-pengendalian/result?diseaseId=${encodeURIComponent(topCandidate.diseaseId)}`}
                 className="btn-secondary min-h-10 px-3 text-xs"
@@ -473,9 +466,10 @@ export function DiagnosisResultPage() {
                   Gejala yang tidak dijelaskan kandidat ini
                 </p>
                 <p className="mt-1 text-[11px] leading-5 text-muted">
-                  Gejala ini Anda pilih, tetapi tidak tercatat sebagai gejala
-                  penyakit ini. Bisa jadi gejala umum, gejala penyakit lain, atau
-                  data ontology belum lengkap.
+                  Gejala ini tidak tercatat sebagai ciri penyakit ini menurut
+                  ontology. Gejala ini bisa jadi milik penyakit lain atau
+                  merupakan gejala umum. Relasi tidak ditambahkan otomatis tanpa
+                  sumber yang mendukung.
                 </p>
                 <ul className="mt-2 space-y-1.5">
                   {topCandidate.unmatchedSelectedSymptoms.map((symptom) => (

@@ -33,11 +33,17 @@ Kotak pencarian hanya memfilter daftar; tidak membuat opsi baru.
 ## Output
 
 - kandidat penyakit berperingkat + hitungan kecocokan aturan;
+- judul hasil hanya **Hasil Diagnosis**;
+- modul terkait hanya **Identifikasi patogen** dan **Rekomendasi
+  pengendalian**; rekomendasi varietas tidak ditautkan dari M1 karena tidak
+  membawa konteks penyakit;
 - gejala cocok/tidak cocok dengan definisi singkat;
 - bagian **gejala yang tidak dijelaskan kandidat**: gejala yang dipilih user
   tetapi tidak tercatat pada kandidat tersebut. Ini bukan error; bagian ini
   menunjukkan ketidakpastian dan alasan skor kecocokan turun. Relasi ontology
-  hanya ditambah bila valid dan punya sumber;
+  hanya ditambah bila valid dan punya sumber. Contoh: `Belang pada tanaman`
+  bukan ciri Bercak Daun; gejala itu tercatat pada Penyakit Belang/Mosaik,
+  sehingga tidak ditambahkan ke Bercak Daun;
 - bukti exact/kanonik;
 - pengendalian dan faktor risiko. Faktor risiko memakai deskripsi dari
   `kbr:kondisi` dan kutipan `BuktiSumber` bila tersedia, bukan ambang yang
