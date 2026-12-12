@@ -7,8 +7,8 @@
     "control_records_disease": 257,
     "control_records_chapter": 45,
     "metadata_rows": 63,
-    "named_individuals": 1658,
-    "triples": 26803,
+    "named_individuals": 1660,
+    "triples": 26838,
     "classes": 147,
     "object_properties": 47,
     "data_properties": 55
@@ -2284,7 +2284,7 @@
     "skipped_non_symptom": 45
   },
   "definitions": {
-    "filled": 438,
+    "filled": 440,
     "missing": 1241,
     "by_type": {
       "Angin": {
@@ -2583,8 +2583,8 @@
         "missing": 0
       },
       "JurnalIlmiah": {
-        "total": 21,
-        "filled": 21,
+        "total": 23,
+        "filled": 23,
         "missing": 0
       },
       "KelembapanTanah": {
@@ -3037,21 +3037,21 @@
       },
       {
         "disease": "PenyakitBulaiJagung",
-        "factor": "Kelembapan",
-        "min": "",
-        "max": "",
-        "value": "90",
-        "operator": ">",
-        "unit": "%"
-      },
-      {
-        "disease": "PenyakitBulaiJagung",
         "factor": "Suhu",
         "min": "",
         "max": "",
         "value": "24",
         "operator": "<",
         "unit": "°C"
+      },
+      {
+        "disease": "PenyakitBulaiJagung",
+        "factor": "Kelembapan",
+        "min": "",
+        "max": "",
+        "value": "90",
+        "operator": ">",
+        "unit": "%"
       }
     ],
     "qualitative": [

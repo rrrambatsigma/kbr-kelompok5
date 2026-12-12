@@ -236,6 +236,46 @@ const ENVIRONMENT_OPTION_GROUPS: Array<{
   },
 ];
 
+/**
+ * Rentang kategori mengikuti ambang numerik SWRL di
+ * `04_ontology/kb/catalog.ttl`. Dipakai hanya untuk memberi konteks angka pada
+ * pilihan kuesioner; rentang kebutuhan tanaman tetap dibaca dari ontology.
+ */
+const CONDITION_THRESHOLD_RANGES: Record<
+  string,
+  { min: number | null; max: number | null; unit: string | null }
+> = {
+  KondisiCurahHujanRendah: { min: null, max: 1000, unit: "mm" },
+  KondisiCurahHujanSedang: { min: 1000, max: 2500, unit: "mm" },
+  KondisiCurahHujanTinggi: { min: 2500, max: null, unit: "mm" },
+  KondisiSuhuDingin: { min: null, max: 20, unit: "°C" },
+  KondisiSuhuSedang: { min: 20, max: 27, unit: "°C" },
+  KondisiSuhuHangat: { min: 27, max: null, unit: "°C" },
+  KondisiKelembapanUdaraRendah: { min: null, max: 60, unit: "%" },
+  KondisiKelembapanUdaraSedang: { min: 60, max: 80, unit: "%" },
+  KondisiKelembapanUdaraTinggi: { min: 80, max: null, unit: "%" },
+  KondisiCahayaRendah: { min: null, max: 8, unit: "jam" },
+  KondisiCahayaSedang: { min: 8, max: 12, unit: "jam" },
+  KondisiCahayaTinggi: { min: 12, max: null, unit: "jam" },
+};
+
+function thresholdRangeForCondition(
+  conditionId: string
+): EnvironmentValueRange | null {
+  const threshold = CONDITION_THRESHOLD_RANGES[conditionId];
+  if (threshold === undefined) {
+    return null;
+  }
+  return {
+    min: threshold.min,
+    max: threshold.max,
+    unit: threshold.unit,
+    label: rangeLabel(threshold.min, threshold.max, threshold.unit),
+    sourceId: null,
+    locator: "Ambang numerik ontology",
+  };
+}
+
 export function environmentGroupForCondition(conditionId: string): string | null {
   const normalized = conditionId.trim();
   if (normalized === "") {
@@ -322,12 +362,13 @@ export async function listEnvironmentOptions(
     if (iri === undefined) {
       continue;
     }
+    const plantRange = rangeByIri.get(iri) ?? null;
     byIri.set(iri, {
       id: localName(iri),
       iri,
       label: labelOrFallback(row, iri),
       definition: termValue(row, "definition") ?? null,
-      range: rangeByIri.get(iri) ?? null,
+      range: plantRange ?? thresholdRangeForCondition(localName(iri)),
     });
   }
 

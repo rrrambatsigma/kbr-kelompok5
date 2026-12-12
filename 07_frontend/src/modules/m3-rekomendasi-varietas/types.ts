@@ -70,6 +70,7 @@ export interface M3Variety extends NamedEntity {
 
 export type EnvironmentAssessmentStatus =
   | "sesuai"
+  | "sesuai_sebagian"
   | "tidak_sesuai"
   | "belum_diisi"
   | "tidak_tercatat";

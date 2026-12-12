@@ -1,6 +1,6 @@
 param(
     [string]$BaseUrl = "http://127.0.0.1:3000",
-    [int]$ExpectedTriples = 38899
+    [int]$ExpectedTriples = 44185
 )
 
 $ErrorActionPreference = "Stop"

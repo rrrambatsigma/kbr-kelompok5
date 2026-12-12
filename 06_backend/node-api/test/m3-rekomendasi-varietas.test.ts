@@ -7,6 +7,8 @@ import {
   buildEnvironmentRules,
   buildVarietyImpact,
   buildVarietyReasons,
+  environmentAssessmentStatus,
+  rangesOverlap,
   riskDiseasesForGroup,
 } from "../src/modules/m3-rekomendasi-varietas/explanations.js";
 import {
@@ -95,6 +97,62 @@ const blastRisk = {
   conditions: [rainCondition],
 };
 
+test("M3 menilai kesesuaian dari irisan rentang", () => {
+  const selected = {
+    id: "KondisiSuhuSedang",
+    iri: "urn:condition-moderate",
+    label: "Suhu sedang",
+    range: {
+      min: 20,
+      max: 27,
+      unit: "°C",
+      label: "20–27 °C",
+      sourceId: null,
+      locator: null,
+    },
+  };
+  const suitable = {
+    id: "KondisiSuhuHangat",
+    iri: "urn:condition-warm",
+    label: "Suhu hangat",
+    range: {
+      min: 25,
+      max: 30,
+      unit: "°C",
+      label: "25–30 °C",
+      sourceId: "SRC_EXT_057",
+      locator: "Temperature",
+    },
+  };
+
+  assert.equal(rangesOverlap(selected.range, suitable.range), true);
+  assert.equal(
+    environmentAssessmentStatus([selected], [suitable]),
+    "sesuai_sebagian"
+  );
+  assert.equal(
+    environmentAssessmentStatus(
+      [selected],
+      [
+        {
+          ...suitable,
+          id: "KondisiSuhuDingin",
+          label: "Suhu dingin",
+          range: { ...suitable.range, min: null, max: 20, label: "≤ 20 °C" },
+        },
+      ]
+    ),
+    "tidak_sesuai"
+  );
+  assert.equal(
+    environmentAssessmentStatus(
+      [{ ...selected, id: "KondisiSuhuHangat" }],
+      [suitable]
+    ),
+    "sesuai"
+  );
+});
+
 test("M3 menautkan penyakit risiko ke kelompok lingkungan yang dipilih", () => {
   const matched = riskDiseasesForGroup([rainCondition], [blastRisk]);
   assert.deepEqual(
@@ -169,6 +227,7 @@ test("M3 menyusun penjelasan dan dasar aturan per bagian lingkungan", () => {
     label: "Curah hujan",
     status: "sesuai",
     selected: [rainCondition],
+    suitable: [rainCondition],
     plantLabel: "Padi",
     riskDiseases: [blastRisk],
     varietyImpact: impact,
@@ -188,6 +247,7 @@ test("M3 menyusun penjelasan dan dasar aturan per bagian lingkungan", () => {
         label: "Cahaya rendah",
       },
     ],
+    suitable: [],
     plantLabel: "Padi",
     riskDiseases: [blastRisk],
     varietyImpact: impact,
@@ -236,6 +296,26 @@ test("M3 menyusun alasan rekomendasi varietas", () => {
   );
   assert.ok(!reasons.some((reason) => reason.id === "karakteristik-agronomis"));
   assert.ok(!reasons.some((reason) => reason.id === "dukungan-sumber"));
+});
+
+test("M3 meringkas penyakit risiko yang belum punya data ketahanan", () => {
+  const riskA = { ...blastRisk, id: "RisikoA", label: "Penyakit A" };
+  const riskB = { ...blastRisk, id: "RisikoB", label: "Penyakit B" };
+  const reasons = buildVarietyReasons(
+    {
+      resistantTo: [],
+      susceptibleTo: [],
+      characteristics: [],
+      evidence: [],
+    },
+    [riskA, riskB]
+  );
+
+  const unknown = reasons.filter(
+    (reason) => reason.id === "belum-tercatat-ringkasan"
+  );
+  assert.equal(unknown.length, 1);
+  assert.match(unknown[0]?.detail ?? "", /Penyakit A dan Penyakit B/);
 });
 
 test("M3 menolak request tanpa plantId", async () => {

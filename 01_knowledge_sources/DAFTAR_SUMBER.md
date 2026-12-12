@@ -8,15 +8,15 @@
 | Kelompok | Terdaftar | Terpakai | Baris/fakta |
 |---|---:|---:|---:|
 | Buku dan Dokumen Lokal | 7 | 6 | 2055 |
-| Artikel Jurnal | 21 | 19 | 84 |
-| Publikasi Instansi / Extension | 42 | 40 | 170 |
+| Artikel Jurnal | 23 | 21 | 90 |
+| Publikasi Instansi / Extension | 42 | 40 | 173 |
 | Basis Data | 61 | 61 | 158 |
 | Repositori Akademik | 1 | 1 | 6 |
 | Ontologi Rujukan | 3 | 0 | 0 |
 | Kurasi Pakar | 1 | 1 | 62 |
-| **Total** | **136** | **128** | **2535** |
+| **Total** | **138** | **130** | **2544** |
 
-Status verifikasi: `binary_pdf` = 1, `blocked_403` = 1, `excluded` = 1, `verified` = 132, `verified_access_vector_only` = 1
+Status verifikasi: `binary_pdf` = 1, `blocked_403` = 1, `excluded` = 1, `verified` = 134, `verified_access_vector_only` = 1
 
 Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia adalah artefak ekstraksi teks di `02_extraction/` dan `00_sumber_data/`.
 
@@ -227,6 +227,20 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 - **Dipakai untuk:** patogen (1 baris)
 - **Catatan:** Tidak ditemukan DOI di halaman jurnal; URL artikel.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
 
+### SRC_EXT_128 — Varietas Unggul Baru Padi untuk Mengantisipasi Ledakan Penyakit Tungro
+
+- **Sitasi:** Fausiah T. Ladja; I Nyoman Widiarta (2012). *Varietas Unggul Baru Padi untuk Mengantisipasi Ledakan Penyakit Tungro*. IPTEK Tanaman Pangan. https://repository.pertanian.go.id/server/api/core/bitstreams/3bdd9da5-b440-48c0-a750-b12fae27e2e7/content. Diakses 2026-12-13.
+- **Status:** `verified`
+- **Dipakai untuk:** varietas (2 baris)
+- **Catatan:** Full PDF accessible; data HDB Tukad Unda dan Tukad Balian pada hlm. 21; tidak ditemukan DOI di artikel.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv
+
+### SRC_EXT_129 — Pengendalian Penyakit Tanaman Padi Berwawasan Lingkungan melalui Pengelolaan Komponen Epidemik
+
+- **Sitasi:** Bambang Nuryanto (2018). *Pengendalian Penyakit Tanaman Padi Berwawasan Lingkungan melalui Pengelolaan Komponen Epidemik*. Jurnal Penelitian dan Pengembangan Pertanian / IAARD. doi:10.21082/jp3.v37n1.2018.p1-8. https://www.academia.edu/103555804/Pengendalian_Penyakit_Tanaman_Padi_Berwawasan_Lingkungan_Melalui_Pengelolaan_Komponen_Epidemik. Diakses 2026-12-13.
+- **Status:** `verified`
+- **Dipakai untuk:** varietas (4 baris)
+- **Catatan:** Metadata artikel dan kutipan Tabel 1 terverifikasi; full text memerlukan akses Academia/DOI.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv
+
 ## Publikasi Instansi / Extension
 
 ### SRC_EXT_003 — An Overview of Northern Corn Leaf Blight
@@ -380,7 +394,7 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Tamil Nadu Agricultural University (n.d.). *Rice crop production guide*. Tamil Nadu Agricultural University. https://tnagriculture.in/dashboard/CPG/01_Rice.pdf. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** lingkungan; tanah (1 baris)
+- **Dipakai untuk:** lingkungan; tanah (3 baris)
 - **Catatan:** Full PDF accessible; climate and rainfall requirements used. | PDF 'Crop Production Guide' tidak memuat tahun terbit; PDF dibuat 8 Februari 2021.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
 ### SRC_EXT_041 — Growing Season Characteristics and Requirements in the Corn Belt (NCH-40)
@@ -464,7 +478,7 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** International Rice Research Institute (IRRI) (1987). *Weather and Rice*. International Rice Research Institute. http://books.irri.org/9711041782_content.pdf. Diakses 2026-12-04.
 - **Status:** `verified`
-- **Dipakai untuk:** lingkungan; tanah (1 baris)
+- **Dipakai untuk:** lingkungan; tanah (2 baris)
 - **Catatan:** Rice temperature requirement. | Dari halaman judul PDF: 'Weather and Rice', Proceedings 7-10 Apr 1986, IRRI, 1987.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
 ### SRC_EXT_058 — Karakteristik Tanaman Kedelai

@@ -50,12 +50,16 @@ tidak dipakai UI baru. `conditionIds` menerima `id`, `iri`, atau `label`
 - karakteristik per varietas: umur panen, potensi hasil, tinggi tanaman,
   dan ketahanan penyakit;
 - `environmentAssessment[]`: jawaban lingkungan, kondisi tumbuh tanaman,
-  status `sesuai` / `tidak_sesuai` / `belum_diisi` / `tidak_tercatat`, serta
-  `explanation`, `riskDiseases[]`, `varietyImpact`, dan `rules[]`;
+  status `sesuai` / `sesuai_sebagian` / `tidak_sesuai` / `belum_diisi` /
+  `tidak_tercatat`, serta `explanation`, `riskDiseases[]`, `varietyImpact`,
+  dan `rules[]`. `sesuai_sebagian` dipakai bila rentang input beririsan
+  sebagian dengan rentang kebutuhan tanaman;
 - `environmentRisk[]`: penyakit yang berisiko muncul pada kondisi lingkungan
   terpilih, beserta kondisi yang memengaruhinya;
 - `recommendationReasons[]` per varietas: alasan ketahanan terhadap penyakit
-  risiko; alasan generik yang mengulang karakteristik/sumber sudah dihapus;
+  risiko; penyakit risiko yang belum punya data diringkas menjadi satu alasan
+  “Data ketahanan belum lengkap”, sehingga tidak ada baris “belum tercatat”
+  berulang;
 - `context.conditions[]` memuat `range` angka kebutuhan tanaman;
 - `context.practices[]` memuat `frequency` intensitas praktik;
 - `context.recommendedPractices[]`: praktik anjuran tanaman sebagai konteks;
@@ -82,6 +86,11 @@ atau klaim baru yang dikarang. Kartu varietas juga menyediakan bagian
   Contoh: Vima 2 tercatat “hasil tinggi, umur genjah, masak serempak”.
 - Belum ada relasi varietas → kondisi lingkungan atau varietas → praktik
   budidaya. Kesesuaian lingkungan masih level tanaman.
+- Data HDB Padi baru tersedia untuk Tukad Unda dan Tukad Balian (agak tahan
+  strain VIII). Data HPP tersedia untuk Bondoyudo, Kalimas, Tukad Balian, dan
+  Tukad Unda dengan catatan “keparahan ringan”, bukan uji ketahanan formal.
+- Kelembapan udara Padi baru didukung pernyataan kualitatif “hot and humid”;
+  belum ada angka RH di sumber.
 - Nilai yang tidak ada di sumber ditampilkan “Belum tercatat”; tidak dikarang.
 
 ## File
@@ -107,7 +116,11 @@ Task 3 berstatus **Siap**. Status M1–M5 di registry juga `ready`.
 
 - Kebutuhan lingkungan tanaman: `03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv`
   yang dibangun menjadi individu `memilikiKebutuhanLingkungan` di ontology.
-- Ambang klasifikasi SWRL: `04_ontology/swrl_rules.ttl`.
+- Padi: curah hujan dan kelembapan dari `SRC_EXT_040` (TNAU Rice Crop
+  Production Guide); suhu dan cahaya dari `SRC_EXT_057` (IRRI Weather and
+  Rice).
+- Ambang klasifikasi SWRL: `04_ontology/swrl_rules.ttl` dan
+  `04_ontology/kb/catalog.ttl`.
 - Frekuensi praktik: `03_knowledge_tables/curated/M3/practice_frequency.csv`
   dengan sumber `KURASI_PAKAR`; label UI menyebutnya estimasi kurasi pakar.
 
@@ -116,7 +129,7 @@ Task 3 berstatus **Siap**. Status M1–M5 di registry juga `ready`.
 | Hardcode | Lokasi | Bisa ke SWRL? | Rekomendasi |
 |---|---|---|---|
 | Daftar kelompok kuesioner lingkungan | `knowledge.service.ts` `ENVIRONMENT_OPTION_GROUPS` | Tidak; ini grouping UI | Pindahkan ke anotasi ontology `kelompokKuesioner` bila ingin data-driven |
-| Label status `Sesuai/Kurang sesuai` | frontend `assessmentLabel` | Tidak; ini teks UI | Tetap di frontend/i18n |
+| Label status `Sesuai/Sesuai sebagian/Kurang sesuai` | frontend `assessmentLabel` | Tidak; ini teks UI | Tetap di frontend/i18n |
 | Label alasan varietas | `explanations.ts` | Tidak; ini teks UI | Tetap di backend/frontend config |
 | Prioritas tahan > rentan | `ranking.ts` | Bisa, tetapi tidak perlu | SWRL sudah punya `RuleRekomendasiVarietasTahan`; ranking tetap deterministik |
 | Pemetaan penyakit risiko lingkungan | query `dipengaruhiOleh` | Sudah ontology; SWRL `RuleRisikoLingkungan` tersedia | Tidak ada hardcode baru |

@@ -29,11 +29,14 @@ export function VarietyProfileCard({
       !riskResistant.some((item) => matchesEntity(item, disease)) &&
       variety.susceptibleTo.some((item) => matchesEntity(item, disease))
   );
-  const riskUnknown = riskDiseases.filter(
-    (disease) =>
-      !riskResistant.some((item) => matchesEntity(item, disease)) &&
-      !riskSusceptible.some((item) => matchesEntity(item, disease))
-  ).length;
+  const riskUnknownLabels = riskDiseases
+    .filter(
+      (disease) =>
+        !riskResistant.some((item) => matchesEntity(item, disease)) &&
+        !riskSusceptible.some((item) => matchesEntity(item, disease))
+    )
+    .map((disease) => disease.label);
+  const riskUnknown = riskUnknownLabels.length;
 
   return (
     <article className="card flex h-full flex-col gap-4 p-5">
@@ -121,6 +124,11 @@ export function VarietyProfileCard({
             <p className="mt-1 text-[11px] leading-5 text-warning">
               Rentan:{" "}
               {riskSusceptible.map((disease) => disease.label).join(", ")}
+            </p>
+          )}
+          {riskUnknown > 0 && (
+            <p className="mt-1 text-[11px] leading-5 text-muted">
+              Belum tercatat: {riskUnknownLabels.join(", ")}
             </p>
           )}
         </div>

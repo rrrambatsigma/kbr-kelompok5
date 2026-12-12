@@ -35,11 +35,14 @@ function assessmentLabel(status: EnvironmentAssessmentStatus): string {
   if (status === "sesuai") {
     return "Sesuai";
   }
+  if (status === "sesuai_sebagian") {
+    return "Sesuai sebagian";
+  }
   if (status === "tidak_sesuai") {
     return "Kurang sesuai";
   }
   if (status === "tidak_tercatat") {
-    return "Tanaman belum punya data";
+    return "Data tanaman belum tersedia";
   }
   return "Belum diisi";
 }
@@ -47,6 +50,9 @@ function assessmentLabel(status: EnvironmentAssessmentStatus): string {
 function assessmentTone(status: EnvironmentAssessmentStatus): string {
   if (status === "sesuai") {
     return "border-secondary/30 bg-secondary/10 text-secondary";
+  }
+  if (status === "sesuai_sebagian") {
+    return "border-info/30 bg-info/10 text-info";
   }
   if (status === "tidak_sesuai") {
     return "border-warning/30 bg-warning/10 text-warning";
@@ -302,16 +308,24 @@ export function RekomendasiVarietasResultPage() {
                               )
                               .join(", ")}
                       </p>
-                      {item.status !== "sesuai" && (
+                      {item.status === "tidak_tercatat" ? (
+                        <p className="text-[11px] leading-5 text-muted">
+                          Data kebutuhan tanaman untuk dimensi ini belum
+                          tersedia.
+                        </p>
+                      ) : item.status === "sesuai_sebagian" ||
+                        item.status === "tidak_sesuai" ? (
                         <p className="text-[11px] leading-5 text-muted">
                           Kondisi tanaman:{" "}
-                          {item.suitable.length === 0
-                            ? "belum tercatat"
-                            : item.suitable
-                                .map((condition) => condition.label)
-                                .join(", ")}
+                          {item.suitable
+                            .map((condition) =>
+                              condition.range
+                                ? `${condition.label} (${condition.range.label})`
+                                : condition.label
+                            )
+                            .join(", ")}
                         </p>
-                      )}
+                      ) : null}
                       <div className="mt-2 rounded-lg bg-white/70 p-2">
                         <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
                           Penjelasan

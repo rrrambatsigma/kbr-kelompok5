@@ -13,13 +13,13 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 | Artefak | Isi |
 |---|---|
-| `ontology.ttl` | Turtle kanonik, **26.803 triple**, **1.658 individu** |
+| `ontology.ttl` | Turtle kanonik, **26.838 triple**, **1.660 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk Protégé dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **38.380 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **38.454 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
 | `ontology_md.rdf` | RDF/XML untuk permintaan ekstensi `.rdf` (graf sama dengan `.owl`) |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **44.108 triple** |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **44.185 triple** |
 | `swrl_rules.ttl` | 37 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
@@ -76,7 +76,7 @@ cd 04_ontology
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-Test saat ini: **161 test** (kanonik + enrichment + SWRL + reasoning Pellet),
+Test saat ini: **165 test** (kanonik + enrichment + SWRL + reasoning Pellet),
 termasuk reasoning **Pellet** lewat owlready2. Bila Java tidak tersedia, test
 reasoning di-skip. Helper `reasoner_utils.py` menyiapkan Jena ARQ 2.10.0 yang
 kompatibel dengan Java 21; gunakan `KBR_REASONER=hermit` untuk beralih ke HermiT.

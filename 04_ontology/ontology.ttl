@@ -499,6 +499,43 @@ ptp:JurnalSRCEXT055 a ptp:JurnalIlmiah,
     skos:definition "Sumber jurnal: Seleksi ubi kayu berdasarkan perbedaan waktu panen dan inisiasi kultur in vitro"@id ;
     skos:prefLabel "Seleksi ubi kayu berdasarkan perbedaan waktu panen dan inisiasi kultur in vitro"@id .
 
+ptp:JurnalSRCEXT128 a ptp:JurnalIlmiah,
+        owl:NamedIndividual ;
+    rdfs:label "Varietas Unggul Baru Padi untuk Mengantisipasi Ledakan Penyakit Tungro"@id ;
+    ptp:identifierSumber "SRC_EXT_128" ;
+    ptp:judulReferensi "Varietas Unggul Baru Padi untuk Mengantisipasi Ledakan Penyakit Tungro"@id ;
+    ptp:jumlahBukti 2 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:namaPenulis "Fausiah T. Ladja; I Nyoman Widiarta" ;
+    ptp:penerbitReferensi "IPTEK Tanaman Pangan" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tahunTerbit 2012 ;
+    ptp:tanggalAkses "2026-12-13" ;
+    ptp:urlReferensi "https://repository.pertanian.go.id/server/api/core/bitstreams/3bdd9da5-b440-48c0-a750-b12fae27e2e7/content"^^xsd:anyURI ;
+    dcterms:source "01_knowledge_sources/sources.csv"@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
+    skos:definition "Sumber jurnal: Varietas Unggul Baru Padi untuk Mengantisipasi Ledakan Penyakit Tungro"@id ;
+    skos:prefLabel "Varietas Unggul Baru Padi untuk Mengantisipasi Ledakan Penyakit Tungro"@id .
+
+ptp:JurnalSRCEXT129 a ptp:JurnalIlmiah,
+        owl:NamedIndividual ;
+    rdfs:label "Pengendalian Penyakit Tanaman Padi Berwawasan Lingkungan melalui Pengelolaan Komponen Epidemik"@id ;
+    ptp:doiReferensi "10.21082/jp3.v37n1.2018.p1-8" ;
+    ptp:identifierSumber "SRC_EXT_129" ;
+    ptp:judulReferensi "Pengendalian Penyakit Tanaman Padi Berwawasan Lingkungan melalui Pengelolaan Komponen Epidemik"@id ;
+    ptp:jumlahBukti 4 ;
+    ptp:lisensiReferensi "All rights reserved" ;
+    ptp:namaPenulis "Bambang Nuryanto" ;
+    ptp:penerbitReferensi "Jurnal Penelitian dan Pengembangan Pertanian / IAARD" ;
+    ptp:statusVerifikasi "verified" ;
+    ptp:tahunTerbit 2018 ;
+    ptp:tanggalAkses "2026-12-13" ;
+    ptp:urlReferensi "https://www.academia.edu/103555804/Pengendalian_Penyakit_Tanaman_Padi_Berwawasan_Lingkungan_Melalui_Pengelolaan_Komponen_Epidemik"^^xsd:anyURI ;
+    dcterms:source "01_knowledge_sources/sources.csv"@id ;
+    rdfs:comment "Referensi jurnal dari registry sumber."@id ;
+    skos:definition "Sumber jurnal: Pengendalian Penyakit Tanaman Padi Berwawasan Lingkungan melalui Pengelolaan Komponen Epidemik"@id ;
+    skos:prefLabel "Pengendalian Penyakit Tanaman Padi Berwawasan Lingkungan melalui Pengelolaan Komponen Epidemik"@id .
+
 ptp:KelembapanTanahRendah a owl:Class ;
     rdfs:label "Kelembapan Tanah Rendah"@id ;
     dcterms:source "04_ontology/README.md - desain TBox"@id ;
@@ -1150,7 +1187,7 @@ ptp:PublikasiSRCEXT040 a ptp:PublikasiInstansi,
     rdfs:label "Rice crop production guide"@id ;
     ptp:identifierSumber "SRC_EXT_040" ;
     ptp:judulReferensi "Rice crop production guide"@id ;
-    ptp:jumlahBukti 1 ;
+    ptp:jumlahBukti 3 ;
     ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "Tamil Nadu Agricultural University" ;
     ptp:penerbitReferensi "Tamil Nadu Agricultural University" ;
@@ -1360,7 +1397,7 @@ ptp:PublikasiSRCEXT057 a ptp:PublikasiInstansi,
     rdfs:label "Weather and Rice"@id ;
     ptp:identifierSumber "SRC_EXT_057" ;
     ptp:judulReferensi "Weather and Rice"@id ;
-    ptp:jumlahBukti 1 ;
+    ptp:jumlahBukti 2 ;
     ptp:lisensiReferensi "All rights reserved" ;
     ptp:namaPenulis "International Rice Research Institute (IRRI)" ;
     ptp:penerbitReferensi "International Rice Research Institute" ;
@@ -26983,14 +27020,6 @@ ptp:Akar a ptp:BagianTanaman,
     skos:prefLabel "root"@en,
         "Akar"@id .
 
-ptp:JurnalIlmiah a owl:Class ;
-    rdfs:label "Jurnal Ilmiah"@id ;
-    dcterms:source "04_ontology/README.md - desain TBox"@id ;
-    rdfs:comment "Referensi berbentuk artikel jurnal."@id ;
-    rdfs:subClassOf ptp:Referensi ;
-    skos:definition "Subkelas Referensi untuk artikel jurnal ilmiah."@id ;
-    skos:prefLabel "Jurnal Ilmiah"@id .
-
 ptp:PenggunaanBacillus a ptp:PengendalianBiologis,
         owl:NamedIndividual ;
     rdfs:label "Penggunaan Bacillus"@id ;
@@ -27174,6 +27203,14 @@ ptp:PenyakitBlasPadi a ptp:Penyakit,
     skos:definition "Penyakit Blas pada tanaman Padi, disebabkan oleh Magnaporthe grisea, Pyricularia grisea, Pyricularia oryzae, dengan gejala antara lain Bercak daun, Bercak pada tanaman, Malai patah."@id ;
     skos:prefLabel "Rice blast"@en,
         "Penyakit Blas"@id .
+
+ptp:JurnalIlmiah a owl:Class ;
+    rdfs:label "Jurnal Ilmiah"@id ;
+    dcterms:source "04_ontology/README.md - desain TBox"@id ;
+    rdfs:comment "Referensi berbentuk artikel jurnal."@id ;
+    rdfs:subClassOf ptp:Referensi ;
+    skos:definition "Subkelas Referensi untuk artikel jurnal ilmiah."@id ;
+    skos:prefLabel "Jurnal Ilmiah"@id .
 
 ptp:PenyakitKudisUbiJalar a ptp:Penyakit,
         owl:NamedIndividual ;

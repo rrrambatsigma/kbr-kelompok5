@@ -18,6 +18,7 @@ import {
   buildEnvironmentRules,
   buildVarietyImpact,
   buildVarietyReasons,
+  environmentAssessmentStatus,
   riskDiseasesForGroup,
 } from "./explanations.js";
 import { rankVarieties, resistanceStatus } from "./ranking.js";
@@ -372,6 +373,22 @@ export async function recommendVarieties(
   const environmentConditionEntities: M3Entity[] = environmentOptions.flatMap(
     (group) => group.options.map((option) => ({ ...option }))
   );
+  const plantRangeById = new Map(
+    environmentConditionEntities
+      .filter(
+        (option) =>
+          option.range !== null &&
+          option.range !== undefined &&
+          option.range.sourceId !== null
+      )
+      .map((option) => [option.id, option.range!] as const)
+  );
+  for (const condition of conditionEntities) {
+    const range = plantRangeById.get(condition.id);
+    if (range !== undefined) {
+      condition.range = range;
+    }
+  }
   const conditionLookup = new Map<string, M3Entity>();
   for (const item of [...conditionEntities, ...environmentConditionEntities]) {
     conditionLookup.set(item.id, item);
@@ -494,15 +511,7 @@ export async function recommendVarieties(
       const suitable = conditionEntities.filter(
         (item) => environmentGroupForCondition(item.id) === group.key
       );
-      const suitableIds = new Set(suitable.map((item) => item.id));
-      const status =
-        selected.length === 0
-          ? "belum_diisi"
-          : suitable.length === 0
-            ? "tidak_tercatat"
-            : selected.some((item) => suitableIds.has(item.id))
-              ? "sesuai"
-              : "tidak_sesuai";
+      const status = environmentAssessmentStatus(selected, suitable);
 
       return {
         key: group.key,
@@ -683,6 +692,7 @@ export async function recommendVarieties(
           label: item.label,
           status: item.status,
           selected: item.selected,
+          suitable: item.suitable,
           plantLabel,
           riskDiseases,
           varietyImpact,

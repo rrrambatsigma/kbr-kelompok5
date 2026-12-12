@@ -6,14 +6,14 @@
 
 | Metrik | Nilai |
 |---|---:|
-| Sumber terdaftar | 136 |
-| Sumber dipakai | 128 |
+| Sumber terdaftar | 138 |
+| Sumber dipakai | 130 |
 | Sumber terdaftar tapi belum dipakai | 8 |
 | Dipakai tapi tidak terdaftar | 0 |
 | Sumber non-verified yang dipakai | 0 |
 | Sumber dipakai tanpa node ontology | 0 |
 | Metadata bibliografi belum lengkap | 0 |
-| Total baris/fakta yang merujuk sumber | 2535 |
+| Total baris/fakta yang merujuk sumber | 2544 |
 
 ## Dipakai tapi tidak terdaftar
 
@@ -76,7 +76,7 @@ Tidak ada.
 | SRC_EXT_037 | `verified` | 4 | ya | faktor_risiko; lingkungan |
 | SRC_EXT_038 | `verified` | 4 | ya | faktor_risiko; fase; lingkungan |
 | SRC_EXT_039 | `verified` | 2 | ya | faktor_risiko; lingkungan |
-| SRC_EXT_040 | `verified` | 1 | ya | lingkungan; tanah |
+| SRC_EXT_040 | `verified` | 3 | ya | lingkungan; tanah |
 | SRC_EXT_041 | `verified` | 2 | ya | lingkungan; tanah |
 | SRC_EXT_042 | `verified` | 2 | ya | lingkungan; tanah |
 | SRC_EXT_043 | `verified` | 2 | ya | lingkungan; tanah |
@@ -93,7 +93,7 @@ Tidak ada.
 | SRC_EXT_054 | `verified` | 3 | ya | varietas |
 | SRC_EXT_055 | `verified` | 2 | ya | fase |
 | SRC_EXT_056 | `verified` | 6 | ya | pengendalian |
-| SRC_EXT_057 | `verified` | 1 | ya | lingkungan; tanah |
+| SRC_EXT_057 | `verified` | 2 | ya | lingkungan; tanah |
 | SRC_EXT_058 | `verified` | 2 | ya | lingkungan; tanah |
 | SRC_EXT_059 | `verified` | 3 | ya | lingkungan; tanah |
 | SRC_EXT_060 | `verified` | 2 | ya | patogen |
@@ -164,6 +164,8 @@ Tidak ada.
 | SRC_EXT_125 | `verified` | 1 | ya | patogen |
 | SRC_EXT_126 | `verified` | 1 | ya | patogen |
 | SRC_EXT_127 | `verified` | 2 | ya | patogen |
+| SRC_EXT_128 | `verified` | 2 | ya | varietas |
+| SRC_EXT_129 | `verified` | 4 | ya | varietas |
 | SRC_ONTO_GRIP | `verified` | 0 | ya | - |
 | SRC_ONTO_PSO | `verified` | 0 | ya | - |
 | SRC_ONTO_RICEDO | `verified` | 0 | ya | - |
@@ -184,3 +186,4 @@ Artikel jurnal berikut tidak memiliki DOI karena penerbitnya tidak menerbitkanny
 | SRC_EXT_036 | Abstract HTML accessible; original repository.pertanian.go.id DNS unavailable; root/stem rot and high-humidity/rainy-season sentence used. | Judul/penulis/tahun dari halaman Garuda (Buletin Palawija No. 26, 2013; Mudji Rahayu, Nasir Saleh); tidak ditemukan DOI di Crossref maupun halaman sumber.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv |
 | SRC_EXT_053 | Tabel 3 ketahanan kudis ubi jalar. | Jurnal Litbang Pertanian 26(4):131-138, 2007; tidak ditemukan DOI di Crossref.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv |
 | SRC_EXT_125 | Tidak ditemukan DOI di halaman jurnal; URL artikel.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv |
+| SRC_EXT_128 | Full PDF accessible; data HDB Tukad Unda dan Tukad Balian pada hlm. 21; tidak ditemukan DOI di artikel.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv |

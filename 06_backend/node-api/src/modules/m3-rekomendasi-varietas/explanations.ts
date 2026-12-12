@@ -5,6 +5,7 @@ import type {
   M3EnvironmentRisk,
   M3Evidence,
   M3RuleRef,
+  M3ValueRange,
   M3VarietyImpact,
   M3VarietyReason,
 } from "./types.js";
@@ -21,6 +22,56 @@ export const RULE_REKOMENDASI_VARIETAS: M3RuleRef = {
 
 export function entityMatches(left: M3Entity, right: M3Entity): boolean {
   return left.id === right.id || left.iri === right.iri;
+}
+
+export function rangesOverlap(
+  left: M3ValueRange | null | undefined,
+  right: M3ValueRange | null | undefined
+): boolean {
+  if (left === null || left === undefined || right === null || right === undefined) {
+    return false;
+  }
+  if (
+    left.unit !== null &&
+    right.unit !== null &&
+    left.unit !== "" &&
+    right.unit !== "" &&
+    left.unit !== right.unit
+  ) {
+    return false;
+  }
+  const leftMin = left.min ?? Number.NEGATIVE_INFINITY;
+  const leftMax = left.max ?? Number.POSITIVE_INFINITY;
+  const rightMin = right.min ?? Number.NEGATIVE_INFINITY;
+  const rightMax = right.max ?? Number.POSITIVE_INFINITY;
+  return Math.max(leftMin, rightMin) < Math.min(leftMax, rightMax);
+}
+
+export function environmentAssessmentStatus(
+  selected: readonly M3Entity[],
+  suitable: readonly M3Entity[]
+): EnvironmentAssessmentStatus {
+  if (selected.length === 0) {
+    return "belum_diisi";
+  }
+  if (suitable.length === 0) {
+    return "tidak_tercatat";
+  }
+  if (
+    selected.some((item) =>
+      suitable.some((candidate) => entityMatches(item, candidate))
+    )
+  ) {
+    return "sesuai";
+  }
+  if (
+    selected.some((item) =>
+      suitable.some((candidate) => rangesOverlap(item.range, candidate.range))
+    )
+  ) {
+    return "sesuai_sebagian";
+  }
+  return "tidak_sesuai";
 }
 
 export function joinLabels(labels: readonly string[]): string {
@@ -99,6 +150,7 @@ export function buildEnvironmentExplanation(params: {
   label: string;
   status: EnvironmentAssessmentStatus;
   selected: readonly M3Entity[];
+  suitable: readonly M3Entity[];
   plantLabel: string;
   riskDiseases: readonly M3EnvironmentRisk[];
   varietyImpact: M3VarietyImpact | null;
@@ -107,6 +159,7 @@ export function buildEnvironmentExplanation(params: {
     label,
     status,
     selected,
+    suitable,
     plantLabel,
     riskDiseases,
     varietyImpact,
@@ -117,6 +170,11 @@ export function buildEnvironmentExplanation(params: {
   const inputText = selectedRange
     ? `${selectedText} (${selectedRange.label})`
     : selectedText;
+  const suitableText = joinLabels(suitable.map((item) => item.label));
+  const suitableRange = suitable.find((item) => item.range)?.range;
+  const requirementText = suitableRange
+    ? `${suitableText} (${suitableRange.label})`
+    : suitableText;
 
   if (status === "belum_diisi") {
     return `Belum diisi, jadi bagian ${section} tidak dinilai.`;
@@ -125,11 +183,12 @@ export function buildEnvironmentExplanation(params: {
   let text: string;
   if (status === "tidak_tercatat") {
     text = `Belum ada kondisi tumbuh ${plantLabel} yang tercatat untuk bagian ${section}, sehingga ${inputText} belum bisa dinilai.`;
+  } else if (status === "sesuai") {
+    text = `${inputText} sesuai dengan kondisi tumbuh ${plantLabel} yang tercatat.`;
+  } else if (status === "sesuai_sebagian") {
+    text = `${inputText} beririsan sebagian dengan kebutuhan ${plantLabel} (${requirementText}).`;
   } else {
-    text =
-      status === "sesuai"
-        ? `${inputText} sesuai dengan kondisi tumbuh ${plantLabel} yang tercatat.`
-        : `${inputText} belum termasuk kondisi tumbuh ${plantLabel} yang tercatat.`;
+    text = `${inputText} belum termasuk kondisi tumbuh ${plantLabel} yang tercatat (${requirementText}).`;
   }
 
   if (riskDiseases.length === 0) {
@@ -183,6 +242,7 @@ export function buildVarietyReasons(
   riskDiseases: readonly M3EnvironmentRisk[]
 ): M3VarietyReason[] {
   const reasons: M3VarietyReason[] = [];
+  const unknownDiseases: string[] = [];
 
   for (const disease of riskDiseases) {
     const resistant = variety.resistantTo.some((item) =>
@@ -207,13 +267,17 @@ export function buildVarietyReasons(
         tone: "warning",
       });
     } else {
-      reasons.push({
-        id: `belum-tercatat-${disease.id}`,
-        label: "Ketahanan belum tercatat",
-        detail: `Belum ada data ketahanan terhadap ${disease.label}.`,
-        tone: "neutral",
-      });
+      unknownDiseases.push(disease.label);
     }
+  }
+
+  if (unknownDiseases.length > 0) {
+    reasons.push({
+      id: "belum-tercatat-ringkasan",
+      label: "Data ketahanan belum lengkap",
+      detail: `Belum ada data ketahanan terhadap ${joinLabels(unknownDiseases)}.`,
+      tone: "neutral",
+    });
   }
 
   return reasons;
