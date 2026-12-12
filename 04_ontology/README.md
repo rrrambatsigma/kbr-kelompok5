@@ -13,13 +13,13 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 | Artefak | Isi |
 |---|---|
-| `ontology.ttl` | Turtle kanonik, **22.475 triple**, **1.387 individu** |
+| `ontology.ttl` | Turtle kanonik, **26.803 triple**, **1.658 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk Protégé dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **33.528 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **37.856 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
 | `ontology_md.rdf` | RDF/XML untuk permintaan ekstensi `.rdf` (graf sama dengan `.owl`) |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **39.241 triple** |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **43.592 triple** |
 | `swrl_rules.ttl` | 37 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
@@ -218,11 +218,11 @@ ditambah TBox/ABox enrichment. Kanonik tidak pernah ditulis ulang.
 
 | Item | Nilai |
 |---|---|
-| Triple total | **33.528** = base **22.475** + tambahan **11.053** |
+| Triple total | **37.856** = base **26.803** + tambahan **11.053** |
 | Fakta enrichment | **1.646** (internal 81 + external 878 + fase 108 + varietas 26 + kontrol 304 + praktik 249) |
 | Entitas yang dirujuk fakta | **639** (internal 92; external 220; varietas 13; kontrol 38; fase 27; praktik 249) |
 | Deskripsi `rdfs:comment` | **593** (internal 457 + external 136; `auto_ok` 292, `needs_review` 165, `verified` 136) |
-| Individu `owl:NamedIndividual` | **2.221** |
+| Individu `owl:NamedIndividual` | **2.492** |
 | Kelas dengan deskripsi | **147 dari 147** kelas PTP |
 | Individu tanpa deskripsi | **91** (lihat `reports/DOC002_description_gaps.md`) |
 | TBox tambahan | `memilikiKondisiTumbuh`, `memilikiInang`, dan properti profil patogen |
@@ -254,8 +254,9 @@ Inang patogen tidak diisi manual. Aturan SWRL `RulePatogenInang` menurunkan
 dipakai backend M2 untuk menampilkan inang pada dialog detail patogen.
 
 Status seluruh 64 patogen lokal dicatat di
-`03_knowledge_tables/reports/PATHOGEN_PROFILE_COVERAGE.md`. Patogen tanpa
-profil terverifikasi tetap muncul sebagai `gap`, bukan klaim kosong.
+`03_knowledge_tables/reports/PATHOGEN_PROFILE_COVERAGE.md`; seluruhnya sudah
+punya profil terverifikasi. Patogen yang belum punya bukti tetap akan muncul
+sebagai `gap`, bukan klaim kosong.
 
 `swrl_rules.ttl` menambahkan 37 aturan SWRL: kandidat dari gejala kanonik,
 kandidat dari faktor lingkungan, kandidat kuat, rekomendasi pengendalian

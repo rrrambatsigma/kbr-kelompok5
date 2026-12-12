@@ -22,6 +22,7 @@ KBR = Namespace("http://kbr.kelompok5.org/penyakit-tanaman-pangan#")
 PROFILE_COLUMNS = {
     "pathogen_id",
     "scientific_name",
+    "taxon_rank",
     "description",
     "taxon_kingdom",
     "taxon_phylum",
@@ -40,6 +41,18 @@ TAXONOMY_PROPERTIES = (
     "familiPatogen",
     "genusPatogen",
 )
+
+REQUIRED_BY_RANK = {
+    "kingdom": ("kerajaanPatogen",),
+    "genus": (
+        "kerajaanPatogen",
+        "filumPatogen",
+        "kelasPatogen",
+        "ordoPatogen",
+        "genusPatogen",
+    ),
+    "species": TAXONOMY_PROPERTIES,
+}
 
 
 def read_rows(path: Path) -> list[dict[str, str]]:
@@ -94,7 +107,10 @@ class TestPathogenProfiles(unittest.TestCase):
                 profile["scientific_name"].strip(),
             )
             self.assertTrue(str(self.graph.value(subject, KBR.deskripsiPatogen)).strip())
-            for prop in TAXONOMY_PROPERTIES:
+            rank = profile.get("taxon_rank", "species").strip().lower()
+            required = REQUIRED_BY_RANK.get(rank)
+            self.assertIsNotNone(required, f"{pathogen_id} punya taxon_rank tak dikenal: {rank}")
+            for prop in required:
                 self.assertTrue(
                     str(self.graph.value(subject, KBR[prop]) or "").strip(),
                     f"{pathogen_id} tidak punya {prop}",

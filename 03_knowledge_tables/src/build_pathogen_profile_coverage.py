@@ -76,15 +76,27 @@ def main() -> None:
 
         profile = profiles.get(pathogen_id)
         review = (profile or {}).get("review_status", "").strip().lower()
-        taxonomy_complete = profile is not None and all(
-            (profile.get(column) or "").strip() for column in (
+        rank = (profile or {}).get("taxon_rank", "species").strip().lower()
+        required = {
+            "kingdom": ("taxon_kingdom",),
+            "genus": (
+                "taxon_kingdom",
+                "taxon_phylum",
+                "taxon_class",
+                "taxon_order",
+                "taxon_genus",
+            ),
+            "species": (
                 "taxon_kingdom",
                 "taxon_phylum",
                 "taxon_class",
                 "taxon_order",
                 "taxon_family",
                 "taxon_genus",
-            )
+            ),
+        }.get(rank, ())
+        taxonomy_complete = profile is not None and all(
+            (profile.get(column) or "").strip() for column in required
         )
         evidence_links = evidence_count.get(pathogen_id, 0)
         verified = review in {"verified", "auto_ok"} and taxonomy_complete and evidence_links > 0
@@ -117,6 +129,7 @@ def main() -> None:
                     graph.value(subject, KBR.namaIlmiahPatogen) or label_of(graph, subject)
                 ),
                 "taxon": taxon,
+                "taxon_rank": rank,
                 "profile_status": "verified" if verified else "gap",
                 "description_status": "verified" if (profile or {}).get("description") else "gap",
                 "taxonomy_status": "verified" if taxonomy_complete else "gap",

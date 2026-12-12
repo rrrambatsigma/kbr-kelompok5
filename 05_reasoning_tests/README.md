@@ -2,12 +2,12 @@
 
 Folder ini berisi verifikasi integrasi dan kasus uji reasoning diagnosis.
 Ontology final yang dipakai adalah artefak gabungan `feat/rambat-baru` +
-`feat/ontology-baru`: `04_ontology/ontology_md_inferred.ttl` (39.241 triple,
+`feat/ontology-baru`: `04_ontology/ontology_md_inferred.ttl` (43.592 triple,
 closure Pellet + closure relasi generik) untuk **Fuseki, Java, dan Node**.
-Artefak `04_ontology/ontology_md.ttl` (33.528 triple) tetap tersedia untuk
+Artefak `04_ontology/ontology_md.ttl` (37.856 triple) tetap tersedia untuk
 Protégé/verifikasi dan fallback.
 
-> **Status 12 Desember 2026:** ontology 39.241 triple (checksum `268ff69e...`)
+> **Status 13 Desember 2026:** ontology 43.592 triple (checksum `81f9bf3d...`)
 > sudah dimuat ulang ke Fuseki. Java dan Node perlu restart agar memuat file
 > yang sama. Tabel hasil di bawah berasal dari run harness 7 Desember 2026 pada
 > artefak 38.578 triple (`d5cf3cfa...`); harness belum dijalankan ulang pada
@@ -17,9 +17,9 @@ Protégé/verifikasi dan fallback.
 
 | Komponen | Versi / Nilai | Status |
 |---|---|---|
-| Ontology snapshot | `ontology_md.ttl`, 33.528 triple | v4 + enrichment |
-| Ontology final | `ontology_md_inferred.ttl` 39.241 triple (Fuseki); `ontology_md.ttl` 33.528 triple (Protégé/fallback) | v1.1.0 + 37 SWRL |
-| SHA-256 ontology final | `268ff69e1e6016edf549cb8c6b5891688e983aad45d934436d82813426d14cba` | cocok dengan file yang dimuat Fuseki |
+| Ontology snapshot | `ontology_md.ttl`, 37.856 triple | v4 + enrichment |
+| Ontology final | `ontology_md_inferred.ttl` 43.592 triple (Fuseki); `ontology_md.ttl` 37.856 triple (Protégé/fallback) | v1.1.0 + 37 SWRL |
+| SHA-256 ontology final | `81f9bf3d9919271d8d87e01802321d5d247c3def4cec3a26366c693c85baed11` | cocok dengan file yang dimuat Fuseki |
 | Fuseki | `plant-kb`, read-only, port 3030 | UP |
 | Java reasoning API | Openllet, port 8082 | UP, konsisten |
 | Node API | port 3000 | UP |
@@ -27,7 +27,7 @@ Protégé/verifikasi dan fallback.
 
 Pemeriksaan final yang lolos:
 
-- [x] `totalTriples = 39.241`
+- [x] `totalTriples = 43.592`
 - [x] Fingerprint v2: `deskripsiPenyakit = 53`, `memilikiKondisiTumbuh = 26`
 - [x] Java memuat `ontology_md_inferred.ttl` dan checksum-nya sama dengan file
 - [x] Ontology konsisten (Openllet)

@@ -43,9 +43,9 @@ badge di samping label input.
 - 53/53 penyakit memiliki `disebabkanOleh`.
 - 53/53 penyakit memiliki referensi.
 - Distribusi patogen per penyakit: 1–5.
-- Profil naratif terverifikasi: 1 patogen pilot (`Cercospora kikuchii`);
-  patogen lain tetap tampil dengan data dasar dan ditandai sebagai gap sampai
-  bukti sumbernya ditambahkan.
+- Profil naratif terverifikasi: **64/64 patogen**; setiap profil punya
+  taksonomi dan bukti sumber. Rincian ada di
+  `03_knowledge_tables/reports/PATHOGEN_PROFILE_COVERAGE.md`.
 
 ## File
 

@@ -7,8 +7,8 @@
     "control_records_disease": 257,
     "control_records_chapter": 45,
     "metadata_rows": 63,
-    "named_individuals": 1387,
-    "triples": 22475,
+    "named_individuals": 1658,
+    "triples": 26803,
     "classes": 147,
     "object_properties": 47,
     "data_properties": 55
@@ -2284,8 +2284,8 @@
     "skipped_non_symptom": 45
   },
   "definitions": {
-    "filled": 374,
-    "missing": 1034,
+    "filled": 438,
+    "missing": 1241,
     "by_type": {
       "Angin": {
         "total": 0,
@@ -2318,8 +2318,8 @@
         "missing": 0
       },
       "BasisData": {
-        "total": 3,
-        "filled": 3,
+        "total": 61,
+        "filled": 61,
         "missing": 0
       },
       "BuktiGejala": {
@@ -2328,9 +2328,9 @@
         "missing": 195
       },
       "BuktiPatogen": {
-        "total": 85,
+        "total": 292,
         "filled": 0,
-        "missing": 85
+        "missing": 292
       },
       "BuktiPengendalian": {
         "total": 302,
@@ -2353,8 +2353,8 @@
         "missing": 181
       },
       "Buku": {
-        "total": 6,
-        "filled": 6,
+        "total": 7,
+        "filled": 7,
         "missing": 0
       },
       "CurahHujan": {
@@ -2583,8 +2583,8 @@
         "missing": 0
       },
       "JurnalIlmiah": {
-        "total": 20,
-        "filled": 20,
+        "total": 21,
+        "filled": 21,
         "missing": 0
       },
       "KelembapanTanah": {
@@ -2848,8 +2848,8 @@
         "missing": 0
       },
       "PublikasiInstansi": {
-        "total": 38,
-        "filled": 38,
+        "total": 42,
+        "filled": 42,
         "missing": 0
       },
       "Pupuk": {
@@ -3037,21 +3037,21 @@
       },
       {
         "disease": "PenyakitBulaiJagung",
-        "factor": "Kelembapan",
-        "min": "",
-        "max": "",
-        "value": "90",
-        "operator": ">",
-        "unit": "%"
-      },
-      {
-        "disease": "PenyakitBulaiJagung",
         "factor": "Suhu",
         "min": "",
         "max": "",
         "value": "24",
         "operator": "<",
         "unit": "°C"
+      },
+      {
+        "disease": "PenyakitBulaiJagung",
+        "factor": "Kelembapan",
+        "min": "",
+        "max": "",
+        "value": "90",
+        "operator": ">",
+        "unit": "%"
       }
     ],
     "qualitative": [
@@ -5468,7 +5468,7 @@
     }
   ],
   "data_quality": {
-    "fragment_quotes": 225,
+    "fragment_quotes": 287,
     "unmapped_symptoms": 0,
     "unmapped_controls": 37,
     "unknown_pathogens": 0,
@@ -5539,10 +5539,10 @@
     "diseases_without_scientific_name": []
   },
   "pathogen_profiles": {
-    "profiles": 1,
-    "verified_profiles": 1,
-    "evidence_rows": 7,
-    "evidence_links": 7
+    "profiles": 64,
+    "verified_profiles": 64,
+    "evidence_rows": 214,
+    "evidence_links": 214
   },
   "coverage": {
     "Padi": {
