@@ -1,4 +1,4 @@
-import type { NamedEntity } from "../../types/api";
+import type { EnvironmentValueRange, NamedEntity } from "../../types/api";
 
 export type ResistanceStatus = "tahan" | "rentan" | "tidak_tercatat";
 
@@ -8,6 +8,14 @@ export interface M3Plant extends NamedEntity {
 }
 
 export interface M3Disease extends NamedEntity {}
+
+export interface M3Condition extends NamedEntity {
+  range?: EnvironmentValueRange | null;
+}
+
+export interface M3Practice extends NamedEntity {
+  frequency?: string | null;
+}
 
 export interface M3Evidence {
   id: string;
@@ -69,8 +77,8 @@ export type EnvironmentAssessmentStatus =
 export interface M3EnvironmentAssessment {
   key: string;
   label: string;
-  selected: NamedEntity[];
-  suitable: NamedEntity[];
+  selected: M3Condition[];
+  suitable: M3Condition[];
   status: EnvironmentAssessmentStatus;
   riskDiseases: M3EnvironmentRisk[];
   varietyImpact: M3VarietyImpact | null;
@@ -88,9 +96,9 @@ export interface RekomendasiVarietasResult {
   context: {
     varietyId: string | null;
     varietyLabel: string | null;
-    conditions: NamedEntity[];
-    practices: NamedEntity[];
-    recommendedPractices: NamedEntity[];
+    conditions: M3Condition[];
+    practices: M3Practice[];
+    recommendedPractices: M3Practice[];
     note: string | null;
   };
   environmentAssessment: M3EnvironmentAssessment[];

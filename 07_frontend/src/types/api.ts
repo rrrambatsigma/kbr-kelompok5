@@ -74,13 +74,27 @@ export interface PracticeOption {
   label: string;
   iri?: string;
   definition?: string | null;
+  frequency?: string | null;
   isInput?: boolean;
+}
+
+export interface EnvironmentValueRange {
+  min: number | null;
+  max: number | null;
+  unit: string | null;
+  label: string;
+  sourceId: string | null;
+  locator: string | null;
+}
+
+export interface EnvironmentOption extends NamedEntity {
+  range?: EnvironmentValueRange | null;
 }
 
 export interface EnvironmentOptionGroup {
   key: string;
   label: string;
-  options: NamedEntity[];
+  options: EnvironmentOption[];
 }
 
 export interface KnowledgeStats {

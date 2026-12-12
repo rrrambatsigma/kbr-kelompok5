@@ -234,8 +234,8 @@ test("M3 menyusun alasan rekomendasi varietas", () => {
         reason.id === "tahan-PenyakitBlasPadi" && reason.tone === "positive"
     )
   );
-  assert.ok(reasons.some((reason) => reason.id === "karakteristik-agronomis"));
-  assert.ok(reasons.some((reason) => reason.id === "dukungan-sumber"));
+  assert.ok(!reasons.some((reason) => reason.id === "karakteristik-agronomis"));
+  assert.ok(!reasons.some((reason) => reason.id === "dukungan-sumber"));
 });
 
 test("M3 menolak request tanpa plantId", async () => {

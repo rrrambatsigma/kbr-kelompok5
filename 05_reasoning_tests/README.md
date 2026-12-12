@@ -2,12 +2,12 @@
 
 Folder ini berisi verifikasi integrasi dan kasus uji reasoning diagnosis.
 Ontology final yang dipakai adalah artefak gabungan `feat/rambat-baru` +
-`feat/ontology-baru`: `04_ontology/ontology_md_inferred.ttl` (43.592 triple,
+`feat/ontology-baru`: `04_ontology/ontology_md_inferred.ttl` (44.108 triple,
 closure Pellet + closure relasi generik) untuk **Fuseki, Java, dan Node**.
 Artefak `04_ontology/ontology_md.ttl` (37.856 triple) tetap tersedia untuk
 Protégé/verifikasi dan fallback.
 
-> **Status 13 Desember 2026:** ontology 43.592 triple (checksum `81f9bf3d...`)
+> **Status 13 Desember 2026:** ontology 44.108 triple (checksum `fa5abf82...`)
 > sudah dimuat ulang ke Fuseki. Java dan Node perlu restart agar memuat file
 > yang sama. Tabel hasil di bawah berasal dari run harness 7 Desember 2026 pada
 > artefak 38.578 triple (`d5cf3cfa...`); harness belum dijalankan ulang pada
@@ -17,9 +17,9 @@ Protégé/verifikasi dan fallback.
 
 | Komponen | Versi / Nilai | Status |
 |---|---|---|
-| Ontology snapshot | `ontology_md.ttl`, 37.856 triple | v4 + enrichment |
-| Ontology final | `ontology_md_inferred.ttl` 43.592 triple (Fuseki); `ontology_md.ttl` 37.856 triple (Protégé/fallback) | v1.1.0 + 37 SWRL |
-| SHA-256 ontology final | `81f9bf3d9919271d8d87e01802321d5d247c3def4cec3a26366c693c85baed11` | cocok dengan file yang dimuat Fuseki |
+| Ontology snapshot | `ontology_md.ttl`, 38.380 triple | v4 + enrichment |
+| Ontology final | `ontology_md_inferred.ttl` 44.108 triple (Fuseki); `ontology_md.ttl` 38.380 triple (Protégé/fallback) | v1.1.0 + 37 SWRL |
+| SHA-256 ontology final | `fa5abf822069d9c8b9d485f77c579cea827e856625a5bc062e7c94d43ee6f3b3` | cocok dengan file yang dimuat Fuseki |
 | Fuseki | `plant-kb`, read-only, port 3030 | UP |
 | Java reasoning API | Openllet, port 8082 | UP, konsisten |
 | Node API | port 3000 | UP |
@@ -27,7 +27,7 @@ Protégé/verifikasi dan fallback.
 
 Pemeriksaan final yang lolos:
 
-- [x] `totalTriples = 43.592`
+- [x] `totalTriples = 44.108`
 - [x] Fingerprint v2: `deskripsiPenyakit = 53`, `memilikiKondisiTumbuh = 26`
 - [x] Java memuat `ontology_md_inferred.ttl` dan checksum-nya sama dengan file
 - [x] Ontology konsisten (Openllet)

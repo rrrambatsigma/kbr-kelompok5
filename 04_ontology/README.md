@@ -16,10 +16,10 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 | `ontology.ttl` | Turtle kanonik, **26.803 triple**, **1.658 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk Protégé dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **37.856 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **38.380 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
 | `ontology_md.rdf` | RDF/XML untuk permintaan ekstensi `.rdf` (graf sama dengan `.owl`) |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **43.592 triple** |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **44.108 triple** |
 | `swrl_rules.ttl` | 37 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
@@ -218,11 +218,11 @@ ditambah TBox/ABox enrichment. Kanonik tidak pernah ditulis ulang.
 
 | Item | Nilai |
 |---|---|
-| Triple total | **37.856** = base **26.803** + tambahan **11.053** |
-| Fakta enrichment | **1.646** (internal 81 + external 878 + fase 108 + varietas 26 + kontrol 304 + praktik 249) |
-| Entitas yang dirujuk fakta | **639** (internal 92; external 220; varietas 13; kontrol 38; fase 27; praktik 249) |
+| Triple total | **38.380** = base **26.803** + tambahan **11.577** |
+| Fakta enrichment | **1.745** (internal 81 + external 878 + fase 108 + varietas 26 + kontrol 304 + praktik 249 + kebutuhan lingkungan 99) |
+| Entitas yang dirujuk fakta | **659** (internal 92; external 220; varietas 13; kontrol 38; fase 27; praktik 249; kebutuhan lingkungan 20) |
 | Deskripsi `rdfs:comment` | **593** (internal 457 + external 136; `auto_ok` 292, `needs_review` 165, `verified` 136) |
-| Individu `owl:NamedIndividual` | **2.492** |
+| Individu `owl:NamedIndividual` | **2.532** |
 | Kelas dengan deskripsi | **147 dari 147** kelas PTP |
 | Individu tanpa deskripsi | **91** (lihat `reports/DOC002_description_gaps.md`) |
 | TBox tambahan | `memilikiKondisiTumbuh`, `memilikiInang`, dan properti profil patogen |

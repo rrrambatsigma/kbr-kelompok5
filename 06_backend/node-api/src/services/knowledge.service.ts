@@ -153,6 +153,7 @@ export interface ConditionGroup {
 
 export interface PracticeSummary extends NamedEntity {
   definition: string | null;
+  frequency: string | null;
   /**
    * true untuk kelas sarana produksi (subtree `Pupuk`, mis. Pupuk Urea).
    * Frontend M3 hanya menampilkan praktik budidaya, bukan jenis pupuk.
@@ -160,10 +161,23 @@ export interface PracticeSummary extends NamedEntity {
   isInput: boolean;
 }
 
+export interface EnvironmentValueRange {
+  min: number | null;
+  max: number | null;
+  unit: string | null;
+  label: string;
+  sourceId: string | null;
+  locator: string | null;
+}
+
+export interface EnvironmentOption extends NamedEntity {
+  range?: EnvironmentValueRange | null;
+}
+
 export interface EnvironmentOptionGroup {
   key: string;
   label: string;
-  options: NamedEntity[];
+  options: EnvironmentOption[];
 }
 
 /**
@@ -235,9 +249,9 @@ export function environmentGroupForCondition(conditionId: string): string | null
   return null;
 }
 
-export async function listEnvironmentOptions(): Promise<
-  EnvironmentOptionGroup[]
-> {
+export async function listEnvironmentOptions(
+  plantId?: string
+): Promise<EnvironmentOptionGroup[]> {
   const allIds = ENVIRONMENT_OPTION_GROUPS.flatMap((group) => group.ids);
   const values = allIds.map((id) => `<${toIri(id)}>`).join(" ");
 
@@ -253,8 +267,55 @@ export async function listEnvironmentOptions(): Promise<
 
   const byIri = new Map<
     string,
-    { id: string; iri: string; label: string; definition: string | null }
+    {
+      id: string;
+      iri: string;
+      label: string;
+      definition: string | null;
+      range: EnvironmentValueRange | null;
+    }
   >();
+
+  let rangeByIri = new Map<string, EnvironmentValueRange>();
+  if (plantId !== undefined && plantId.trim() !== "") {
+    const plantIri = toIri(plantId.trim());
+    const rangeResult = await select(`
+      ${PREFIXES}
+      SELECT ?condition ?min ?max ?unit ?source ?locator
+      WHERE {
+        <${plantIri}> ptp:memilikiKebutuhanLingkungan ?requirement .
+        ?requirement ptp:menggambarkanKondisi ?condition .
+        OPTIONAL { ?requirement ptp:nilaiMin ?min }
+        OPTIONAL { ?requirement ptp:nilaiMaks ?max }
+        OPTIONAL { ?requirement ptp:satuan ?unit }
+        OPTIONAL {
+          ?requirement ptp:didukungOleh ?evidence .
+          OPTIONAL { ?evidence ptp:dokumenSumber ?source }
+          OPTIONAL { ?evidence ptp:locatorSumber ?locator }
+        }
+      }
+    `);
+    for (const row of rangeResult.results.bindings) {
+      const conditionIri = termValue(row, "condition");
+      if (conditionIri === undefined || rangeByIri.has(conditionIri)) {
+        continue;
+      }
+      const min = parseOptionalNumber(row["min"]);
+      const max = parseOptionalNumber(row["max"]);
+      const unit = termValue(row, "unit") ?? null;
+      if (min === null && max === null) {
+        continue;
+      }
+      rangeByIri.set(conditionIri, {
+        min,
+        max,
+        unit,
+        label: rangeLabel(min, max, unit),
+        sourceId: termValue(row, "source") ?? null,
+        locator: termValue(row, "locator") ?? null,
+      });
+    }
+  }
 
   for (const row of result.results.bindings) {
     const iri = termValue(row, "condition");
@@ -266,6 +327,7 @@ export async function listEnvironmentOptions(): Promise<
       iri,
       label: labelOrFallback(row, iri),
       definition: termValue(row, "definition") ?? null,
+      range: rangeByIri.get(iri) ?? null,
     });
   }
 
@@ -282,10 +344,37 @@ export async function listEnvironmentOptions(): Promise<
           iri: string;
           label: string;
           definition: string | null;
+          range: EnvironmentValueRange | null;
         } => item !== undefined
       )
-      .map(({ id, iri, label }) => ({ id, iri, label })),
+      .map(({ id, iri, label, range }) => ({ id, iri, label, range })),
   })).filter((group) => group.options.length > 0);
+}
+
+function parseOptionalNumber(binding: { value: string } | undefined): number | null {
+  if (binding === undefined) {
+    return null;
+  }
+  const parsed = Number(binding.value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function rangeLabel(
+  min: number | null,
+  max: number | null,
+  unit: string | null
+): string {
+  const suffix = unit === null || unit === "" ? "" : ` ${unit}`;
+  if (min !== null && max !== null && min === max) {
+    return `${min}${suffix}`;
+  }
+  if (min !== null && max !== null) {
+    return `${min}–${max}${suffix}`;
+  }
+  if (min !== null) {
+    return `≥ ${min}${suffix}`;
+  }
+  return `≤ ${max}${suffix}`;
 }
 
 export interface KnowledgeStats {
@@ -1582,7 +1671,7 @@ export async function listPlantPractices(
   const [result, inputClasses] = await Promise.all([
     rows(`
       ${PREFIXES}
-      SELECT DISTINCT ?practiceClass ?label ?definition
+      SELECT DISTINCT ?practiceClass ?label ?definition ?frequency
       WHERE {
         <${plantIri}> ptp:memilikiPraktikAnjuran ?practice .
         ?practice a ?practiceClass .
@@ -1590,6 +1679,7 @@ export async function listPlantPractices(
         FILTER(?practiceClass != ptp:FaktorBudidaya)
         OPTIONAL { ?practiceClass rdfs:label ?label }
         OPTIONAL { ?practiceClass rdfs:comment ?definition }
+        OPTIONAL { ?practiceClass ptp:frekuensi ?frequency }
       }
       ORDER BY ?label
     `),
@@ -1622,6 +1712,7 @@ export async function listPlantPractices(
       iri,
       label: labelOrFallback(row, iri),
       definition: termValue(row, "definition") ?? null,
+      frequency: termValue(row, "frequency") ?? null,
       isInput: inputIris.has(iri),
     });
   }

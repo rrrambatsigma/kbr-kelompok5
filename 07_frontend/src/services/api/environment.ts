@@ -6,11 +6,15 @@ interface EnvironmentOptionsResponse {
   items: EnvironmentOptionGroup[];
 }
 
-export async function listEnvironmentOptions(): Promise<
-  EnvironmentOptionGroup[]
-> {
+export async function listEnvironmentOptions(
+  plantId?: string
+): Promise<EnvironmentOptionGroup[]> {
+  const query =
+    plantId === undefined || plantId.trim() === ""
+      ? ""
+      : `?plantId=${encodeURIComponent(plantId)}`;
   const response = await apiRequest<EnvironmentOptionsResponse>(
-    "/api/conditions/options"
+    `/api/conditions/options${query}`
   );
   return response.items;
 }

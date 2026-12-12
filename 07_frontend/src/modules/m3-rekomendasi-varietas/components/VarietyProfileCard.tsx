@@ -41,9 +41,15 @@ export function VarietyProfileCard({
         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-low font-mono text-xs font-bold text-primary">
           {rank}
         </span>
-        <h3 className="font-heading text-base font-bold text-foreground">
-          {variety.label}
-        </h3>
+        <div className="min-w-0">
+          <h3 className="font-heading text-base font-bold text-foreground">
+            {variety.label}
+          </h3>
+          <p className="mt-1 text-[10px] leading-4 text-muted">
+            Kartu ini hanya menjelaskan alasan peringkat. Input lingkungan dan
+            budidaya ditampilkan sekali di Ringkasan input.
+          </p>
+        </div>
       </div>
 
       {variety.recommendationReasons.length > 0 && (

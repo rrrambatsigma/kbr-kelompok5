@@ -13,7 +13,7 @@
 | Sumber non-verified yang dipakai | 0 |
 | Sumber dipakai tanpa node ontology | 0 |
 | Metadata bibliografi belum lengkap | 0 |
-| Total baris/fakta yang merujuk sumber | 2523 |
+| Total baris/fakta yang merujuk sumber | 2535 |
 
 ## Dipakai tapi tidak terdaftar
 
@@ -36,7 +36,7 @@ Tidak ada.
 | DOC004 | `verified` | 236 | ya | hara; lingkungan; praktik; pupuk; tanah |
 | DOC005 | `verified` | 113 | ya | faktor_risiko; fase; gejala; keparahan; patogen; pengendalian; penyakit; tanaman |
 | DOC006 | `verified` | 7 | ya | glosarium |
-| KURASI_PAKAR | `verified` | 50 | ya | fase |
+| KURASI_PAKAR | `verified` | 62 | ya | fase; intensitas |
 | SRC_EXT_001 | `verified` | 14 | ya | faktor_risiko; fase; lingkungan |
 | SRC_EXT_002 | `verified` | 4 | ya | faktor_risiko; lingkungan |
 | SRC_EXT_003 | `verified` | 4 | ya | faktor_risiko; lingkungan |

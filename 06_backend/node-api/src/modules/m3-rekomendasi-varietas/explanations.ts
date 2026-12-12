@@ -112,6 +112,11 @@ export function buildEnvironmentExplanation(params: {
     varietyImpact,
   } = params;
   const section = label.toLowerCase();
+  const selectedText = selectedConditionText(selected);
+  const selectedRange = selected.find((item) => item.range)?.range;
+  const inputText = selectedRange
+    ? `${selectedText} (${selectedRange.label})`
+    : selectedText;
 
   if (status === "belum_diisi") {
     return `Belum diisi, jadi bagian ${section} tidak dinilai.`;
@@ -119,12 +124,12 @@ export function buildEnvironmentExplanation(params: {
 
   let text: string;
   if (status === "tidak_tercatat") {
-    text = `Belum ada kondisi tumbuh ${plantLabel} yang tercatat untuk bagian ${section}, sehingga ${selectedConditionText(selected)} belum bisa dinilai.`;
+    text = `Belum ada kondisi tumbuh ${plantLabel} yang tercatat untuk bagian ${section}, sehingga ${inputText} belum bisa dinilai.`;
   } else {
     text =
       status === "sesuai"
-        ? `${selectedConditionText(selected)} sesuai dengan kondisi tumbuh ${plantLabel} yang tercatat.`
-        : `${selectedConditionText(selected)} belum termasuk kondisi tumbuh ${plantLabel} yang tercatat.`;
+        ? `${inputText} sesuai dengan kondisi tumbuh ${plantLabel} yang tercatat.`
+        : `${inputText} belum termasuk kondisi tumbuh ${plantLabel} yang tercatat.`;
   }
 
   if (riskDiseases.length === 0) {
@@ -209,44 +214,6 @@ export function buildVarietyReasons(
         tone: "neutral",
       });
     }
-  }
-
-  const recordedCharacteristics = variety.characteristics.filter(
-    (item) => item.id !== "ketahananPenyakit" && item.status === "recorded"
-  );
-
-  if (recordedCharacteristics.length > 0) {
-    reasons.push({
-      id: "karakteristik-agronomis",
-      label: "Karakteristik agronomis",
-      detail: `${recordedCharacteristics.length} karakteristik tercatat: ${joinLabels(
-        recordedCharacteristics.map((item) => item.label)
-      )}.`,
-      tone: "positive",
-    });
-  } else {
-    reasons.push({
-      id: "karakteristik-agronomis",
-      label: "Karakteristik agronomis",
-      detail: "Belum banyak karakteristik agronomis tercatat.",
-      tone: "neutral",
-    });
-  }
-
-  if (variety.evidence.length > 0) {
-    reasons.push({
-      id: "dukungan-sumber",
-      label: "Dukungan sumber",
-      detail: `${variety.evidence.length} bukti sumber tercatat.`,
-      tone: "positive",
-    });
-  } else {
-    reasons.push({
-      id: "dukungan-sumber",
-      label: "Dukungan sumber",
-      detail: "Belum ada bukti sumber tercatat.",
-      tone: "neutral",
-    });
   }
 
   return reasons;

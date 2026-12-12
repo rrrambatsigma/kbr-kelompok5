@@ -26,15 +26,15 @@ describe("ModulePage", () => {
     expect(screen.getByText("konten modul")).toBeTruthy();
   });
 
-  it("menampilkan status sebagian", () => {
+  it("menampilkan status siap", () => {
     render(
       <MemoryRouter>
-        <ModulePage taskNo={3} label="Rekomendasi Varietas" status="partial">
+        <ModulePage taskNo={3} label="Rekomendasi Varietas" status="ready">
           <p>konten</p>
         </ModulePage>
       </MemoryRouter>
     );
 
-    expect(screen.getByText("Sebagian")).toBeTruthy();
+    expect(screen.getByText("Siap")).toBeTruthy();
   });
 });

@@ -86,8 +86,29 @@ const result: RekomendasiVarietasResult = {
   context: {
     varietyId: "VarietasBondoyudo",
     varietyLabel: "Bondoyudo",
-    conditions: [{ id: "Suhu hangat", iri: "urn:condition", label: "Suhu hangat" }],
-    practices: [{ id: "PemupukanBerimbang", iri: "urn:practice", label: "Pemupukan berimbang" }],
+    conditions: [
+      {
+        id: "Suhu hangat",
+        iri: "urn:condition",
+        label: "Suhu hangat",
+        range: {
+          min: 23,
+          max: 27,
+          unit: "°C",
+          label: "23–27 °C",
+          sourceId: "SRC_EXT_058",
+          locator: "Suhu",
+        },
+      },
+    ],
+    practices: [
+      {
+        id: "PemupukanBerimbang",
+        iri: "urn:practice",
+        label: "Pemupukan berimbang",
+        frequency: "2–3 kali/musim",
+      },
+    ],
     recommendedPractices: [
       {
         id: "PraktikPemupukanBerimbang",
@@ -106,6 +127,14 @@ const result: RekomendasiVarietasResult = {
           id: "KondisiCurahHujanTinggi",
           iri: "urn:condition-rain",
           label: "Curah hujan tinggi",
+          range: {
+            min: 1000,
+            max: 2000,
+            unit: "mm",
+            label: "1000–2000 mm",
+            sourceId: "SRC_EXT_040",
+            locator: "Climate requirement",
+          },
         },
       ],
       suitable: [
@@ -333,6 +362,14 @@ describe("RekomendasiVarietasPage", () => {
 
     expect((await screen.findAllByText("Bondoyudo")).length).toBeGreaterThan(0);
     expect(screen.getByText("Rekomendasi varietas")).toBeTruthy();
+    expect(screen.getByText("Ringkasan input")).toBeTruthy();
+    expect(
+      screen.getByText((content) => content.includes("23–27 °C"))
+    ).toBeTruthy();
+    expect(
+      screen.getAllByText((content) => content.includes("2–3 kali/musim"))
+        .length
+    ).toBeGreaterThan(0);
     expect(screen.getByText("Kesesuaian lingkungan")).toBeTruthy();
     expect(screen.getByText("Penyakit risiko lingkungan")).toBeTruthy();
     expect(screen.getAllByText("Penyakit Blas Padi").length).toBeGreaterThan(0);

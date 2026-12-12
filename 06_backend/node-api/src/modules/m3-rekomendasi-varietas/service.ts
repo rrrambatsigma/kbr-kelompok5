@@ -356,7 +356,7 @@ export async function recommendVarieties(
       ORDER BY ?targetLabel
     `),
       listPlantPractices(query.plantId),
-      listEnvironmentOptions(),
+      listEnvironmentOptions(query.plantId),
     ]);
 
   const conditionEntities: M3Entity[] = conditionResult.results.bindings
@@ -417,7 +417,10 @@ export async function recommendVarieties(
       );
     }
     if (!selectedPractices.some((item) => item.id === found.id)) {
-      selectedPractices.push(toEntity(found.iri, found.label));
+      selectedPractices.push({
+        ...toEntity(found.iri, found.label),
+        frequency: found.frequency,
+      });
     }
   }
 
@@ -786,7 +789,10 @@ export async function recommendVarieties(
       practices: selectedPractices,
       recommendedPractices: plantPractices
         .filter((practice) => !practice.isInput)
-        .map((practice) => toEntity(practice.iri, practice.label)),
+        .map((practice) => ({
+          ...toEntity(practice.iri, practice.label),
+          frequency: practice.frequency,
+        })),
       note:
         selectedVariety === null
           ? null

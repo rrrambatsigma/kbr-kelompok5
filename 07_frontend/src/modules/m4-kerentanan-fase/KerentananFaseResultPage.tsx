@@ -100,7 +100,7 @@ export function KerentananFaseResultPage() {
     <ModulePage
       taskNo={4}
       label="Kerentanan Fase"
-      status="partial"
+      status="ready"
     >
       <ModuleHero
         icon={CalendarRange}

@@ -8,10 +8,21 @@ export interface RekomendasiVarietasQuery {
   practiceIds?: string[];
 }
 
+export interface M3ValueRange {
+  min: number | null;
+  max: number | null;
+  unit: string | null;
+  label: string;
+  sourceId: string | null;
+  locator: string | null;
+}
+
 export interface M3Entity {
   id: string;
   iri: string;
   label: string;
+  range?: M3ValueRange | null;
+  frequency?: string | null;
 }
 
 export interface M3RuleRef {

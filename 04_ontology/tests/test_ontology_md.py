@@ -230,7 +230,8 @@ class TestOntologyMd(unittest.TestCase):
             + self.report.get("plant_phase_facts", 0)
             + self.report.get("external_variety_facts", 0)
             + self.report.get("external_control_facts", 0)
-            + self.report.get("practice_facts", 0),
+            + self.report.get("practice_facts", 0)
+            + self.report.get("growth_requirement_facts", 0),
         )
         self.assertEqual(
             self.report["entities"],
@@ -238,7 +239,8 @@ class TestOntologyMd(unittest.TestCase):
             + self.report.get("plant_phase_entities", 0)
             + self.report.get("external_variety_entities", 0)
             + self.report.get("external_control_entities", 0)
-            + self.report.get("practice_entities", 0),
+            + self.report.get("practice_entities", 0)
+            + self.report.get("growth_requirement_entities", 0),
         )
         self.assertEqual(self.report["descriptions"], len(self.descriptions))
         self.assertEqual(

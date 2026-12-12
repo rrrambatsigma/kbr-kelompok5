@@ -13,8 +13,8 @@
 | Basis Data | 61 | 61 | 158 |
 | Repositori Akademik | 1 | 1 | 6 |
 | Ontologi Rujukan | 3 | 0 | 0 |
-| Kurasi Pakar | 1 | 1 | 50 |
-| **Total** | **136** | **128** | **2523** |
+| Kurasi Pakar | 1 | 1 | 62 |
+| **Total** | **136** | **128** | **2535** |
 
 Status verifikasi: `binary_pdf` = 1, `blocked_403` = 1, `excluded` = 1, `verified` = 132, `verified_access_vector_only` = 1
 
@@ -990,9 +990,9 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Tim TaniCare Kelompok 5 (2026). *Kurasi pakar tim TaniCare*. Tim TaniCare Kelompok 5.
 - **Status:** `verified`
-- **Dipakai untuk:** fase (50 baris)
+- **Dipakai untuk:** fase; intensitas (62 baris)
 - **Artefak lokal:** `03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv`
-- **Catatan:** Pemetaan fase penyakit hasil kurasi pakar, bukan klaim dari dokumen sumber.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv
+- **Catatan:** Pemetaan fase penyakit hasil kurasi pakar, bukan klaim dari dokumen sumber.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/M3/practice_frequency.csv
 
 ## Sumber yang Dikecualikan / Tidak Dipakai sebagai Bukti
 

@@ -143,7 +143,7 @@ export function RekomendasiVarietasResultPage() {
     <ModulePage
       taskNo={3}
       label="Rekomendasi Varietas"
-      status="partial"
+      status="ready"
     >
       <ModuleHero
         icon={Sprout}
@@ -171,28 +171,6 @@ export function RekomendasiVarietasResultPage() {
                   value: result.plant.label,
                   icon: Sprout,
                 },
-                ...(result.context.conditions.length > 0
-                  ? [
-                      {
-                        label: "Lingkungan",
-                        value: result.context.conditions
-                          .map((condition) => condition.label)
-                          .join(", "),
-                        icon: Leaf,
-                      },
-                    ]
-                  : []),
-                ...(result.context.practices.length > 0
-                  ? [
-                      {
-                        label: "Budidaya",
-                        value: result.context.practices
-                          .map((practice) => practice.label)
-                          .join(", "),
-                        icon: Wrench,
-                      },
-                    ]
-                  : []),
               ]}
             />
           ) : undefined
@@ -226,6 +204,58 @@ export function RekomendasiVarietasResultPage() {
 
       {!loading && error === null && result !== null && (
         <>
+          <section className="card space-y-3 p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="font-heading text-base font-bold text-foreground">
+                  Ringkasan input
+                </h2>
+                <p className="mt-1 text-[11px] leading-5 text-muted">
+                  Angka lingkungan berasal dari data kebutuhan tanaman di
+                  ontology. Intensitas praktik ditampilkan sebagai estimasi
+                  kurasi pakar bila sumber belum mencantumkan frekuensi.
+                </p>
+              </div>
+              <Link to={backToInput} className="btn-ghost min-h-9 px-3 text-xs">
+                Ubah input
+              </Link>
+            </div>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="rounded-xl border border-border bg-surface-low/40 p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
+                  Lingkungan
+                </p>
+                <p className="mt-1 text-xs leading-5 text-foreground">
+                  {result.context.conditions.length === 0
+                    ? "Belum diisi."
+                    : result.context.conditions
+                        .map((condition) =>
+                          condition.range
+                            ? `${condition.label} (${condition.range.label})`
+                            : condition.label
+                        )
+                        .join(", ")}
+                </p>
+              </div>
+              <div className="rounded-xl border border-border bg-surface-low/40 p-3">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
+                  Budidaya
+                </p>
+                <p className="mt-1 text-xs leading-5 text-foreground">
+                  {result.context.practices.length === 0
+                    ? "Belum ada praktik yang dipilih."
+                    : result.context.practices
+                        .map((practice) =>
+                          practice.frequency
+                            ? `${practice.label} (${practice.frequency})`
+                            : practice.label
+                        )
+                        .join(", ")}
+                </p>
+              </div>
+            </div>
+          </section>
+
           <div className="grid gap-4 lg:grid-cols-2">
             <section className="card space-y-3 p-5">
               <div className="flex items-center gap-2">
@@ -261,21 +291,27 @@ export function RekomendasiVarietasResultPage() {
                         </span>
                       </div>
                       <p className="mt-1 text-[11px] leading-5 text-muted">
-                        Jawaban:{" "}
+                        Input Anda:{" "}
                         {item.selected.length === 0
                           ? "belum diisi"
                           : item.selected
-                              .map((condition) => condition.label)
+                              .map((condition) =>
+                                condition.range
+                                  ? `${condition.label} (${condition.range.label})`
+                                  : condition.label
+                              )
                               .join(", ")}
                       </p>
-                      <p className="text-[11px] leading-5 text-muted">
-                        Kondisi tanaman:{" "}
-                        {item.suitable.length === 0
-                          ? "belum tercatat"
-                          : item.suitable
-                              .map((condition) => condition.label)
-                              .join(", ")}
-                      </p>
+                      {item.status !== "sesuai" && (
+                        <p className="text-[11px] leading-5 text-muted">
+                          Kondisi tanaman:{" "}
+                          {item.suitable.length === 0
+                            ? "belum tercatat"
+                            : item.suitable
+                                .map((condition) => condition.label)
+                                .join(", ")}
+                        </p>
+                      )}
                       <div className="mt-2 rounded-lg bg-white/70 p-2">
                         <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
                           Penjelasan
@@ -376,7 +412,11 @@ export function RekomendasiVarietasResultPage() {
                   {result.context.practices.length === 0
                     ? "Belum ada praktik yang dipilih."
                     : result.context.practices
-                        .map((practice) => practice.label)
+                        .map((practice) =>
+                          practice.frequency
+                            ? `${practice.label} (${practice.frequency})`
+                            : practice.label
+                        )
                         .join(", ")}
                 </p>
               </div>
@@ -388,7 +428,11 @@ export function RekomendasiVarietasResultPage() {
                   {result.context.recommendedPractices.length === 0
                     ? "Belum ada praktik anjuran tercatat."
                     : result.context.recommendedPractices
-                        .map((practice) => practice.label)
+                        .map((practice) =>
+                          practice.frequency
+                            ? `${practice.label} (${practice.frequency})`
+                            : practice.label
+                        )
                         .join(", ")}
                 </p>
               </div>

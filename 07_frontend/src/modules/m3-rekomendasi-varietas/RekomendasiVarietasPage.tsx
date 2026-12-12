@@ -129,7 +129,7 @@ export function RekomendasiVarietasPage() {
     setLoadingEnvironment(true);
     setEnvironmentError(null);
 
-    listEnvironmentOptions()
+    listEnvironmentOptions(plantId ?? undefined)
       .then((groups) => {
         if (!cancelled) {
           setEnvironmentGroups(groups);
@@ -149,7 +149,7 @@ export function RekomendasiVarietasPage() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [plantId]);
 
   useEffect(() => {
     if (plantId === null) {
@@ -323,7 +323,7 @@ export function RekomendasiVarietasPage() {
   ][step] ?? { title: "", description: "" };
 
   return (
-    <ModulePage taskNo={3} label="Rekomendasi Varietas" status="partial">
+    <ModulePage taskNo={3} label="Rekomendasi Varietas" status="ready">
       <div className="space-y-5">
         <ModuleHero
           tone="light"
@@ -455,6 +455,24 @@ export function RekomendasiVarietasPage() {
                               );
                             })}
                           </div>
+                          {selected?.range && (
+                            <div className="mt-2 rounded-xl border border-secondary/20 bg-secondary/5 p-2.5">
+                              <p className="text-[10px] font-semibold uppercase tracking-wide text-secondary">
+                                Rekomendasi tanaman
+                              </p>
+                              <p className="mt-1 text-xs font-semibold text-foreground">
+                                {selected.range.label}
+                              </p>
+                              {selected.range.sourceId !== null && (
+                                <p className="mt-1 text-[10px] leading-4 text-muted">
+                                  Sumber: {selected.range.sourceId}
+                                  {selected.range.locator !== null
+                                    ? ` ? ${selected.range.locator}`
+                                    : ""}
+                                </p>
+                              )}
+                            </div>
+                          )}
                           {selected !== undefined && (
                             <button
                               type="button"
@@ -562,6 +580,11 @@ export function RekomendasiVarietasPage() {
                                 {practice.definition}
                               </span>
                             )}
+                          {selected && (
+                            <span className="mt-1 block text-[11px] font-semibold text-secondary">
+                              Intensitas: {practice.frequency ?? "belum tercatat"}
+                            </span>
+                          )}
                         </span>
                       </button>
                     );
@@ -641,7 +664,11 @@ export function RekomendasiVarietasPage() {
                   {selectedConditions.length === 0
                     ? "Belum diisi."
                     : selectedConditions
-                        .map((condition) => condition.label)
+                        .map((condition) =>
+                          condition.range
+                            ? `${condition.label} (${condition.range.label})`
+                            : condition.label
+                        )
                         .join(", ")}
                 </p>
                 <p className="mt-3 text-[10px] font-semibold uppercase tracking-wide text-muted">
@@ -651,7 +678,11 @@ export function RekomendasiVarietasPage() {
                   {selectedPractices.length === 0
                     ? "Belum ada praktik yang ditandai."
                     : selectedPractices
-                        .map((practice) => practice.label)
+                        .map((practice) =>
+                          practice.frequency
+                            ? `${practice.label} (${practice.frequency})`
+                            : practice.label
+                        )
                         .join(", ")}
                 </p>
               </div>

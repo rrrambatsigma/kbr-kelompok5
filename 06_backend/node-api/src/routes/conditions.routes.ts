@@ -9,8 +9,13 @@ import {
 
 const router = Router();
 
-router.get("/options", async (_req, res) => {
-  const groups = await listEnvironmentOptions();
+router.get("/options", async (req, res) => {
+  const plantId = req.query["plantId"];
+  const groups = await listEnvironmentOptions(
+    typeof plantId === "string" && plantId.trim() !== ""
+      ? plantId.trim()
+      : undefined
+  );
   res.json(ok(res, { count: groups.length, items: groups }));
 });
 

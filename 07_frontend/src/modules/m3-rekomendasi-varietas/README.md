@@ -55,8 +55,9 @@ tidak dipakai UI baru. `conditionIds` menerima `id`, `iri`, atau `label`
 - `environmentRisk[]`: penyakit yang berisiko muncul pada kondisi lingkungan
   terpilih, beserta kondisi yang memengaruhinya;
 - `recommendationReasons[]` per varietas: alasan ketahanan terhadap penyakit
-  risiko, kelengkapan karakteristik, dan dukungan sumber;
-- `context.practices[]`: praktik yang dipilih pengguna;
+  risiko; alasan generik yang mengulang karakteristik/sumber sudah dihapus;
+- `context.conditions[]` memuat `range` angka kebutuhan tanaman;
+- `context.practices[]` memuat `frequency` intensitas praktik;
 - `context.recommendedPractices[]`: praktik anjuran tanaman sebagai konteks;
 - bukti sumber dan catatan gap data.
 
@@ -96,3 +97,28 @@ atau klaim baru yang dikarang. Kartu varietas juga menyediakan bagian
 - `test/m3-rekomendasi-varietas.test.ts` (backend).
 - `RekomendasiVarietasPage.test.tsx` (frontend).
 - Smoke test M3 di `06_backend/scripts/smoke-test.ps1`.
+
+
+## Status
+
+Task 3 berstatus **Siap**. Status M1–M5 di registry juga `ready`.
+
+## Sumber angka
+
+- Kebutuhan lingkungan tanaman: `03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv`
+  yang dibangun menjadi individu `memilikiKebutuhanLingkungan` di ontology.
+- Ambang klasifikasi SWRL: `04_ontology/swrl_rules.ttl`.
+- Frekuensi praktik: `03_knowledge_tables/curated/M3/practice_frequency.csv`
+  dengan sumber `KURASI_PAKAR`; label UI menyebutnya estimasi kurasi pakar.
+
+## Audit hardcode M3
+
+| Hardcode | Lokasi | Bisa ke SWRL? | Rekomendasi |
+|---|---|---|---|
+| Daftar kelompok kuesioner lingkungan | `knowledge.service.ts` `ENVIRONMENT_OPTION_GROUPS` | Tidak; ini grouping UI | Pindahkan ke anotasi ontology `kelompokKuesioner` bila ingin data-driven |
+| Label status `Sesuai/Kurang sesuai` | frontend `assessmentLabel` | Tidak; ini teks UI | Tetap di frontend/i18n |
+| Label alasan varietas | `explanations.ts` | Tidak; ini teks UI | Tetap di backend/frontend config |
+| Prioritas tahan > rentan | `ranking.ts` | Bisa, tetapi tidak perlu | SWRL sudah punya `RuleRekomendasiVarietasTahan`; ranking tetap deterministik |
+| Pemetaan penyakit risiko lingkungan | query `dipengaruhiOleh` | Sudah ontology; SWRL `RuleRisikoLingkungan` tersedia | Tidak ada hardcode baru |
+| Angka kebutuhan lingkungan | sebelumnya tidak ada | Tidak; ini data | Sudah dipindah ke ontology/CSV sumber |
+| Frekuensi praktik | sebelumnya tidak ada | Tidak; ini data | Sudah dipindah ke tabel kurasi |
