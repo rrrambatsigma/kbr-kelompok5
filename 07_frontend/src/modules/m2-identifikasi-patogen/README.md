@@ -34,6 +34,9 @@ badge di samping label input.
 - tanaman inang;
 - gejala per bagian + definisi singkat + kode kanonik;
 - referensi;
+- modul terkait hanya **Pengendalian**; **Rekomendasi varietas** tidak
+  ditautkan dari M2 karena tidak membawa konteks patogen dan bukan relasi
+  langsung patogen;
 - dialog detail patogen saat seluruh kartu diklik: deskripsi, nama umum,
   taksonomi, inang hasil SWRL, dan kutipan sumber per klaim.
 
