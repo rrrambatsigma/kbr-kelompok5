@@ -13,24 +13,25 @@ Dokumen hasil deployment Node API publik TaniCare.
 | Ingress | Public |
 | FQDN | `kbr-node-api.wittyhill-7f7bc515.eastasia.azurecontainerapps.io` |
 | URL | `https://kbr-node-api.wittyhill-7f7bc515.eastasia.azurecontainerapps.io` |
-| Image | `kbrregistry.azurecr.io/node-api:62f733dc2b4cedf435132cd586aa30f5b5363474` |
-| Digest | `sha256:f11ff910740041cb01e28c0209e2d11395716aeb8d834693afc62f39e29c77d3` |
-| Ontology SHA-256 (image `62f733d`) | `16ec9eebebdbfb3bc8318e9c3343a3f765504699a8971c17bbdeb0b45404b488` |
+| Image | `kbrregistry.azurecr.io/node-api:ee2b73a7c93c562d06850c7942c8a15e082a79ec` |
+| Digest | `sha256:1e33c45dfcd43a541b53007974d7322ee8230231355a9dc5208c09e160b8d352` |
+| Ontology SHA-256 | `00d133a0a321546b36edfa74e66a77e8c847f3f790902a06934ce1f81cca6332` |
 | Min/max replica | 1 / 2 |
 | CPU / memory | 0.5 vCPU / 1 GiB |
-| Revision | `kbr-node-api--0000006` |
+| Revision | `kbr-node-api--0000007` |
 | Frontend | `https://purple-field-037c13200.6.azurestaticapps.net` |
 | Auth | Mode C: PostgreSQL private siap, `DATABASE_URL` belum diaktifkan |
 
 Node API adalah satu-satunya service dengan public ingress. Fuseki dan Java tetap internal.
 
-> **Catatan 13 Des 2026.** Branch rilis `release/dev-main-merge` memuat ontology
-> 1.1.0 (44.521 triple) dan mengunci line ending file ontology ke LF lewat
-> `.gitattributes` (`*.ttl text eol=lf`), sehingga SHA-256 filenya menjadi
+> **Catatan rilis v1.1.0 (13 Des 2026).** Rilis `v1.1.0` (commit `ee2b73a`)
+> memakai ontology 1.1.0 dengan 44.521 triple dan line ending LF yang dikunci
+> `.gitattributes`, SHA-256
 > `00d133a0a321546b36edfa74e66a77e8c847f3f790902a06934ce1f81cca6332`.
-> Nilai checksum di tabel di atas adalah checksum image `62f733d` yang sedang
-> berjalan; deployment berikutnya wajib melaporkan checksum baru tersebut di
-> `/api/health/ontology`.
+> `kbr-java-api` dinaikkan ke 2 vCPU / 4 GiB dengan startup probe 30 menit agar
+> klasifikasi Pellet selesai; `kbr-fuseki` memuat dataset dari image ke storage
+> ephemeral (volume AzureFile tidak di-mount), jadi setiap restart memuat ulang
+> ontology dan tidak memakai dataset lama.
 
 ## 2. Arsitektur koneksi
 
@@ -117,8 +118,8 @@ Readiness mengecek:
 |---|---|
 | `GET /api/health/live` | `UP` |
 | `GET /api/health/ready` | `UP` |
-| `GET /api/health/fuseki` | `UP`, 26.791 triple |
-| `GET /api/health/ontology` | `OK`, checksum cocok |
+| `GET /api/health/fuseki` | `UP`, 44.521 triple |
+| `GET /api/health/ontology` | `OK`, checksum `00d133a0…` cocok antara file, Java, dan Fuseki |
 | `GET /api/health/database` | `NOT_CONFIGURED` |
 
 ### 6.2 Data publik
@@ -128,17 +129,17 @@ Readiness mengecek:
 | `GET /api/plants` | 7 tanaman |
 | `GET /api/diseases` | 53 penyakit |
 | `GET /api/phases` | 6 fase |
-| `GET /api/symptoms?plantId=Jagung` | 27 gejala |
+| `GET /api/symptoms?plantId=Jagung` | 11 gejala |
 
 ### 6.3 Modul
 
-| Modul | Hasil |
+| Modul | Hasil (diuji 13 Des 2026) |
 |---|---|
-| M1 diagnosis | HTTP 200, kandidat `PenyakitHawarDaunJagung` |
-| M2 identifikasi patogen | HTTP 200 |
-| M3 rekomendasi varietas | HTTP 200, 28 varietas |
-| M4 kerentanan fase | HTTP 200 |
-| M5 rekomendasi pengendalian | HTTP 200, 5 kontrol |
+| M1 diagnosis | HTTP 200, 1 kandidat, teratas `Penyakit Hawar Daun` (skor 0,675) |
+| M2 identifikasi patogen | HTTP 200, 3 patogen untuk `PenyakitBlasPadi` |
+| M3 rekomendasi varietas | HTTP 200, 4 varietas padi (Bondoyudo, Kalimas, Tukad Balian, Tukad Unda) |
+| M4 kerentanan fase | HTTP 200, 5 fase padi |
+| M5 rekomendasi pengendalian | HTTP 200, 13 kontrol untuk `PenyakitBlasPadi` |
 
 Contoh M1:
 
@@ -147,7 +148,7 @@ POST /api/modules/diagnosis
 {"plantId":"Jagung","symptomIds":["BercakDaun","HawarDaun"],"topN":3}
 ```
 
-Hasil: HTTP 200, kandidat utama `PenyakitHawarDaunJagung`.
+Hasil: HTTP 200, kandidat utama `Penyakit Hawar Daun`.
 
 ## 7. Auth dan PostgreSQL
 
@@ -250,6 +251,11 @@ menunggu revision baru menjadi `latestReadyRevisionName` dan
 `/api/health/ready` mengembalikan `200`. Detail pipeline ada di
 [`ci-cd.md`](ci-cd.md).
 
+Fuseki dan Java API memakai workflow terpisah
+`.github/workflows/deploy-core.yml` (tag `v*` atau manual) karena image keduanya
+memuat ontology. Urutan aman: core dulu, lalu Node API dan frontend, karena
+readiness Node bergantung pada Fuseki dan Java.
+
 Deploy manual masih bisa dipakai sebagai fallback:
 
 ```powershell
@@ -267,7 +273,7 @@ Restart revision:
 az containerapp revision restart `
   -n kbr-node-api `
   -g rg-kbr `
-  --revision kbr-node-api--0000006
+  --revision kbr-node-api--0000007
 ```
 
 Rollback traffic:
@@ -287,7 +293,8 @@ Komponen utama:
 
 - `kbr-node-api`: 0.5 vCPU / 1 GiB, min 1, max 2.
 - `kbr-fuseki`: 1 vCPU / 2 GiB, min 1.
-- `kbr-java-api`: 1 vCPU / 2 GiB, min 1.
+- `kbr-java-api`: 2 vCPU / 4 GiB, min 1 (dinaikkan pada rilis v1.1.0 agar
+  klasifikasi Pellet untuk 44.521 triple selesai tanpa OOM).
 - Log Analytics.
 
 Gunakan budget alert dan review replica. Node dapat diturunkan ke min 0 jika cold start dapat diterima.
@@ -318,4 +325,6 @@ Gunakan budget alert dan review replica. Node dapat diturunkan ke min 0 jika col
 - [ ] Aktivasi auth setelah domain.
 - [ ] Custom domain.
 - [x] CI/CD dan GitHub secret/variable.
-- [x] Deployment dari `main`/tag (`v1.0.0`).
+- [x] Deployment dari `main`/tag (`v1.0.0`, lalu `v1.1.0` pada 13 Des 2026).
+- [x] Checksum ontology rilis `v1.1.0` sama di file, Java, dan Fuseki
+      (`00d133a0…`, 44.521 triple).

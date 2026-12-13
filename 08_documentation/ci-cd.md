@@ -9,10 +9,16 @@ Dokumen ini menjelaskan pipeline CI/CD untuk frontend dan Node API TaniCare.
 | CI | `.github/workflows/ci.yml` | push `main`/`dev`, pull request | test backend, frontend, Java, dan build image Node API |
 | Deploy frontend | `.github/workflows/deploy-frontend.yml` | tag `v*`, manual | build `dist` dan deploy ke Static Web Apps |
 | Deploy Node API | `.github/workflows/deploy-node-api.yml` | tag `v*`, manual | build/push image ke ACR dan update revision ACA |
+| Deploy core | `.github/workflows/deploy-core.yml` | tag `v*`, manual | build/push image Fuseki dan Java API, update revision ACA, tunggu ready |
 
 Deploy production hanya dari tag `v*`. Pull request dan push ke `main`/`dev` tidak melakukan deploy.
 
-Java API dan Fuseki masih dideploy manual. Keduanya internal dan tidak termasuk pipeline fase ini.
+Fuseki dan Java API memakai workflow `deploy-core.yml` sejak rilis `v1.1.0`
+karena image keduanya memuat ontology. Urutan deploy yang aman: `deploy-core`
+(core) lebih dulu, lalu Node API dan frontend, karena readiness Node API
+memeriksa Fuseki, Java, dan checksum ontology. `deploy-core` menunggu Java API
+ready sampai 30 menit; `deploy-node-api` menunggu readiness sampai 100 menit
+agar tidak gagal saat Java masih memuat ontology.
 
 ## 2. Prasyarat Azure
 
@@ -218,8 +224,9 @@ Jangan mengubah ingress Fuseki/Java saat rollback frontend.
 1. Merge PR ke `main`; CI harus hijau.
 2. Buat tag `vX.Y.Z` dari `main`.
 3. Push tag.
-4. Approve environment `production`.
-5. Tunggu workflow frontend dan Node API selesai.
+4. Approve environment `production` untuk tiga workflow: core, Node API, frontend.
+5. Tunggu `Deploy core services` selesai (Fuseki lalu Java API ready), baru
+   pastikan `Deploy Node API` dan `Deploy frontend` selesai.
 6. Cek smoke test manual:
 
 ```bash
