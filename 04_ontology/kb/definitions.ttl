@@ -1014,9 +1014,6 @@ kbr:TanamanKerdilStuntUbiKayu kbr:knowledgeType "disease",
     skos:definition "Penyakit Tanaman kerdil (stunt) pada tanaman Ubi kayu, disebabkan oleh Begomovirus, dengan gejala antara lain Kerdil tanaman, Pertumbuhan terhambat."@id ;
     skos:prefLabel "Stunt"@en .
 
-kbr:TanamanPangan kbr:knowledgeType "class" ;
-    skos:definition "Tanaman pangan dalam ruang lingkup knowledge base."@id .
-
 kbr:TepungDaun kbr:knowledgeType "symptom" ;
     dcterms:source "Glosarium DOC006: Tepung"@id ;
     skos:altLabel "embun tepung"@id,
@@ -1200,3 +1197,442 @@ kbr:KategoriNekrosis rdfs:label "Nekrosis dan kematian jaringan"@id ;
     kbr:knowledgeType "category" ;
     skos:definition "Kategori gejala yang ditandai kematian jaringan atau bagian tanaman, seperti bercak, hawar, kering, atau lubang."@id .
 
+kbr:AliasDiseaseAntraknosaKedelai kbr:knowledgeType "disease_alias" ;
+    kbr:sourceLocal "ANTRAKNOSAKedelai" ;
+    kbr:localAlias "PenyakitAntraknosaKedelai" ;
+    kbr:labelAlias "Penyakit Antraknosa" .
+
+kbr:AliasDiseaseBercakDaunKacangTanah kbr:knowledgeType "disease_alias" ;
+    kbr:sourceLocal "BERCAKDAUNKacangTanah" ;
+    kbr:localAlias "PenyakitBercakDaunKacangTanah" ;
+    kbr:labelAlias "Penyakit Bercak Daun" .
+
+kbr:AliasDiseaseKaratKedelai kbr:knowledgeType "disease_alias" ;
+    kbr:sourceLocal "KARATKedelai" ;
+    kbr:localAlias "PenyakitKaratDaunKedelai" ;
+    kbr:labelAlias "Penyakit Karat Daun" .
+
+kbr:AliasDiseaseEmbunBuluKedelai kbr:knowledgeType "disease_alias" ;
+    kbr:sourceLocal "EMBUNBULUKedelai" ;
+    kbr:localAlias "PenyakitEmbunPalsuDownyMildewKedelai" ;
+    kbr:labelAlias "Penyakit Embun Palsu (Downy mildew)" .
+
+kbr:AliasDiseaseBercakDaunKacangHijau kbr:knowledgeType "disease_alias" ;
+    kbr:sourceLocal "BERCAKDAUNKacangHijau" ;
+    kbr:localAlias "PenyakitBercakDaunKacangHijau" ;
+    kbr:labelAlias "Penyakit Bercak Daun" .
+
+kbr:AliasDiseaseEmbunTepungKacangHijau kbr:knowledgeType "disease_alias" ;
+    kbr:sourceLocal "EMBUNTEPUNGKacangHijau" ;
+    kbr:localAlias "PenyakitEmbunTepungKacangHijau" ;
+    kbr:labelAlias "Penyakit Embun Tepung" .
+
+kbr:AliasDiseaseKaratKacangTanah kbr:knowledgeType "disease_alias" ;
+    kbr:sourceLocal "KARATKacangTanah" ;
+    kbr:localAlias "PenyakitKaratDaunKacangTanah" ;
+    kbr:labelAlias "Penyakit Karat Daun" .
+
+kbr:AliasDiseaseLayuKacangHijau kbr:knowledgeType "disease_alias" ;
+    kbr:sourceLocal "LAYUKacangHijau" ;
+    kbr:localAlias "PenyakitLayuKacangHijau" ;
+    kbr:labelAlias "Penyakit Layu" .
+# Definisi kelas TBox (knowledgeType class).
+
+kbr:Angin kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor lingkungan yang merepresentasikan angin sebagai kondisi abiotik."@id .
+
+kbr:BahanOrganik kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Faktor Lahan yang menghimpun kandungan bahan organik tanah."@id .
+
+kbr:BahanOrganikRendah kbr:knowledgeType "class" ;
+    skos:definition "Kelas status bahan organik tanah yang menyatakan kandungan bahan organik rendah."@id .
+
+kbr:BahanOrganikTinggi kbr:knowledgeType "class" ;
+    skos:definition "Kelas status bahan organik tanah yang menyatakan kandungan bahan organik tinggi."@id .
+
+kbr:Bakteri kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Patogen yang menghimpun patogen kelompok bakteri."@id .
+
+kbr:BasisData kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Referensi untuk sumber berupa basis data atau datasheet."@id .
+
+kbr:BuktiGejala kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Bukti Sumber yang mendukung pengamatan gejala."@id .
+
+kbr:BuktiPatogen kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Bukti Sumber yang mendukung hubungan penyakit-patogen."@id .
+
+kbr:BuktiPengendalian kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Bukti Sumber yang mendukung tindakan pengendalian."@id .
+
+kbr:BuktiPenyakit kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Bukti Sumber yang mendukung pernyataan penyakit."@id .
+
+kbr:BuktiPraktik kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Bukti Sumber yang mendukung praktik budidaya yang dianjurkan."@id .
+
+kbr:BuktiSumber kbr:knowledgeType "class" ;
+    skos:definition "Kelas bukti yang menyimpan kutipan, dokumen, identifier, dan locator sumber."@id .
+
+kbr:Buku kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Referensi untuk sumber berbentuk buku."@id .
+
+kbr:CurahHujan kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor lingkungan yang merepresentasikan curah hujan."@id .
+
+kbr:CurahHujanRendah kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor curah hujan yang menyatakan curah hujan rendah."@id .
+
+kbr:CurahHujanSedang kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor curah hujan yang menyatakan curah hujan sedang."@id .
+
+kbr:CurahHujanTinggi kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor curah hujan yang menyatakan curah hujan tinggi."@id .
+
+kbr:DerajatKeasamanTanah kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Faktor Lahan yang menghimpun tingkat keasaman (pH) tanah."@id .
+
+kbr:Diagnosis kbr:knowledgeType "class" ;
+    skos:definition "Kelas yang merepresentasikan catatan proses diagnosis tanaman."@id .
+
+kbr:DrainaseBaik kbr:knowledgeType "class" ;
+    skos:definition "Kelas kondisi drainase lahan yang menyatakan drainase tanah baik."@id .
+
+kbr:DrainaseBuruk kbr:knowledgeType "class" ;
+    skos:definition "Kelas kondisi drainase lahan yang menyatakan drainase tanah buruk."@id .
+
+kbr:FaktorBudidaya kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Faktor Risiko yang menghimpun praktik budidaya."@id .
+
+kbr:FaktorLahan kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Faktor Risiko yang menghimpun faktor kondisi lahan."@id .
+
+kbr:FaktorLingkungan kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Faktor Risiko yang menghimpun faktor lingkungan abiotik dan iklim."@id .
+
+kbr:FaktorRisiko kbr:knowledgeType "class" ;
+    skos:definition "Kelas induk untuk faktor lingkungan, lahan, dan budidaya yang memengaruhi penyakit."@id .
+
+kbr:Fitoplasma kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Patogen yang menghimpun patogen kelompok fitoplasma."@id .
+
+kbr:Gejala kbr:knowledgeType "class" ;
+    skos:definition "Kelas yang merepresentasikan pengamatan gejala pada tanaman atau bagian tanaman."@id .
+
+kbr:GejalaAkar kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Gejala yang merepresentasikan gejala yang diamati pada akar."@id .
+
+kbr:GejalaBatang kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Gejala yang merepresentasikan gejala yang diamati pada batang."@id .
+
+kbr:GejalaBiji kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Gejala yang merepresentasikan gejala yang diamati pada biji."@id .
+
+kbr:GejalaBuah kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Gejala yang merepresentasikan gejala yang diamati pada buah."@id .
+
+kbr:GejalaDaun kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Gejala yang merepresentasikan gejala yang diamati pada daun."@id .
+
+kbr:GejalaMalai kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Gejala yang merepresentasikan gejala yang diamati pada malai."@id .
+
+kbr:GejalaPolong kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Gejala yang merepresentasikan gejala yang diamati pada polong."@id .
+
+kbr:GejalaPucuk kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Gejala yang merepresentasikan gejala yang diamati pada pucuk atau tunas."@id .
+
+kbr:GejalaUmbi kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Gejala yang merepresentasikan gejala yang diamati pada umbi."@id .
+
+kbr:HaraKRendah kbr:knowledgeType "class" ;
+    skos:definition "Kelas status hara tanah yang menyatakan ketersediaan kalium rendah."@id .
+
+kbr:HaraKSedang kbr:knowledgeType "class" ;
+    skos:definition "Kelas status hara tanah yang menyatakan ketersediaan kalium sedang."@id .
+
+kbr:HaraKTinggi kbr:knowledgeType "class" ;
+    skos:definition "Kelas status hara tanah yang menyatakan ketersediaan kalium tinggi."@id .
+
+kbr:HaraNRendah kbr:knowledgeType "class" ;
+    skos:definition "Kelas status hara tanah yang menyatakan ketersediaan nitrogen rendah."@id .
+
+kbr:HaraNSedang kbr:knowledgeType "class" ;
+    skos:definition "Kelas status hara tanah yang menyatakan ketersediaan nitrogen sedang."@id .
+
+kbr:HaraNTinggi kbr:knowledgeType "class" ;
+    skos:definition "Kelas status hara tanah yang menyatakan ketersediaan nitrogen tinggi."@id .
+
+kbr:HaraPRendah kbr:knowledgeType "class" ;
+    skos:definition "Kelas status hara tanah yang menyatakan ketersediaan fosfor rendah."@id .
+
+kbr:HaraPSedang kbr:knowledgeType "class" ;
+    skos:definition "Kelas status hara tanah yang menyatakan ketersediaan fosfor sedang."@id .
+
+kbr:HaraPTinggi kbr:knowledgeType "class" ;
+    skos:definition "Kelas status hara tanah yang menyatakan ketersediaan fosfor tinggi."@id .
+
+kbr:Iklim kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor lingkungan yang merepresentasikan iklim umum."@id .
+
+kbr:IntensitasCahaya kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor lingkungan yang merepresentasikan intensitas cahaya."@id .
+
+kbr:Jamur kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Patogen yang menghimpun patogen kelompok jamur."@id .
+
+kbr:JarakTanam kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor budidaya yang merepresentasikan pengaturan jarak tanam."@id .
+
+kbr:JenisTanah kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Faktor Lahan yang menghimpun jenis tanah tempat tanaman tumbuh."@id .
+
+kbr:JurnalIlmiah kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Referensi untuk artikel jurnal ilmiah."@id .
+
+kbr:KelembapanTanah kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor lingkungan yang merepresentasikan kelembapan tanah."@id .
+
+kbr:KelembapanTanahRendah kbr:knowledgeType "class" ;
+    skos:definition "Kelas kelembapan tanah yang menyatakan kelembapan tanah rendah."@id .
+
+kbr:KelembapanTanahSedang kbr:knowledgeType "class" ;
+    skos:definition "Kelas kelembapan tanah yang menyatakan kelembapan tanah sedang."@id .
+
+kbr:KelembapanTanahTinggi kbr:knowledgeType "class" ;
+    skos:definition "Kelas kelembapan tanah yang menyatakan kelembapan tanah tinggi."@id .
+
+kbr:KelembapanUdara kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor lingkungan yang merepresentasikan kelembapan udara."@id .
+
+kbr:KelembapanUdaraRendah kbr:knowledgeType "class" ;
+    skos:definition "Kelas kelembapan udara yang menyatakan kelembapan udara rendah."@id .
+
+kbr:KelembapanUdaraSedang kbr:knowledgeType "class" ;
+    skos:definition "Kelas kelembapan udara yang menyatakan kelembapan udara sedang."@id .
+
+kbr:KelembapanUdaraTinggi kbr:knowledgeType "class" ;
+    skos:definition "Kelas kelembapan udara yang menyatakan kelembapan udara tinggi."@id .
+
+kbr:KetinggianTempat kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor lingkungan yang merepresentasikan ketinggian tempat."@id .
+
+kbr:Kompos kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pupuk yang merepresentasikan pupuk organik dari bahan terkompos."@id .
+
+kbr:KondisiDrainase kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Faktor Lahan yang menghimpun kondisi drainase lahan."@id .
+
+kbr:KondisiTanah kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Faktor Lahan yang menghimpun kondisi tanah."@id .
+
+kbr:KurasiPakar kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Referensi untuk kurasi pakar tim, bukan klaim dokumen."@id .
+
+kbr:Legum kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Tanaman Pangan yang menghimpun tanaman pangan legum dalam ruang lingkup."@id .
+
+kbr:Mulsa kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor budidaya yang menyatakan penggunaan mulsa."@id .
+
+kbr:Musim kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor lingkungan yang merepresentasikan musim."@id .
+
+kbr:Observasi kbr:knowledgeType "class" ;
+    skos:definition "Kelas observasi yang menjadi masukan proses diagnosis tanaman."@id .
+
+kbr:ObservasiLingkungan kbr:knowledgeType "class" ;
+    skos:definition "Kelas observasi lingkungan untuk nilai kuantitatif atau kualitatif faktor lingkungan."@id .
+
+kbr:OntologiRujukan kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Referensi untuk ontologi atau kosakata rujukan."@id .
+
+kbr:Oomycete kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Patogen yang menghimpun patogen kelompok oomycete."@id .
+
+kbr:PemupukanNitrogenBerlebih kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor budidaya yang menyatakan aplikasi nitrogen melebihi kebutuhan tanaman."@id .
+
+kbr:PemupukanOrganik kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor budidaya yang menyatakan penggunaan pupuk organik atau kompos."@id .
+
+kbr:PemupukanPresisi kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor budidaya yang menyatakan pemupukan presisi berdasarkan kebutuhan."@id .
+
+kbr:Pengairan kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor budidaya yang merepresentasikan pengaturan pengairan atau irigasi."@id .
+
+kbr:PengendalianBiologis kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pengendalian yang menghimpun tindakan dengan agens hayati atau biopestisida."@id .
+
+kbr:PengendalianFisik kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pengendalian yang menghimpun perlakuan fisik seperti panas atau radiasi."@id .
+
+kbr:PengendalianKimiawi kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pengendalian yang menghimpun tindakan dengan bahan kimia atau pestisida."@id .
+
+kbr:PengendalianKulturTeknis kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pengendalian yang menghimpun tindakan melalui praktik budidaya."@id .
+
+kbr:PengendalianMekanis kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pengendalian yang menghimpun tindakan fisik-mekanis."@id .
+
+kbr:PengendalianTerpadu kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pengendalian yang menghimpun penggabungan beberapa pendekatan pengendalian."@id .
+
+kbr:PengolahanTanah kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor budidaya yang merepresentasikan pengolahan atau persiapan tanah."@id .
+
+kbr:PenyakitBakteri kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit yang menghimpun penyakit dengan patogen kelompok bakteri."@id .
+
+kbr:PenyakitFitoplasma kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit yang menghimpun penyakit dengan patogen kelompok fitoplasma."@id .
+
+kbr:PenyakitJamur kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit yang menghimpun penyakit dengan patogen kelompok jamur."@id .
+
+kbr:PenyakitOomycete kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit yang menghimpun penyakit dengan patogen kelompok oomycete."@id .
+
+kbr:PenyakitRisiko kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit untuk penyakit yang diturunkan dari faktor risiko detail melalui inferensi SWRL."@id .
+
+kbr:PenyakitRisikoCurahHujanTinggi kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit Risiko yang menghimpun penyakit yang dipengaruhi curah hujan tinggi."@id .
+
+kbr:PenyakitRisikoDrainaseBuruk kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit Risiko yang menghimpun penyakit yang dipengaruhi drainase buruk."@id .
+
+kbr:PenyakitRisikoKelembapanTinggi kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit Risiko yang menghimpun penyakit yang dipengaruhi kelembapan tinggi."@id .
+
+kbr:PenyakitRisikoMusimHujan kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit Risiko yang menghimpun penyakit yang dipengaruhi musim hujan."@id .
+
+kbr:PenyakitRisikoPemupukanNBerlebih kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit Risiko yang menghimpun penyakit yang dipengaruhi pemupukan nitrogen berlebih."@id .
+
+kbr:PenyakitRisikoSuhuTinggi kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit Risiko yang menghimpun penyakit yang dipengaruhi suhu tinggi."@id .
+
+kbr:PenyakitRisikoTanahLembap kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit Risiko yang menghimpun penyakit yang dipengaruhi tanah lembap."@id .
+
+kbr:PenyakitRisikoTanahMasam kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit Risiko yang menghimpun penyakit yang dipengaruhi tanah masam."@id .
+
+kbr:PenyakitVirus kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Penyakit yang menghimpun penyakit dengan patogen kelompok virus."@id .
+
+kbr:PraktikPemupukanBerimbang kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor budidaya yang menyatakan pemupukan tepat jenis, dosis, waktu, dan cara."@id .
+
+kbr:PraktikPenggunaanBenihSehat kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor budidaya yang menyatakan penggunaan benih sehat."@id .
+
+kbr:PraktikRotasiTanaman kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor budidaya yang menyatakan pergiliran tanaman."@id .
+
+kbr:PublikasiInstansi kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Referensi untuk terbitan instansi."@id .
+
+kbr:Pupuk kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Faktor Budidaya yang menghimpun jenis pupuk yang diaplikasikan."@id .
+
+kbr:PupukHayati kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor budidaya yang menyatakan penggunaan pupuk hayati atau mikroba."@id .
+
+kbr:PupukKCl kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pupuk yang merepresentasikan pupuk sumber kalium."@id .
+
+kbr:PupukKandang kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pupuk yang merepresentasikan pupuk organik dari kotoran hewan."@id .
+
+kbr:PupukNPK kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pupuk yang merepresentasikan pupuk majemuk nitrogen-fosfor-kalium."@id .
+
+kbr:PupukOrganikCair kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pupuk yang merepresentasikan pupuk organik cair."@id .
+
+kbr:PupukSP36 kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pupuk yang merepresentasikan pupuk sumber fosfor."@id .
+
+kbr:PupukUrea kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Pupuk yang merepresentasikan pupuk sumber nitrogen urea."@id .
+
+kbr:Referensi kbr:knowledgeType "class" ;
+    skos:definition "Kelas sumber bibliografis yang mendukung data knowledge base."@id .
+
+kbr:RepositoriAkademik kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Referensi untuk sumber berupa repositori atau laporan akademik."@id .
+
+kbr:Sanitasi kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor budidaya yang merepresentasikan sanitasi lahan dan sisa tanaman."@id .
+
+kbr:Serealia kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Tanaman Pangan yang menghimpun tanaman pangan serealia dalam ruang lingkup."@id .
+
+kbr:StatusHara kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Faktor Lahan yang menghimpun status ketersediaan unsur hara tanah."@id .
+
+kbr:Suhu kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor lingkungan yang merepresentasikan suhu lingkungan."@id .
+
+kbr:SuhuRendah kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor suhu yang menyatakan kondisi suhu tergolong rendah."@id .
+
+kbr:SuhuSedang kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor suhu yang menyatakan kondisi suhu tergolong sedang."@id .
+
+kbr:SuhuTinggi kbr:knowledgeType "class" ;
+    skos:definition "Kelas faktor suhu yang menyatakan kondisi suhu tergolong tinggi."@id .
+
+kbr:TanahBerpasir kbr:knowledgeType "class" ;
+    skos:definition "Kelas jenis tanah yang menyatakan tanah dengan fraksi pasir tinggi."@id .
+
+kbr:TanahGembur kbr:knowledgeType "class" ;
+    skos:definition "Kelas jenis tanah yang menyatakan tanah gembur dan mudah diolah."@id .
+
+kbr:TanahHumus kbr:knowledgeType "class" ;
+    skos:definition "Kelas jenis tanah yang menyatakan tanah kaya bahan organik."@id .
+
+kbr:TanahJenuhAir kbr:knowledgeType "class" ;
+    skos:definition "Kelas kelembapan tanah yang menyatakan kondisi tanah jenuh air."@id .
+
+kbr:TanahKering kbr:knowledgeType "class" ;
+    skos:definition "Kelas kelembapan tanah yang menyatakan kondisi tanah kering."@id .
+
+kbr:TanahLembap kbr:knowledgeType "class" ;
+    skos:definition "Kelas kelembapan tanah yang menyatakan kondisi tanah lembap."@id .
+
+kbr:TanahLempung kbr:knowledgeType "class" ;
+    skos:definition "Kelas jenis tanah yang menyatakan tanah lempung atau loam."@id .
+
+kbr:TanahLiat kbr:knowledgeType "class" ;
+    skos:definition "Kelas jenis tanah yang menyatakan tanah dengan fraksi liat tinggi."@id .
+
+kbr:TanamanPangan kbr:knowledgeType "class" ;
+    skos:definition "Kelas tanaman pangan dalam ruang lingkup knowledge base."@id .
+
+kbr:TeksturTanah kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Faktor Lahan yang merepresentasikan tekstur tanah."@id .
+
+kbr:UmbiUmbian kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Tanaman Pangan yang menghimpun tanaman pangan umbi-umbian dalam ruang lingkup."@id .
+
+kbr:VarietasUnggul kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Varietas untuk kategori varietas unggul."@id .
+
+kbr:Virus kbr:knowledgeType "class" ;
+    skos:definition "Subkelas Patogen yang menghimpun patogen kelompok virus."@id .
+
+kbr:pHBasa kbr:knowledgeType "class" ;
+    skos:definition "Kelas derajat keasaman tanah yang menyatakan reaksi tanah basa."@id .
+
+kbr:pHMasam kbr:knowledgeType "class" ;
+    skos:definition "Kelas derajat keasaman tanah yang menyatakan reaksi tanah masam."@id .
+
+kbr:pHNetral kbr:knowledgeType "class" ;
+    skos:definition "Kelas derajat keasaman tanah yang menyatakan reaksi tanah netral."@id .

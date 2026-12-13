@@ -1,0 +1,760 @@
+{
+  "ontology": "04_ontology/ontology_md_inferred.ttl",
+  "plants": [
+    {
+      "id": "Jagung",
+      "label": "Jagung",
+      "varieties": 28,
+      "risk_diseases": 5,
+      "diseases_with_data": 2,
+      "missing_diseases": [
+        "Penyakit Busuk Pelepah",
+        "Penyakit Hawar Daun",
+        "Penyakit Layu Stewart"
+      ],
+      "gap_status": "sumber belum ditemukan",
+      "diseases": [
+        {
+          "id": "PenyakitBulaiJagung",
+          "label": "Penyakit Bulai",
+          "varieties_with_data": 3,
+          "resistant": 2,
+          "susceptible": 1,
+          "total_varieties": 28,
+          "resistant_labels": [
+            "Asian Honey",
+            "Pioneer 27"
+          ],
+          "susceptible_labels": [
+            "Pioneer 21"
+          ]
+        },
+        {
+          "id": "PenyakitBusukPelepahJagung",
+          "label": "Penyakit Busuk Pelepah",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 28,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitHawarDaunJagung",
+          "label": "Penyakit Hawar Daun",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 28,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitKaratDaunJagung",
+          "label": "Penyakit Karat Daun",
+          "varieties_with_data": 25,
+          "resistant": 25,
+          "susceptible": 0,
+          "total_varieties": 28,
+          "resistant_labels": [
+            "Bima-1",
+            "Bima-10",
+            "Bima-11",
+            "Bima-16",
+            "Bima-17",
+            "Bima-18",
+            "Bima 19-URI",
+            "Bima 20 URI",
+            "Bima-4",
+            "Bima-5",
+            "Bima-7",
+            "Bima-8",
+            "Bima-9",
+            "Bisma",
+            "Lamuru",
+            "Palakka",
+            "Semar-10",
+            "Semar-5",
+            "Semar-6",
+            "Semar-7",
+            "Semar-8",
+            "Semar-9",
+            "Srikandi Kuning-1",
+            "Srikandi Putih-1",
+            "Sukmaraga"
+          ],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitLayuStewartJagung",
+          "label": "Penyakit Layu Stewart",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 28,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        }
+      ]
+    },
+    {
+      "id": "KacangHijau",
+      "label": "Kacang hijau",
+      "varieties": 7,
+      "risk_diseases": 3,
+      "diseases_with_data": 2,
+      "missing_diseases": [
+        "Penyakit Bercak Daun"
+      ],
+      "gap_status": "sumber belum ditemukan",
+      "diseases": [
+        {
+          "id": "PenyakitBercakDaunKacangHijau",
+          "label": "Penyakit Bercak Daun",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitEmbunTepungKacangHijau",
+          "label": "Penyakit Embun Tepung",
+          "varieties_with_data": 5,
+          "resistant": 5,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [
+            "Camar",
+            "Kutilang",
+            "Merpati",
+            "Vima 1",
+            "Vima 2"
+          ],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitLayuKacangHijau",
+          "label": "Penyakit Layu",
+          "varieties_with_data": 2,
+          "resistant": 2,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [
+            "Vima 4",
+            "Vima 5"
+          ],
+          "susceptible_labels": []
+        }
+      ]
+    },
+    {
+      "id": "KacangTanah",
+      "label": "Kacang tanah",
+      "varieties": 8,
+      "risk_diseases": 4,
+      "diseases_with_data": 2,
+      "missing_diseases": [
+        "Penyakit Belang (Mottle)",
+        "Penyakit Layu Bakteri"
+      ],
+      "gap_status": "sumber belum ditemukan",
+      "diseases": [
+        {
+          "id": "PenyakitBelangMottleKacangTanah",
+          "label": "Penyakit Belang (Mottle)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 8,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitBercakDaunKacangTanah",
+          "label": "Penyakit Bercak Daun",
+          "varieties_with_data": 6,
+          "resistant": 6,
+          "susceptible": 0,
+          "total_varieties": 8,
+          "resistant_labels": [
+            "Badak",
+            "Bison",
+            "Domba",
+            "Jerapah",
+            "Kelinci",
+            "Panther"
+          ],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitKaratDaunKacangTanah",
+          "label": "Penyakit Karat Daun",
+          "varieties_with_data": 2,
+          "resistant": 2,
+          "susceptible": 0,
+          "total_varieties": 8,
+          "resistant_labels": [
+            "Takar 1",
+            "Takar 2"
+          ],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitLayuBakteriKacangTanah",
+          "label": "Penyakit Layu Bakteri",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 8,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        }
+      ]
+    },
+    {
+      "id": "Kedelai",
+      "label": "Kedelai",
+      "varieties": 12,
+      "risk_diseases": 15,
+      "diseases_with_data": 3,
+      "missing_diseases": [
+        "Penyakit Antraknosa",
+        "Penyakit Bakteri Pustul",
+        "Penyakit Bercak Biji Ungu",
+        "Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot)",
+        "Penyakit Bercak Target",
+        "Penyakit Embun Palsu (Downy mildew)",
+        "Penyakit Hawar Bakteri (Bacterial Blight)",
+        "Penyakit Kerdil Kedelai (Soybean Stunt Virus)",
+        "Penyakit Layu Fusarium",
+        "Penyakit Mosaik Kedelai (Soybean Mosaic Virus)",
+        "Penyakit Rebah Kecambah",
+        "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)"
+      ],
+      "gap_status": "sumber belum ditemukan",
+      "diseases": [
+        {
+          "id": "PenyakitAntraknosaKedelai",
+          "label": "Penyakit Antraknosa",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitBakteriPustulKedelai",
+          "label": "Penyakit Bakteri Pustul",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitBercakBijiUnguKedelai",
+          "label": "Penyakit Bercak Biji Ungu",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitBercakDaunMataKatakFrogeyeLeafSpotKedelai",
+          "label": "Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitBercakTargetKedelai",
+          "label": "Penyakit Bercak Target",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitEmbunPalsuDownyMildewKedelai",
+          "label": "Penyakit Embun Palsu (Downy mildew)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitEmbunTepungPowderyMildewKedelai",
+          "label": "Penyakit Embun Tepung (Powdery Mildew)",
+          "varieties_with_data": 2,
+          "resistant": 0,
+          "susceptible": 2,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": [
+            "Anjasmoro",
+            "Mahameru"
+          ]
+        },
+        {
+          "id": "PenyakitHawarBakteriBacterialBlightKedelai",
+          "label": "Penyakit Hawar Bakteri (Bacterial Blight)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitKaratDaunKedelai",
+          "label": "Penyakit Karat Daun",
+          "varieties_with_data": 6,
+          "resistant": 6,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [
+            "Anjasmoro",
+            "Dena",
+            "Kaba",
+            "Sinabung",
+            "Tanggamus",
+            "Wilis"
+          ],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitKerdilKedelaiSoybeanStuntVirusKedelai",
+          "label": "Penyakit Kerdil Kedelai (Soybean Stunt Virus)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitLayuFusariumKedelai",
+          "label": "Penyakit Layu Fusarium",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitMosaikKedelaiSoybeanMosaicVirusKedelai",
+          "label": "Penyakit Mosaik Kedelai (Soybean Mosaic Virus)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitRebahKecambahKedelai",
+          "label": "Penyakit Rebah Kecambah",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitRebahSemaiKedelai",
+          "label": "Penyakit Rebah Semai",
+          "varieties_with_data": 1,
+          "resistant": 1,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [
+            "Dena 1"
+          ],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitSamarKacangTunggakCowpeaMildMottleVirusKedelai",
+          "label": "Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 12,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        }
+      ]
+    },
+    {
+      "id": "Padi",
+      "label": "Padi",
+      "varieties": 4,
+      "risk_diseases": 5,
+      "diseases_with_data": 3,
+      "missing_diseases": [
+        "Penyakit Blas",
+        "Penyakit Kerdil Rumput dan Kerdil Hampa"
+      ],
+      "gap_status": "sumber belum ditemukan",
+      "diseases": [
+        {
+          "id": "PenyakitBlasPadi",
+          "label": "Penyakit Blas",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 4,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitHawarDaunBakteriPadi",
+          "label": "Penyakit Hawar Daun Bakteri",
+          "varieties_with_data": 2,
+          "resistant": 2,
+          "susceptible": 0,
+          "total_varieties": 4,
+          "resistant_labels": [
+            "Tukad Balian",
+            "Tukad Unda"
+          ],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitHawarPelepahDaunPadi",
+          "label": "Penyakit Hawar Pelepah Daun",
+          "varieties_with_data": 4,
+          "resistant": 4,
+          "susceptible": 0,
+          "total_varieties": 4,
+          "resistant_labels": [
+            "Bondoyudo",
+            "Kalimas",
+            "Tukad Balian",
+            "Tukad Unda"
+          ],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitKerdilRumputDanKerdilHampaPadi",
+          "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 4,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitTungroPadi",
+          "label": "Penyakit Tungro",
+          "varieties_with_data": 4,
+          "resistant": 4,
+          "susceptible": 0,
+          "total_varieties": 4,
+          "resistant_labels": [
+            "Bondoyudo",
+            "Kalimas",
+            "Tukad Balian",
+            "Tukad Unda"
+          ],
+          "susceptible_labels": []
+        }
+      ]
+    },
+    {
+      "id": "UbiJalar",
+      "label": "Ubi jalar",
+      "varieties": 13,
+      "risk_diseases": 4,
+      "diseases_with_data": 2,
+      "missing_diseases": [
+        "Penyakit busuk hitam (black rot)",
+        "layu fusarium"
+      ],
+      "gap_status": "sumber belum ditemukan",
+      "diseases": [
+        {
+          "id": "PenyakitBercakKuningUbiJalar",
+          "label": "Penyakit bercak kuning",
+          "varieties_with_data": 5,
+          "resistant": 5,
+          "susceptible": 0,
+          "total_varieties": 13,
+          "resistant_labels": [
+            "Abomourow",
+            "Inanwatan-4",
+            "Kuyage-2",
+            "Mouwebsi",
+            "Wonembai"
+          ],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitBusukHitamBlackRotUbiJalar",
+          "label": "Penyakit busuk hitam (black rot)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 13,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "PenyakitKudisUbiJalar",
+          "label": "Penyakit kudis",
+          "varieties_with_data": 13,
+          "resistant": 13,
+          "susceptible": 0,
+          "total_varieties": 13,
+          "resistant_labels": [
+            "Abomourow",
+            "Antin 1",
+            "Bonsasarai",
+            "Cangkuang",
+            "Inanwatan-4",
+            "Kuyage-2",
+            "Mouwebsi",
+            "Papua Pattipi",
+            "Papua Salossa",
+            "Sari",
+            "Sawentar",
+            "Sukuh",
+            "Wonembai"
+          ],
+          "susceptible_labels": []
+        },
+        {
+          "id": "LayuFusariumUbiJalar",
+          "label": "layu fusarium",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 13,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        }
+      ]
+    },
+    {
+      "id": "UbiKayu",
+      "label": "Ubi kayu",
+      "varieties": 7,
+      "risk_diseases": 17,
+      "diseases_with_data": 3,
+      "missing_diseases": [
+        "Antraknosa",
+        "Antraknosa",
+        "Bercak daun baur",
+        "Bercak daun putih",
+        "Busuk akar",
+        "Busuk akar dan umbi",
+        "Busuk pangkal batang",
+        "Cassava Brown Streak Disease (CBSD)",
+        "Cassava Mosaic Begomovirus (CMBs)",
+        "Hawar bakteri",
+        "Nekrosis pada titik tunas (Cassava bud necrosis)",
+        "Sapu setan (Witches broom)",
+        "Superelongasi",
+        "Tanaman kerdil (stunt)"
+      ],
+      "gap_status": "sumber belum ditemukan",
+      "diseases": [
+        {
+          "id": "AntraknosaUbiKayuDaun",
+          "label": "Antraknosa",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "AntraknosaUbiKayuBatang",
+          "label": "Antraknosa",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "BercakDaunCoklatUbiKayu",
+          "label": "Bercak daun Coklat",
+          "varieties_with_data": 2,
+          "resistant": 2,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [
+            "Malang-1",
+            "Malang-2"
+          ],
+          "susceptible_labels": []
+        },
+        {
+          "id": "BercakDaunBaurUbiKayu",
+          "label": "Bercak daun baur",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "BercakDaunPutihUbiKayu",
+          "label": "Bercak daun putih",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "BusukUmbiUbiKayu",
+          "label": "Busuk Umbi",
+          "varieties_with_data": 1,
+          "resistant": 0,
+          "susceptible": 1,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": [
+            "Darul Hidayah"
+          ]
+        },
+        {
+          "id": "BusukAkarUbiKayu",
+          "label": "Busuk akar",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "BusukAkarDanUmbiUbiKayu",
+          "label": "Busuk akar dan umbi",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "BusukPangkalBatangUbiKayu",
+          "label": "Busuk pangkal batang",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "CassavaBrownStreakDiseaseCBSDUbiKayu",
+          "label": "Cassava Brown Streak Disease (CBSD)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "CassavaMosaicBegomovirusCMBsUbiKayu",
+          "label": "Cassava Mosaic Begomovirus (CMBs)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "HawarBakteriUbiKayu",
+          "label": "Hawar bakteri",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "HawarDaunBakteriUbiKayu",
+          "label": "Hawar daun bakteri",
+          "varieties_with_data": 4,
+          "resistant": 4,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [
+            "Adira-1",
+            "Adira-4",
+            "UJ-3",
+            "UJ-5"
+          ],
+          "susceptible_labels": []
+        },
+        {
+          "id": "NekrosisPadaTitikTunasCassavaBudNecrosisUbiKayu",
+          "label": "Nekrosis pada titik tunas (Cassava bud necrosis)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "SapuSetanWitchesBroomUbiKayu",
+          "label": "Sapu setan (Witches broom)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "SuperelongasiUbiKayu",
+          "label": "Superelongasi",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        },
+        {
+          "id": "TanamanKerdilStuntUbiKayu",
+          "label": "Tanaman kerdil (stunt)",
+          "varieties_with_data": 0,
+          "resistant": 0,
+          "susceptible": 0,
+          "total_varieties": 7,
+          "resistant_labels": [],
+          "susceptible_labels": []
+        }
+      ]
+    }
+  ]
+}

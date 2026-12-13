@@ -3506,3 +3506,23 @@ kbr:MappingBuktiTanahTergenangPadaBusukUmbiUbiKayu kbr:condition kbr:TanahTergen
     kbr:sourceId "Root rot control section" ;
     kbr:sourceText "waterlogged soils also promote root rot diseases and must be avoided at all times." .
 
+
+# ---------------------------------------------------------------- kata kunci kondisi
+kbr:ConditionWordDataranRendah kbr:conditionKeyword true ; kbr:knowledgeType "mapping" ; kbr:sourceText "dataran rendah" ; kbr:condition kbr:KondisiDataranRendah ; kbr:conditionClass "KetinggianTempat" ; kbr:conditionLabel "Dataran rendah" .
+kbr:ConditionWordDataranTinggi kbr:conditionKeyword true ; kbr:knowledgeType "mapping" ; kbr:sourceText "dataran tinggi" ; kbr:condition kbr:KondisiDataranTinggi ; kbr:conditionClass "KetinggianTempat" ; kbr:conditionLabel "Dataran tinggi" .
+kbr:ConditionWordSubur kbr:conditionKeyword true ; kbr:contextWord "tanah" ; kbr:knowledgeType "mapping" ; kbr:sourceText "subur" ; kbr:condition kbr:KondisiTanahSubur ; kbr:conditionClass "KondisiTanah" ; kbr:conditionLabel "Tanah subur" .
+kbr:ConditionWordGembur kbr:conditionKeyword true ; kbr:contextWord "tanah" ; kbr:knowledgeType "mapping" ; kbr:sourceText "gembur" ; kbr:condition kbr:KondisiTanahGembur ; kbr:conditionClass "TeksturTanah" ; kbr:conditionLabel "Tanah gembur" .
+kbr:ConditionWordBerpasir kbr:conditionKeyword true ; kbr:contextWord "tanah" ; kbr:knowledgeType "mapping" ; kbr:sourceText "berpasir" ; kbr:condition kbr:KondisiTanahBerpasir ; kbr:conditionClass "TeksturTanah" ; kbr:conditionLabel "Tanah berpasir" .
+kbr:ConditionWordTanahLiat kbr:conditionKeyword true ; kbr:contextWord "tanah" ; kbr:knowledgeType "mapping" ; kbr:sourceText "tanah liat" ; kbr:condition kbr:KondisiTanahLiat ; kbr:conditionClass "TeksturTanah" ; kbr:conditionLabel "Tanah liat" .
+kbr:ConditionWordLiat kbr:conditionKeyword true ; kbr:contextWord "tanah" ; kbr:knowledgeType "mapping" ; kbr:sourceText "liat" ; kbr:condition kbr:KondisiTanahLiat ; kbr:conditionClass "TeksturTanah" ; kbr:conditionLabel "Tanah liat" .
+kbr:ConditionWordAsam kbr:conditionKeyword true ; kbr:contextWord "tanah" ; kbr:knowledgeType "mapping" ; kbr:sourceText "asam" ; kbr:condition kbr:KondisiTanahAsam ; kbr:conditionClass "KondisiTanah" ; kbr:conditionLabel "Tanah asam" .
+kbr:ConditionWordNetral kbr:conditionKeyword true ; kbr:contextWord "tanah" ; kbr:knowledgeType "mapping" ; kbr:sourceText "netral" ; kbr:condition kbr:KondisiTanahNetral ; kbr:conditionClass "KondisiTanah" ; kbr:conditionLabel "Tanah netral" .
+kbr:ConditionWordBasa kbr:conditionKeyword true ; kbr:contextWord "tanah" ; kbr:knowledgeType "mapping" ; kbr:sourceText "basa" ; kbr:condition kbr:KondisiTanahBasa ; kbr:conditionClass "KondisiTanah" ; kbr:conditionLabel "Tanah basa" .
+kbr:ConditionWordDrainaseBaik kbr:conditionKeyword true ; kbr:knowledgeType "mapping" ; kbr:sourceText "drainase baik" ; kbr:condition kbr:KondisiDrainaseBaik ; kbr:conditionClass "KondisiDrainase" ; kbr:conditionLabel "Drainase baik" .
+kbr:ConditionWordDrainaseLancar kbr:conditionKeyword true ; kbr:knowledgeType "mapping" ; kbr:sourceText "drainase lancar" ; kbr:condition kbr:KondisiDrainaseBaik ; kbr:conditionClass "KondisiDrainase" ; kbr:conditionLabel "Drainase baik" .
+kbr:ConditionWordDrainaseBuruk kbr:conditionKeyword true ; kbr:knowledgeType "mapping" ; kbr:sourceText "drainase buruk" ; kbr:condition kbr:KondisiDrainaseBuruk ; kbr:conditionClass "KondisiDrainase" ; kbr:conditionLabel "Drainase buruk" .
+kbr:ConditionWordDrainaseJelek kbr:conditionKeyword true ; kbr:knowledgeType "mapping" ; kbr:sourceText "drainase jelek" ; kbr:condition kbr:KondisiDrainaseBuruk ; kbr:conditionClass "KondisiDrainase" ; kbr:conditionLabel "Drainase buruk" .
+kbr:ConditionWordDrainaseTerganggu kbr:conditionKeyword true ; kbr:knowledgeType "mapping" ; kbr:sourceText "drainase terganggu" ; kbr:condition kbr:KondisiDrainaseBuruk ; kbr:conditionClass "KondisiDrainase" ; kbr:conditionLabel "Drainase buruk" .
+kbr:ConditionWordIklimKering kbr:conditionKeyword true ; kbr:contextWord "iklim" ; kbr:knowledgeType "mapping" ; kbr:sourceText "kering" ; kbr:condition kbr:KondisiIklimKering ; kbr:conditionClass "Iklim" ; kbr:conditionLabel "Iklim kering" .
+kbr:ConditionWordIklimBasah kbr:conditionKeyword true ; kbr:contextWord "iklim" ; kbr:knowledgeType "mapping" ; kbr:sourceText "basah" ; kbr:condition kbr:KondisiIklimBasah ; kbr:conditionClass "Iklim" ; kbr:conditionLabel "Iklim basah" .
+kbr:ConditionWordIklimHujan kbr:conditionKeyword true ; kbr:contextWord "iklim" ; kbr:knowledgeType "mapping" ; kbr:sourceText "hujan" ; kbr:condition kbr:KondisiIklimBasah ; kbr:conditionClass "Iklim" ; kbr:conditionLabel "Iklim basah" .

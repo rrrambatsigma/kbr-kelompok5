@@ -194,7 +194,7 @@ export function KerentananFasePage() {
     <ModulePage
       taskNo={4}
       label="Kerentanan Fase"
-      status="partial"
+      status="ready"
 
     >
       <div className="space-y-5">

@@ -1,8 +1,9 @@
-"""Audit kelengkapan KB pada ontology_md.ttl.
+"""Audit kelengkapan KB pada artefak runtime ontology.
 
 Laporan ini menjadi dashboard Phase 0: satu baris per penyakit, dengan status
 untuk lingkungan, patogen, pengendalian, bagian tanaman, gejala, dan enrichment
-lain. Sumber kebenaran adalah ontology_md.ttl, bukan ontology.ttl.
+lain. Default membaca ``ontology_md_inferred.ttl`` (runtime); gunakan
+``--asserted`` untuk audit authoring pada ``ontology_md.ttl``.
 """
 
 from __future__ import annotations
@@ -21,22 +22,16 @@ ONTO_DIR = PROJECT_ROOT / "04_ontology"
 sys.path.insert(0, str(ONTO_DIR))
 
 from tbox import KBR  # noqa: E402
+import knowledge  # noqa: E402
+import runtime_audit  # noqa: E402
 
-ONTOLOGY_TTL = ONTO_DIR / "ontology_md.ttl"
+ONTOLOGY_TTL = runtime_audit.INFERRED_TTL
 REPORT_JSON = ONTO_DIR / "extraction_report_md.json"
 QUALITY_REPORT_JSON = ONTO_DIR / "extraction_report.json"
 OUTPUT_MD = TABLE_DIR / "reports" / "KB_COMPLETENESS.md"
 OUTPUT_JSON = TABLE_DIR / "reports" / "KB_COMPLETENESS.json"
 
-PLANT_ORDER = {
-    "Padi": 0,
-    "Kedelai": 1,
-    "Jagung": 2,
-    "UbiJalar": 3,
-    "UbiKayu": 4,
-    "KacangTanah": 5,
-    "KacangHijau": 6,
-}
+PLANT_ORDER = {local: index for index, local in enumerate(knowledge.PLANT_ORDER)}
 
 AUDIT_NOTES = [
     "`TanamanKerdilStuntUbiKayu` berbagi patogen Begomovirus dengan "
@@ -69,8 +64,8 @@ GAP_ROWS = [
     ("control_missing", "Tanpa pengendalian sama sekali", "Inti", "DOC002/DOC005", "Isi aksi pengendalian"),
     ("part_missing", "Tanpa bagian tanaman", "Inti", "DOC002/DOC005", "Isi bagian tanaman"),
     ("growth_conditions_missing_plants", "Tanaman tanpa kondisi tumbuh", "Inti", "DOC002/DOC005/EXTERNAL_ENV", "Isi kondisi tumbuh"),
-    ("unmapped_symptoms", "Gejala belum dipetakan", "Mapping", "DOC002/DOC005", "Triage lalu petakan/exception"),
-    ("unmapped_controls", "Pengendalian belum dipetakan", "Mapping", "DOC002/DOC005", "Triage lalu petakan/exception"),
+    ("diseases_without_symptoms", "Penyakit tanpa gejala", "Mapping", "DOC002/DOC005", "Triage lalu petakan/exception"),
+    ("diseases_without_controls", "Penyakit tanpa pengendalian", "Mapping", "DOC002/DOC005", "Triage lalu petakan/exception"),
     ("severity_missing", "Tanpa severity", "Best-effort", "DOC002/DOC005", "Isi bila sumber eksplisit"),
     ("phase_missing", "Tanpa fase", "Best-effort", "DOC002/DOC005", "Isi bila sumber eksplisit"),
     ("plant_phase_missing", "Tanaman tanpa fase pertumbuhan", "Best-effort", "DOC002/DOC005/EXTERNAL_ENV", "Isi fase pertumbuhan tanaman"),
@@ -272,11 +267,11 @@ def build() -> dict:
             1 for plant in plants_data if plant["growth_conditions"] == 0
         ),
         "plant_phase_missing": sum(1 for plant in plants_data if plant["phases"] == 0),
-        "unmapped_symptoms": quality.get("data_quality", {}).get(
-            "unmapped_symptoms"
+        "diseases_without_symptoms": sum(
+            1 for row in rows if row["symptom_count"] == 0
         ),
-        "unmapped_controls": quality.get("data_quality", {}).get(
-            "unmapped_controls"
+        "diseases_without_controls": sum(
+            1 for row in rows if row["control"] == "missing"
         ),
         "unknown_pathogens_report": quality.get("data_quality", {}).get(
             "unknown_pathogens"
@@ -321,8 +316,8 @@ def markdown(report: dict) -> str:
         f"| Tanpa deskripsi penyakit | {summary['description_missing']} |",
         f"| Tanpa nama Inggris | {summary['english_name_missing']} |",
         f"| Tanaman tanpa kondisi tumbuh | {summary['growth_conditions_missing_plants']} |",
-        f"| Gejala belum dipetakan | {summary['unmapped_symptoms']} |",
-        f"| Pengendalian belum dipetakan | {summary['unmapped_controls']} |",
+        f"| Penyakit tanpa gejala | {summary['diseases_without_symptoms']} |",
+        f"| Penyakit tanpa pengendalian | {summary['diseases_without_controls']} |",
         "",
         "## Klasifikasi gap",
         "",
@@ -403,6 +398,8 @@ def markdown(report: dict) -> str:
 
 
 def main() -> int:
+    global ONTOLOGY_TTL
+    ONTOLOGY_TTL = runtime_audit.ontology_path(runtime_audit.parse_ontology_argument())
     report = build()
     OUTPUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_MD.write_text(markdown(report), encoding="utf-8", newline="")

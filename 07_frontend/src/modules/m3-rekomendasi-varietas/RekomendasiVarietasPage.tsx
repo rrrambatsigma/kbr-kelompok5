@@ -1,14 +1,15 @@
-import { Check, Sprout } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { Check, Sprout, Wrench } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 
 import { EntityPhoto } from "../../components/common/EntityPhoto";
 import { Spinner } from "../../components/common/Spinner";
-import { listConditions } from "../../services/api/conditions";
+import { listEnvironmentOptions } from "../../services/api/environment";
 import { listPlants } from "../../services/api/plants";
 import { listPractices } from "../../services/api/practices";
 import type {
-  ConditionGroup,
+  EnvironmentOptionGroup,
+  NamedEntity,
   Plant,
   PracticeOption,
 } from "../../types/api";
@@ -34,18 +35,27 @@ function parseIds(values: string[]): string[] {
     .filter((value) => value !== "");
 }
 
+function optionMatches(option: NamedEntity, raw: string): boolean {
+  return option.id === raw || option.iri === raw || option.label === raw;
+}
+
 export function RekomendasiVarietasPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [plants, setPlants] = useState<Plant[]>([]);
-  const [conditions, setConditions] = useState<ConditionGroup[]>([]);
+  const [environmentGroups, setEnvironmentGroups] = useState<
+    EnvironmentOptionGroup[]
+  >([]);
   const [practices, setPractices] = useState<PracticeOption[]>([]);
 
   const [loadingPlants, setLoadingPlants] = useState(true);
-  const [loadingConditions, setLoadingConditions] = useState(false);
-  const [loadingPractices, setLoadingPractices] = useState(true);
+  const [loadingEnvironment, setLoadingEnvironment] = useState(true);
+  const [loadingPractices, setLoadingPractices] = useState(() =>
+    searchParams.get("plantId") !== null
+  );
   const [error, setError] = useState<string | null>(null);
+  const [environmentError, setEnvironmentError] = useState<string | null>(null);
 
   const [plantId, setPlantId] = useState<string | null>(
     searchParams.get("plantId")
@@ -70,19 +80,22 @@ export function RekomendasiVarietasPage() {
   });
   const [deepLinkError, setDeepLinkError] = useState<string | null>(null);
 
+  const selectedPlant = plants.find((plant) => plant.id === plantId) ?? null;
+  const environmentOptions = useMemo(
+    () => environmentGroups.flatMap((group) => group.options),
+    [environmentGroups]
+  );
+
   useEffect(() => {
     let cancelled = false;
     setLoadingPlants(true);
-    setLoadingPractices(true);
 
-    Promise.all([listPlants(), listPractices()])
-      .then(([plantItems, practiceItems]) => {
+    listPlants()
+      .then((plantItems) => {
         if (cancelled) {
           return;
         }
         setPlants(plantItems);
-        setPractices(practiceItems);
-        setLoadingPractices(false);
 
         const queryPlantId = searchParams.get("plantId");
         if (
@@ -94,19 +107,10 @@ export function RekomendasiVarietasPage() {
             `Tanaman pada tautan tidak ditemukan: ${queryPlantId}`
           );
         }
-
-        setPracticeIds((current) =>
-          current.filter((id) =>
-            practiceItems.some(
-              (practice) => practice.id === id || practice.label === id
-            )
-          )
-        );
       })
       .catch((caught) => {
         if (!cancelled) {
           setError(friendlyApiError(caught));
-          setLoadingPractices(false);
         }
       })
       .finally(() => {
@@ -121,29 +125,54 @@ export function RekomendasiVarietasPage() {
   }, []);
 
   useEffect(() => {
+    let cancelled = false;
+    setLoadingEnvironment(true);
+    setEnvironmentError(null);
+
+    listEnvironmentOptions(plantId ?? undefined)
+      .then((groups) => {
+        if (!cancelled) {
+          setEnvironmentGroups(groups);
+        }
+      })
+      .catch((caught) => {
+        if (!cancelled) {
+          setEnvironmentError(friendlyApiError(caught));
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoadingEnvironment(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [plantId]);
+
+  useEffect(() => {
     if (plantId === null) {
-      setConditions([]);
+      setPractices([]);
+      setPracticeIds([]);
+      setLoadingPractices(false);
       return;
     }
 
     let cancelled = false;
-    setLoadingConditions(true);
+    setLoadingPractices(true);
     setError(null);
 
-    listConditions(plantId)
-      .then((conditionItems) => {
+    listPractices(plantId)
+      .then((practiceItems) => {
         if (cancelled) {
           return;
         }
-        const growthConditions = conditionItems.filter(
-          (condition) => condition.kind === "growth"
-        );
-        setConditions(growthConditions);
-        setConditionIds((current) =>
+        setPractices(practiceItems);
+        setPracticeIds((current) =>
           current.filter((id) =>
-            growthConditions.some(
-              (condition) =>
-                condition.id === id || condition.label === id
+            practiceItems.some(
+              (practice) => practice.id === id || practice.label === id
             )
           )
         );
@@ -155,7 +184,7 @@ export function RekomendasiVarietasPage() {
       })
       .finally(() => {
         if (!cancelled) {
-          setLoadingConditions(false);
+          setLoadingPractices(false);
         }
       });
 
@@ -164,12 +193,38 @@ export function RekomendasiVarietasPage() {
     };
   }, [plantId]);
 
-  const selectedPlant = plants.find((plant) => plant.id === plantId) ?? null;
-  const selectedConditions = conditions.filter((condition) =>
-    conditionIds.includes(condition.id)
+  useEffect(() => {
+    if (environmentOptions.length === 0) {
+      return;
+    }
+
+    setConditionIds((current) => {
+      const normalized = current.flatMap((raw) => {
+        const option = environmentOptions.find((item) =>
+          optionMatches(item, raw)
+        );
+        return option === undefined ? [] : [option.id];
+      });
+      const unique = [...new Set(normalized)];
+      return unique.length === current.length &&
+        unique.every((id, index) => id === current[index])
+        ? current
+        : unique;
+    });
+  }, [environmentOptions]);
+
+  const isConditionSelected = (condition: NamedEntity) =>
+    conditionIds.includes(condition.id) ||
+    conditionIds.includes(condition.label);
+
+  const selectedConditions = environmentOptions.filter(isConditionSelected);
+  const practiceQuestions = practices.filter(
+    (practice) => practice.isInput !== true
   );
-  const selectedPractices = practices.filter((practice) =>
-    practiceIds.includes(practice.id)
+  const selectedPractices = practiceQuestions.filter(
+    (practice) =>
+      practiceIds.includes(practice.id) ||
+      practiceIds.includes(practice.label)
   );
 
   const updateQuery = useCallback(
@@ -197,26 +252,34 @@ export function RekomendasiVarietasPage() {
     const nextPlantId = plant?.id ?? null;
     setPlantId(nextPlantId);
     setConditionIds([]);
+    setPracticeIds([]);
     setDeepLinkError(null);
     updateQuery({
       plantId: nextPlantId,
       conditionIds: [],
-      practiceIds,
+      practiceIds: [],
     });
     setStep(1);
   };
 
-  const toggleCondition = (condition: ConditionGroup) => {
-    const next = conditionIds.includes(condition.id)
-      ? conditionIds.filter((id) => id !== condition.id)
-      : [...conditionIds, condition.id];
+  const toggleCondition = (group: EnvironmentOptionGroup, option: NamedEntity) => {
+    const selected = conditionIds.includes(option.id);
+    const withoutGroup = conditionIds.filter(
+      (id) => !group.options.some((item) => item.id === id)
+    );
+    const next = selected ? withoutGroup : [...withoutGroup, option.id];
     setConditionIds(next);
     updateQuery({ plantId, conditionIds: next, practiceIds });
   };
 
   const togglePractice = (practice: PracticeOption) => {
-    const next = practiceIds.includes(practice.id)
-      ? practiceIds.filter((id) => id !== practice.id)
+    const selected =
+      practiceIds.includes(practice.id) ||
+      practiceIds.includes(practice.label);
+    const next = selected
+      ? practiceIds.filter(
+          (id) => id !== practice.id && id !== practice.label
+        )
       : [...practiceIds, practice.id];
     setPracticeIds(next);
     updateQuery({ plantId, conditionIds, practiceIds: next });
@@ -243,29 +306,24 @@ export function RekomendasiVarietasPage() {
       description: "Tanaman wajib dipilih sebelum rekomendasi varietas.",
     },
     {
-      title: "Kondisi Lingkungan",
+      title: "Kuesioner Lingkungan",
       description:
-        "Opsional. Pilih kondisi yang paling mendekati lahan atau lewati.",
+        "Isi kondisi curah hujan, suhu, dan tanah di lokasi Anda. Pilihan berasal dari ontology.",
     },
     {
-      title: "Teknik Budidaya",
+      title: "Kuesioner Budidaya",
       description:
-        "Opsional. Pilih praktik yang biasa digunakan atau lewati.",
+        "Tandai praktik budidaya yang sudah Anda terapkan. Jenis pupuk produk tidak ditampilkan sebagai praktik.",
     },
     {
       title: "Konfirmasi Pilihan",
       description:
-        "Periksa tanaman dan konteks budidaya sebelum melihat rekomendasi.",
+        "Periksa jawaban lingkungan dan budidaya sebelum melihat rekomendasi.",
     },
   ][step] ?? { title: "", description: "" };
 
   return (
-    <ModulePage
-      taskNo={3}
-      label="Rekomendasi Varietas"
-      status="partial"
-
-    >
+    <ModulePage taskNo={3} label="Rekomendasi Varietas" status="ready">
       <div className="space-y-5">
         <ModuleHero
           tone="light"
@@ -301,8 +359,8 @@ export function RekomendasiVarietasPage() {
                   Tanaman
                 </h2>
                 <p className="mt-1 text-sm leading-6 text-muted">
-                  Pilih satu komoditas untuk memuat kondisi lingkungan dan
-                  praktik budidaya yang relevan.
+                  Pilih satu komoditas untuk memuat kuesioner lingkungan dan
+                  praktik budidaya dari ontology.
                 </p>
               </div>
               {loadingPlants ? (
@@ -324,44 +382,131 @@ export function RekomendasiVarietasPage() {
           )}
 
           {step === 1 && (
-            <div className="space-y-4">
+            <div className="space-y-5">
               <div>
                 <h2 className="font-heading text-lg font-bold text-foreground">
                   Kondisi lingkungan
                 </h2>
                 <p className="mt-1 text-sm leading-6 text-muted">
-                  Opsional. Pilih kondisi yang paling mendekati lahan.
+                  Jawab kondisi di lokasi Anda untuk{" "}
+                  {selectedPlant?.label ?? "tanaman ini"}. Semua pertanyaan
+                  opsional; lewati jika belum diketahui.
                 </p>
               </div>
-              {loadingConditions ? (
-                <Spinner label="Memuat kondisi lingkungan" />
-              ) : conditions.length === 0 ? (
-                <p className="text-sm text-muted">
-                  Belum ada kondisi lingkungan tercatat untuk tanaman ini.
+
+              {loadingEnvironment && (
+                <Spinner label="Memuat pilihan lingkungan" />
+              )}
+              {environmentError !== null && (
+                <p className="rounded-xl border border-warning/25 bg-warning/5 p-3 text-xs text-warning">
+                  {environmentError}
                 </p>
-              ) : (
-                <div className="flex flex-wrap gap-2">
-                  {conditions.map((condition) => {
-                    const selected = conditionIds.includes(condition.id);
-                    return (
-                      <button
-                        key={condition.id}
-                        type="button"
-                        onClick={() => toggleCondition(condition)}
-                        aria-pressed={selected}
-                        className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
-                          selected
-                            ? "border-primary-container bg-primary-container text-white"
-                            : "border-border bg-white text-foreground hover:border-secondary/50"
-                        }`}
-                      >
-                        {selected && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
-                        {condition.label}
-                      </button>
-                    );
-                  })}
+              )}
+
+              {!loadingEnvironment && environmentError === null && (
+                <div className="space-y-4">
+                  {environmentGroups.length === 0 ? (
+                    <p className="text-sm text-muted">
+                      Belum ada pilihan lingkungan dari ontology.
+                    </p>
+                  ) : (
+                    environmentGroups.map((group) => {
+                      const selected = group.options.find((option) =>
+                        conditionIds.includes(option.id)
+                      );
+                      return (
+                        <div
+                          key={group.key}
+                          className="rounded-2xl border border-border bg-surface-low/30 p-3"
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <p className="text-sm font-semibold text-foreground">
+                              {group.label}
+                            </p>
+                            <span className="text-[10px] font-semibold uppercase tracking-wide text-muted">
+                              {selected?.label ?? "Belum diisi"}
+                            </span>
+                          </div>
+                          <div className="mt-2 flex flex-wrap gap-2">
+                            {group.options.map((option) => {
+                              const active = conditionIds.includes(option.id);
+                              return (
+                                <button
+                                  key={option.id}
+                                  type="button"
+                                  onClick={() =>
+                                    toggleCondition(group, option)
+                                  }
+                                  aria-pressed={active}
+                                  className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
+                                    active
+                                      ? "border-primary-container bg-primary-container text-white"
+                                      : "border-border bg-white text-foreground hover:border-secondary/50"
+                                  }`}
+                                >
+                                  {active && (
+                                    <Check
+                                      className="h-3.5 w-3.5"
+                                      aria-hidden="true"
+                                    />
+                                  )}
+                                  {option.label}
+                                </button>
+                              );
+                            })}
+                          </div>
+                          {selected?.range && (
+                            <div className="mt-2 rounded-xl border border-secondary/20 bg-secondary/5 p-2.5">
+                              <p className="text-[10px] font-semibold uppercase tracking-wide text-secondary">
+                                Rekomendasi tanaman
+                              </p>
+                              <p className="mt-1 text-xs font-semibold text-foreground">
+                                {selected.range.label}
+                              </p>
+                              {selected.range.sourceId !== null && (
+                                <p className="mt-1 text-[10px] leading-4 text-muted">
+                                  Sumber: {selected.range.sourceId}
+                                  {selected.range.locator !== null
+                                    ? ` ? ${selected.range.locator}`
+                                    : ""}
+                                </p>
+                              )}
+                            </div>
+                          )}
+                          {selected !== undefined && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const next = conditionIds.filter(
+                                  (id) =>
+                                    !group.options.some(
+                                      (option) => option.id === id
+                                    )
+                                );
+                                setConditionIds(next);
+                                updateQuery({
+                                  plantId,
+                                  conditionIds: next,
+                                  practiceIds,
+                                });
+                              }}
+                              className="mt-2 text-[11px] font-semibold text-secondary hover:text-primary"
+                            >
+                              Kosongkan {group.label.toLowerCase()}
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })
+                  )}
                 </div>
               )}
+
+              <p className="text-[11px] leading-5 text-muted">
+                Kondisi ini berasal dari individu ontology. Kesesuaian dengan
+                tanaman dan penyakit risiko lingkungan dihitung pada halaman
+                hasil.
+              </p>
               <WizardFooter
                 onBack={() => setStep(0)}
                 onNext={() => setStep(2)}
@@ -371,7 +516,7 @@ export function RekomendasiVarietasPage() {
                   setStep(2);
                 }}
                 nextLabel="Lanjut ke budidaya"
-                hint="Kondisi lingkungan bersifat opsional."
+                hint="Lingkungan bersifat opsional."
               />
             </div>
           )}
@@ -380,41 +525,77 @@ export function RekomendasiVarietasPage() {
             <div className="space-y-4">
               <div>
                 <h2 className="font-heading text-lg font-bold text-foreground">
-                  Teknik budidaya
+                  Praktik budidaya
                 </h2>
                 <p className="mt-1 text-sm leading-6 text-muted">
-                  Opsional. Pilih praktik yang biasa digunakan.
+                  Tandai praktik yang sudah Anda terapkan pada{" "}
+                  {selectedPlant?.label ?? "tanaman ini"}. Semua pertanyaan
+                  opsional.
                 </p>
               </div>
               {loadingPractices ? (
-                <Spinner label="Memuat teknik budidaya" />
-              ) : practices.length === 0 ? (
+                <Spinner label="Memuat praktik budidaya" />
+              ) : practiceQuestions.length === 0 ? (
                 <p className="text-sm text-muted">
-                  Belum ada teknik budidaya tercatat.
+                  Belum ada praktik budidaya tercatat untuk tanaman ini.
                 </p>
               ) : (
-                <div className="flex flex-wrap gap-2">
-                  {practices.map((practice) => {
-                    const selected = practiceIds.includes(practice.id);
+                <div className="grid gap-2 sm:grid-cols-2">
+                  {practiceQuestions.map((practice) => {
+                    const selected =
+                      practiceIds.includes(practice.id) ||
+                      practiceIds.includes(practice.label);
                     return (
                       <button
                         key={practice.id}
                         type="button"
                         onClick={() => togglePractice(practice)}
                         aria-pressed={selected}
-                        className={`inline-flex min-h-10 items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs transition-colors ${
+                        className={`flex min-h-11 items-start gap-3 rounded-xl border p-3 text-left transition-colors ${
                           selected
-                            ? "border-primary-container bg-primary-container text-white"
-                            : "border-border bg-white text-foreground hover:border-secondary/50"
+                            ? "border-primary-container bg-surface-low"
+                            : "border-border bg-white hover:border-secondary/50"
                         }`}
                       >
-                        {selected && <Check className="h-3.5 w-3.5" aria-hidden="true" />}
-                        {practice.label}
+                        <span
+                          aria-hidden="true"
+                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+                            selected
+                              ? "border-primary-container bg-primary-container text-white"
+                              : "border-border bg-white text-transparent"
+                          }`}
+                        >
+                          <Check className="h-3.5 w-3.5" />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-medium leading-5 text-foreground">
+                            Apakah Anda menerapkan {practice.label}?
+                          </span>
+                          <span className="mt-1 block text-[10px] font-semibold uppercase tracking-wide text-muted">
+                            {selected ? "Sudah" : "Belum"}
+                          </span>
+                          {practice.definition !== null &&
+                            practice.definition !== undefined && (
+                              <span className="mt-0.5 block text-[11px] leading-5 text-muted">
+                                {practice.definition}
+                              </span>
+                            )}
+                          {selected && (
+                            <span className="mt-1 block text-[11px] font-semibold text-secondary">
+                              Intensitas: {practice.frequency ?? "belum tercatat"}
+                            </span>
+                          )}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
               )}
+              <p className="text-[11px] leading-5 text-muted">
+                Daftar ini berasal dari relasi praktik anjuran tanaman di
+                ontology. Jenis pupuk produk seperti Urea, NPK, atau KCl tidak
+                ditampilkan sebagai praktik.
+              </p>
               <WizardFooter
                 onBack={() => setStep(1)}
                 onNext={() => setStep(3)}
@@ -424,7 +605,7 @@ export function RekomendasiVarietasPage() {
                   setStep(3);
                 }}
                 nextLabel="Lanjut ke konfirmasi"
-                hint="Teknik budidaya bersifat opsional."
+                hint="Praktik budidaya bersifat opsional."
               />
             </div>
           )}
@@ -436,7 +617,8 @@ export function RekomendasiVarietasPage() {
                   Konfirmasi pilihan
                 </h2>
                 <p className="mt-1 text-sm leading-6 text-muted">
-                  Periksa tanaman dan konteks budidaya sebelum melihat hasil.
+                  Periksa jawaban lingkungan dan budidaya sebelum melihat
+                  hasil.
                 </p>
               </div>
 
@@ -451,7 +633,9 @@ export function RekomendasiVarietasPage() {
                       alt={`Tanaman ${selectedPlant?.label ?? "tanaman"}`}
                       className="h-14 w-14 shrink-0"
                       rounded="rounded-xl"
-                      fallback={<Sprout className="h-5 w-5" aria-hidden="true" />}
+                      fallback={
+                        <Sprout className="h-5 w-5" aria-hidden="true" />
+                      }
                     />
                     <span className="font-heading text-sm font-bold text-foreground">
                       {selectedPlant?.label ?? "Belum dipilih"}
@@ -460,30 +644,46 @@ export function RekomendasiVarietasPage() {
                 </div>
                 <div className="rounded-2xl border border-border bg-white p-3">
                   <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
-                    Konteks tambahan
+                    Ringkasan jawaban
                   </p>
                   <p className="mt-2 font-heading text-sm font-bold text-foreground">
-                    {conditionIds.length} kondisi lingkungan
+                    {selectedConditions.length} kondisi lingkungan
                   </p>
                   <p className="mt-1 text-[11px] text-muted">
-                    {practiceIds.length} teknik budidaya dipilih
+                    {selectedPractices.length} praktik budidaya diterapkan
                   </p>
                 </div>
               </div>
 
               <div className="rounded-2xl border border-border bg-surface-low/40 p-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-muted">
-                  Ringkasan konteks
+                <p className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wide text-muted">
+                  <Wrench className="h-3.5 w-3.5" aria-hidden="true" />
+                  Lingkungan
                 </p>
                 <p className="mt-2 text-xs leading-5 text-muted">
                   {selectedConditions.length === 0
-                    ? "Tanpa kondisi lingkungan khusus."
-                    : selectedConditions.map((condition) => condition.label).join(", ")}
+                    ? "Belum diisi."
+                    : selectedConditions
+                        .map((condition) =>
+                          condition.range
+                            ? `${condition.label} (${condition.range.label})`
+                            : condition.label
+                        )
+                        .join(", ")}
+                </p>
+                <p className="mt-3 text-[10px] font-semibold uppercase tracking-wide text-muted">
+                  Budidaya
                 </p>
                 <p className="mt-1 text-xs leading-5 text-muted">
                   {selectedPractices.length === 0
-                    ? "Tanpa teknik budidaya khusus."
-                    : selectedPractices.map((practice) => practice.label).join(", ")}
+                    ? "Belum ada praktik yang ditandai."
+                    : selectedPractices
+                        .map((practice) =>
+                          practice.frequency
+                            ? `${practice.label} (${practice.frequency})`
+                            : practice.label
+                        )
+                        .join(", ")}
                 </p>
               </div>
 
@@ -492,7 +692,7 @@ export function RekomendasiVarietasPage() {
                 onNext={handleSubmit}
                 disabled={plantId === null}
                 nextLabel="Lihat hasil"
-                hint="Hasil akan menampilkan varietas dan karakteristiknya."
+                hint="Hasil akan menampilkan varietas, kesesuaian lingkungan, dan penyakit risiko."
               />
             </div>
           )}

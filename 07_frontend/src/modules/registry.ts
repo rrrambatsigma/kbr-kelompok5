@@ -54,7 +54,7 @@ export const APP_MODULES: AppModule[] = [
     icon: Sprout,
     description:
       "Rekomendasi varietas beserta karakteristik berdasarkan tanaman, lingkungan, dan teknik budidaya.",
-    status: "partial",
+    status: "ready",
     available: true,
   },
   {
@@ -66,7 +66,7 @@ export const APP_MODULES: AppModule[] = [
     icon: CalendarRange,
     description:
       "Lihat penyakit yang berpotensi menyerang pada fase pertumbuhan tertentu.",
-    status: "partial",
+    status: "ready",
     available: true,
   },
   {

@@ -160,3 +160,19 @@ for node in set(_GRAPH.subjects(KBR["knowledgeType"], None)):
         SYMPTOM_CANONICAL_OVERRIDES[source_text] = canonicals
     if bool(_GRAPH.value(node, KBR["nonGejala"])):
         NON_SYMPTOM_OVERRIDES.add(source_text)
+
+DISEASE_LOCAL_ALIASES: dict[str, str] = {}
+DISEASE_LABEL_ALIASES: dict[str, str] = {}
+for node in set(_GRAPH.subjects(KBR["knowledgeType"], None)):
+    if _kind(node) != "disease_alias":
+        continue
+    source = _GRAPH.value(node, KBR["sourceLocal"])
+    if source is None:
+        continue
+    key = str(source)
+    local_alias = _GRAPH.value(node, KBR["localAlias"])
+    if local_alias is not None:
+        DISEASE_LOCAL_ALIASES[key] = str(local_alias)
+    label_alias = _GRAPH.value(node, KBR["labelAlias"])
+    if label_alias is not None:
+        DISEASE_LABEL_ALIASES[key] = str(label_alias)

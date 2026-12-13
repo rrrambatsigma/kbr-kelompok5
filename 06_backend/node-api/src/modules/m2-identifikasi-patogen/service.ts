@@ -14,6 +14,8 @@ import type {
   IdentifyPathogenResult,
   M2Entity,
   M2Pathogen,
+  M2PathogenEvidence,
+  M2PathogenTaxonomy,
   M2Plant,
   M2Reference,
   M2Symptom,
@@ -23,6 +25,7 @@ const PREFIXES = `
 PREFIX ptp: <${ptpNamespace}>
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
 `;
 
 const TAXON_ORDER = [
@@ -256,21 +259,115 @@ export async function identifyPathogen(
   }
 
   const relatedByPathogen = new Map<string, M2Entity[]>();
+  const detailByPathogen = new Map<
+    string,
+    {
+      description: string | null;
+      commonNames: string[];
+      taxonomy: M2PathogenTaxonomy;
+      hostPlants: M2Plant[];
+      evidence: M2PathogenEvidence[];
+    }
+  >();
+
+  const emptyTaxonomy = (): M2PathogenTaxonomy => ({
+    kingdom: null,
+    phylum: null,
+    class: null,
+    order: null,
+    family: null,
+    genus: null,
+  });
+
+  for (const iri of pathogenAcc.keys()) {
+    detailByPathogen.set(iri, {
+      description: null,
+      commonNames: [],
+      taxonomy: emptyTaxonomy(),
+      hostPlants: [],
+      evidence: [],
+    });
+  }
 
   if (pathogenAcc.size > 0) {
     const values = [...pathogenAcc.keys()]
       .map((iri) => `<${iri}>`)
       .join(" ");
 
-    const relatedResult = await select(`
-      ${PREFIXES}
-      SELECT DISTINCT ?pathogen ?related ?label
-      WHERE {
-        VALUES ?pathogen { ${values} }
-        ?related ptp:disebabkanOleh ?pathogen .
-        OPTIONAL { ?related rdfs:label ?label }
-      }
-    `);
+    const [relatedResult, detailResult, pathogenHostResult, evidenceResult] =
+      await Promise.all([
+        select(`
+          ${PREFIXES}
+          SELECT DISTINCT ?pathogen ?related ?label
+          WHERE {
+            VALUES ?pathogen { ${values} }
+            ?related ptp:disebabkanOleh ?pathogen .
+            OPTIONAL { ?related rdfs:label ?label }
+          }
+        `),
+        select(`
+          ${PREFIXES}
+          SELECT ?pathogen
+                 (SAMPLE(?description) AS ?description)
+                 (GROUP_CONCAT(DISTINCT STR(?commonName); separator="||") AS ?commonNames)
+                 (SAMPLE(?kingdom) AS ?kingdom)
+                 (SAMPLE(?phylum) AS ?phylum)
+                 (SAMPLE(?class) AS ?class)
+                 (SAMPLE(?order) AS ?order)
+                 (SAMPLE(?family) AS ?family)
+                 (SAMPLE(?genus) AS ?genus)
+          WHERE {
+            VALUES ?pathogen { ${values} }
+            OPTIONAL { ?pathogen ptp:deskripsiPatogen ?description }
+            OPTIONAL { ?pathogen skos:altLabel ?commonName }
+            OPTIONAL { ?pathogen ptp:kerajaanPatogen ?kingdom }
+            OPTIONAL { ?pathogen ptp:filumPatogen ?phylum }
+            OPTIONAL { ?pathogen ptp:kelasPatogen ?class }
+            OPTIONAL { ?pathogen ptp:ordoPatogen ?order }
+            OPTIONAL { ?pathogen ptp:familiPatogen ?family }
+            OPTIONAL { ?pathogen ptp:genusPatogen ?genus }
+          }
+          GROUP BY ?pathogen
+        `),
+        select(`
+          ${PREFIXES}
+          SELECT DISTINCT ?pathogen ?plant ?label ?scientificName
+          WHERE {
+            VALUES ?pathogen { ${values} }
+            {
+              ?pathogen ptp:memilikiInang ?plant .
+            }
+            UNION
+            {
+              ?pathogen ^ptp:disebabkanOleh/ptp:menyerangTanaman ?plant .
+            }
+            OPTIONAL { ?plant rdfs:label ?label }
+            OPTIONAL { ?plant ptp:namaIlmiah ?scientificName }
+          }
+        `),
+        select(`
+          ${PREFIXES}
+          SELECT DISTINCT ?pathogen ?evidence ?evidenceLabel
+                 ?quote ?document ?page ?locator
+                 ?title ?year ?url ?author
+          WHERE {
+            VALUES ?pathogen { ${values} }
+            ?pathogen ptp:didukungOleh ?evidence .
+            OPTIONAL { ?evidence rdfs:label ?evidenceLabel }
+            OPTIONAL { ?evidence ptp:kutipanSumber ?quote }
+            OPTIONAL { ?evidence ptp:dokumenSumber ?document }
+            OPTIONAL { ?evidence ptp:halamanSumber ?page }
+            OPTIONAL { ?evidence ptp:locatorSumber ?locator }
+            OPTIONAL {
+              ?evidence prov:wasDerivedFrom ?ref .
+              OPTIONAL { ?ref ptp:judulReferensi ?title }
+              OPTIONAL { ?ref ptp:tahunTerbit ?year }
+              OPTIONAL { ?ref ptp:urlReferensi ?url }
+              OPTIONAL { ?ref ptp:namaPenulis ?author }
+            }
+          }
+        `),
+      ]);
 
     for (const row of relatedResult.results.bindings) {
       const pathogenIri = termValue(row, "pathogen");
@@ -294,16 +391,92 @@ export async function identifyPathogen(
       }
       relatedByPathogen.set(pathogenIri, list);
     }
+
+    for (const row of detailResult.results.bindings) {
+      const pathogenIri = termValue(row, "pathogen");
+      const detail = pathogenIri ? detailByPathogen.get(pathogenIri) : undefined;
+      if (detail === undefined) {
+        continue;
+      }
+
+      detail.description = termValue(row, "description") ?? null;
+      detail.commonNames = (termValue(row, "commonNames") ?? "")
+        .split("||")
+        .map((value) => value.trim())
+        .filter((value) => value !== "");
+      detail.taxonomy = {
+        kingdom: termValue(row, "kingdom") ?? null,
+        phylum: termValue(row, "phylum") ?? null,
+        class: termValue(row, "class") ?? null,
+        order: termValue(row, "order") ?? null,
+        family: termValue(row, "family") ?? null,
+        genus: termValue(row, "genus") ?? null,
+      };
+    }
+
+    for (const row of pathogenHostResult.results.bindings) {
+      const pathogenIri = termValue(row, "pathogen");
+      const plantIri = termValue(row, "plant");
+      const detail = pathogenIri ? detailByPathogen.get(pathogenIri) : undefined;
+
+      if (detail === undefined || plantIri === undefined) {
+        continue;
+      }
+
+      if (!detail.hostPlants.some((plant) => plant.iri === plantIri)) {
+        detail.hostPlants.push({
+          id: localName(plantIri),
+          iri: plantIri,
+          label: labelOf(row, plantIri, "label"),
+          scientificName: termValue(row, "scientificName") ?? null,
+        });
+      }
+    }
+
+    for (const row of evidenceResult.results.bindings) {
+      const pathogenIri = termValue(row, "pathogen");
+      const evidenceIri = termValue(row, "evidence");
+      const detail = pathogenIri ? detailByPathogen.get(pathogenIri) : undefined;
+
+      if (detail === undefined || evidenceIri === undefined) {
+        continue;
+      }
+
+      if (detail.evidence.some((item) => item.id === localName(evidenceIri))) {
+        continue;
+      }
+
+      detail.evidence.push({
+        id: localName(evidenceIri),
+        claim: termValue(row, "evidenceLabel") ?? null,
+        quote: termValue(row, "quote") ?? null,
+        document: termValue(row, "document") ?? null,
+        page: termValue(row, "page") ?? null,
+        locator: termValue(row, "locator") ?? null,
+        sourceTitle: termValue(row, "title") ?? null,
+        sourceUrl: termValue(row, "url") ?? null,
+        sourceYear: termValue(row, "year") ?? null,
+        sourceAuthor: termValue(row, "author") ?? null,
+      });
+    }
   }
 
-  const pathogens: M2Pathogen[] = [...pathogenAcc.values()].map((entry) => ({
-    id: localName(entry.iri),
-    iri: entry.iri,
-    label: entry.label,
-    scientificName: entry.scientificName,
-    taxon: pickTaxon(entry.taxa),
-    relatedDiseases: relatedByPathogen.get(entry.iri) ?? [],
-  }));
+  const pathogens: M2Pathogen[] = [...pathogenAcc.values()].map((entry) => {
+    const detail = detailByPathogen.get(entry.iri);
+    return {
+      id: localName(entry.iri),
+      iri: entry.iri,
+      label: entry.label,
+      scientificName: entry.scientificName,
+      taxon: pickTaxon(entry.taxa),
+      description: detail?.description ?? null,
+      commonNames: detail?.commonNames ?? [],
+      taxonomy: detail?.taxonomy ?? emptyTaxonomy(),
+      hostPlants: detail?.hostPlants ?? [],
+      relatedDiseases: relatedByPathogen.get(entry.iri) ?? [],
+      evidence: detail?.evidence ?? [],
+    };
+  });
 
   pathogens.sort(
     (left, right) =>

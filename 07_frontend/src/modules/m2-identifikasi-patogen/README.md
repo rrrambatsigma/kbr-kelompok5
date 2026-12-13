@@ -33,7 +33,12 @@ badge di samping label input.
 - penyakit terkait per patogen;
 - tanaman inang;
 - gejala per bagian + definisi singkat + kode kanonik;
-- referensi.
+- referensi;
+- modul terkait hanya **Pengendalian**; **Rekomendasi varietas** tidak
+  ditautkan dari M2 karena tidak membawa konteks patogen dan bukan relasi
+  langsung patogen;
+- dialog detail patogen saat seluruh kartu diklik: deskripsi, nama umum,
+  taksonomi, inang hasil SWRL, dan kutipan sumber per klaim.
 
 ## Data
 
@@ -41,6 +46,9 @@ badge di samping label input.
 - 53/53 penyakit memiliki `disebabkanOleh`.
 - 53/53 penyakit memiliki referensi.
 - Distribusi patogen per penyakit: 1–5.
+- Profil naratif terverifikasi: **64/64 patogen**; setiap profil punya
+  taksonomi dan bukti sumber. Rincian ada di
+  `03_knowledge_tables/reports/PATHOGEN_PROFILE_COVERAGE.md`.
 
 ## File
 
@@ -48,10 +56,11 @@ badge di samping label input.
 - `IdentifikasiPatogenResultPage.tsx` (hasil)
 - `api.ts`
 - `types.ts`
-- `components/PathogenCard.tsx`
-- `components/SymptomList.tsx`
-- `components/HostPlantList.tsx`
-- `components/ReferenceList.tsx`
+- `../shared/PathogenCard.tsx`
+- `../shared/PathogenDetailDialog.tsx`
+- `../../types/pathogen.ts`
+- `../shared/SymptomList.tsx`
+- `../shared/ReferenceList.tsx`
 
 ## Test
 

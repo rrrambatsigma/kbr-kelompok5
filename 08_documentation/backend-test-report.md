@@ -3,12 +3,15 @@
 Tanggal: 19 November 2026 (diperbarui 29 November 2026 setelah sinkronisasi
 ontology RDF/Fuseki dan field kondisi lingkungan)
 
-> **Catatan pasca-merge ontology final (29 November 2026).** Runtime memakai
-> `ontology_md_inferred.ttl` 25.255 triple untuk Java, Fuseki, dan Node, dengan
-> 7 aturan SWRL dan 53 diagnosis demo. Dataset final sudah dimuat ulang; smoke
-> test lulus dengan 25.255 triple, 13 konsep gejala Padi, 6 fase, dan 4
-> varietas. Checksum Java final:
-> `39c0903487290264109261d2afd546a2138a396f515fb30c7a684f24b007fb09`.
+> **Catatan runtime terkini (7 Desember 2026).** Runtime memakai
+> `ontology_md_inferred.ttl` 38.578 triple untuk Java, Fuseki, dan Node, dengan
+> 36 aturan SWRL dan 53 diagnosis demo. Dataset final sudah dimuat ulang; smoke
+> test dan integration test lulus dengan 38.578 triple, 13 konsep gejala Padi,
+> 5 fase, dan 4 varietas. Checksum Java terkini:
+> `d5cf3cfa841e253e77ef65b34af6d5255bf7abd87536acab6af78065638a8aa5`.
+> Angka uji otomatis di bawah adalah snapshot run 29 November 2026; hasil
+> Python terbaru: `03_knowledge_tables` 120 test (25 skip), `04_ontology`
+> 150 test. Hasil harness terbaru ada di `05_reasoning_tests/results.md`.
 
 Lingkungan:
 
@@ -16,9 +19,9 @@ Lingkungan:
 - Node.js 24.21.0, npm 11.19.0
 - Java runtime 23.0.1; Maven toolchain Java 21.0.13
 - Apache Jena Fuseki 6.2.0
-- Ontology gabungan `ontology_md.ttl`
-- Checksum `39c0903487290264109261d2afd546a2138a396f515fb30c7a684f24b007fb09`
-- Dataset Fuseki `plant-kb`, 25.255 triple
+- Ontology gabungan `ontology_md_inferred.ttl`
+- Checksum `d5cf3cfa841e253e77ef65b34af6d5255bf7abd87536acab6af78065638a8aa5`
+- Dataset Fuseki `plant-kb`, 38.578 triple
 
 ## Ringkasan
 
@@ -28,7 +31,7 @@ Backend **lolos pengujian teknis** untuk lingkup M5–M6:
 - 4 test Java lulus.
 - 27 test frontend lulus; build frontend lulus.
 - 115 test `03_knowledge_tables` lulus (8 skip), 101 test `04_ontology` lulus.
-- Smoke test dan integration test lulus pada dataset baru (25.255 triple), termasuk fase pertumbuhan.
+- Smoke test dan integration test lulus pada dataset baru (38.578 triple), termasuk fase pertumbuhan.
 - 75 kasus evaluasi reasoning + 5 negative berjalan.
 - Health check dan checksum konsisten.
 - Fallback `DEGRADED` dan `503 FUSEKI_UNAVAILABLE` terbukti.
@@ -45,7 +48,7 @@ di-seed dari ontology.
 | `npm test` | PASS | 65 test |
 | `npm run build` | PASS | `tsc` sukses |
 | `mvnw.cmd test` | PASS | 4 test, termasuk golden Openllet |
-| `smoke-test.ps1` | PASS | plants=7, diseases=53, Padi symptom concepts=13, Padi phases=6, Padi varieties=4 |
+| `smoke-test.ps1` | PASS | plants=7, diseases=53, Padi symptom concepts=13, Padi phases=5, Padi varieties=4 |
 | `integration-test.ps1` | PASS | readiness, checksum, phases, diagnosis, reload, negative |
 | Frontend `npm test` | PASS | 11 test |
 | Frontend `npm run build` | PASS | `tsc` + Vite sukses |
@@ -66,7 +69,7 @@ Test Node mencakup:
 | Pemeriksaan | Hasil |
 |---|---|
 | `/api/health/live` | `UP` |
-| `/api/health/fuseki` | `UP`, 25.255 triple |
+| `/api/health/fuseki` | `UP`, 38.578 triple |
 | `/api/health/ontology` | `OK` |
 | `checks.fileMatchesJava` | `true` |
 | `checks.fusekiHasV2Fingerprint` | `true` |
@@ -74,7 +77,7 @@ Test Node mencakup:
 | Dependency Fuseki/Reasoning/Ontology | `UP` / `UP` / `UP-OK` |
 | Java loaded/ready/consistent | `true` / `true` / `true` |
 | Checksum file = Java | `true` |
-| Class/individual/object/data property | 78 / 1.557 / 38 / 33 |
+| Class/individual/object/data property | 159 / 2.310 / 51 / 48 |
 
 Kategori Openllet:
 
@@ -110,7 +113,7 @@ Semua 18 skenario pemeriksaan manual lulus:
 | Diagnosis Blas | 200, Blas top-1, skor 0,6948 | PASS |
 | Evidence Blas | 3 bukti | PASS |
 | `explanation` | terisi | PASS |
-| `reasoning.modelVersion` | `forward-chaining-cf-v1` | PASS |
+| `reasoning.modelVersion` | `rule-match-v2` | PASS |
 | `topN=1` | 1 kandidat, message “Menampilkan 1 dari 4” | PASS |
 | ID duplikat | 200 + `DUPLICATE_SYMPTOM_IDS_IGNORED` | PASS |
 | Tanaman tak dikenal | 404 `NOT_FOUND` | PASS |
@@ -212,7 +215,7 @@ Setelah Java dinyalakan lagi, readiness kembali `UP`.
 | Reasoning dependency | `UP` |
 | `/api/health/ontology` | `DOWN`, warning Fuseki |
 
-Setelah Fuseki dinyalakan lagi, readiness kembali `UP`, triple tetap 25.255.
+Setelah Fuseki dinyalakan lagi, readiness kembali `UP`, triple tetap 38.578.
 
 ## 7. Observability
 

@@ -107,6 +107,18 @@ const pathogenInfo: PathogenIdentification = {
       label: "Magnaporthe grisea",
       scientificName: "Magnaporthe grisea",
       taxon: "Jamur",
+      description: null,
+      commonNames: [],
+      taxonomy: {
+        kingdom: null,
+        phylum: null,
+        class: null,
+        order: null,
+        family: null,
+        genus: null,
+      },
+      hostPlants: [],
+      evidence: [],
       relatedDiseases: [
         {
           id: "PenyakitHawarPelepahDaunPadi",

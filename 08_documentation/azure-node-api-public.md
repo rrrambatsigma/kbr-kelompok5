@@ -15,7 +15,7 @@ Dokumen hasil deployment Node API publik TaniCare.
 | URL | `https://kbr-node-api.wittyhill-7f7bc515.eastasia.azurecontainerapps.io` |
 | Image | `kbrregistry.azurecr.io/node-api:62f733dc2b4cedf435132cd586aa30f5b5363474` |
 | Digest | `sha256:f11ff910740041cb01e28c0209e2d11395716aeb8d834693afc62f39e29c77d3` |
-| Ontology SHA-256 | `16ec9eebebdbfb3bc8318e9c3343a3f765504699a8971c17bbdeb0b45404b488` |
+| Ontology SHA-256 (image `62f733d`) | `16ec9eebebdbfb3bc8318e9c3343a3f765504699a8971c17bbdeb0b45404b488` |
 | Min/max replica | 1 / 2 |
 | CPU / memory | 0.5 vCPU / 1 GiB |
 | Revision | `kbr-node-api--0000006` |
@@ -23,6 +23,14 @@ Dokumen hasil deployment Node API publik TaniCare.
 | Auth | Mode C: PostgreSQL private siap, `DATABASE_URL` belum diaktifkan |
 
 Node API adalah satu-satunya service dengan public ingress. Fuseki dan Java tetap internal.
+
+> **Catatan 13 Des 2026.** Branch rilis `release/dev-main-merge` memuat ontology
+> 1.1.0 (44.521 triple) dan mengunci line ending file ontology ke LF lewat
+> `.gitattributes` (`*.ttl text eol=lf`), sehingga SHA-256 filenya menjadi
+> `00d133a0a321546b36edfa74e66a77e8c847f3f790902a06934ce1f81cca6332`.
+> Nilai checksum di tabel di atas adalah checksum image `62f733d` yang sedang
+> berjalan; deployment berikutnya wajib melaporkan checksum baru tersebut di
+> `/api/health/ontology`.
 
 ## 2. Arsitektur koneksi
 

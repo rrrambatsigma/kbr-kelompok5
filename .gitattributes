@@ -1,3 +1,7 @@
 # Keep ontology bytes identical on Windows and Linux. The runtime checksum
-# must match the file loaded by the Java reasoning API.
-04_ontology/ontology_md_inferred.ttl -text
+# must match the file loaded by the Java reasoning API, so every checkout must
+# produce the exact same LF bytes. Do not switch these back to CRLF or to
+# "-text": a line-ending change alters the SHA-256 and breaks the checksum gate.
+*.ttl text eol=lf
+*.owl text eol=lf
+04_ontology/ontology_md_inferred.ttl text eol=lf

@@ -24,6 +24,7 @@ from rdflib.namespace import OWL, RDF, RDFS, XSD
 
 ONTO_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ONTO_DIR))
+import knowledge  # noqa: E402
 
 import build_ontology as bo  # noqa: E402
 import definitions as defs  # noqa: E402
@@ -34,7 +35,7 @@ ARTIFACT = ONTO_DIR / "ontology.ttl"
 OWL_ARTIFACT = ONTO_DIR / "ontology.owl"
 REPORT = ONTO_DIR / "extraction_report.json"
 
-SCOPE_PLANTS = {"Padi", "Kedelai", "Jagung", "UbiJalar", "UbiKayu", "KacangTanah", "KacangHijau"}
+SCOPE_PLANTS = set(knowledge.PLANT_ORDER)
 FORBIDDEN_PLANTS = {"Kentang", "Kubis", "Cabai", "Tomat", "KacangPanjang", "Apel", "Lada", "Kopi", "KelapaSawit"}
 LOCAL_NAME_RE = re.compile(r"^[A-Za-z][A-Za-z0-9]*$")
 RAW_ID_RE = re.compile(r"^(?:DIS|PAT|GEJ|PEN|VAR|FASE)\d")
@@ -194,9 +195,16 @@ class OntologyArtifactTest(unittest.TestCase):
                 self.assertNotEqual(str(obj), "", f"literal kosong pada {obj}")
 
     def test_literals_are_indonesian_or_typed(self) -> None:
+        english_allowed = {
+            SKOS.prefLabel,
+            SKOS.altLabel,
+            SKOS.definition,
+            KBR["kutipanSumber"],
+            KBR["kutipanNormalisasi"],
+        }
         for _subj, predicate, obj in self.graph:
             if isinstance(obj, Literal) and obj.language:
-                if predicate in (SKOS.prefLabel, SKOS.altLabel, SKOS.definition):
+                if predicate in english_allowed:
                     self.assertIn(obj.language, {"id", "en"}, f"literal @{obj.language}: {obj}")
                 else:
                     self.assertEqual(obj.language, "id", f"literal @{obj.language}: {obj}")
@@ -257,9 +265,19 @@ class OntologyArtifactTest(unittest.TestCase):
         self.assertTrue(references)
         for reference in references:
             with self.subTest(reference=local(reference)):
-                self.assertIn((reference, RDF.type, KBR["Buku"]), self.graph)
+                types = {
+                    local(cls)
+                    for cls in self.graph.objects(reference, RDF.type)
+                    if isinstance(cls, URIRef)
+                }
+                self.assertTrue(
+                    any(is_descendant(cls, "Referensi") for cls in types),
+                    f"{local(reference)} bukan Referensi",
+                )
                 self.assertTrue(list(self.graph.objects(reference, KBR["judulReferensi"])))
-                self.assertTrue(list(self.graph.objects(reference, KBR["tahunTerbit"])))
+                self.assertTrue(list(self.graph.objects(reference, KBR["identifierSumber"])))
+                if any(is_descendant(cls, "Buku") for cls in types):
+                    self.assertTrue(list(self.graph.objects(reference, KBR["tahunTerbit"])))
 
     def test_inverse_properties_materialized(self) -> None:
         for prop, inverse in inverse_pairs():
@@ -582,6 +600,25 @@ class OntologyArtifactTest(unittest.TestCase):
                 with self.subTest(type=type_name, node=local(node)):
                     self.assertTrue(list(self.graph.objects(node, SKOS.definition)))
 
+    def test_condition_class_uses_most_specific_prefix(self) -> None:
+        # Regresi: prefix yang lebih spesifik harus menang, bukan urutan graph.
+        self.assertEqual(
+            knowledge.condition_class("KondisiTanahLiat", "KondisiTanah"),
+            "TeksturTanah",
+        )
+        self.assertEqual(
+            knowledge.condition_class("KondisiTanahGembur", "KondisiTanah"),
+            "TeksturTanah",
+        )
+        self.assertEqual(
+            knowledge.condition_class("KondisiTanahBerpasir", "KondisiTanah"),
+            "TeksturTanah",
+        )
+        self.assertEqual(
+            knowledge.condition_class("KondisiTanahAsam", "KondisiTanah"),
+            "KondisiTanah",
+        )
+
     def test_class_and_property_definitions(self) -> None:
         for name in tbox.CLASSES:
             with self.subTest(class_name=name):
@@ -608,6 +645,40 @@ class OntologyArtifactTest(unittest.TestCase):
             ]
             with self.subTest(disease=local_name):
                 self.assertTrue(english, f"{local_name} tanpa skos:prefLabel@en")
+
+    def test_ontology_header_metadata(self) -> None:
+        ontology = tbox.ONTOLOGY_IRI
+        self.assertIn((ontology, RDF.type, OWL.Ontology), self.graph)
+        for predicate in (
+            OWL.versionIRI,
+            OWL.versionInfo,
+            DCTERMS.creator,
+            DCTERMS.created,
+            DCTERMS.modified,
+            DCTERMS.rights,
+        ):
+            with self.subTest(predicate=predicate):
+                self.assertTrue(list(self.graph.objects(ontology, predicate)))
+
+    def test_competency_questions_present(self) -> None:
+        ontology = tbox.ONTOLOGY_IRI
+        questions = [
+            str(value)
+            for value in self.graph.objects(ontology, KBR["competencyQuestion"])
+            if str(value).strip()
+        ]
+        self.assertGreaterEqual(len(questions), 5)
+        self.assertEqual(len(questions), len(set(questions)))
+
+    def test_every_disease_has_english_name_property(self) -> None:
+        for disease in self.diseases:
+            with self.subTest(disease=local(disease)):
+                values = [
+                    str(value)
+                    for value in self.graph.objects(disease, KBR["namaInggrisPenyakit"])
+                    if str(value).strip()
+                ]
+                self.assertTrue(values, f"{local(disease)} tanpa namaInggrisPenyakit")
 
     def test_disease_definitions_are_informative(self) -> None:
         for disease in self.diseases:
@@ -834,11 +905,13 @@ class OntologyAxiomTest(unittest.TestCase):
             if spec["range"] == RDF.PlainLiteral
         ]
         self.assertTrue(language_props)
+        english_allowed = {"kutipanSumber", "kutipanNormalisasi"}
         for name in language_props:
             with self.subTest(prop=name):
                 self.assertNotEqual(self.graph.value(KBR[name], RDFS.range), RDF.langString)
+                allowed = {"id", "en"} if name in english_allowed else {"id"}
                 for value in self.graph.objects(None, KBR[name]):
-                    self.assertEqual(value.language, "id", f"{name}: {value!r}")
+                    self.assertIn(value.language, allowed, f"{name}: {value!r}")
 
     def test_object_property_domain_range(self) -> None:
         for name, spec in tbox.OBJECT_PROPERTIES.items():

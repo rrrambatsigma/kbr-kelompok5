@@ -8,6 +8,7 @@ pertumbuhan tertentu.
 - `/kerentanan-fase` — input
 - `/kerentanan-fase/result` — hasil
 - Deep link: `/kerentanan-fase/result?plantId=Padi&phaseId=FaseAnakan`
+- Deep link dari M5: `/kerentanan-fase/result?plantId=Padi&diseaseId=PenyakitBlasPadi`
 
 ## API
 
@@ -35,6 +36,9 @@ Tidak ada input kondisi lingkungan atau teknik budidaya.
 - fase yang berlaku dan punya data penyakit, lengkap dengan rentang umur
   (`HST`/`MST`/bulan), deskripsi, dan jumlah penyakit;
 - fase terpilih beserta daftar penyakit;
+- `diseaseId` opsional: M4 otomatis memilih fase yang memuat penyakit dari M5,
+  menyorot penyakit tersebut, dan scroll ke bagiannya;
+- kartu fase di halaman hasil bisa diklik untuk mengganti fase;
 - detail penyakit: patogen, tipe patogen, tingkat keparahan, deskripsi, dan
   gejala utama beserta definisi;
 - coverage data dan catatan status verifikasi.

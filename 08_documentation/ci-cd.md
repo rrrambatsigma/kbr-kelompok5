@@ -231,7 +231,8 @@ curl -fsS https://kbr-node-api.wittyhill-7f7bc515.eastasia.azurecontainerapps.io
 ```
 
    Pastikan `/api/health/ontology` melaporkan checksum
-   `16ec9eebebdbfb3bc8318e9c3343a3f765504699a8971c17bbdeb0b45404b488`,
+   `00d133a0a321546b36edfa74e66a77e8c847f3f790902a06934ce1f81cca6332`
+   (ontology 1.1.0, 44.521 triple),
    dan `latestReadyRevisionName` sama dengan `latestRevisionName`.
 
 7. Cek halaman frontend:
@@ -297,11 +298,12 @@ revision lama. Ini bukan deploy sukses.
   sebelum menerima hasil.
 - Cek checksum ontology Node dan Java:
   `GET /api/health/ontology` harus melaporkan
-  `16ec9eebebdbfb3bc8318e9c3343a3f765504699a8971c17bbdeb0b45404b488`.
-- File `04_ontology/ontology_md_inferred.ttl` ditandai `-text` di
-  `.gitattributes`. Jangan mengubahnya menjadi LF: CI Linux harus memakai byte
-  yang sama dengan file yang dimuat Java. Perbedaan line ending mengubah
-  SHA-256 dan membuat revision baru gagal readiness.
+  `00d133a0a321546b36edfa74e66a77e8c847f3f790902a06934ce1f81cca6332`.
+- File `04_ontology/ontology_md_inferred.ttl` dikunci LF di `.gitattributes`
+  (`*.ttl text eol=lf`). Jangan commit ulang dengan CRLF dan jangan mengubah
+  aturan itu menjadi `-text`: byte file harus identik di Windows dan Linux,
+  karena perbedaan line ending mengubah SHA-256 dan membuat revision baru
+  gagal readiness.
 - Setelah mengubah ontology, deploy ulang Node API; jangan menganggap revision
   lama sebagai hasil deploy baru.
 

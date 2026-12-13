@@ -1,11 +1,11 @@
 {
   "summary": {
-    "total": 88,
-    "symptoms": 51,
+    "total": 82,
+    "symptoms": 45,
     "controls": 37,
     "counts": {
       "gejala:ambigu": 15,
-      "gejala:bukan_gejala": 36,
+      "gejala:bukan_gejala": 30,
       "pengendalian:ambigu": 10,
       "pengendalian:bukan_tindakan": 9,
       "pengendalian:duplikat_parafrase": 6,
@@ -37,18 +37,6 @@
       "text": "Gejala tersebut dapat ditemukan pada padi fase anakan sampai fase matang susu.",
       "category": "ambigu",
       "reason": "Tidak ada pola gejala yang cukup jelas."
-    },
-    {
-      "kind": "gejala",
-      "plant": "Padi",
-      "disease": "PenyakitKerdilRumputDanKerdilHampaPadi",
-      "label": "Penyakit Kerdil Rumput dan Kerdil Hampa",
-      "source": "DOC002",
-      "source_id": "SYM_032",
-      "chunk_id": "DOC002_C035_01",
-      "text": "Infeksi pada daun bendera dapat menyebabkan daun menjadi abnormal di mana daun akan terpelintir dan memendek seperti pada Gambar 1.8.",
-      "category": "bukan_gejala",
-      "reason": "Konteks patogen/lingkungan/pengendalian/metadata, bukan deskripsi gejala."
     },
     {
       "kind": "gejala",
@@ -109,18 +97,6 @@
       "text": "Gejala yang muncul pada tanaman yang terinfeksi P.",
       "category": "ambigu",
       "reason": "Tidak ada pola gejala yang cukup jelas."
-    },
-    {
-      "kind": "gejala",
-      "plant": "Kedelai",
-      "disease": "PenyakitEmbunPalsuDownyMildewKedelai",
-      "label": "Penyakit Embun Palsu (Downy mildew)",
-      "source": "DOC002",
-      "source_id": "SYM_066",
-      "chunk_id": "DOC002_C046_02",
-      "text": "Daun menjadi kaku seperti gejala tanaman yang terinfeksi virus.",
-      "category": "bukan_gejala",
-      "reason": "Konteks patogen/lingkungan/pengendalian/metadata, bukan deskripsi gejala."
     },
     {
       "kind": "gejala",
@@ -203,18 +179,6 @@
       "source_id": "SYM_094",
       "chunk_id": "DOC002_C054_03",
       "text": "Gejala tanaman yang disebabkan oleh patogen P.",
-      "category": "bukan_gejala",
-      "reason": "Konteks patogen/lingkungan/pengendalian/metadata, bukan deskripsi gejala."
-    },
-    {
-      "kind": "gejala",
-      "plant": "Kedelai",
-      "disease": "PenyakitHawarBakteriBacterialBlightKedelai",
-      "label": "Penyakit Hawar Bakteri (Bacterial Blight)",
-      "source": "DOC002",
-      "source_id": "SYM_100",
-      "chunk_id": "DOC002_C054_03",
-      "text": "akibat serangan patogen ini maka benih yang dihasilkan menjadi berukuran kecil dan warnanya akan berubah.",
       "category": "bukan_gejala",
       "reason": "Konteks patogen/lingkungan/pengendalian/metadata, bukan deskripsi gejala."
     },
@@ -323,18 +287,6 @@
       "source_id": "SYM_142",
       "chunk_id": "DOC002_C072_01",
       "text": "Gejala serangan dan makroskopis ditunjukkan Gambar 4.",
-      "category": "bukan_gejala",
-      "reason": "Konteks patogen/lingkungan/pengendalian/metadata, bukan deskripsi gejala."
-    },
-    {
-      "kind": "gejala",
-      "plant": "UbiJalar",
-      "disease": "LayuFusariumUbiJalar",
-      "label": "layu fusarium",
-      "source": "DOC002",
-      "source_id": "SYM_159",
-      "chunk_id": "DOC002_C080_01",
-      "text": "Gejala serangan Fusarium pada umbi ubi jalar berupa kanker melingkar permukaan yang minimal memengaruhi jaringan di bawahnya, berwarna coklat pucat sampai kehitaman kering, rerata diameter awalnya 2-4 mm, luka dapat tumbuh dan berkembang menghasilkan area gelap yang lebih luas (Gambar 2A).",
       "category": "bukan_gejala",
       "reason": "Konteks patogen/lingkungan/pengendalian/metadata, bukan deskripsi gejala."
     },
@@ -601,30 +553,6 @@
       "text": "Gejala penyakit antraknosa pada kedelai dapat ditemukan pada bagian batang, tangkai daun, daun, dan polong.",
       "category": "ambigu",
       "reason": "Tidak ada pola gejala yang cukup jelas."
-    },
-    {
-      "kind": "gejala",
-      "plant": "KacangHijau",
-      "disease": "PenyakitBercakDaunKacangHijau",
-      "label": "Penyakit Bercak Daun",
-      "source": "DOC005",
-      "source_id": "SYM_623",
-      "chunk_id": "DOC005_C059_02",
-      "text": "Pada varietas rentan menyebabkan gejala defoliasi prematur pengurangan ukuran polong dan biji (Grewal et al. 1980).",
-      "category": "bukan_gejala",
-      "reason": "Konteks patogen/lingkungan/pengendalian/metadata, bukan deskripsi gejala."
-    },
-    {
-      "kind": "gejala",
-      "plant": "UbiKayu",
-      "disease": "TanamanKerdilStuntUbiKayu",
-      "label": "Tanaman kerdil (stunt)",
-      "source": "DOC002",
-      "source_id": "T5.2_BATANG#4",
-      "chunk_id": "",
-      "text": "Tanaman tidak tumbuh secara normal, gejala ini umumnya terjadi pada tanaman yang mengalami infeksi awal oleh virus ini. Tanaman yang terinfeksi virus ini umumnya akan memiliki batang yang berukuran kecil",
-      "category": "bukan_gejala",
-      "reason": "Konteks patogen/lingkungan/pengendalian/metadata, bukan deskripsi gejala."
     },
     {
       "kind": "pengendalian",

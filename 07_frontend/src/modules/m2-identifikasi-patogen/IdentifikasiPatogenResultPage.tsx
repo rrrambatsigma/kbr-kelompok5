@@ -20,6 +20,8 @@ import { ModuleHero } from "../shared/ModuleHero";
 import { ModuleLink } from "../shared/ModuleLink";
 import { ModulePage } from "../shared/ModulePage";
 import { PathogenCard } from "../shared/PathogenCard";
+import type { PathogenCardData } from "../shared/PathogenCard";
+import { PathogenDetailDialog } from "../shared/PathogenDetailDialog";
 import { ReferenceList } from "../shared/ReferenceList";
 import { SectionHeader } from "../shared/SectionHeader";
 import { StatStrip } from "../shared/StatStrip";
@@ -48,6 +50,8 @@ export function IdentifikasiPatogenResultPage() {
   const [result, setResult] = useState<PathogenIdentification | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [selectedPathogen, setSelectedPathogen] =
+    useState<PathogenCardData | null>(null);
 
   useEffect(() => {
     if (diseaseId === null) {
@@ -215,7 +219,11 @@ export function IdentifikasiPatogenResultPage() {
                 ) : (
                   <div className="grid gap-4">
                     {result.pathogens.map((pathogen) => (
-                      <PathogenCard key={pathogen.id} pathogen={pathogen} />
+                      <PathogenCard
+                        key={pathogen.id}
+                        pathogen={pathogen}
+                        onOpen={setSelectedPathogen}
+                      />
                     ))}
                   </div>
                 )}
@@ -250,13 +258,6 @@ export function IdentifikasiPatogenResultPage() {
                   </div>
                 )}
                 <div className="flex flex-wrap gap-2 pt-1">
-                  <ModuleLink
-                    moduleId="m3-rekomendasi-varietas"
-                    to={`/rekomendasi-varietas/result?plantId=${encodeURIComponent(result.disease.plant?.id ?? "")}`}
-                    className="btn-secondary min-h-10 px-3 text-xs"
-                  >
-                    Rekomendasi varietas
-                  </ModuleLink>
                   <ModuleLink
                     moduleId="m5-rekomendasi-pengendalian"
                     to={`/rekomendasi-pengendalian/result?diseaseId=${encodeURIComponent(result.disease.id)}`}
@@ -308,6 +309,10 @@ export function IdentifikasiPatogenResultPage() {
           </div>
         </>
       )}
+      <PathogenDetailDialog
+        pathogen={selectedPathogen}
+        onClose={() => setSelectedPathogen(null)}
+      />
     </ModulePage>
   );
 }

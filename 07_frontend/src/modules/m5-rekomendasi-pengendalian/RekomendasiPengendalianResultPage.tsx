@@ -295,25 +295,14 @@ export function RekomendasiPengendalianResultPage() {
                   {result.plant !== null && (
                     <ModuleLink
                       moduleId="m4-kerentanan-fase"
-                      to={`/kerentanan-fase/result?plantId=${encodeURIComponent(result.plant.id)}`}
+                      to={`/kerentanan-fase/result?plantId=${encodeURIComponent(
+                        result.plant.id
+                      )}&diseaseId=${encodeURIComponent(result.disease.id)}`}
                       className="btn-secondary min-h-10 px-3 text-xs"
                     >
-                      Kerentanan fase
+                      Kerentanan fase & penyakit
                     </ModuleLink>
                   )}
-                  <ModuleLink
-                    moduleId="m3-rekomendasi-varietas"
-                    to={`/rekomendasi-varietas/result?plantId=${encodeURIComponent(result.plant?.id ?? "")}`}
-                    className="btn-secondary min-h-10 px-3 text-xs"
-                  >
-                    Rekomendasi varietas
-                  </ModuleLink>
-                  <Link
-                    to="/diagnosis"
-                    className="btn-ghost min-h-10 px-3 text-xs"
-                  >
-                    Diagnosis dengan gejala
-                  </Link>
                 </div>
               </InfoAside>
             </div>

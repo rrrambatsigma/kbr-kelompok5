@@ -71,10 +71,9 @@ npm test         # Vitest
 
 ## Batasan saat ini
 
-Wizard diagnosis memakai tanaman + fase pertumbuhan opsional + gejala + jumlah
-kandidat, sesuai kontrak `POST /api/diagnosis`. Fase hanya ditawarkan bila
-knowledge base punya datanya; varietas, bagian tanaman, dan kondisi lingkungan
-belum didukung sebagai input backend.
+Wizard diagnosis memakai tanaman + varietas opsional + gejala + jumlah
+kandidat, sesuai kontrak `POST /api/diagnosis`. Tidak ada input fase
+pertumbuhan di UI; fase hanya dipakai modul M4.
 
 ## Troubleshooting
 
