@@ -740,6 +740,17 @@ export async function recommendVarieties(
     )
   ).length;
 
+  const diseasesWithData = environmentRisk.filter((disease) =>
+    ranked.some((variety) =>
+      [...variety.resistantTo, ...variety.susceptibleTo].some(
+        (item) => item.iri === disease.iri || item.id === disease.id
+      )
+    )
+  );
+  const missingDiseases = environmentRisk
+    .filter((disease) => !diseasesWithData.includes(disease))
+    .map((disease) => disease.label);
+
   const notes: string[] = [];
 
   if (ranked.length === 0) {
@@ -763,6 +774,11 @@ export async function recommendVarieties(
   if (selectedConditions.length > 0 && environmentRisk.length === 0) {
     notes.push(
       "Belum ada penyakit risiko lingkungan yang tertaut untuk kondisi yang dipilih."
+    );
+  }
+  if (environmentRisk.length > 0 && missingDiseases.length > 0) {
+    notes.push(
+      `Data ketahanan varietas belum tersedia untuk: ${missingDiseases.join(", ")}.`
     );
   }
   if (selectedPractices.length > 0) {
@@ -811,6 +827,11 @@ export async function recommendVarieties(
     environmentAssessment: environmentAssessmentWithExplanation,
     environmentRisk,
     varieties: ranked,
+    coverage: {
+      riskDiseases: environmentRisk.length,
+      diseasesWithData: diseasesWithData.length,
+      missingDiseases,
+    },
     summary: {
       total: ranked.length,
       resistant,

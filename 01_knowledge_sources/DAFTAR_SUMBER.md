@@ -7,14 +7,14 @@
 
 | Kelompok | Terdaftar | Terpakai | Baris/fakta |
 |---|---:|---:|---:|
-| Buku dan Dokumen Lokal | 7 | 6 | 2055 |
+| Buku dan Dokumen Lokal | 7 | 6 | 2071 |
 | Artikel Jurnal | 23 | 21 | 90 |
 | Publikasi Instansi / Extension | 42 | 40 | 173 |
 | Basis Data | 61 | 61 | 158 |
 | Repositori Akademik | 1 | 1 | 6 |
 | Ontologi Rujukan | 3 | 0 | 0 |
 | Kurasi Pakar | 1 | 1 | 62 |
-| **Total** | **138** | **130** | **2544** |
+| **Total** | **138** | **130** | **2560** |
 
 Status verifikasi: `binary_pdf` = 1, `blocked_403` = 1, `excluded` = 1, `verified` = 134, `verified_access_vector_only` = 1
 
@@ -26,9 +26,9 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Evan Purnama Ramdan; Lina Budiarti; Nur Kholida Wulansari; Resti Fajarfika; Riana Murti Handayani; Ratna Dwi Hirma Windriyati; Junairiah; Dwiwiyati Nurul Septariani; Arsi; Muzayyanah Rahmiyah; Wenni Tania Defriyanti; Muh. Adiwena; Akhmad Faisal Malik; Ankardiansyah Pandu Pradana; Muhammad Asril (2021). *Penyakit Tanaman dan Pengendaliannya*. Yayasan Kita Menulis. Diakses 2026-10-31.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; fase; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman (1679 baris)
+- **Dipakai untuk:** faktor_risiko; fase; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman; varietas (1695 baris)
 - **Artefak lokal:** `02_extraction/extracted_text/DOC002.blocks.jsonl`
-- **Catatan:** Disalin dari halaman hak cipta PDF (halaman 6); ISBN 978-623-342-079-2; Cetakan 1, Mei 2021; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC002_cost_effective_full-fb503f92_fbfce257; quality_status:warning; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC002/controls.csv; 03_knowledge_tables/curated/DOC002/disease_pathogen.csv; 03_knowledge_tables/curated/DOC002/diseases.csv; 03_knowledge_tables/curated/DOC002/pathogens.csv; 03_knowledge_tables/curated/DOC002/symptoms.csv; 03_knowledge_tables/curated/DOC002/ubi_kayu_tabel_5.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv; 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+- **Catatan:** Disalin dari halaman hak cipta PDF (halaman 6); ISBN 978-623-342-079-2; Cetakan 1, Mei 2021; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC002_cost_effective_full-fb503f92_fbfce257; quality_status:warning; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC002/controls.csv; 03_knowledge_tables/curated/DOC002/disease_pathogen.csv; 03_knowledge_tables/curated/DOC002/diseases.csv; 03_knowledge_tables/curated/DOC002/pathogens.csv; 03_knowledge_tables/curated/DOC002/symptoms.csv; 03_knowledge_tables/curated/DOC002/ubi_kayu_tabel_5.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv; 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
 
 ### DOC003 — Tanaman Porang: Pengenalan, Budidaya, dan Pemanfaatannya
 

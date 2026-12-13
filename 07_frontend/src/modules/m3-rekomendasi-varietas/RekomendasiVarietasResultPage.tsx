@@ -465,6 +465,28 @@ export function RekomendasiVarietasResultPage() {
               count={`${result.varieties.length} varietas`}
               description="Varietas yang sesuai untuk tanaman ini. Peringkat mempertimbangkan data varietas dan ketahanan terhadap penyakit risiko lingkungan."
             />
+            {result.coverage.riskDiseases > 0 && (
+              <div
+                className={`rounded-xl border p-3 text-[11px] leading-5 ${
+                  result.coverage.missingDiseases.length === 0
+                    ? "border-secondary/20 bg-secondary/5 text-secondary"
+                    : "border-warning/25 bg-warning/5 text-warning"
+                }`}
+              >
+                <p className="font-semibold">
+                  Data ketahanan tersedia untuk{" "}
+                  {result.coverage.diseasesWithData} dari{" "}
+                  {result.coverage.riskDiseases} penyakit risiko{" "}
+                  {result.plant.label}.
+                </p>
+                {result.coverage.missingDiseases.length > 0 && (
+                  <p className="mt-1">
+                    Belum ada data varietas untuk:{" "}
+                    {result.coverage.missingDiseases.join(", ")}.
+                  </p>
+                )}
+              </div>
+            )}
             {result.varieties.length === 0 ? (
               <EmptyState
                 title="Belum ada varietas"

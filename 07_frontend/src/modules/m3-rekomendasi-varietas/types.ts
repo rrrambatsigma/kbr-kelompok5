@@ -105,6 +105,11 @@ export interface RekomendasiVarietasResult {
   environmentAssessment: M3EnvironmentAssessment[];
   environmentRisk: M3EnvironmentRisk[];
   varieties: M3Variety[];
+  coverage: {
+    riskDiseases: number;
+    diseasesWithData: number;
+    missingDiseases: string[];
+  };
   summary: {
     total: number;
     resistant: number;

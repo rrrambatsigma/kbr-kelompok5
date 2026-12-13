@@ -56,6 +56,8 @@ tidak dipakai UI baru. `conditionIds` menerima `id`, `iri`, atau `label`
   sebagian dengan rentang kebutuhan tanaman;
 - `environmentRisk[]`: penyakit yang berisiko muncul pada kondisi lingkungan
   terpilih, beserta kondisi yang memengaruhinya;
+- `coverage`: jumlah penyakit risiko, jumlah yang sudah punya data varietas,
+  dan daftar penyakit yang belum punya data;
 - `recommendationReasons[]` per varietas: alasan ketahanan terhadap penyakit
   risiko; penyakit risiko yang belum punya data diringkas menjadi satu alasan
   “Data ketahanan belum lengkap”, sehingga tidak ada baris “belum tercatat”
@@ -91,6 +93,11 @@ atau klaim baru yang dikarang. Kartu varietas juga menyediakan bagian
   Tukad Unda dengan catatan “keparahan ringan”, bukan uji ketahanan formal.
 - Kelembapan udara Padi baru didukung pernyataan kualitatif “hot and humid”;
   belum ada angka RH di sumber.
+- Relasi varietas dari `external_varieties.csv` adalah otoritas. Baris dengan
+  `relation=hapus` menghapus relasi hasil ekstraksi teks yang salah, misalnya
+  Pioneer 21 yang sumbernya menyebut **agak rentan** terhadap bulai.
+- Cakupan data per tanaman dilaporkan di
+  `03_knowledge_tables/reports/VARIETY_COVERAGE.md`.
 - Nilai yang tidak ada di sumber ditampilkan “Belum tercatat”; tidak dikarang.
 
 ## File

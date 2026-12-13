@@ -36,6 +36,7 @@ CURATED2 = TABLE_DIR / "curated" / "DOC002"
 CURATED5 = TABLE_DIR / "curated" / "DOC005"
 METADATA_CSV = TABLE_DIR / "curated" / "metadata.csv"
 DISEASE_PHASE_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "disease_phases.csv"
+VARIETY_CURATED_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "external_varieties.csv"
 PATHOGEN_PROFILE_DIR = TABLE_DIR / "curated" / "PATHOGEN"
 PATHOGEN_PROFILES_CSV = PATHOGEN_PROFILE_DIR / "pathogen_profiles.csv"
 PATHOGEN_PROFILE_EVIDENCE_CSV = PATHOGEN_PROFILE_DIR / "pathogen_profile_evidence.csv"
@@ -110,6 +111,20 @@ SOURCE_BY_ID = (
     {row["source_id"]: row for row in read_csv(SOURCES_CSV)}
     if SOURCES_CSV.exists()
     else {}
+)
+
+# Relasi varietas yang sudah dikurasi (termasuk koreksi ``hapus``) menjadi
+# otoritas. Ekstraksi teks tidak boleh menimpa relasi yang sudah ada di sini.
+CURATED_VARIETY_PAIRS = (
+    {
+        (
+            (row.get("variety_local") or "").strip(),
+            (row.get("disease_local") or "").strip(),
+        )
+        for row in read_csv(VARIETY_CURATED_CSV)
+    }
+    if VARIETY_CURATED_CSV.exists()
+    else set()
 )
 
 
@@ -1708,11 +1723,12 @@ def build_varietas(
             builder.link(uri, "didukungOleh", evidence)
             plant_label = PLANT_LABELS.get(entry["plant_local"], entry["plant_local"])
             variety_plants[local] = plant_label
-            if resist and not vuln:
+            curated = (local, entry["local"]) in CURATED_VARIETY_PAIRS
+            if not curated and resist and not vuln:
                 builder.link(uri, "tahanTerhadap", KBR[entry["local"]])
                 variety_resistant.setdefault(local, set()).add(disease_labels.get(entry["local"], entry["local"]))
                 report["varieties"]["resistant_links"].append({"variety": local, "disease": entry["local"]})
-            elif vuln and not resist:
+            elif not curated and vuln and not resist:
                 builder.link(uri, "rentanTerhadap", KBR[entry["local"]])
                 variety_susceptible.setdefault(local, set()).add(disease_labels.get(entry["local"], entry["local"]))
                 report["varieties"]["susceptible_links"].append({"variety": local, "disease": entry["local"]})

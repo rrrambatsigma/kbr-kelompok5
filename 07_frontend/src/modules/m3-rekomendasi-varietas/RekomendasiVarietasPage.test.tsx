@@ -258,6 +258,11 @@ const result: RekomendasiVarietasResult = {
       ],
     },
   ],
+  coverage: {
+    riskDiseases: 1,
+    diseasesWithData: 0,
+    missingDiseases: ["Penyakit Blas Padi"],
+  },
   summary: {
     total: 1,
     resistant: 0,
@@ -375,6 +380,9 @@ describe("RekomendasiVarietasPage", () => {
     expect(screen.getAllByText("Penyakit Blas Padi").length).toBeGreaterThan(0);
     expect(screen.getByText(/Curah hujan tinggi sesuai/)).toBeTruthy();
     expect(screen.getByText(/Dasar: Risiko lingkungan/)).toBeTruthy();
+    expect(
+      screen.getByText(/Data ketahanan tersedia untuk 0 dari 1 penyakit risiko/)
+    ).toBeTruthy();
     expect(screen.getByText("Mengapa direkomendasikan")).toBeTruthy();
     expect(
       screen.getByText(/Belum ada data ketahanan terhadap Penyakit Blas Padi/)
