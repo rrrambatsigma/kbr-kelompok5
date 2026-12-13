@@ -17,10 +17,11 @@ menyimpan RDF dan melayani SPARQL read-only.
 | Knowledge tables + audit sumber | Selesai |
 | Ontologi OWL 2 kanonik | Selesai |
 | Enrichment + deskripsi + kondisi tumbuh | Selesai |
-| Reasoning Pellet + 36 aturan SWRL | Selesai |
+| Reasoning Pellet + 37 aturan SWRL | Selesai |
 | Backend Node + Java reasoning + Fuseki | Selesai |
 | Endpoint diagnosis + ranking + evaluasi | Selesai |
-| Frontend TaniCare (React/Vite) | MVP |
+| Frontend TaniCare (React/Vite) | Selesai (M1–M5) |
+| Deploy Azure (tag `v1.1.0`) | Aktif, 3 Container App + Static Web App |
 
 ## Struktur repository
 
@@ -38,12 +39,10 @@ menyimpan RDF dan melayani SPARQL read-only.
 
 ## Angka kunci
 
-- Ontologi kanonik: **22.243 triple**, **1.376 individu**, **147 kelas bernama**,
-  **46 object property PTP**, **48 data property**, **53 penyakit**, **7 tanaman**,
-  **78 tautan penyakit-patogen**.
-- `ontology_md.ttl`: **33.263 triple**; `ontology_md_inferred.ttl`: **38.899 triple**,
-  **36 aturan SWRL**, dan **53 diagnosis demo**; closure Pellet penuh termasuk kategori
-  penyakit (Jamur 34, Bakteri 7, Virus 10, Oomycete 3, Fitoplasma 1).
+- Ontologi kanonik `ontology.ttl`: **26.822 triple**; enrichment `ontology_md.ttl`:
+  **38.834 triple**; hasil inferensi Pellet `ontology_md_inferred.ttl`:
+  **44.521 triple** dengan **37 aturan SWRL** dan **53 diagnosis demo**.
+  Struktur kelas/properti dan closure kategori ada di `04_ontology/README.md`.
 - **192 pengamatan gejala kanonik**; **0** pengamatan belum dipetakan.
 - **249 baris praktik budidaya**: 190 umum DOC004 + 59 spesifik DOC002/DOC005; semua
   punya node bukti dan locator/halaman sumber.
@@ -187,6 +186,12 @@ Detail konfigurasi, kontrak, dan troubleshooting ada di `06_backend/README.md`.
 - `03_knowledge_tables/reports/MAPPING_TRIAGE.md` — triage pemetaan gagal.
 - `03_knowledge_tables/reports/METADATA_CANDIDATES.md` — kandidat metadata dan status review.
 - `03_knowledge_tables/reports/SOURCE_CONFLICTS.md` — konflik antarsumber.
+- `08_documentation/HANDOFF_BELAJAR.md` — panduan belajar end-to-end (arsitektur,
+  alur data, keputusan, jebakan, peta belajar, self-test).
+- `08_documentation/HANDOFF_RINGKAS.md` — ringkasan 2 halaman untuk sidang/demo.
+- `08_documentation/ci-cd.md` — pipeline CI/CD, deploy, dan rollback.
+- `deployment/azure/image-manifest.json` — digest image dan checksum ontology
+  rilis berjalan.
 
 ## Lisensi
 
