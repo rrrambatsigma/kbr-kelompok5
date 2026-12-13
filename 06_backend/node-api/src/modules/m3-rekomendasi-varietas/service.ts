@@ -756,19 +756,9 @@ export async function recommendVarieties(
   if (ranked.length === 0) {
     notes.push("Belum ada varietas tercatat untuk tanaman ini.");
   }
-  if (diseaseIri === null) {
-    notes.push(
-      "Penyakit tidak dipilih; status ketahanan ditampilkan sebagai karakteristik umum."
-    );
-  }
   if (withCharacteristics === 0) {
     notes.push(
-      "Karakteristik agronomis (umur, hasil, tinggi) belum banyak tercatat di sumber."
-    );
-  }
-  if (selectedConditions.length > 0) {
-    notes.push(
-      "Kesesuaian lingkungan dibandingkan dengan kondisi tumbuh tanaman. Peringkat varietas juga mempertimbangkan ketahanan terhadap penyakit yang berisiko muncul pada kondisi lingkungan tersebut."
+      "Belum ada data umur, hasil, atau tinggi tanaman untuk varietas ini."
     );
   }
   if (selectedConditions.length > 0 && environmentRisk.length === 0) {
@@ -776,14 +766,9 @@ export async function recommendVarieties(
       "Belum ada penyakit risiko lingkungan yang tertaut untuk kondisi yang dipilih."
     );
   }
-  if (environmentRisk.length > 0 && missingDiseases.length > 0) {
-    notes.push(
-      `Data ketahanan varietas belum tersedia untuk: ${missingDiseases.join(", ")}.`
-    );
-  }
   if (selectedPractices.length > 0) {
     notes.push(
-      "Praktik budidaya ditampilkan sebagai konteks dan rekomendasi; ontology belum menghubungkan praktik langsung ke varietas."
+      "Praktik budidaya tidak mengubah peringkat karena belum ada relasi langsung ke varietas."
     );
   }
   if (selectedVariety !== null) {

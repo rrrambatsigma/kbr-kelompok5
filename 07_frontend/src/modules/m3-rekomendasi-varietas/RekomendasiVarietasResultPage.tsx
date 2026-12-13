@@ -463,7 +463,7 @@ export function RekomendasiVarietasResultPage() {
               icon={Sprout}
               title="Rekomendasi varietas"
               count={`${result.varieties.length} varietas`}
-              description="Varietas yang sesuai untuk tanaman ini. Peringkat mempertimbangkan data varietas dan ketahanan terhadap penyakit risiko lingkungan."
+              description="Peringkat mempertimbangkan kelengkapan data, karakteristik varietas, dan ketahanan terhadap penyakit risiko lingkungan."
             />
             {result.coverage.riskDiseases > 0 && (
               <div
