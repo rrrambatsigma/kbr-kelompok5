@@ -172,6 +172,15 @@ describe("RekomendasiPengendalianPage", () => {
     expect(await screen.findByText("Penggunaan fungisida")).toBeTruthy();
     expect(screen.getAllByText("Kimiawi").length).toBeGreaterThan(0);
     expect(screen.getByText("2 aksi spesifik")).toBeTruthy();
+    expect(screen.queryByText("Rekomendasi varietas")).toBeNull();
+    expect(screen.queryByText("Diagnosis dengan gejala")).toBeNull();
+    const phaseLink = screen.getByRole("link", {
+      name: /Kerentanan fase & penyakit/i,
+    });
+    expect(phaseLink.getAttribute("href")).toContain(
+      "diseaseId=PenyakitBlasPadi"
+    );
+    expect(phaseLink.getAttribute("href")).toContain("plantId=Padi");
     expect(document.querySelectorAll('input[type="text"], textarea')).toHaveLength(
       0
     );

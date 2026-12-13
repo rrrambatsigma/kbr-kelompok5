@@ -30,6 +30,8 @@ import type {
 } from "../types/api";
 import type { PathogenIdentification } from "../modules/m2-identifikasi-patogen/types";
 import { PathogenCard } from "../modules/shared/PathogenCard";
+import type { PathogenCardData } from "../modules/shared/PathogenCard";
+import { PathogenDetailDialog } from "../modules/shared/PathogenDetailDialog";
 import { ReferenceList } from "../modules/shared/ReferenceList";
 import { friendlyApiError } from "../utils/apiError";
 
@@ -63,6 +65,8 @@ export function DiseaseDetailPage() {
   const [facts, setFacts] = useState<DiseaseReasoningFacts | null>(null);
   const [pathogenInfo, setPathogenInfo] =
     useState<PathogenIdentification | null>(null);
+  const [selectedPathogen, setSelectedPathogen] =
+    useState<PathogenCardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -268,7 +272,11 @@ export function DiseaseDetailPage() {
                 {pathogenInfo !== null && pathogenInfo.pathogens.length > 0 ? (
                   <div className="grid gap-3 md:grid-cols-2">
                     {pathogenInfo.pathogens.map((pathogen) => (
-                      <PathogenCard key={pathogen.iri} pathogen={pathogen} />
+                      <PathogenCard
+                        key={pathogen.iri}
+                        pathogen={pathogen}
+                        onOpen={setSelectedPathogen}
+                      />
                     ))}
                   </div>
                 ) : uniquePathogens.length === 0 ? (
@@ -509,6 +517,10 @@ export function DiseaseDetailPage() {
           </Link>
         </>
       )}
+      <PathogenDetailDialog
+        pathogen={selectedPathogen}
+        onClose={() => setSelectedPathogen(null)}
+      />
     </div>
   );
 }

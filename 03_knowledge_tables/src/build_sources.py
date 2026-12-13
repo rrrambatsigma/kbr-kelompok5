@@ -323,6 +323,29 @@ def usage() -> dict[str, dict[str, object]]:
                     entry["categories"].add(category)
             entry["files"].add(path.relative_to(ROOT).as_posix())
 
+    m3_dir = CURATED_DIR / "M3"
+    if m3_dir.exists():
+        for path in sorted(m3_dir.glob("*.csv")):
+            for row in read_csv(path):
+                sid = (row.get("source_id") or "").strip()
+                if not sid:
+                    continue
+                entry = data[sid]
+                entry["count"] += 1
+                entry["categories"].add("intensitas")
+                entry["files"].add(path.relative_to(ROOT).as_posix())
+
+    profile_evidence = CURATED_DIR / "PATHOGEN" / "pathogen_profile_evidence.csv"
+    if profile_evidence.exists():
+        for row in read_csv(profile_evidence):
+            sid = (row.get("source_id") or "").strip()
+            if not sid:
+                continue
+            entry = data[sid]
+            entry["count"] += 1
+            entry["categories"].add("patogen")
+            entry["files"].add(profile_evidence.relative_to(ROOT).as_posix())
+
     if ONTOLOGY_TTL.exists():
         text = ONTOLOGY_TTL.read_text(encoding="utf-8")
         glossary = len(re.findall(r"wasDerivedFrom\s+[^.\s]*BukuDOC006", text))

@@ -6,8 +6,8 @@ bukan salinan ringkasan README. Seluruh angka dihitung ulang dari graph dengan
 
 > **Arsip (snapshot audit 21 November 2026).** Angka di badan dokumen ini adalah
 > kondisi artefak **saat audit**, bukan artefak final. Untuk angka terkini:
-> `ontology_md.ttl` **33.248 triple**, `ontology_md_inferred.ttl` **38.885 triple**,
-> **2.209 individu**, **147 kelas TBox PTP**, dan **36 aturan SWRL** — lihat
+> `ontology_md.ttl` **33.263 triple**, `ontology_md_inferred.ttl` **38.899 triple**,
+> **2.210 individu**, **147 kelas TBox PTP**, dan **36 aturan SWRL** - lihat
 > `../README.md`. Rincian per kelas/per properti di badan dokumen ini belum
 > dihitung ulang.
 

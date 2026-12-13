@@ -10,7 +10,7 @@ RUN mkdir -p /opt/fuseki \
 COPY 04_ontology/ontology_md_inferred.ttl /app/ontology/ontology_md_inferred.ttl
 COPY deploy/fuseki/config.ttl /app/config.ttl
 COPY deploy/fuseki/load-and-run.sh /app/load-and-run.sh
-RUN chmod +x /app/load-and-run.sh
+RUN sed -i 's/\r$//' /app/load-and-run.sh && chmod +x /app/load-and-run.sh
 
 VOLUME ["/data"]
 EXPOSE 3030

@@ -7,11 +7,11 @@
     "control_records_disease": 257,
     "control_records_chapter": 45,
     "metadata_rows": 63,
-    "named_individuals": 1376,
-    "triples": 22243,
+    "named_individuals": 1660,
+    "triples": 26822,
     "classes": 147,
-    "object_properties": 46,
-    "data_properties": 48
+    "object_properties": 47,
+    "data_properties": 55
   },
   "controls": {
     "disease": [
@@ -2284,8 +2284,8 @@
     "skipped_non_symptom": 45
   },
   "definitions": {
-    "filled": 370,
-    "missing": 1027,
+    "filled": 440,
+    "missing": 1241,
     "by_type": {
       "Angin": {
         "total": 0,
@@ -2318,8 +2318,8 @@
         "missing": 0
       },
       "BasisData": {
-        "total": 1,
-        "filled": 1,
+        "total": 61,
+        "filled": 61,
         "missing": 0
       },
       "BuktiGejala": {
@@ -2328,9 +2328,9 @@
         "missing": 195
       },
       "BuktiPatogen": {
-        "total": 78,
+        "total": 292,
         "filled": 0,
-        "missing": 78
+        "missing": 292
       },
       "BuktiPengendalian": {
         "total": 302,
@@ -2353,8 +2353,8 @@
         "missing": 181
       },
       "Buku": {
-        "total": 6,
-        "filled": 6,
+        "total": 7,
+        "filled": 7,
         "missing": 0
       },
       "CurahHujan": {
@@ -2583,8 +2583,8 @@
         "missing": 0
       },
       "JurnalIlmiah": {
-        "total": 20,
-        "filled": 20,
+        "total": 23,
+        "filled": 23,
         "missing": 0
       },
       "KelembapanTanah": {
@@ -2848,8 +2848,8 @@
         "missing": 0
       },
       "PublikasiInstansi": {
-        "total": 36,
-        "filled": 36,
+        "total": 42,
+        "filled": 42,
         "missing": 0
       },
       "Pupuk": {
@@ -3037,21 +3037,21 @@
       },
       {
         "disease": "PenyakitBulaiJagung",
-        "factor": "Kelembapan",
-        "min": "",
-        "max": "",
-        "value": "90",
-        "operator": ">",
-        "unit": "%"
-      },
-      {
-        "disease": "PenyakitBulaiJagung",
         "factor": "Suhu",
         "min": "",
         "max": "",
         "value": "24",
         "operator": "<",
         "unit": "°C"
+      },
+      {
+        "disease": "PenyakitBulaiJagung",
+        "factor": "Kelembapan",
+        "min": "",
+        "max": "",
+        "value": "90",
+        "operator": ">",
+        "unit": "%"
       }
     ],
     "qualitative": [
@@ -3594,68 +3594,8 @@
     ],
     "resistant_links": [
       {
-        "variety": "VarietasTukadUnda",
-        "disease": "PenyakitTungroPadi"
-      },
-      {
-        "variety": "VarietasTukadBalian",
-        "disease": "PenyakitTungroPadi"
-      },
-      {
-        "variety": "VarietasKalimas",
-        "disease": "PenyakitTungroPadi"
-      },
-      {
-        "variety": "VarietasBondoyudo",
-        "disease": "PenyakitTungroPadi"
-      },
-      {
         "variety": "VarietasDena1",
         "disease": "PenyakitRebahSemaiKedelai"
-      },
-      {
-        "variety": "VarietasDevon1",
-        "disease": "PenyakitRebahSemaiKedelai"
-      },
-      {
-        "variety": "VarietasDering1",
-        "disease": "PenyakitRebahSemaiKedelai"
-      },
-      {
-        "variety": "VarietasGrobogan",
-        "disease": "PenyakitRebahSemaiKedelai"
-      },
-      {
-        "variety": "VarietasDega1",
-        "disease": "PenyakitRebahSemaiKedelai"
-      },
-      {
-        "variety": "VarietasAnjasmoro",
-        "disease": "PenyakitRebahSemaiKedelai"
-      },
-      {
-        "variety": "VarietasAnjasmoro",
-        "disease": "PenyakitKaratDaunKedelai"
-      },
-      {
-        "variety": "VarietasTanggamus",
-        "disease": "PenyakitKaratDaunKedelai"
-      },
-      {
-        "variety": "VarietasKaba",
-        "disease": "PenyakitKaratDaunKedelai"
-      },
-      {
-        "variety": "VarietasSinabung",
-        "disease": "PenyakitKaratDaunKedelai"
-      },
-      {
-        "variety": "VarietasWilis",
-        "disease": "PenyakitKaratDaunKedelai"
-      },
-      {
-        "variety": "VarietasDena",
-        "disease": "PenyakitKaratDaunKedelai"
       },
       {
         "variety": "VarietasMouwebsi",
@@ -3683,10 +3623,6 @@
       },
       {
         "variety": "VarietasAsianHoney",
-        "disease": "PenyakitBulaiJagung"
-      },
-      {
-        "variety": "VarietasPioneer21",
         "disease": "PenyakitBulaiJagung"
       },
       {
@@ -5468,7 +5404,7 @@
     }
   ],
   "data_quality": {
-    "fragment_quotes": 224,
+    "fragment_quotes": 287,
     "unmapped_symptoms": 0,
     "unmapped_controls": 37,
     "unknown_pathogens": 0,
@@ -5537,6 +5473,12 @@
       "TanamanKerdilStuntUbiKayu"
     ],
     "diseases_without_scientific_name": []
+  },
+  "pathogen_profiles": {
+    "profiles": 64,
+    "verified_profiles": 64,
+    "evidence_rows": 214,
+    "evidence_links": 214
   },
   "coverage": {
     "Padi": {

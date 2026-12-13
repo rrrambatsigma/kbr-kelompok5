@@ -2,23 +2,24 @@
 
 Folder ini berisi verifikasi integrasi dan kasus uji reasoning diagnosis.
 Ontology final yang dipakai adalah artefak gabungan `feat/rambat-baru` +
-`feat/ontology-baru`: `04_ontology/ontology_md_inferred.ttl` (38.578 triple,
+`feat/ontology-baru`: `04_ontology/ontology_md_inferred.ttl` (44.108 triple,
 closure Pellet + closure relasi generik) untuk **Fuseki, Java, dan Node**.
-Artefak `04_ontology/ontology_md.ttl` (32.943 triple) tetap tersedia untuk
+Artefak `04_ontology/ontology_md.ttl` (37.856 triple) tetap tersedia untuk
 Protégé/verifikasi dan fallback.
 
-> **Status 7 Desember 2026:** harness sudah dijalankan ulang pada ontology
-> 38.578 triple (checksum `d5cf3cfa...`) setelah KB baru dimuat ke Fuseki.
-> Hasil terbaru ada di `results.json`/`results.md`; tabel di bawah adalah
-> ringkasan run tersebut.
+> **Status 13 Desember 2026:** ontology 44.108 triple (checksum `fa5abf82...`)
+> sudah dimuat ulang ke Fuseki. Java dan Node perlu restart agar memuat file
+> yang sama. Tabel hasil di bawah berasal dari run harness 7 Desember 2026 pada
+> artefak 38.578 triple (`d5cf3cfa...`); harness belum dijalankan ulang pada
+> artefak terbaru.
 
-## Status verifikasi integrasi (7 Des 2026)
+## Status verifikasi integrasi (12 Des 2026)
 
 | Komponen | Versi / Nilai | Status |
 |---|---|---|
-| Ontology snapshot | `ontology_md.ttl`, 32.943 triple | v4 + enrichment |
-| Ontology final | `ontology_md_inferred.ttl` 38.578 triple (Java + Fuseki + Node); `ontology_md.ttl` 32.943 triple (Protégé/fallback) | v4 + 36 SWRL |
-| SHA-256 ontology final | `d5cf3cfa841e253e77ef65b34af6d5255bf7abd87536acab6af78065638a8aa5` | cocok dengan Java |
+| Ontology snapshot | `ontology_md.ttl`, 38.380 triple | v4 + enrichment |
+| Ontology final | `ontology_md_inferred.ttl` 44.108 triple (Fuseki); `ontology_md.ttl` 38.380 triple (Protégé/fallback) | v1.1.0 + 37 SWRL |
+| SHA-256 ontology final | `fa5abf822069d9c8b9d485f77c579cea827e856625a5bc062e7c94d43ee6f3b3` | cocok dengan file yang dimuat Fuseki |
 | Fuseki | `plant-kb`, read-only, port 3030 | UP |
 | Java reasoning API | Openllet, port 8082 | UP, konsisten |
 | Node API | port 3000 | UP |
@@ -26,8 +27,8 @@ Protégé/verifikasi dan fallback.
 
 Pemeriksaan final yang lolos:
 
-- [x] `totalTriples = 38.578`
-- [x] Fingerprint v2: `deskripsiPenyakit = 53`, `memilikiKondisiTumbuh = 9`
+- [x] `totalTriples = 44.108`
+- [x] Fingerprint v2: `deskripsiPenyakit = 53`, `memilikiKondisiTumbuh = 26`
 - [x] Java memuat `ontology_md_inferred.ttl` dan checksum-nya sama dengan file
 - [x] Ontology konsisten (Openllet)
 - [x] Kategori final: Jamur 34, Bakteri 7, Virus 10, Oomycete 3,

@@ -17,9 +17,10 @@ VITE_API_BASE_URL=http://localhost:3000
 | Daftar tanaman | `/api/plants` | GET | Available | Home, Diagnosis |
 | Detail tanaman | `/api/plants/:id` | GET | Available | Belum dipakai UI |
 | Daftar gejala per tanaman | `/api/symptoms?plantId=` | GET | Available | Diagnosis |
-| Daftar fase per tanaman | `/api/phases?plantId=` | GET | Available | Diagnosis |
-| Kondisi lingkungan | `/api/conditions?plantId=` | GET | Available | Modul M3 |
-| Teknik budidaya | `/api/practices` | GET | Available | Modul M3 |
+| Daftar fase per tanaman | `/api/phases?plantId=` | GET | Available | Modul M4 |
+| Pilihan kuesioner lingkungan | `/api/conditions/options` | GET | Available | Modul M3 |
+| Kondisi lingkungan per tanaman | `/api/conditions?plantId=` | GET | Available | Modul M3 |
+| Praktik budidaya per tanaman | `/api/practices?plantId=` | GET | Available | Modul M3 |
 | Diagnosis | `/api/modules/diagnosis` | POST | Available | Diagnosis (alias lama `/api/diagnosis`) |
 | Identifikasi Patogen | `/api/modules/identifikasi-patogen` | GET | Available | Modul M2 |
 | Rekomendasi Varietas | `/api/modules/rekomendasi-varietas` | POST | Available | Modul M3 |
@@ -110,15 +111,16 @@ Request:
 ```json
 {
   "plantId": "Padi",
-  "phaseId": "FaseAnakan",
+  "varietyId": "VarietasBondoyudo",
   "symptomIds": ["BercakDaun"],
   "topN": 5
 }
 ```
 
-`phaseId` opsional dan harus milik tanaman yang dipilih.
-`conditionIds` masih diterima endpoint untuk kompatibilitas, tetapi tidak
-dipakai UI dan tidak memengaruhi skor.
+UI diagnosis tidak mengirim `phaseId` dan tidak menampilkan input fase.
+Backend masih menerima `phaseId` untuk kompatibilitas kontrak lama, tetapi
+tidak dipakai wizard. `conditionIds` juga masih diterima untuk kompatibilitas,
+tetapi tidak dipakai UI dan tidak memengaruhi skor diagnosis.
 
 Response `data` (disederhanakan):
 
@@ -201,7 +203,9 @@ Field yang tersedia:
 - `symptoms[]` + `partId`/`partLabel` + `code`/`definition`/`isGeneric`
 - `controls[]` + `description`
 - `pathogens[]` + `scientificName`
-- `parts[]`, `phases[]`, `riskFactors[]`
+- `parts[]`, `phases[]`
+- `riskFactors[]` + `category`, `description`, dan `evidence`
+  (`quote`/`source`/`locator`/`quality`)
 - `severity` dan `plantGrowthConditions[]`
 
 Field yang **tidak** tersedia di endpoint ini:
@@ -227,6 +231,51 @@ Item:
 `kind = "growth"` berasal dari `memilikiKondisiTumbuh` tanaman;
 `kind = "risk"` berasal dari `klasifikasiTurunan` faktor `dipengaruhiOleh`.
 
+### `GET /api/conditions/options`
+
+Pilihan kuesioner lingkungan M3, dikelompokkan per dimensi:
+
+```json
+{
+  "count": 5,
+  "items": [
+    {
+      "key": "curahHujan",
+      "label": "Curah hujan",
+      "options": [
+        {
+          "id": "KondisiCurahHujanTinggi",
+          "iri": "http://.../KondisiCurahHujanTinggi",
+          "label": "Curah hujan tinggi"
+        }
+      ]
+    }
+  ]
+}
+```
+
+Label dan IRI dibaca dari ontology; frontend tidak mengarang pilihan.
+
+### `GET /api/practices?plantId=Padi`
+
+Mengembalikan kelas praktik dari `memilikiPraktikAnjuran`. Item memiliki
+`isInput: true` untuk subtree `Pupuk` (mis. Urea, NPK, KCl); frontend M3
+menyaring item tersebut dan hanya menampilkan praktik budidaya sebagai
+pertanyaan ya/tidak.
+
+### `POST /api/modules/rekomendasi-varietas`
+
+Body: `plantId` wajib; `conditionIds` dan `practiceIds` opsional. Response
+memuat `environmentAssessment[]`, `environmentRisk[]`, `varieties[]`, dan
+`summary`.
+
+Setiap item `environmentAssessment[]` memiliki `status`, `selected`,
+`suitable`, `riskDiseases[]`, `varietyImpact`, `explanation`, dan `rules[]`.
+`explanation` disusun backend dari data ontology; `rules[]` menunjuk label
+SWRL (`RuleRisikoLingkungan`, `RuleRekomendasiVarietasTahan`) sebagai dasar.
+Setiap varietas memiliki `recommendationReasons[]` dan `evidence[]` untuk
+bagian “Mengapa direkomendasikan” dan “Detail & sumber”.
+
 ### `GET /api/diseases/:id/recommendations`
 
 Rekomendasi turunan SWRL dari individu demo `Diagnosis<Disease>`:
@@ -244,9 +293,10 @@ Statistik global: `plants`, `diseases`, `symptomObservations`,
 | Kebutuhan UI | Status | Catatan |
 |---|---|---|
 | Varietas | Didukung | `GET /api/varieties?plantId=...` |
-| Fase pertumbuhan sebagai pilihan | Didukung | `GET /api/phases?plantId=...`; `phaseId` opsional di `POST /api/diagnosis` |
+| Fase pertumbuhan sebagai pilihan | Didukung backend | Dipakai modul M4; wizard diagnosis tidak menampilkan input fase |
 | Daftar bagian tanaman global | Missing | Bagian hanya tersedia per penyakit/gejala |
-| Kondisi lingkungan sebagai input | Tidak dipakai UI | Endpoint `GET /api/conditions` dan `conditionIds` tetap ada untuk kompatibilitas, tetapi tidak memengaruhi skor |
+| Kuesioner lingkungan M3 | Didukung | `GET /api/conditions/options`; `conditionIds` memengaruhi peringkat lewat penyakit risiko |
+| Praktik budidaya M3 | Didukung | `GET /api/practices?plantId=`; praktik sebagai konteks, belum mengubah peringkat |
 | Filter tipe patogen di katalog | Missing | List penyakit tidak membawa tipe patogen |
 | Foto penyakit | Missing | Tidak ada field gambar |
 | Tingkat risiko/severity | Didukung | `severity` dikirim di list dan detail |

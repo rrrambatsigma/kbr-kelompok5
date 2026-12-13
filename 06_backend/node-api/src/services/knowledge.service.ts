@@ -91,13 +91,26 @@ export interface PathogenSummary extends NamedEntity {
   scientificName: string | null;
 }
 
+export interface RiskFactorEvidence {
+  quote: string | null;
+  source: string | null;
+  locator: string | null;
+  quality: string | null;
+}
+
+export interface RiskFactorSummary extends NamedEntity {
+  category: string | null;
+  description: string | null;
+  evidence: RiskFactorEvidence | null;
+}
+
 export interface DiseaseDetail extends DiseaseSummary {
   symptoms: SymptomSummary[];
   controls: ControlSummary[];
   pathogens: PathogenSummary[];
   parts: NamedEntity[];
   phases: NamedEntity[];
-  riskFactors: NamedEntity[];
+  riskFactors: RiskFactorSummary[];
   plantGrowthConditions: NamedEntity[];
 }
 
@@ -136,6 +149,290 @@ export interface ConditionGroup {
   label: string;
   kind: "risk" | "growth";
   diseaseCount: number;
+}
+
+export interface PracticeSummary extends NamedEntity {
+  definition: string | null;
+  frequency: string | null;
+  /**
+   * true untuk kelas sarana produksi (subtree `Pupuk`, mis. Pupuk Urea).
+   * Frontend M3 hanya menampilkan praktik budidaya, bukan jenis pupuk.
+   */
+  isInput: boolean;
+}
+
+export interface EnvironmentValueRange {
+  min: number | null;
+  max: number | null;
+  unit: string | null;
+  label: string;
+  sourceId: string | null;
+  locator: string | null;
+}
+
+export interface EnvironmentOption extends NamedEntity {
+  range?: EnvironmentValueRange | null;
+}
+
+export interface EnvironmentOptionGroup {
+  key: string;
+  label: string;
+  options: EnvironmentOption[];
+}
+
+/**
+ * Dimensi kuesioner lingkungan M3. ID diambil dari individu ontology
+ * `Kondisi*`; label/IRI tetap dibaca dari Fuseki, bukan dikarang di UI.
+ */
+const ENVIRONMENT_OPTION_GROUPS: Array<{
+  key: string;
+  label: string;
+  ids: string[];
+}> = [
+  {
+    key: "curahHujan",
+    label: "Curah hujan",
+    ids: [
+      "KondisiCurahHujanRendah",
+      "KondisiCurahHujanSedang",
+      "KondisiCurahHujanTinggi",
+    ],
+  },
+  {
+    key: "suhu",
+    label: "Suhu udara",
+    ids: [
+      "KondisiSuhuDingin",
+      "KondisiSuhuSedang",
+      "KondisiSuhuHangat",
+    ],
+  },
+  {
+    key: "tanah",
+    label: "Kondisi tanah",
+    ids: [
+      "KondisiTanahAsam",
+      "KondisiTanahNetral",
+      "KondisiTanahBasa",
+    ],
+  },
+  {
+    key: "kelembapanUdara",
+    label: "Kelembapan udara",
+    ids: [
+      "KondisiKelembapanUdaraRendah",
+      "KondisiKelembapanUdaraSedang",
+      "KondisiKelembapanUdaraTinggi",
+    ],
+  },
+  {
+    key: "cahaya",
+    label: "Intensitas cahaya",
+    ids: [
+      "KondisiCahayaRendah",
+      "KondisiCahayaSedang",
+      "KondisiCahayaTinggi",
+    ],
+  },
+];
+
+/**
+ * Rentang kategori mengikuti ambang numerik SWRL di
+ * `04_ontology/kb/catalog.ttl`. Dipakai hanya untuk memberi konteks angka pada
+ * pilihan kuesioner; rentang kebutuhan tanaman tetap dibaca dari ontology.
+ */
+export const CONDITION_THRESHOLD_RANGES: Record<
+  string,
+  { min: number | null; max: number | null; unit: string | null }
+> = {
+  KondisiCurahHujanRendah: { min: null, max: 1000, unit: "mm" },
+  KondisiCurahHujanSedang: { min: 1000, max: 2500, unit: "mm" },
+  KondisiCurahHujanTinggi: { min: 2500, max: null, unit: "mm" },
+  KondisiSuhuDingin: { min: null, max: 20, unit: "°C" },
+  KondisiSuhuSedang: { min: 20, max: 27, unit: "°C" },
+  KondisiSuhuHangat: { min: 27, max: null, unit: "°C" },
+  KondisiKelembapanUdaraRendah: { min: null, max: 60, unit: "%" },
+  KondisiKelembapanUdaraSedang: { min: 60, max: 80, unit: "%" },
+  KondisiKelembapanUdaraTinggi: { min: 80, max: null, unit: "%" },
+  KondisiCahayaRendah: { min: null, max: 8, unit: "jam" },
+  KondisiCahayaSedang: { min: 8, max: 12, unit: "jam" },
+  KondisiCahayaTinggi: { min: 12, max: null, unit: "jam" },
+  KondisiTanahAsam: { min: null, max: 6.5, unit: "pH" },
+  KondisiTanahNetral: { min: 6.5, max: 7.5, unit: "pH" },
+  KondisiTanahBasa: { min: 7.5, max: null, unit: "pH" },
+};
+
+/**
+ * Jembatan kategori M3 ke kelas klasifikasi SWRL. Enam kelas ini adalah
+ * kategori lingkungan yang sudah ada di kuesioner M3 tetapi belum punya
+ * observasi numerik sehingga aturan SWRL-nya belum pernah firing.
+ */
+export const SWRL_M3_CONDITION_CLASSES: Record<string, string> = {
+  KondisiSuhuDingin: "SuhuRendah",
+  KondisiCurahHujanRendah: "CurahHujanRendah",
+  KondisiCurahHujanSedang: "CurahHujanSedang",
+  KondisiTanahAsam: "pHMasam",
+  KondisiTanahNetral: "pHNetral",
+  KondisiTanahBasa: "pHBasa",
+};
+
+function thresholdRangeForCondition(
+  conditionId: string
+): EnvironmentValueRange | null {
+  const threshold = CONDITION_THRESHOLD_RANGES[conditionId];
+  if (threshold === undefined) {
+    return null;
+  }
+  return {
+    min: threshold.min,
+    max: threshold.max,
+    unit: threshold.unit,
+    label: rangeLabel(threshold.min, threshold.max, threshold.unit),
+    sourceId: null,
+    locator: "Ambang numerik ontology",
+  };
+}
+
+export function environmentGroupForCondition(conditionId: string): string | null {
+  const normalized = conditionId.trim();
+  if (normalized === "") {
+    return null;
+  }
+  for (const group of ENVIRONMENT_OPTION_GROUPS) {
+    if (group.ids.includes(normalized)) {
+      return group.key;
+    }
+  }
+  return null;
+}
+
+export async function listEnvironmentOptions(
+  plantId?: string
+): Promise<EnvironmentOptionGroup[]> {
+  const allIds = ENVIRONMENT_OPTION_GROUPS.flatMap((group) => group.ids);
+  const values = allIds.map((id) => `<${toIri(id)}>`).join(" ");
+
+  const result = await select(`
+    ${PREFIXES}
+    SELECT ?condition ?label ?definition
+    WHERE {
+      VALUES ?condition { ${values} }
+      OPTIONAL { ?condition rdfs:label ?label }
+      OPTIONAL { ?condition rdfs:comment ?definition }
+    }
+  `);
+
+  const byIri = new Map<
+    string,
+    {
+      id: string;
+      iri: string;
+      label: string;
+      definition: string | null;
+      range: EnvironmentValueRange | null;
+    }
+  >();
+
+  let rangeByIri = new Map<string, EnvironmentValueRange>();
+  if (plantId !== undefined && plantId.trim() !== "") {
+    const plantIri = toIri(plantId.trim());
+    const rangeResult = await select(`
+      ${PREFIXES}
+      SELECT ?condition ?min ?max ?unit ?source ?locator
+      WHERE {
+        <${plantIri}> ptp:memilikiKebutuhanLingkungan ?requirement .
+        ?requirement ptp:menggambarkanKondisi ?condition .
+        OPTIONAL { ?requirement ptp:nilaiMin ?min }
+        OPTIONAL { ?requirement ptp:nilaiMaks ?max }
+        OPTIONAL { ?requirement ptp:satuan ?unit }
+        OPTIONAL {
+          ?requirement ptp:didukungOleh ?evidence .
+          OPTIONAL { ?evidence ptp:dokumenSumber ?source }
+          OPTIONAL { ?evidence ptp:locatorSumber ?locator }
+        }
+      }
+    `);
+    for (const row of rangeResult.results.bindings) {
+      const conditionIri = termValue(row, "condition");
+      if (conditionIri === undefined || rangeByIri.has(conditionIri)) {
+        continue;
+      }
+      const min = parseOptionalNumber(row["min"]);
+      const max = parseOptionalNumber(row["max"]);
+      const unit = termValue(row, "unit") ?? null;
+      if (min === null && max === null) {
+        continue;
+      }
+      rangeByIri.set(conditionIri, {
+        min,
+        max,
+        unit,
+        label: rangeLabel(min, max, unit),
+        sourceId: termValue(row, "source") ?? null,
+        locator: termValue(row, "locator") ?? null,
+      });
+    }
+  }
+
+  for (const row of result.results.bindings) {
+    const iri = termValue(row, "condition");
+    if (iri === undefined) {
+      continue;
+    }
+    const plantRange = rangeByIri.get(iri) ?? null;
+    byIri.set(iri, {
+      id: localName(iri),
+      iri,
+      label: labelOrFallback(row, iri),
+      definition: termValue(row, "definition") ?? null,
+      range: plantRange ?? thresholdRangeForCondition(localName(iri)),
+    });
+  }
+
+  return ENVIRONMENT_OPTION_GROUPS.map((group) => ({
+    key: group.key,
+    label: group.label,
+    options: group.ids
+      .map((id) => byIri.get(toIri(id)))
+      .filter(
+        (
+          item
+        ): item is {
+          id: string;
+          iri: string;
+          label: string;
+          definition: string | null;
+          range: EnvironmentValueRange | null;
+        } => item !== undefined
+      )
+      .map(({ id, iri, label, range }) => ({ id, iri, label, range })),
+  })).filter((group) => group.options.length > 0);
+}
+
+function parseOptionalNumber(binding: { value: string } | undefined): number | null {
+  if (binding === undefined) {
+    return null;
+  }
+  const parsed = Number(binding.value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function rangeLabel(
+  min: number | null,
+  max: number | null,
+  unit: string | null
+): string {
+  const suffix = unit === null || unit === "" ? "" : ` ${unit}`;
+  if (min !== null && max !== null && min === max) {
+    return `${min}${suffix}`;
+  }
+  if (min !== null && max !== null) {
+    return `${min}–${max}${suffix}`;
+  }
+  if (min !== null) {
+    return `≥ ${min}${suffix}`;
+  }
+  return `≤ ${max}${suffix}`;
 }
 
 export interface KnowledgeStats {
@@ -815,12 +1112,31 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
       `),
       rows(`
         ${PREFIXES}
-        SELECT DISTINCT ?factor ?label
+        SELECT ?factor
+               (SAMPLE(?label) AS ?label)
+               (SAMPLE(?category) AS ?category)
+               (SAMPLE(?condition) AS ?condition)
+               (SAMPLE(?definition) AS ?definition)
+               (SAMPLE(?quote) AS ?quote)
+               (SAMPLE(?source) AS ?source)
+               (SAMPLE(?locator) AS ?locator)
+               (SAMPLE(?quality) AS ?quality)
         WHERE {
           VALUES ?disease { <${iri}> }
           ?disease ptp:dipengaruhiOleh ?factor .
           OPTIONAL { ?factor rdfs:label ?label }
+          OPTIONAL { ?factor ptp:klasifikasiTurunan ?category }
+          OPTIONAL { ?factor ptp:kondisi ?condition }
+          OPTIONAL { ?factor skos:definition ?definition }
+          OPTIONAL {
+            ?factor ptp:didukungOleh ?evidence .
+            OPTIONAL { ?evidence ptp:kutipanSumber ?quote }
+            OPTIONAL { ?evidence ptp:dokumenSumber ?source }
+            OPTIONAL { ?evidence ptp:identifierSumber ?locator }
+            OPTIONAL { ?evidence ptp:catatanKualitas ?quality }
+          }
         }
+        GROUP BY ?factor
         ORDER BY ?label
       `),
       rows(`
@@ -904,7 +1220,7 @@ export async function getDisease(id: string): Promise<DiseaseDetail> {
     }),
     parts: namedEntities(partRows, "part"),
     phases: namedEntities(phaseRows, "phase"),
-    riskFactors: namedEntities(riskRows, "factor"),
+    riskFactors: riskFactors(riskRows),
     plantGrowthConditions: namedEntities(growthRows, "condition"),
   };
 }
@@ -935,6 +1251,30 @@ function namedEntities(
       id: localName(iri),
       iri,
       label: labelOrFallback(binding, iri),
+    };
+  });
+}
+
+function riskFactors(bindings: SparqlBinding[]): RiskFactorSummary[] {
+  return bindings.map((binding) => {
+    const iri = requireTerm(binding, "factor", "faktor risiko");
+    const quote = termValue(binding, "quote") ?? null;
+    const source = termValue(binding, "source") ?? null;
+    const locator = termValue(binding, "locator") ?? null;
+    const quality = termValue(binding, "quality") ?? null;
+    const hasEvidence =
+      quote !== null || source !== null || locator !== null || quality !== null;
+
+    return {
+      id: localName(iri),
+      iri,
+      label: labelOrFallback(binding, iri),
+      category: termValue(binding, "category") ?? null,
+      description:
+        termValue(binding, "condition") ??
+        termValue(binding, "definition") ??
+        null,
+      evidence: hasEvidence ? { quote, source, locator, quality } : null,
     };
   });
 }
@@ -1367,6 +1707,77 @@ export async function listConditionGroups(
 ): Promise<ConditionGroup[]> {
   const dataset = await getDiagnosisDataset(plantId);
   return dataset.conditionOptions;
+}
+
+/**
+ * Praktik budidaya yang tercatat untuk satu tanaman melalui ontology:
+ * `TanamanPangan ptp:memilikiPraktikAnjuran ?practice`,
+ * lalu ambil kelas `FaktorBudidaya` dari praktik tersebut.
+ *
+ * Yang dikembalikan adalah kelas praktik (mis. Pemupukan Berimbang, Jarak
+ * Tanam), bukan daftar praktik umum yang tidak terkait tanaman.
+ */
+export async function listPlantPractices(
+  plantId: string
+): Promise<PracticeSummary[]> {
+  const plantIri = toIri(plantId);
+
+  if (!(await plantExists(plantId))) {
+    throw new NotFoundError(`Tanaman tidak ditemukan: ${plantId}`);
+  }
+
+  const [result, inputClasses] = await Promise.all([
+    rows(`
+      ${PREFIXES}
+      SELECT DISTINCT ?practiceClass ?label ?definition ?frequency
+      WHERE {
+        <${plantIri}> ptp:memilikiPraktikAnjuran ?practice .
+        ?practice a ?practiceClass .
+        ?practiceClass rdfs:subClassOf* ptp:FaktorBudidaya .
+        FILTER(?practiceClass != ptp:FaktorBudidaya)
+        OPTIONAL { ?practiceClass rdfs:label ?label }
+        OPTIONAL { ?practiceClass rdfs:comment ?definition }
+        OPTIONAL { ?practiceClass ptp:frekuensi ?frequency }
+      }
+      ORDER BY ?label
+    `),
+    rows(`
+      ${PREFIXES}
+      SELECT DISTINCT ?practiceClass
+      WHERE {
+        ?practiceClass rdfs:subClassOf* <${toIri("Pupuk")}> .
+      }
+    `),
+  ]);
+
+  const inputIris = new Set(
+    inputClasses
+      .map((row) => termValue(row, "practiceClass"))
+      .filter((iri): iri is string => iri !== undefined)
+  );
+
+  const practices: PracticeSummary[] = [];
+  const seen = new Set<string>();
+
+  for (const row of result) {
+    const iri = termValue(row, "practiceClass");
+    if (iri === undefined || seen.has(iri)) {
+      continue;
+    }
+    seen.add(iri);
+    practices.push({
+      id: localName(iri),
+      iri,
+      label: labelOrFallback(row, iri),
+      definition: termValue(row, "definition") ?? null,
+      frequency: termValue(row, "frequency") ?? null,
+      isInput: inputIris.has(iri),
+    });
+  }
+
+  return practices.sort((left, right) =>
+    left.label.localeCompare(right.label, "id")
+  );
 }
 
 export interface DiseaseRecommendations {

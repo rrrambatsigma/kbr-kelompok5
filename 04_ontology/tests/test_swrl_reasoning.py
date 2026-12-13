@@ -104,7 +104,7 @@ class TestSwrlReasoning(unittest.TestCase):
 
     def test_swrl_rules_are_loaded(self) -> None:
         rules = list(self.onto.rules())
-        self.assertEqual(len(rules), 36)
+        self.assertEqual(len(rules), 37)
         self.assertTrue(any("gejala" in str(rule).lower() for rule in rules))
 
     def test_symptom_rule_infers_candidate_disease(self) -> None:
@@ -167,6 +167,12 @@ class TestSwrlReasoning(unittest.TestCase):
         )
         self.assertIn("CollectothricumGloeosporioides", inferred)
 
+    def test_pathogen_host_rule(self) -> None:
+        inferred = inferred_names(
+            self.world, self.onto.CercosporaKikuchii, "memilikiInang"
+        )
+        self.assertIn("Kedelai", inferred)
+
     def test_susceptible_variety_rule(self) -> None:
         inferred = inferred_names(
             self.world, self.rentan_diagnosis, "menandaiVarietasRentan"
@@ -189,7 +195,7 @@ class TestSwrlReasoning(unittest.TestCase):
         self.assertTrue(TTL_ARTIFACT.exists())
         md = Graph()
         md.parse(TTL_ARTIFACT, format="turtle")
-        self.assertEqual(len(list(md.subjects(RDF.type, SWRL_IMP))), 36)
+        self.assertEqual(len(list(md.subjects(RDF.type, SWRL_IMP))), 37)
 
         canonical = Graph()
         canonical.parse(CANONICAL_ARTIFACT, format="turtle")

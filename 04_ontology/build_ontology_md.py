@@ -47,6 +47,7 @@ GROWTH_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "plant_growth_conditions.c
 PHASE_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "plant_growth_phases.csv"
 EXT_VARIETY_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "external_varieties.csv"
 PRACTICES_CSV = TABLE_DIR / "curated" / "EXTERNAL_ENV" / "plant_practices.csv"
+PRACTICE_FREQUENCY_CSV = TABLE_DIR / "curated" / "M3" / "practice_frequency.csv"
 SWRL_RULES_TTL = ONTO_DIR / "swrl_rules.ttl"
 ALIGNMENTS_CSV = TABLE_DIR / "curated" / "external_ontology" / "alignments.csv"
 EXT_REPORT_JSON = TABLE_DIR / "reports" / "EXTERNAL_ENV" / "external_env_report.json"
@@ -276,6 +277,148 @@ def growth_condition_facts() -> list[dict[str, str]]:
     return facts
 
 
+def growth_requirement_rows() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
+    """Buat individu kebutuhan lingkungan per tanaman dari kisaran sumber.
+
+    Individu ini memakai properti yang sudah ada: tanaman ->
+    ``memilikiKebutuhanLingkungan`` -> individu observasi ->
+    ``menggambarkanKondisi`` -> kondisi kualitatif. Nilai angka disimpan pada
+    ``nilaiMin``/``nilaiMaks``/``satuan`` agar backend M3 tidak menebak dari
+    teks kutipan.
+    """
+    entities: list[dict[str, str]] = []
+    facts: list[dict[str, str]] = []
+    for row in read_csv_optional(GROWTH_CSV):
+        plant = (row.get("plant") or "").strip()
+        condition = (row.get("condition_local") or "").strip()
+        label = (row.get("condition_label") or "").strip()
+        source_id = (row.get("source_id") or "").strip()
+        quote = (row.get("quote") or "").strip()
+        min_value = (row.get("min_value") or "").strip()
+        max_value = (row.get("max_value") or "").strip()
+        unit = (row.get("unit") or "").strip()
+        condition_id = (row.get("condition_id") or "").strip()
+        if not (plant and condition and source_id and quote and (min_value or max_value)):
+            continue
+        local = "Kebutuhan" + condition_id.replace("_", "") + plant
+        entities.append(
+            {
+                "entity_local": local,
+                "entity_class": "ObservasiLingkungan",
+                "label": f"Kebutuhan {label.lower()} {plant}",
+                "pref_label": f"Kebutuhan {label.lower()} {plant}",
+                "definition": quote,
+                "source": source_id,
+                "source_document": source_id,
+                "source_id": condition_id,
+                "notes": (row.get("locator") or "").strip(),
+                "comment": "Kisaran kebutuhan lingkungan tanaman yang didukung sumber.",
+            }
+        )
+        facts.extend(
+            [
+                {
+                    "subject_local": plant,
+                    "predicate": "memilikiKebutuhanLingkungan",
+                    "object_local": local,
+                },
+                {
+                    "subject_local": local,
+                    "predicate": "menggambarkanKondisi",
+                    "object_local": condition,
+                },
+            ]
+        )
+        if min_value:
+            facts.append(
+                {
+                    "subject_local": local,
+                    "predicate": "nilaiMin",
+                    "literal_value": min_value,
+                }
+            )
+        if max_value:
+            facts.append(
+                {
+                    "subject_local": local,
+                    "predicate": "nilaiMaks",
+                    "literal_value": max_value,
+                }
+            )
+        if unit:
+            facts.append(
+                {
+                    "subject_local": local,
+                    "predicate": "satuan",
+                    "literal_value": unit,
+                    "literal_lang": "",
+                }
+            )
+    return entities, facts
+
+
+def add_growth_requirement_evidence(graph: Graph) -> int:
+    """Buat node bukti untuk setiap kebutuhan lingkungan tanaman."""
+    added = 0
+    for row in read_csv_optional(GROWTH_CSV):
+        plant = (row.get("plant") or "").strip()
+        source_id = (row.get("source_id") or "").strip()
+        quote = (row.get("quote") or "").strip()
+        condition_id = (row.get("condition_id") or "").strip()
+        if not (plant and source_id and quote and condition_id):
+            continue
+        if not ((row.get("min_value") or "").strip() or (row.get("max_value") or "").strip()):
+            continue
+        local = "Kebutuhan" + condition_id.replace("_", "") + plant
+        evidence = KBR["BuktiKebutuhan" + condition_id.replace("_", "") + plant]
+        graph.add((evidence, RDF.type, OWL.NamedIndividual))
+        graph.add((evidence, RDF.type, KBR.BuktiSumber))
+        label = f"Bukti kebutuhan {plant} ({condition_id})"
+        graph.add((evidence, RDFS.label, Literal(label, lang="id")))
+        graph.add((evidence, SKOS.prefLabel, Literal(label, lang="id")))
+        graph.add(
+            (
+                evidence,
+                RDFS.comment,
+                Literal("Node bukti yang menyimpan kutipan dan lokasi sumber.", lang="id"),
+            )
+        )
+        graph.add((evidence, KBR.kutipanSumber, Literal(quote, lang="id")))
+        graph.add(
+            (
+                evidence,
+                KBR.kutipanNormalisasi,
+                Literal(re.sub(r"\s+", " ", quote).strip(), lang="id"),
+            )
+        )
+        graph.add((evidence, KBR.dokumenSumber, Literal(source_id)))
+        graph.add((evidence, KBR.identifierSumber, Literal(condition_id)))
+        graph.add((evidence, DCTERMS.source, Literal(source_id, lang="id")))
+        locator = (row.get("locator") or "").strip()
+        if locator:
+            graph.add((evidence, KBR.locatorSumber, Literal(locator)))
+        graph.add((KBR[local], KBR.didukungOleh, evidence))
+        added += 1
+    return added
+
+
+def practice_frequency_props() -> list[tuple[str, str, str]]:
+    """Baca estimasi frekuensi praktik dari tabel kurasi M3."""
+    properties: list[tuple[str, str, str]] = []
+    for row in read_csv_optional(PRACTICE_FREQUENCY_CSV):
+        practice_class = (row.get("practice_class") or "").strip()
+        minimum = (row.get("frequency_min") or "").strip()
+        maximum = (row.get("frequency_max") or "").strip()
+        unit = (row.get("unit") or "").strip()
+        if not practice_class or not (minimum or maximum):
+            continue
+        value = minimum if minimum == maximum else f"{minimum}–{maximum}"
+        if unit:
+            value = f"{value} {unit}"
+        properties.append((practice_class, "frekuensi", value))
+    return properties
+
+
 def plant_phase_rows() -> tuple[list[dict[str, str]], list[dict[str, str]]]:
     entities: list[dict[str, str]] = []
     facts: list[dict[str, str]] = []
@@ -436,6 +579,65 @@ def external_variety_rows() -> tuple[list[dict[str, str]], list[dict[str, str]]]
             }
         )
     return entities, facts
+
+
+def add_external_variety_evidence(graph: Graph) -> int:
+    """Lampirkan node bukti dari baris varietas terkurasi."""
+    added = 0
+    for row in read_csv_optional(EXT_VARIETY_CSV):
+        plant = (row.get("plant") or "").strip()
+        variety = (row.get("variety_local") or "").strip()
+        disease = (row.get("disease_local") or "").strip()
+        relation = (row.get("relation") or "").strip().lower()
+        source_id = (row.get("source_id") or "").strip()
+        quote = (row.get("quote") or "").strip()
+        if not (plant and variety and disease and source_id and quote):
+            continue
+        if relation not in {"tahan", "rentan"}:
+            continue
+        evidence = KBR[
+            "BuktiKurasi"
+            + (row.get("variety_id") or variety).replace("_", "")
+            + disease
+        ]
+        triple = (KBR[variety], KBR.didukungOleh, evidence)
+        if triple in graph:
+            continue
+        graph.add((evidence, RDF.type, OWL.NamedIndividual))
+        graph.add((evidence, RDF.type, KBR.BuktiSumber))
+        label = f"Bukti kurasi {row.get('variety_label') or variety} ({disease})"
+        graph.add((evidence, RDFS.label, Literal(label, lang="id")))
+        graph.add((evidence, SKOS.prefLabel, Literal(label, lang="id")))
+        graph.add(
+            (
+                evidence,
+                RDFS.comment,
+                Literal("Node bukti relasi varietas terkurasi.", lang="id"),
+            )
+        )
+        graph.add((evidence, KBR.kutipanSumber, Literal(quote, lang="id")))
+        graph.add(
+            (
+                evidence,
+                KBR.kutipanNormalisasi,
+                Literal(re.sub(r"\s+", " ", quote).strip(), lang="id"),
+            )
+        )
+        graph.add((evidence, KBR.dokumenSumber, Literal(source_id)))
+        graph.add(
+            (
+                evidence,
+                KBR.identifierSumber,
+                Literal((row.get("variety_id") or variety).strip()),
+            )
+        )
+        graph.add((evidence, DCTERMS.source, Literal(source_id, lang="id")))
+        locator = (row.get("locator") or "").strip()
+        if locator:
+            graph.add((evidence, KBR.locatorSumber, Literal(locator)))
+        graph.add(triple)
+        added += 1
+    return added
 
 
 def practice_rows() -> tuple[list[dict[str, str]], list[dict[str, str]], list[tuple[str, str, str]]]:
@@ -800,6 +1002,7 @@ def build() -> tuple[Graph, dict, list[str]]:
     internal_facts = read_csv(FACTS_CSV)
     ext_entities = read_csv_optional(EXT_ENTITIES_CSV)
     growth_facts = growth_condition_facts()
+    growth_requirement_entities, growth_requirement_facts = growth_requirement_rows()
     phase_entities, phase_facts = plant_phase_rows()
     variety_entities, variety_facts = external_variety_rows()
     ext_facts = read_csv_optional(EXT_FACTS_CSV) + growth_facts
@@ -814,6 +1017,7 @@ def build() -> tuple[Graph, dict, list[str]]:
         + variety_entities
         + ext_control_entities
         + practice_entities
+        + growth_requirement_entities
     )
     facts = (
         internal_facts
@@ -822,14 +1026,17 @@ def build() -> tuple[Graph, dict, list[str]]:
         + variety_facts
         + ext_control_facts
         + practice_facts
+        + growth_requirement_facts
     )
     descriptions = read_csv(DESCRIPTIONS_CSV) + ext_descriptions
     add_entities(graph, entities)
     add_facts(graph, facts)
+    external_variety_evidence = add_external_variety_evidence(graph)
     add_observation_averages(graph)
-    for local, prop, value in practice_props:
+    for local, prop, value in practice_props + practice_frequency_props():
         graph.add((KBR[local], KBR[prop], Literal(value, lang="id")))
     practice_evidence = add_practice_evidence(graph)
+    growth_requirement_evidence = add_growth_requirement_evidence(graph)
     evidence_locators = add_evidence_locators(graph)
     external_source_links = add_external_source_links(graph)
     apply_entity_definitions(graph)
@@ -872,11 +1079,16 @@ def build() -> tuple[Graph, dict, list[str]]:
         "plant_phase_facts": len(phase_facts),
         "external_variety_entities": len(variety_entities),
         "external_variety_facts": len(variety_facts),
+        "external_variety_evidence": external_variety_evidence,
         "external_control_entities": len(ext_control_entities),
         "external_control_facts": len(ext_control_facts),
         "practice_entities": len(practice_entities),
         "practice_facts": len(practice_facts),
+        "practice_frequency": len(practice_frequency_props()),
         "practice_evidence": practice_evidence,
+        "growth_requirement_entities": len(growth_requirement_entities),
+        "growth_requirement_facts": len(growth_requirement_facts),
+        "growth_requirement_evidence": growth_requirement_evidence,
         "evidence_locators": evidence_locators,
         "external_source_links": external_source_links,
         "swrl_rules": swrl_rule_count,

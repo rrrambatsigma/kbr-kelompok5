@@ -11,9 +11,6 @@ export async function submitDiagnosis(
       ...(request.varietyId === undefined
         ? {}
         : { varietyId: request.varietyId }),
-      ...(request.phaseId === undefined
-        ? {}
-        : { phaseId: request.phaseId }),
       symptomIds: request.symptomIds,
       topN: request.topN ?? 5,
     }),

@@ -72,7 +72,7 @@ class TestOntologyMd(unittest.TestCase):
 
     def test_swrl_rules_use_typed_atom_lists(self) -> None:
         rules = set(self.graph.subjects(RDF.type, SWRL.Imp))
-        self.assertEqual(len(rules), 36)
+        self.assertEqual(len(rules), 37)
         for imp in rules:
             for predicate in (SWRL.body, SWRL.head):
                 lists = list(self.graph.objects(imp, predicate))
@@ -84,7 +84,7 @@ class TestOntologyMd(unittest.TestCase):
 
     def test_swrl_rules_are_anonymous_with_metadata(self) -> None:
         rules = set(self.graph.subjects(RDF.type, SWRL.Imp))
-        self.assertEqual(len(rules), 36)
+        self.assertEqual(len(rules), 37)
         for imp in rules:
             self.assertIsInstance(imp, BNode)
             self.assertIsNotNone(self.graph.value(imp, RDFS.label))
@@ -149,7 +149,7 @@ class TestOntologyMd(unittest.TestCase):
         self.assertTrue(INFERRED_ARTIFACT.exists())
         graph = Graph()
         graph.parse(INFERRED_ARTIFACT, format="turtle")
-        self.assertEqual(len(set(graph.subjects(RDF.type, SWRL.Imp))), 36)
+        self.assertEqual(len(set(graph.subjects(RDF.type, SWRL.Imp))), 37)
         self.assertTrue(list(graph.triples((None, KBR("menghasilkanPenyakit"), None))))
         self.assertEqual(list(graph.objects(None, OWL.imports)), [])
 
@@ -230,7 +230,8 @@ class TestOntologyMd(unittest.TestCase):
             + self.report.get("plant_phase_facts", 0)
             + self.report.get("external_variety_facts", 0)
             + self.report.get("external_control_facts", 0)
-            + self.report.get("practice_facts", 0),
+            + self.report.get("practice_facts", 0)
+            + self.report.get("growth_requirement_facts", 0),
         )
         self.assertEqual(
             self.report["entities"],
@@ -238,7 +239,8 @@ class TestOntologyMd(unittest.TestCase):
             + self.report.get("plant_phase_entities", 0)
             + self.report.get("external_variety_entities", 0)
             + self.report.get("external_control_entities", 0)
-            + self.report.get("practice_entities", 0),
+            + self.report.get("practice_entities", 0)
+            + self.report.get("growth_requirement_entities", 0),
         )
         self.assertEqual(self.report["descriptions"], len(self.descriptions))
         self.assertEqual(

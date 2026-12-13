@@ -2,8 +2,9 @@ import { Bug } from "lucide-react";
 
 import { Badge } from "../../components/common/Badge";
 import type { NamedEntity } from "../../types/api";
+import type { PathogenDetailFields } from "../../types/pathogen";
 
-export interface PathogenCardData {
+export interface PathogenCardData extends PathogenDetailFields {
   id: string;
   label: string;
   scientificName: string | null;
@@ -11,11 +12,37 @@ export interface PathogenCardData {
   relatedDiseases: NamedEntity[];
 }
 
-export function PathogenCard({ pathogen }: { pathogen: PathogenCardData }) {
+export function PathogenCard({
+  pathogen,
+  onOpen,
+}: {
+  pathogen: PathogenCardData;
+  onOpen?: (pathogen: PathogenCardData) => void;
+}) {
   const title = pathogen.scientificName ?? pathogen.label;
+  const interactive = onOpen !== undefined;
 
   return (
-    <article className="card-interactive flex h-full flex-col gap-3 p-5">
+    <article
+      className={`card-interactive flex h-full flex-col gap-3 p-5 ${
+        interactive ? "cursor-pointer" : ""
+      }`}
+      role={interactive ? "button" : undefined}
+      tabIndex={interactive ? 0 : undefined}
+      aria-haspopup={interactive ? "dialog" : undefined}
+      aria-label={interactive ? `Lihat detail patogen ${title}` : undefined}
+      onClick={interactive ? () => onOpen?.(pathogen) : undefined}
+      onKeyDown={
+        interactive
+          ? (event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                onOpen?.(pathogen);
+              }
+            }
+          : undefined
+      }
+    >
       <div className="flex items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface-low text-secondary">

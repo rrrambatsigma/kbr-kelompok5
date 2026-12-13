@@ -21,6 +21,7 @@ REQUIRED_RULES = {
     "Kandidat kuat dari dua gejala kanonik berbeda",
     "Kandidat penyakit dari faktor lingkungan",
     "Kandidat penyakit dari gejala kanonik",
+    "Inang patogen dari penyakit yang disebabkan",
     "Klasifikasi curah hujan rendah",
     "Klasifikasi curah hujan sedang",
     "Klasifikasi curah hujan tinggi",
@@ -77,8 +78,8 @@ class TestSwrlRuleInventory(unittest.TestCase):
 
     def test_rule_count(self) -> None:
         rules = list(self.graph.subjects(RDF.type, SW.Imp))
-        self.assertEqual(len(rules), 36)
-        self.assertEqual(len(REQUIRED_RULES), 36)
+        self.assertEqual(len(rules), 37)
+        self.assertEqual(len(REQUIRED_RULES), 37)
 
     def test_every_rule_has_label_body_and_head(self) -> None:
         for rule in self.graph.subjects(RDF.type, SW.Imp):

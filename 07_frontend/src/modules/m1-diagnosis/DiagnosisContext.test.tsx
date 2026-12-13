@@ -6,7 +6,7 @@ import {
   DiagnosisProvider,
   useDiagnosis,
 } from "./DiagnosisContext";
-import type { Phase, Plant } from "../../types/api";
+import type { Plant } from "../../types/api";
 
 const plant: Plant = {
   id: "Padi",
@@ -17,55 +17,59 @@ const plant: Plant = {
   growthConditions: [],
 };
 
-const phase: Phase = {
-  id: "FaseAnakanTanaman",
-  iri: "http://test.local/FaseAnakanTanaman",
-  label: "Fase anakan",
-  diseaseCount: 1,
-};
-
 function wrapper({ children }: { children: ReactNode }) {
   return <DiagnosisProvider>{children}</DiagnosisProvider>;
 }
 
-describe("DiagnosisContext fase pertumbuhan", () => {
+describe("DiagnosisContext", () => {
   beforeEach(() => {
     window.sessionStorage.clear();
   });
 
-  it("mereset fase saat tanaman diganti", () => {
+  it("mengganti tanaman mereset pilihan sebelumnya", () => {
     const { result } = renderHook(() => useDiagnosis(), { wrapper });
 
     act(() => result.current.setPlant(plant));
-    act(() => result.current.setPhase(phase));
-    expect(result.current.draft.phase?.id).toBe("FaseAnakanTanaman");
+    expect(result.current.draft.plant?.id).toBe("Padi");
 
     act(() => result.current.setPlant({ ...plant, id: "Jagung" }));
-    expect(result.current.draft.phase).toBeNull();
+    expect(result.current.draft.plant?.id).toBe("Jagung");
+    expect(result.current.draft.variety).toBeNull();
+    expect(result.current.draft.symptoms).toEqual([]);
   });
 
-  it("membaca state lama yang belum punya phase sebagai null", () => {
+  it("mengabaikan phase pada state lama tanpa error", () => {
     window.sessionStorage.setItem(
       "tanicare.diagnosis.v1",
       JSON.stringify({
-        draft: { plant, symptoms: [], topN: 5 },
+        draft: {
+          plant,
+          phase: {
+            id: "FaseAnakanTanaman",
+            iri: "http://test.local/FaseAnakanTanaman",
+            label: "Fase anakan",
+          },
+          symptoms: [],
+          topN: 5,
+        },
         result: null,
       })
     );
 
     const { result } = renderHook(() => useDiagnosis(), { wrapper });
-    expect(result.current.draft.phase).toBeNull();
     expect(result.current.draft.plant?.id).toBe("Padi");
+    expect(
+      (result.current.draft as unknown as { phase?: unknown }).phase
+    ).toBeUndefined();
   });
 
-  it("reset mengosongkan fase", () => {
+  it("reset mengosongkan draft", () => {
     const { result } = renderHook(() => useDiagnosis(), { wrapper });
 
     act(() => result.current.setPlant(plant));
-    act(() => result.current.setPhase(phase));
     act(() => result.current.reset());
 
-    expect(result.current.draft.phase).toBeNull();
     expect(result.current.draft.plant).toBeNull();
+    expect(result.current.draft.symptoms).toEqual([]);
   });
 });

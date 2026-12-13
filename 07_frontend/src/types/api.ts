@@ -72,6 +72,29 @@ export interface ConditionGroup {
 export interface PracticeOption {
   id: string;
   label: string;
+  iri?: string;
+  definition?: string | null;
+  frequency?: string | null;
+  isInput?: boolean;
+}
+
+export interface EnvironmentValueRange {
+  min: number | null;
+  max: number | null;
+  unit: string | null;
+  label: string;
+  sourceId: string | null;
+  locator: string | null;
+}
+
+export interface EnvironmentOption extends NamedEntity {
+  range?: EnvironmentValueRange | null;
+}
+
+export interface EnvironmentOptionGroup {
+  key: string;
+  label: string;
+  options: EnvironmentOption[];
 }
 
 export interface KnowledgeStats {
@@ -123,13 +146,26 @@ export interface Pathogen extends NamedEntity {
   scientificName: string | null;
 }
 
+export interface RiskFactorEvidence {
+  quote?: string | null;
+  source?: string | null;
+  locator?: string | null;
+  quality?: string | null;
+}
+
+export interface RiskFactor extends NamedEntity {
+  category?: string | null;
+  description?: string | null;
+  evidence?: RiskFactorEvidence | null;
+}
+
 export interface DiseaseDetail extends DiseaseSummary {
   symptoms: DiseaseSymptom[];
   controls: Control[];
   pathogens: Pathogen[];
   parts: NamedEntity[];
   phases: NamedEntity[];
-  riskFactors: NamedEntity[];
+  riskFactors: RiskFactor[];
   plantGrowthConditions: NamedEntity[];
 }
 
@@ -240,7 +276,6 @@ export interface DiagnosisResult {
 export interface DiagnosisRequest {
   plantId: string;
   varietyId?: string;
-  phaseId?: string;
   symptomIds: string[];
   topN?: number;
 }

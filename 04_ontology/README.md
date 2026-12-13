@@ -13,14 +13,14 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 | Artefak | Isi |
 |---|---|
-| `ontology.ttl` | Turtle kanonik, **22.243 triple**, **1.376 individu** |
+| `ontology.ttl` | Turtle kanonik, **26.822 triple**, **1.660 individu** |
 | `ontology.owl` | RDF/XML kanonik untuk Protégé dan owlready2 |
 | `extraction_report.json` | Ringkasan build, tautan, dan data quality |
-| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **33.263 triple** |
+| `ontology_md.ttl` | Kanonik + enrichment + SWRL, **38.834 triple** |
 | `ontology_md.owl` | RDF/XML hasil enrichment + SWRL |
 | `ontology_md.rdf` | RDF/XML untuk permintaan ekstensi `.rdf` (graf sama dengan `.owl`) |
-| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **38.899 triple** |
-| `swrl_rules.ttl` | 36 aturan SWRL yang digabung ke `ontology_md` |
+| `ontology_md_inferred.ttl` | Asserted + hasil Pellet, **44.521 triple** |
+| `swrl_rules.ttl` | 37 aturan SWRL yang digabung ke `ontology_md` |
 | `extraction_report_md.json` | Ringkasan build enrichment |
 | `kb/*.ttl` | Katalog RDF: definisi, mapping, entity definitions |
 | `kb/shapes.ttl` | Bentuk SHACL untuk header, penyakit, bukti, dan anotasi kelas |
@@ -28,11 +28,11 @@ Kacang Hijau**. Tanaman di luar cakupan tidak dibuat sebagai individu.
 
 Ringkasan kanonik:
 
-- **147 kelas bernama**, **46 object property** PTP, **48 data property**.
+- **147 kelas bernama**, **47 object property** PTP, **55 data property**.
 - **7 tanaman**, **53 penyakit**, **78 tautan penyakit-patogen**.
 - **192 pengamatan gejala kanonik**, **0 belum dipetakan**.
 - **257 baris pengendalian disease-scope + 45 baris chapter-scope**.
-- **75 varietas**, **119 tautan fase pertumbuhan**.
+- **79 varietas**, **119 tautan fase pertumbuhan**.
 - **3 observasi lingkungan numerik** dan **7 kondisi kualitatif**.
 - **21 observasi gejala generik** memakai bagian `TidakSpesifik`.
 
@@ -44,9 +44,9 @@ eksplisit; seluruhnya muncul dari `owl:equivalentClass`.
 ## Header dan pertanyaan kompetensi
 
 Header `owl:Ontology` memuat `owl:versionIRI`
-`http://kbr.kelompok5.org/penyakit-tanaman-pangan/1.0.0`, `owl:versionInfo`
-`1.0.0`, `dcterms:creator`, `dcterms:created` (2026-10-31), `dcterms:modified`
-(2026-12-07), dan `dcterms:rights`. Lisensi belum ditetapkan, jadi tidak ada
+`http://kbr.kelompok5.org/penyakit-tanaman-pangan/1.1.0`, `owl:versionInfo`
+`1.1.0`, `dcterms:creator`, `dcterms:created` (2026-10-31), `dcterms:modified`
+(2026-12-11), dan `dcterms:rights`. Lisensi belum ditetapkan, jadi tidak ada
 klaim lisensi yang ditulis.
 
 Sembilan pertanyaan kompetensi ditautkan lewat properti anotasi
@@ -76,7 +76,7 @@ cd 04_ontology
 python -m unittest discover -s tests -p "test_*.py"
 ```
 
-Test saat ini: **161 test** (kanonik + enrichment + SWRL + reasoning Pellet),
+Test saat ini: **165 test** (kanonik + enrichment + SWRL + reasoning Pellet),
 termasuk reasoning **Pellet** lewat owlready2. Bila Java tidak tersedia, test
 reasoning di-skip. Helper `reasoner_utils.py` menyiapkan Jena ARQ 2.10.0 yang
 kompatibel dengan Java 21; gunakan `KBR_REASONER=hermit` untuk beralih ke HermiT.
@@ -110,7 +110,7 @@ mentah. Label manusiawi memakai `rdfs:label`, `skos:prefLabel`, dan
 - **Fase**: individu spesifik, mis. `FaseAnakanTanaman`, `FaseMatangSusu`,
   `FaseVegetatifUmum`; kelasnya `FaseAnakan`, `FasePemasakan`, `FaseVegetatif`.
 - **Gejala**: pengamatan adalah individu dari subclass `Gejala*`; konsep
-  kanonik adalah individu `GejalaKanonik` (25 konsep).
+  kanonik adalah individu `GejalaKanonik` (28 konsep).
 - **Pengendalian**: aksi kanonik adalah individu dari subclass `Pengendalian*`
   (48 aksi kanonik).
 - **Observasi eksternal**: ID semantik, mis.
@@ -218,14 +218,14 @@ ditambah TBox/ABox enrichment. Kanonik tidak pernah ditulis ulang.
 
 | Item | Nilai |
 |---|---|
-| Triple total | **33.263** = base **22.243** + tambahan **11.020** |
-| Fakta enrichment | **1.646** (internal 81 + external 878 + fase 108 + varietas 26 + kontrol 304 + praktik 249) |
-| Entitas yang dirujuk fakta | **639** (internal 92; external 220; varietas 13; kontrol 38; fase 27; praktik 249) |
+| Triple total | **38.380** = base **26.803** + tambahan **11.577** |
+| Fakta enrichment | **1.745** (internal 81 + external 878 + fase 108 + varietas 26 + kontrol 304 + praktik 249 + kebutuhan lingkungan 99) |
+| Entitas yang dirujuk fakta | **659** (internal 92; external 220; varietas 13; kontrol 38; fase 27; praktik 249; kebutuhan lingkungan 20) |
 | Deskripsi `rdfs:comment` | **593** (internal 457 + external 136; `auto_ok` 292, `needs_review` 165, `verified` 136) |
-| Individu `owl:NamedIndividual` | **2.210** |
+| Individu `owl:NamedIndividual` | **2.532** |
 | Kelas dengan deskripsi | **147 dari 147** kelas PTP |
 | Individu tanpa deskripsi | **91** (lihat `reports/DOC002_description_gaps.md`) |
-| TBox tambahan | `memilikiKondisiTumbuh` (domain `TanamanPangan`, range `FaktorRisiko`) |
+| TBox tambahan | `memilikiKondisiTumbuh`, `memilikiInang`, dan properti profil patogen |
 
 Predikat utama pada `ontology_md`: `deskripsiPenyakit` 53, `deskripsiTanaman` 7,
 `dipengaruhiOleh` 94, `memilikiKondisiTumbuh` 26, `tingkatKeparahan` 21.
@@ -233,11 +233,37 @@ External menambahkan 878 fakta dari 68 observasi lingkungan, termasuk
 `menggambarkanKondisi` 92, `klasifikasiTurunan` 115, `didukungOleh` 1.872,
 `memengaruhiPenyakit` 90, dan `memilikiKondisiTumbuh` 26.
 
-`swrl_rules.ttl` menambahkan 36 aturan SWRL: kandidat dari gejala kanonik,
+### Profil patogen
+
+Profil naratif dan taksonomi patogen disimpan sebagai tabel terkurasi, bukan
+ditulis manual di Turtle:
+
+- `03_knowledge_tables/curated/PATHOGEN/pathogen_profiles.csv` — deskripsi,
+  nama umum, dan enam peringkat taksonomi.
+- `03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv` — satu
+  baris bukti per klaim, berisi `source_id`, locator, dan kutipan verbatim.
+
+`build_ontology.py` hanya menerapkan profil dengan `review_status` `verified`
+atau `auto_ok`. Klaim masuk sebagai `deskripsiPatogen`, `skos:altLabel`,
+`kerajaanPatogen` … `genusPatogen`, lalu setiap baris bukti menjadi node
+`BuktiPatogen` yang ditautkan lewat `didukungOleh`. Profil yang belum punya
+sumber terverifikasi tetap menjadi gap; nilainya tidak dikarang.
+
+Inang patogen tidak diisi manual. Aturan SWRL `RulePatogenInang` menurunkan
+`memilikiInang` dari `menyebabkanPenyakit` + `menyerangTanaman`. Hasilnya
+dipakai backend M2 untuk menampilkan inang pada dialog detail patogen.
+
+Status seluruh 64 patogen lokal dicatat di
+`03_knowledge_tables/reports/PATHOGEN_PROFILE_COVERAGE.md`; seluruhnya sudah
+punya profil terverifikasi. Patogen yang belum punya bukti tetap akan muncul
+sebagai `gap`, bukan klaim kosong.
+
+`swrl_rules.ttl` menambahkan 37 aturan SWRL: kandidat dari gejala kanonik,
 kandidat dari faktor lingkungan, kandidat kuat, rekomendasi pengendalian
 spesifik, rekomendasi praktik budidaya, rekomendasi varietas tahan, risiko
 lingkungan, fallback pengendalian umum tanaman, penyakit rentan pada fase,
-patogen kandidat, varietas rentan, dan penyakit pada fase pertumbuhan terpilih.
+patogen kandidat, varietas rentan, penyakit pada fase pertumbuhan terpilih,
+dan inang patogen dari penyakit yang disebabkan.
 Hasilnya tertulis di `ontology_md_inferred.ttl` (793 rekomendasi pengendalian,
 396 rekomendasi varietas, 1.921 rekomendasi praktik, 70 penanda risiko,
 114 kandidat kuat). Builder menandai setiap node body/head sebagai
@@ -257,8 +283,8 @@ Subjek tanpa sumber tidak diisi teks karangan; daftar gap ada di
    `ontology_md.owl`.
 2. Tab **Entities** menampilkan 147 kelas; tab **Object Properties** menampilkan
    properti PTP + `prov:wasDerivedFrom`.
-3. Tab **Data Properties** menampilkan 48 properti, termasuk nilai lingkungan
-   `xsd:decimal`.
+3. Tab **Data Properties** menampilkan 55 properti, termasuk nilai lingkungan
+   `xsd:decimal` dan properti profil patogen.
 4. Tab **Reasoner** → **Pellet** (plugin) atau **HermiT** → **Synchronize Reasoner**.
 5. Cek kelas inferensi: `PenyakitJamur` 34, `PenyakitBakteri` 7,
    `PenyakitVirus` 10, `PenyakitOomycete` 3, `PenyakitFitoplasma` 1.
@@ -270,7 +296,7 @@ Subjek tanpa sumber tidak diisi teks karangan; daftar gap ada di
 
 ## Demo SWRL
 
-36 aturan di `swrl_rules.ttl` hanya ada di `ontology_md.ttl`/`.owl`, bukan
+37 aturan di `swrl_rules.ttl` hanya ada di `ontology_md.ttl`/`.owl`, bukan
 di artefak kanonik. Semua aturan bekerja pada individu `Diagnosis`; hasilnya
 adalah properti inferensi, jadi jangan mengharapkan triple tersebut sudah
 tertulis di file Turtle. Empat aturan inti ditunjukkan di bawah; daftar lengkap

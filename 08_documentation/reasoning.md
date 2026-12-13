@@ -6,7 +6,7 @@ diubah menjadi kandidat penyakit, bagaimana peringkat dihitung, dan bagaimana
 hasilnya divalidasi.
 
 Ontology yang dipakai runtime adalah `04_ontology/ontology_md_inferred.ttl`
-(checksum `cd4bd939...`; 38.899 triple, 36 aturan SWRL, 53 diagnosis demo)
+(checksum `913a8184...`; 38.899 triple, 36 aturan SWRL, 53 diagnosis demo)
 untuk Java, Fuseki, dan Node. Artefak `04_ontology/ontology_md.ttl`
 (33.263 triple) tetap tersedia untuk Protégé/verifikasi dan fallback. Backend
 tetap dibuat tahan ganti ontology:

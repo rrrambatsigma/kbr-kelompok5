@@ -71,7 +71,19 @@ const result: PathogenIdentification = {
       label: "Magnaporthe grisea",
       scientificName: "Magnaporthe grisea",
       taxon: "Jamur",
+      description: null,
+      commonNames: [],
+      taxonomy: {
+        kingdom: null,
+        phylum: null,
+        class: null,
+        order: null,
+        family: null,
+        genus: null,
+      },
+      hostPlants: [],
       relatedDiseases: [],
+      evidence: [],
     },
   ],
   hostPlants: [
@@ -159,6 +171,11 @@ describe("IdentifikasiPatogenPage", () => {
     expect(
       screen.getByText("Bercak atau noda berwarna berbeda pada daun.")
     ).toBeTruthy();
+    expect(screen.queryByText("Rekomendasi varietas")).toBeNull();
+    const controlLink = screen.getByRole("link", { name: "Pengendalian" });
+    expect(controlLink.getAttribute("href")).toContain(
+      "diseaseId=PenyakitBlasPadi"
+    );
     expect(document.querySelectorAll('input[type="text"], textarea')).toHaveLength(
       0
     );

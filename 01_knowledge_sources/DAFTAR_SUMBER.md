@@ -1,22 +1,22 @@
 # Daftar Sumber Data — KBR TaniCare
 
-> Dibuat otomatis oleh `03_knowledge_tables/src/build_sources.py` pada 2026-12-08.
+> Dibuat otomatis oleh `03_knowledge_tables/src/build_sources.py` pada 2026-12-13.
 > Jangan diedit manual. Scope: 7 tanaman (Padi, Kedelai, Jagung, Ubi Jalar, Ubi Kayu, Kacang Tanah, Kacang Hijau).
 
 ## Ringkasan
 
 | Kelompok | Terdaftar | Terpakai | Baris/fakta |
 |---|---:|---:|---:|
-| Buku dan Dokumen Lokal | 6 | 5 | 2000 |
-| Artikel Jurnal | 20 | 18 | 84 |
-| Publikasi Instansi / Extension | 36 | 34 | 160 |
-| Basis Data | 1 | 1 | 10 |
+| Buku dan Dokumen Lokal | 7 | 6 | 2071 |
+| Artikel Jurnal | 23 | 21 | 90 |
+| Publikasi Instansi / Extension | 42 | 40 | 173 |
+| Basis Data | 61 | 61 | 158 |
 | Repositori Akademik | 1 | 1 | 6 |
 | Ontologi Rujukan | 3 | 0 | 0 |
-| Kurasi Pakar | 1 | 1 | 50 |
-| **Total** | **68** | **60** | **2310** |
+| Kurasi Pakar | 1 | 1 | 62 |
+| **Total** | **138** | **130** | **2560** |
 
-Status verifikasi: `binary_pdf` = 1, `blocked_403` = 1, `excluded` = 1, `verified` = 64, `verified_access_vector_only` = 1
+Status verifikasi: `binary_pdf` = 1, `blocked_403` = 1, `excluded` = 1, `verified` = 134, `verified_access_vector_only` = 1
 
 Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia adalah artefak ekstraksi teks di `02_extraction/` dan `00_sumber_data/`.
 
@@ -26,9 +26,9 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Evan Purnama Ramdan; Lina Budiarti; Nur Kholida Wulansari; Resti Fajarfika; Riana Murti Handayani; Ratna Dwi Hirma Windriyati; Junairiah; Dwiwiyati Nurul Septariani; Arsi; Muzayyanah Rahmiyah; Wenni Tania Defriyanti; Muh. Adiwena; Akhmad Faisal Malik; Ankardiansyah Pandu Pradana; Muhammad Asril (2021). *Penyakit Tanaman dan Pengendaliannya*. Yayasan Kita Menulis. Diakses 2026-10-31.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; fase; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman (1641 baris)
-- **Artefak lokal:** `02_extraction/llamaparse/baseline/DOC002.blocks.jsonl`
-- **Catatan:** Disalin dari halaman hak cipta PDF (halaman 6); ISBN 978-623-342-079-2; Cetakan 1, Mei 2021; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC002_cost_effective_full-fb503f92_fbfce257; quality_status:warning; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC002/controls.csv; 03_knowledge_tables/curated/DOC002/disease_pathogen.csv; 03_knowledge_tables/curated/DOC002/diseases.csv; 03_knowledge_tables/curated/DOC002/pathogens.csv; 03_knowledge_tables/curated/DOC002/symptoms.csv; 03_knowledge_tables/curated/DOC002/ubi_kayu_tabel_5.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv
+- **Dipakai untuk:** faktor_risiko; fase; gejala; keparahan; lingkungan; patogen; pengendalian; penyakit; tanaman; varietas (1695 baris)
+- **Artefak lokal:** `02_extraction/extracted_text/DOC002.blocks.jsonl`
+- **Catatan:** Disalin dari halaman hak cipta PDF (halaman 6); ISBN 978-623-342-079-2; Cetakan 1, Mei 2021; extracted_with_llamaparse; parser_tier:cost_effective; parser_version:2026-09-28; parser_run_id:DOC002_cost_effective_full-fb503f92_fbfce257; quality_status:warning; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC002/controls.csv; 03_knowledge_tables/curated/DOC002/disease_pathogen.csv; 03_knowledge_tables/curated/DOC002/diseases.csv; 03_knowledge_tables/curated/DOC002/pathogens.csv; 03_knowledge_tables/curated/DOC002/symptoms.csv; 03_knowledge_tables/curated/DOC002/ubi_kayu_tabel_5.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv; 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
 
 ### DOC003 — Tanaman Porang: Pengenalan, Budidaya, dan Pemanfaatannya
 
@@ -50,9 +50,9 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Sumartini; Emerensiana Uge; Yuliantoro Baliadi (2020). *Penyakit Utama Pada Tanaman: Kedelai, Kacang Tanah Dan Kacang Hijau*. Balai Penelitian Tanaman Aneka Kacang dan Umbi. Diakses 2026-10-31.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; fase; gejala; keparahan; patogen; pengendalian; penyakit; tanaman (110 baris)
+- **Dipakai untuk:** faktor_risiko; fase; gejala; keparahan; patogen; pengendalian; penyakit; tanaman (113 baris)
 - **Artefak lokal:** `02_extraction/extracted_text/DOC005.md`
-- **Catatan:** Disalin dari halaman kolofon PDF (halaman 5); ISBN 978-602-5421-03-7; Halaman cetak 1 = halaman PDF 14; total 84 halaman PDF; Tiga inang: kedelai, kacang tanah, dan kacang hijau; extracted_with_llamaparse; parser_tier:agentic; parser_version:latest; parser_run_id:DOC005_agentic_full-d2aec48f_733d33b7; quality_status:warning; blocks_context_missing:42; tables_with_concerns:12; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC005/controls.csv; 03_knowledge_tables/curated/DOC005/disease_pathogen.csv; 03_knowledge_tables/curated/DOC005/diseases.csv; 03_knowledge_tables/curated/DOC005/pathogens.csv; 03_knowledge_tables/curated/DOC005/plants.csv; 03_knowledge_tables/curated/DOC005/symptoms.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv
+- **Catatan:** Disalin dari halaman kolofon PDF (halaman 5); ISBN 978-602-5421-03-7; Halaman cetak 1 = halaman PDF 14; total 84 halaman PDF; Tiga inang: kedelai, kacang tanah, dan kacang hijau; extracted_with_llamaparse; parser_tier:agentic; parser_version:latest; parser_run_id:DOC005_agentic_full-d2aec48f_733d33b7; quality_status:warning; blocks_context_missing:42; tables_with_concerns:12; dipakai di: 03_knowledge_tables/auto/DOC002_md/DOC002_enrichment_facts.csv; 03_knowledge_tables/curated/DOC005/controls.csv; 03_knowledge_tables/curated/DOC005/disease_pathogen.csv; 03_knowledge_tables/curated/DOC005/diseases.csv; 03_knowledge_tables/curated/DOC005/pathogens.csv; 03_knowledge_tables/curated/DOC005/plants.csv; 03_knowledge_tables/curated/DOC005/symptoms.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/plant_practices.csv; 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
 
 ### DOC006 — Penyakit-Penyakit Tanaman Hortikultura di Indonesia
 
@@ -69,6 +69,14 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 - **Dipakai untuk:** pengendalian (6 baris)
 - **Artefak lokal:** `-`
 - **Catatan:** Open access chapter; disease management and fungicide sections used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_controls.csv
+
+### SRC_EXT_120 — Penyakit-Penyakit Penting pada Ubi Kayu: Deskripsi, Bioekologi, dan Pengendaliannya
+
+- **Sitasi:** Nasir Saleh; Didik Harnowo; I Made Jana Mejaya (2016). *Penyakit-Penyakit Penting pada Ubi Kayu: Deskripsi, Bioekologi, dan Pengendaliannya*. Balai Penelitian Tanaman Aneka Kacang dan Umbi. https://repository.pertanian.go.id/bitstreams/80590d8b-e265-4c87-b9cf-f547cc008595/download. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (14 baris)
+- **Artefak lokal:** `-`
+- **Catatan:** Buku; kutipan halaman dicantumkan per patogen.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
 
 ## Artikel Jurnal
 
@@ -202,7 +210,7 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Jermia Limbongan; Alberth Soplanit (2007). *Ketersediaan Teknologi dan Potensi Pengembangan Ubi Jalar di Papua*. Jurnal Litbang Pertanian. https://repository.pertanian.go.id/bitstreams/df1126df-d63b-4ef0-8913-315af6f825c0/download. Diakses 2026-11-25.
 - **Status:** `verified`
-- **Dipakai untuk:** varietas (4 baris)
+- **Dipakai untuk:** varietas (3 baris)
 - **Catatan:** Tabel 3 ketahanan kudis ubi jalar. | Jurnal Litbang Pertanian 26(4):131-138, 2007; tidak ditemukan DOI di Crossref.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv
 
 ### SRC_EXT_055 — Seleksi ubi kayu berdasarkan perbedaan waktu panen dan inisiasi kultur in vitro
@@ -211,6 +219,27 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 - **Status:** `verified`
 - **Dipakai untuk:** fase (2 baris)
 - **Catatan:** Fase vegetatif dan pengisian umbi ubi kayu.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_phases.csv
+
+### SRC_EXT_125 — Expanded range of cassava superelongation disease in the Caribbean island archipelago
+
+- **Sitasi:** Tropical Agriculture (2025). *Expanded range of cassava superelongation disease in the Caribbean island archipelago*. Tropical Agriculture. https://journals.sta.uwi.edu/ojs/index.php/ta/article/view/9946. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Tidak ditemukan DOI di halaman jurnal; URL artikel.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_128 — Varietas Unggul Baru Padi untuk Mengantisipasi Ledakan Penyakit Tungro
+
+- **Sitasi:** Fausiah T. Ladja; I Nyoman Widiarta (2012). *Varietas Unggul Baru Padi untuk Mengantisipasi Ledakan Penyakit Tungro*. IPTEK Tanaman Pangan. https://repository.pertanian.go.id/server/api/core/bitstreams/3bdd9da5-b440-48c0-a750-b12fae27e2e7/content. Diakses 2026-12-13.
+- **Status:** `verified`
+- **Dipakai untuk:** varietas (2 baris)
+- **Catatan:** Full PDF accessible; data HDB Tukad Unda dan Tukad Balian pada hlm. 21; tidak ditemukan DOI di artikel.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv
+
+### SRC_EXT_129 — Pengendalian Penyakit Tanaman Padi Berwawasan Lingkungan melalui Pengelolaan Komponen Epidemik
+
+- **Sitasi:** Bambang Nuryanto (2018). *Pengendalian Penyakit Tanaman Padi Berwawasan Lingkungan melalui Pengelolaan Komponen Epidemik*. Jurnal Penelitian dan Pengembangan Pertanian / IAARD. doi:10.21082/jp3.v37n1.2018.p1-8. https://www.academia.edu/103555804/Pengendalian_Penyakit_Tanaman_Padi_Berwawasan_Lingkungan_Melalui_Pengelolaan_Komponen_Epidemik. Diakses 2026-12-13.
+- **Status:** `verified`
+- **Dipakai untuk:** varietas (4 baris)
+- **Catatan:** Metadata artikel dan kutipan Tabel 1 terverifikasi; full text memerlukan akses Academia/DOI.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/external_varieties.csv
 
 ## Publikasi Instansi / Extension
 
@@ -288,8 +317,8 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** IRRI; ACIAR; University of Queensland (2014). *Ragged stunt (Rice Ragged Stunt Virus)*. IRRI Rice Knowledge Bank / Lucidcentral. https://keyserver.lucidcentral.org/key-server/data/0e090d01-0209-460e-810c-0d060708030c/media/Html/Ragged_stunt_(Rice_Ragged_Stunt_Virus).htm. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** faktor_risiko; lingkungan (2 baris)
-- **Catatan:** Full HTML mirror accessible; Why and where it occurs section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+- **Dipakai untuk:** faktor_risiko; lingkungan; patogen (3 baris)
+- **Catatan:** Full HTML mirror accessible; Why and where it occurs section used.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv; 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
 
 ### SRC_EXT_021 — Sweet Corn Diseases and Control Measures
 
@@ -365,7 +394,7 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Tamil Nadu Agricultural University (n.d.). *Rice crop production guide*. Tamil Nadu Agricultural University. https://tnagriculture.in/dashboard/CPG/01_Rice.pdf. Diakses 2026-11-15.
 - **Status:** `verified`
-- **Dipakai untuk:** lingkungan; tanah (1 baris)
+- **Dipakai untuk:** lingkungan; tanah (3 baris)
 - **Catatan:** Full PDF accessible; climate and rainfall requirements used. | PDF 'Crop Production Guide' tidak memuat tahun terbit; PDF dibuat 8 Februari 2021.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
 ### SRC_EXT_041 — Growing Season Characteristics and Requirements in the Corn Belt (NCH-40)
@@ -449,7 +478,7 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** International Rice Research Institute (IRRI) (1987). *Weather and Rice*. International Rice Research Institute. http://books.irri.org/9711041782_content.pdf. Diakses 2026-12-04.
 - **Status:** `verified`
-- **Dipakai untuk:** lingkungan; tanah (1 baris)
+- **Dipakai untuk:** lingkungan; tanah (2 baris)
 - **Catatan:** Rice temperature requirement. | Dari halaman judul PDF: 'Weather and Rice', Proceedings 7-10 Apr 1986, IRRI, 1987.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
 ### SRC_EXT_058 — Karakteristik Tanaman Kedelai
@@ -466,6 +495,48 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 - **Dipakai untuk:** lingkungan; tanah (3 baris)
 - **Catatan:** Cassava temperature, rainfall, and soil requirements. | Dari halaman repositori UMY (arsip 2019): Febrian Dwi Prasetyo, 11 Oktober 2019; berkas yang dipakai adalah BAB II.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/plant_growth_conditions.csv
 
+### SRC_EXT_062 — Cercospora Leaf Blight of Soybean
+
+- **Sitasi:** Sarah Cochran; Lindsey Thiessen (2020). *Cercospora Leaf Blight of Soybean*. NC State Extension. https://content.ces.ncsu.edu/cercospora-blight-of-soybean. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Pathogen, disease cycle, and management sections.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_063 — Cercospora leaf blight and purple seed stain on soybean
+
+- **Sitasi:** Dean Malvick (2018). *Cercospora leaf blight and purple seed stain on soybean*. University of Minnesota Extension. https://extension.umn.edu/agriculture/crop-production/soybean/cercospora-leaf-blight-and-purple-seed-stain-on-soybean. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Causal pathogen, symptoms, conditions, and management; reviewed 2018.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_121 — Post-harvest deterioration of cassava
+
+- **Sitasi:** Food and Agriculture Organization of the United Nations (FAO) (n.d.). *Post-harvest deterioration of cassava*. FAO. https://www.fao.org/4/v4510e/V4510E04.htm. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Bagian Microbial deterioration of cassava: organisms involved.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_122 — Diseases of Soybean
+
+- **Sitasi:** Glen L. Hartman (collator); American Phytopathological Society (2015). *Diseases of Soybean*. American Phytopathological Society (APS). https://www.apsnet.org/edcenter/resources/commonnames/Pages/Soybean.aspx. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Daftar nama penyakit kedelai; dipakai untuk sinonim Soybean stunt virus.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_123 — Rice grassy stunt
+
+- **Sitasi:** International Rice Research Institute (IRRI) (n.d.). *Rice grassy stunt*. IRRI Rice Knowledge Bank. http://www.knowledgebank.irri.org/training/fact-sheets/pest-management/diseases/item/rice-grassy-stunt. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Fact sheet; what it does and why it matters.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_126 — Anthracnose of Soybean
+
+- **Sitasi:** NC State Extension (n.d.). *Anthracnose of Soybean*. NC State Extension. https://content.ces.ncsu.edu/anthracnose-of-soybean. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Bagian Pathogen dan Symptoms.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
 ## Basis Data
 
 ### SRC_EXT_018 — Xanthomonas oryzae pv. oryzae (XANTOR) datasheet
@@ -474,6 +545,426 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 - **Status:** `verified`
 - **Dipakai untuk:** faktor_risiko; fase; lingkungan (10 baris)
 - **Catatan:** Full HTML accessible; BIOLOGY section used for bacterial leaf blight. | Penulis korporat: EPPO (European and Mediterranean Plant Protection Organization).; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/environment_observations.csv; 03_knowledge_tables/curated/EXTERNAL_ENV/evidence_cards.csv
+
+### SRC_EXT_060 — Cercospora kikuchii (CERCKI)
+
+- **Sitasi:** EPPO (2026). *Cercospora kikuchii (CERCKI)*. EPPO Global Database. https://gd.eppo.int/taxon/CERCKI. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Overview: taxonomy and common names.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_061 — Cercospora kikuchii (Tak. Matsumoto & Tomoy.) M.W. Gardner
+
+- **Sitasi:** Index Fungorum; Royal Botanic Gardens, Kew (2026). *Cercospora kikuchii (Tak. Matsumoto & Tomoy.) M.W. Gardner*. Index Fungorum. https://www.indexfungorum.org/Names/NamesRecord.asp?RecordID=252873. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Position in classification and basionym.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_064 — EPPO Global Database: Begomovirus (1BEGOG)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Begomovirus (1BEGOG)*. EPPO Global Database. https://gd.eppo.int/taxon/1BEGOG. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_065 — EPPO Global Database: Botryodiplodia (1BOTDG)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Botryodiplodia (1BOTDG)*. EPPO Global Database. https://gd.eppo.int/taxon/1BOTDG. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_066 — EPPO Global Database: Cercospora (1CERCG)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Cercospora (1CERCG)*. EPPO Global Database. https://gd.eppo.int/taxon/1CERCG. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_067 — EPPO Global Database: Colletotrichum (1COLLG)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Colletotrichum (1COLLG)*. EPPO Global Database. https://gd.eppo.int/taxon/1COLLG. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_068 — EPPO Global Database: Diplodia (1DIPDG)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Diplodia (1DIPDG)*. EPPO Global Database. https://gd.eppo.int/taxon/1DIPDG. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_069 — EPPO Global Database: Fusarium (1FUSAG)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Fusarium (1FUSAG)*. EPPO Global Database. https://gd.eppo.int/taxon/1FUSAG. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_070 — EPPO Global Database: Ipomovirus (1IPOMG)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Ipomovirus (1IPOMG)*. EPPO Global Database. https://gd.eppo.int/taxon/1IPOMG. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_071 — EPPO Global Database: Phytoplasma (1PHYPG)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Phytoplasma (1PHYPG)*. EPPO Global Database. https://gd.eppo.int/taxon/1PHYPG. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_072 — EPPO Global Database: Phytophthora (1PHYTG)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Phytophthora (1PHYTG)*. EPPO Global Database. https://gd.eppo.int/taxon/1PHYTG. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_073 — EPPO Global Database: Peronosclerospora (1PRSCG)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Peronosclerospora (1PRSCG)*. EPPO Global Database. https://gd.eppo.int/taxon/1PRSCG. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_074 — EPPO Global Database: Potyvirus phaseovulgaris (BCMV00)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Potyvirus phaseovulgaris (BCMV00)*. EPPO Global Database. https://gd.eppo.int/taxon/BCMV00. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_075 — EPPO Global Database: Ceratocystis fimbriata (CERAFI)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Ceratocystis fimbriata (CERAFI)*. EPPO Global Database. https://gd.eppo.int/taxon/CERAFI. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_076 — EPPO Global Database: Passalora manihotis (CERCCB)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Passalora manihotis (CERCCB)*. EPPO Global Database. https://gd.eppo.int/taxon/CERCCB. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_077 — EPPO Global Database: Cercospora canescens (CERCCN)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Cercospora canescens (CERCCN)*. EPPO Global Database. https://gd.eppo.int/taxon/CERCCN. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_078 — EPPO Global Database: Cercospora sojina (CERCSO)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Cercospora sojina (CERCSO)*. EPPO Global Database. https://gd.eppo.int/taxon/CERCSO. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_079 — EPPO Global Database: Cucumovirus CMV (CMV000)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Cucumovirus CMV (CMV000)*. EPPO Global Database. https://gd.eppo.int/taxon/CMV000. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_080 — EPPO Global Database: Bipolaris maydis (COCHHE)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Bipolaris maydis (COCHHE)*. EPPO Global Database. https://gd.eppo.int/taxon/COCHHE. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_081 — EPPO Global Database: Colletotrichum truncatum (COLLDU)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Colletotrichum truncatum (COLLDU)*. EPPO Global Database. https://gd.eppo.int/taxon/COLLDU. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_082 — EPPO Global Database: Colletotrichum gloeosporioides sensu lato (COLLGL)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Colletotrichum gloeosporioides sensu lato (COLLGL)*. EPPO Global Database. https://gd.eppo.int/taxon/COLLGL. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_083 — EPPO Global Database: Corynespora cassiicola (CORYCA)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Corynespora cassiicola (CORYCA)*. EPPO Global Database. https://gd.eppo.int/taxon/CORYCA. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_084 — EPPO Global Database: Carlavirus vignae (CPMMV0)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Carlavirus vignae (CPMMV0)*. EPPO Global Database. https://gd.eppo.int/taxon/CPMMV0. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_085 — EPPO Global Database: Elsinoë batatas (ELSIBA)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Elsinoë batatas (ELSIBA)*. EPPO Global Database. https://gd.eppo.int/taxon/ELSIBA. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (6 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_086 — EPPO Global Database: Erysiphe polygoni (ERYSPO)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Erysiphe polygoni (ERYSPO)*. EPPO Global Database. https://gd.eppo.int/taxon/ERYSPO. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_087 — EPPO Global Database: Fusarium oxysporum (FUSAOX)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Fusarium oxysporum (FUSAOX)*. EPPO Global Database. https://gd.eppo.int/taxon/FUSAOX. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_088 — EPPO Global Database: Laetiporus sulphureus (LAETSU)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Laetiporus sulphureus (LAETSU)*. EPPO Global Database. https://gd.eppo.int/taxon/LAETSU. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_089 — EPPO Global Database: Erysiphe diffusa (MCRSDI)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Erysiphe diffusa (MCRSDI)*. EPPO Global Database. https://gd.eppo.int/taxon/MCRSDI. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_090 — EPPO Global Database: Cercospora arachidicola (MYCOAR)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Cercospora arachidicola (MYCOAR)*. EPPO Global Database. https://gd.eppo.int/taxon/MYCOAR. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_091 — EPPO Global Database: Nothopassalora personata (MYCOBE)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Nothopassalora personata (MYCOBE)*. EPPO Global Database. https://gd.eppo.int/taxon/MYCOBE. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_092 — EPPO Global Database: Pseudocercospora cruenta (MYCOCR)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Pseudocercospora cruenta (MYCOCR)*. EPPO Global Database. https://gd.eppo.int/taxon/MYCOCR. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_093 — EPPO Global Database: Clarohilum henningsii (MYCOMH)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Clarohilum henningsii (MYCOMH)*. EPPO Global Database. https://gd.eppo.int/taxon/MYCOMH. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (6 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_094 — EPPO Global Database: Potyvirus arachidis (PEMOV0)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Potyvirus arachidis (PEMOV0)*. EPPO Global Database. https://gd.eppo.int/taxon/PEMOV0. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_095 — EPPO Global Database: Peronospora manshurica (PEROMA)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Peronospora manshurica (PEROMA)*. EPPO Global Database. https://gd.eppo.int/taxon/PEROMA. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_096 — EPPO Global Database: Phakopsora meibomiae (PHAKME)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Phakopsora meibomiae (PHAKME)*. EPPO Global Database. https://gd.eppo.int/taxon/PHAKME. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_097 — EPPO Global Database: Phakopsora pachyrhizi (PHAKPA)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Phakopsora pachyrhizi (PHAKPA)*. EPPO Global Database. https://gd.eppo.int/taxon/PHAKPA. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (5 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_098 — EPPO Global Database: Pantoea stewartii (PNTOST)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Pantoea stewartii (PNTOST)*. EPPO Global Database. https://gd.eppo.int/taxon/PNTOST. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_099 — EPPO Global Database: Peronosclerospora maydis (PRSCMA)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Peronosclerospora maydis (PRSCMA)*. EPPO Global Database. https://gd.eppo.int/taxon/PRSCMA. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_100 — EPPO Global Database: Pseudomonas syringae (PSDMSX)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Pseudomonas syringae (PSDMSX)*. EPPO Global Database. https://gd.eppo.int/taxon/PSDMSX. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_101 — EPPO Global Database: Puccinia arachidis (PUCCAR)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Puccinia arachidis (PUCCAR)*. EPPO Global Database. https://gd.eppo.int/taxon/PUCCAR. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_102 — EPPO Global Database: Puccinia polysora (PUCCPY)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Puccinia polysora (PUCCPY)*. EPPO Global Database. https://gd.eppo.int/taxon/PUCCPY. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_103 — EPPO Global Database: Pyricularia grisea (PYRIGR)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Pyricularia grisea (PYRIGR)*. EPPO Global Database. https://gd.eppo.int/taxon/PYRIGR. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (5 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_104 — EPPO Global Database: Pyricularia oryzae (PYRIOR)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Pyricularia oryzae (PYRIOR)*. EPPO Global Database. https://gd.eppo.int/taxon/PYRIOR. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_105 — EPPO Global Database: Ralstonia solanacearum (RALSSL)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Ralstonia solanacearum (RALSSL)*. EPPO Global Database. https://gd.eppo.int/taxon/RALSSL. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_106 — EPPO Global Database: Tenuivirus oryzabrevis (RGSV00)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Tenuivirus oryzabrevis (RGSV00)*. EPPO Global Database. https://gd.eppo.int/taxon/RGSV00. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_107 — EPPO Global Database: Rhizoctonia solani (RHIZSO)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Rhizoctonia solani (RHIZSO)*. EPPO Global Database. https://gd.eppo.int/taxon/RHIZSO. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_108 — EPPO Global Database: Oryzavirus oryzae (RRSV00)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Oryzavirus oryzae (RRSV00)*. EPPO Global Database. https://gd.eppo.int/taxon/RRSV00. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_109 — EPPO Global Database: Tungrovirus oryzae (RTBV00)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Tungrovirus oryzae (RTBV00)*. EPPO Global Database. https://gd.eppo.int/taxon/RTBV00. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_110 — EPPO Global Database: Waikavirus oryzae (RTSV00)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Waikavirus oryzae (RTSV00)*. EPPO Global Database. https://gd.eppo.int/taxon/RTSV00. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_111 — EPPO Global Database: Athelia rolfsii (SCLORO)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Athelia rolfsii (SCLORO)*. EPPO Global Database. https://gd.eppo.int/taxon/SCLORO. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_112 — EPPO Global Database: Potyvirus glycitessellati (SMV000)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Potyvirus glycitessellati (SMV000)*. EPPO Global Database. https://gd.eppo.int/taxon/SMV000. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_113 — EPPO Global Database: Carlavirus chloroipomoeae (SPCFV0)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Carlavirus chloroipomoeae (SPCFV0)*. EPPO Global Database. https://gd.eppo.int/taxon/SPCFV0. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_114 — EPPO Global Database: Potyvirus batataplumei (SPFMV0)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Potyvirus batataplumei (SPFMV0)*. EPPO Global Database. https://gd.eppo.int/taxon/SPFMV0. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_115 — EPPO Global Database: Elsinoë brasiliensis (SPHAMA)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Elsinoë brasiliensis (SPHAMA)*. EPPO Global Database. https://gd.eppo.int/taxon/SPHAMA. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_116 — EPPO Global Database: Ipomovirus lenisbatatae (SPMMV0)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Ipomovirus lenisbatatae (SPMMV0)*. EPPO Global Database. https://gd.eppo.int/taxon/SPMMV0. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (3 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_117 — EPPO Global Database: Xanthomonas phaseoli pv. manihotis (XANTMN)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Xanthomonas phaseoli pv. manihotis (XANTMN)*. EPPO Global Database. https://gd.eppo.int/taxon/XANTMN. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (6 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_118 — EPPO Global Database: Xanthomonas oryzae (XANTOZ)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Xanthomonas oryzae (XANTOZ)*. EPPO Global Database. https://gd.eppo.int/taxon/XANTOZ. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_119 — EPPO Global Database: Xanthomonas axonopodis (XANTXX)
+
+- **Sitasi:** EPPO (2026). *EPPO Global Database: Xanthomonas axonopodis (XANTXX)*. EPPO Global Database. https://gd.eppo.int/taxon/XANTXX. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Taksonomi dan nama umum; diakses 12 Des 2026.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_124 — Phakopsora meibomiae (soybean rust)
+
+- **Sitasi:** CABI (2021). *Phakopsora meibomiae (soybean rust)*. CABI Compendium. doi:10.1079/cpc.40018.20210100404. https://doi.org/10.1079/cpc.40018.20210100404. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (1 baris)
+- **Catatan:** Abstract: P. meibomiae is a rust native to tropical and subtropical Americas.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
+
+### SRC_EXT_127 — NCBI Taxonomy: Fungi
+
+- **Sitasi:** National Center for Biotechnology Information (NCBI) (2026). *NCBI Taxonomy: Fungi*. National Center for Biotechnology Information. https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=4751. Diakses 2026-12-12.
+- **Status:** `verified`
+- **Dipakai untuk:** patogen (2 baris)
+- **Catatan:** Lineage taksonomi Fungi.; dipakai di: 03_knowledge_tables/curated/PATHOGEN/pathogen_profile_evidence.csv
 
 ## Repositori Akademik
 
@@ -513,9 +1004,9 @@ Catatan: PDF asli tidak disertakan di repo (lihat `.gitignore`). Yang tersedia a
 
 - **Sitasi:** Tim TaniCare Kelompok 5 (2026). *Kurasi pakar tim TaniCare*. Tim TaniCare Kelompok 5.
 - **Status:** `verified`
-- **Dipakai untuk:** fase (50 baris)
+- **Dipakai untuk:** fase; intensitas (62 baris)
 - **Artefak lokal:** `03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv`
-- **Catatan:** Pemetaan fase penyakit hasil kurasi pakar, bukan klaim dari dokumen sumber.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv
+- **Catatan:** Pemetaan fase penyakit hasil kurasi pakar, bukan klaim dari dokumen sumber.; dipakai di: 03_knowledge_tables/curated/EXTERNAL_ENV/disease_phases.csv; 03_knowledge_tables/curated/M3/practice_frequency.csv
 
 ## Sumber yang Dikecualikan / Tidak Dipakai sebagai Bukti
 
