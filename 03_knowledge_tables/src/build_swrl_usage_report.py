@@ -78,8 +78,8 @@ USAGE: dict[str, tuple[str, str]] = {
 }
 
 DEFAULT_USAGE = (
-    "ontology-only",
-    "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology.",
+    "accepted-ontology-only",
+    "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime.",
 )
 
 
@@ -124,11 +124,13 @@ def main() -> int:
         after = count_output(inferred, signature)
         fired = max(0, after - before)
         status, note = USAGE.get(label, DEFAULT_USAGE)
+        firing_status = "fired" if fired > 0 else "inactive-no-data"
         rows.append(
             {
                 "rule": label,
                 "output": output,
                 "fired": fired,
+                "firing_status": firing_status,
                 "status": status,
                 "note": note,
             }
@@ -146,7 +148,16 @@ def main() -> int:
         "rules_without_inferred_facts": zero_count,
         "status_counts": {
             status: sum(1 for item in rows if item["status"] == status)
-            for status in ("M2", "API-only", "M3-mapped", "ontology-only")
+            for status in (
+                "M2",
+                "API-only",
+                "M3-mapped",
+                "accepted-ontology-only",
+            )
+        },
+        "firing_counts": {
+            status: sum(1 for item in rows if item["firing_status"] == status)
+            for status in ("fired", "inactive-no-data")
         },
         "rules": rows,
     }
@@ -167,13 +178,13 @@ def main() -> int:
         f"- Menghasilkan inferred fact: **{fired_count}**.",
         f"- Belum menghasilkan inferred fact: **{zero_count}**.",
         "",
-        "| Aturan | Output | Fired | Status | Catatan |",
-        "|---|---|---:|---|---|",
+        "| Aturan | Output | Fired | Firing | Status | Catatan |",
+        "|---|---|---:|---|---|---|",
     ]
     for item in rows:
         lines.append(
             f"| {item['rule']} | {item['output']} | {item['fired']} | "
-            f"{item['status']} | {item['note']} |"
+            f"{item['firing_status']} | {item['status']} | {item['note']} |"
         )
 
     lines.extend(
@@ -185,7 +196,10 @@ def main() -> int:
             "- **API-only**: output tersedia lewat endpoint rekomendasi penyakit, "
             "tetapi belum dipanggil halaman utama.",
             "- **M3-mapped**: kategori M3 punya jembatan eksplisit ke kelas SWRL.",
-            "- **ontology-only**: belum ada konsumen runtime langsung.",
+            "- **accepted-ontology-only**: diterima sebagai lapisan ontology, "
+            "bukan konsumen runtime.",
+            "- **fired**: menghasilkan minimal satu inferred fact.",
+            "- **inactive-no-data**: belum menghasilkan fact karena data/input belum tersedia.",
         ]
     )
     OUT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")

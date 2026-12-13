@@ -7,13 +7,18 @@
     "M2": 1,
     "API-only": 4,
     "M3-mapped": 6,
-    "ontology-only": 26
+    "accepted-ontology-only": 26
+  },
+  "firing_counts": {
+    "fired": 25,
+    "inactive-no-data": 12
   },
   "rules": [
     {
       "rule": "Rekomendasi pengendalian spesifik penyakit",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#merekomendasikanPengendalian",
       "fired": 793,
+      "firing_status": "fired",
       "status": "API-only",
       "note": "Dibaca endpoint /api/diseases/:id/recommendations; halaman utama belum memanggilnya."
     },
@@ -21,6 +26,7 @@
       "rule": "Rekomendasi pengendalian umum tanaman",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#merekomendasikanPengendalian",
       "fired": 793,
+      "firing_status": "fired",
       "status": "API-only",
       "note": "Dibaca endpoint /api/diseases/:id/recommendations; halaman utama belum memanggilnya."
     },
@@ -28,6 +34,7 @@
       "rule": "Rekomendasi varietas tahan",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#merekomendasikanVarietas",
       "fired": 357,
+      "firing_status": "fired",
       "status": "API-only",
       "note": "Dibaca endpoint /api/diseases/:id/recommendations; M3 memakai relasi tahanTerhadap mentah."
     },
@@ -35,6 +42,7 @@
       "rule": "Risiko lingkungan",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#menandaiRisikoLingkungan",
       "fired": 70,
+      "firing_status": "fired",
       "status": "API-only",
       "note": "Dibaca endpoint /api/diseases/:id/recommendations; M3 menghitung risiko dari dipengaruhiOleh."
     },
@@ -42,6 +50,7 @@
       "rule": "Inang patogen dari penyakit yang disebabkan",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#memilikiInang",
       "fired": 69,
+      "firing_status": "fired",
       "status": "M2",
       "note": "Dipakai M2 untuk daftar tanaman inang patogen."
     },
@@ -49,6 +58,7 @@
       "rule": "Klasifikasi curah hujan rendah",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#CurahHujanRendah",
       "fired": 0,
+      "firing_status": "inactive-no-data",
       "status": "M3-mapped",
       "note": "Kategori M3 Curah hujan rendah dipetakan ke kelas CurahHujanRendah."
     },
@@ -56,6 +66,7 @@
       "rule": "Klasifikasi curah hujan sedang",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#CurahHujanSedang",
       "fired": 0,
+      "firing_status": "inactive-no-data",
       "status": "M3-mapped",
       "note": "Kategori M3 Curah hujan sedang dipetakan ke kelas CurahHujanSedang."
     },
@@ -63,6 +74,7 @@
       "rule": "Klasifikasi pH tanah basa",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#pHBasa",
       "fired": 0,
+      "firing_status": "inactive-no-data",
       "status": "M3-mapped",
       "note": "Kategori M3 Tanah basa dipetakan ke kelas pHBasa."
     },
@@ -70,6 +82,7 @@
       "rule": "Klasifikasi pH tanah masam",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#pHMasam",
       "fired": 0,
+      "firing_status": "inactive-no-data",
       "status": "M3-mapped",
       "note": "Kategori M3 Tanah asam dipetakan ke kelas pHMasam."
     },
@@ -77,6 +90,7 @@
       "rule": "Klasifikasi pH tanah netral",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#pHNetral",
       "fired": 0,
+      "firing_status": "inactive-no-data",
       "status": "M3-mapped",
       "note": "Kategori M3 Tanah netral dipetakan ke kelas pHNetral."
     },
@@ -84,6 +98,7 @@
       "rule": "Klasifikasi suhu rendah",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#SuhuRendah",
       "fired": 0,
+      "firing_status": "inactive-no-data",
       "status": "M3-mapped",
       "note": "Kategori M3 Suhu dingin dipetakan ke kelas SuhuRendah."
     },
@@ -91,183 +106,209 @@
       "rule": "Kandidat kuat dari dua gejala kanonik berbeda",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#kandidatKuat",
       "fired": 114,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Kandidat penyakit dari faktor lingkungan",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#menghasilkanPenyakit",
       "fired": 273,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Kandidat penyakit dari gejala kanonik",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#menghasilkanPenyakit",
       "fired": 273,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Klasifikasi curah hujan tinggi",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#CurahHujanTinggi",
       "fired": 4,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Klasifikasi curah hujan tinggi dari kondisi kualitatif",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#CurahHujanTinggi",
       "fired": 4,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Klasifikasi kelembapan tanah rendah",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanahRendah",
       "fired": 0,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "inactive-no-data",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Klasifikasi kelembapan tanah sedang",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanahSedang",
       "fired": 1,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Klasifikasi kelembapan tanah tinggi",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanTanahTinggi",
       "fired": 0,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "inactive-no-data",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Klasifikasi kelembapan udara rendah",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanUdaraRendah",
       "fired": 1,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Klasifikasi kelembapan udara sedang",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanUdaraSedang",
       "fired": 1,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Klasifikasi kelembapan udara tinggi",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#KelembapanUdaraTinggi",
       "fired": 2,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Klasifikasi suhu sedang",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#SuhuSedang",
       "fired": 9,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Klasifikasi suhu tinggi",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#SuhuTinggi",
       "fired": 10,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Patogen kandidat dari penyakit hasil diagnosis",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#mengidentifikasiPatogen",
       "fired": 378,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Penyakit pada fase pertumbuhan terpilih",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#penyakitPadaFase",
       "fired": 45,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Penyakit rentan pada fase pertumbuhan terpilih",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#rentanPadaFase",
       "fired": 13,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Rekomendasi praktik budidaya tanaman",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#merekomendasikanPraktik",
       "fired": 1921,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Risiko penyakit curah hujan tinggi",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoCurahHujanTinggi",
       "fired": 3,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Risiko penyakit drainase buruk",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoDrainaseBuruk",
       "fired": 0,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "inactive-no-data",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Risiko penyakit kelembapan tinggi",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoKelembapanTinggi",
       "fired": 2,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Risiko penyakit musim hujan",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoMusimHujan",
       "fired": 4,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Risiko penyakit pemupukan nitrogen berlebih",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoPemupukanNBerlebih",
       "fired": 0,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "inactive-no-data",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Risiko penyakit suhu tinggi",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoSuhuTinggi",
       "fired": 10,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Risiko penyakit tanah lembap",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoTanahLembap",
       "fired": 0,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "inactive-no-data",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Risiko penyakit tanah masam",
       "output": "class:http://kbr.kelompok5.org/penyakit-tanaman-pangan#PenyakitRisikoTanahMasam",
       "fired": 0,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "inactive-no-data",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     },
     {
       "rule": "Varietas rentan terhadap penyakit kandidat",
       "output": "property:http://kbr.kelompok5.org/penyakit-tanaman-pangan#menandaiVarietasRentan",
       "fired": 26,
-      "status": "ontology-only",
-      "note": "Belum ada konsumen runtime langsung; dipakai sebagai lapisan inferensi ontology."
+      "firing_status": "fired",
+      "status": "accepted-ontology-only",
+      "note": "Diterima sebagai lapisan inferensi ontology; tidak dipanggil langsung oleh runtime."
     }
   ]
 }
