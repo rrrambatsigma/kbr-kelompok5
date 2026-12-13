@@ -2,6 +2,8 @@
 
 > Dibuat otomatis oleh `03_knowledge_tables/src/build_swrl_usage_report.py`.
 
+**Keputusan arsitektur:** Opsi B ? SWRL tetap lapisan ontology. Modul memakai query mentah kecuali output yang sudah dibaca langsung.
+
 - Total aturan: **37**.
 - Menghasilkan inferred fact: **25**.
 - Belum menghasilkan inferred fact: **12**.

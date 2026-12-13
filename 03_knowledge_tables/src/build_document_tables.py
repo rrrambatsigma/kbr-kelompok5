@@ -238,6 +238,7 @@ COLUMNS: dict[str, dict[str, list[str]]] = {
             "source_block_id",
             "review_status",
             "notes",
+            "plant_scope",
         ],
         "practices": [
             "record_id",

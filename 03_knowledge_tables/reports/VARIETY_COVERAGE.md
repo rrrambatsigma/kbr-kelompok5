@@ -4,25 +4,13 @@
 
 | Tanaman | Varietas | Penyakit risiko | Punya data | Gap |
 |---|---:|---:|---:|---:|
-| Padi | 4 | 5 | 3 | 2 |
 | Jagung | 28 | 5 | 2 | 3 |
+| Kacang hijau | 7 | 3 | 2 | 1 |
+| Kacang tanah | 8 | 4 | 2 | 2 |
 | Kedelai | 12 | 15 | 3 | 12 |
-| Ubi Jalar | 13 | 4 | 2 | 2 |
-| Ubi Kayu | 7 | 17 | 3 | 14 |
-| Kacang Tanah | 8 | 4 | 2 | 2 |
-| Kacang Hijau | 7 | 3 | 2 | 1 |
-
-## Padi
-
-| Penyakit risiko | Tahan | Rentan | Total varietas | Status |
-|---|---:|---:|---:|---|
-| Penyakit Blas | 0 | 0 | 4 | belum ada data |
-| Penyakit Hawar Daun Bakteri | 2 | 0 | 4 | ada data |
-| Penyakit Hawar Pelepah Daun | 4 | 0 | 4 | ada data |
-| Penyakit Kerdil Rumput dan Kerdil Hampa | 0 | 0 | 4 | belum ada data |
-| Penyakit Tungro | 4 | 0 | 4 | ada data |
-
-Gap: Penyakit Blas, Penyakit Kerdil Rumput dan Kerdil Hampa.
+| Padi | 4 | 5 | 3 | 2 |
+| Ubi jalar | 13 | 4 | 2 | 2 |
+| Ubi kayu | 7 | 17 | 3 | 14 |
 
 ## Jagung
 
@@ -35,6 +23,33 @@ Gap: Penyakit Blas, Penyakit Kerdil Rumput dan Kerdil Hampa.
 | Penyakit Layu Stewart | 0 | 0 | 28 | belum ada data |
 
 Gap: Penyakit Busuk Pelepah, Penyakit Hawar Daun, Penyakit Layu Stewart.
+
+Status gap: sumber belum ditemukan untuk 3 penyakit risiko.
+
+## Kacang hijau
+
+| Penyakit risiko | Tahan | Rentan | Total varietas | Status |
+|---|---:|---:|---:|---|
+| Penyakit Bercak Daun | 0 | 0 | 7 | belum ada data |
+| Penyakit Embun Tepung | 5 | 0 | 7 | ada data |
+| Penyakit Layu | 2 | 0 | 7 | ada data |
+
+Gap: Penyakit Bercak Daun.
+
+Status gap: sumber belum ditemukan untuk 1 penyakit risiko.
+
+## Kacang tanah
+
+| Penyakit risiko | Tahan | Rentan | Total varietas | Status |
+|---|---:|---:|---:|---|
+| Penyakit Belang (Mottle) | 0 | 0 | 8 | belum ada data |
+| Penyakit Bercak Daun | 6 | 0 | 8 | ada data |
+| Penyakit Karat Daun | 2 | 0 | 8 | ada data |
+| Penyakit Layu Bakteri | 0 | 0 | 8 | belum ada data |
+
+Gap: Penyakit Belang (Mottle), Penyakit Layu Bakteri.
+
+Status gap: sumber belum ditemukan untuk 2 penyakit risiko.
 
 ## Kedelai
 
@@ -58,7 +73,23 @@ Gap: Penyakit Busuk Pelepah, Penyakit Hawar Daun, Penyakit Layu Stewart.
 
 Gap: Penyakit Antraknosa, Penyakit Bakteri Pustul, Penyakit Bercak Biji Ungu, Penyakit Bercak Daun Mata Katak (Frogeye Leaf Spot), Penyakit Bercak Target, Penyakit Embun Palsu (Downy mildew), Penyakit Hawar Bakteri (Bacterial Blight), Penyakit Kerdil Kedelai (Soybean Stunt Virus), Penyakit Layu Fusarium, Penyakit Mosaik Kedelai (Soybean Mosaic Virus), Penyakit Rebah Kecambah, Penyakit Samar Kacang Tunggak (Cowpea Mild Mottle Virus).
 
-## Ubi Jalar
+Status gap: sumber belum ditemukan untuk 12 penyakit risiko.
+
+## Padi
+
+| Penyakit risiko | Tahan | Rentan | Total varietas | Status |
+|---|---:|---:|---:|---|
+| Penyakit Blas | 0 | 0 | 4 | belum ada data |
+| Penyakit Hawar Daun Bakteri | 2 | 0 | 4 | ada data |
+| Penyakit Hawar Pelepah Daun | 4 | 0 | 4 | ada data |
+| Penyakit Kerdil Rumput dan Kerdil Hampa | 0 | 0 | 4 | belum ada data |
+| Penyakit Tungro | 4 | 0 | 4 | ada data |
+
+Gap: Penyakit Blas, Penyakit Kerdil Rumput dan Kerdil Hampa.
+
+Status gap: sumber belum ditemukan untuk 2 penyakit risiko.
+
+## Ubi jalar
 
 | Penyakit risiko | Tahan | Rentan | Total varietas | Status |
 |---|---:|---:|---:|---|
@@ -69,7 +100,9 @@ Gap: Penyakit Antraknosa, Penyakit Bakteri Pustul, Penyakit Bercak Biji Ungu, Pe
 
 Gap: Penyakit busuk hitam (black rot), layu fusarium.
 
-## Ubi Kayu
+Status gap: sumber belum ditemukan untuk 2 penyakit risiko.
+
+## Ubi kayu
 
 | Penyakit risiko | Tahan | Rentan | Total varietas | Status |
 |---|---:|---:|---:|---|
@@ -93,23 +126,4 @@ Gap: Penyakit busuk hitam (black rot), layu fusarium.
 
 Gap: Antraknosa, Antraknosa, Bercak daun baur, Bercak daun putih, Busuk akar, Busuk akar dan umbi, Busuk pangkal batang, Cassava Brown Streak Disease (CBSD), Cassava Mosaic Begomovirus (CMBs), Hawar bakteri, Nekrosis pada titik tunas (Cassava bud necrosis), Sapu setan (Witches broom), Superelongasi, Tanaman kerdil (stunt).
 
-## Kacang Tanah
-
-| Penyakit risiko | Tahan | Rentan | Total varietas | Status |
-|---|---:|---:|---:|---|
-| Penyakit Belang (Mottle) | 0 | 0 | 8 | belum ada data |
-| Penyakit Bercak Daun | 6 | 0 | 8 | ada data |
-| Penyakit Karat Daun | 2 | 0 | 8 | ada data |
-| Penyakit Layu Bakteri | 0 | 0 | 8 | belum ada data |
-
-Gap: Penyakit Belang (Mottle), Penyakit Layu Bakteri.
-
-## Kacang Hijau
-
-| Penyakit risiko | Tahan | Rentan | Total varietas | Status |
-|---|---:|---:|---:|---|
-| Penyakit Bercak Daun | 0 | 0 | 7 | belum ada data |
-| Penyakit Embun Tepung | 5 | 0 | 7 | ada data |
-| Penyakit Layu | 2 | 0 | 7 | ada data |
-
-Gap: Penyakit Bercak Daun.
+Status gap: sumber belum ditemukan untuk 14 penyakit risiko.

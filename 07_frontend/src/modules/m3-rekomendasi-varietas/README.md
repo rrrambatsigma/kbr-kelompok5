@@ -97,7 +97,10 @@ atau klaim baru yang dikarang. Kartu varietas juga menyediakan bagian
   `relation=hapus` menghapus relasi hasil ekstraksi teks yang salah, misalnya
   Pioneer 21 yang sumbernya menyebut **agak rentan** terhadap bulai.
 - Cakupan data per tanaman dilaporkan di
-  `03_knowledge_tables/reports/VARIETY_COVERAGE.md`.
+  `03_knowledge_tables/reports/VARIETY_COVERAGE.md`; setiap gap diberi status
+  “sumber belum ditemukan”.
+- Audit kutipan relasi varietas ada di
+  `03_knowledge_tables/reports/VARIETY_RELATION_AUDIT.md`.
 - Nilai yang tidak ada di sumber ditampilkan “Belum tercatat”; tidak dikarang.
 
 ## File

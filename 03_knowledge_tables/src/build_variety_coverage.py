@@ -17,7 +17,7 @@ import json
 from pathlib import Path
 
 from rdflib import Graph, Namespace
-from rdflib.namespace import RDFS
+from rdflib.namespace import RDF, RDFS
 
 ROOT = Path(__file__).resolve().parents[2]
 ONTOLOGY = ROOT / "04_ontology" / "ontology_md_inferred.ttl"
@@ -26,18 +26,6 @@ REPORT_MD = REPORT_DIR / "VARIETY_COVERAGE.md"
 REPORT_JSON = REPORT_DIR / "VARIETY_COVERAGE.json"
 
 KBR = Namespace("http://kbr.kelompok5.org/penyakit-tanaman-pangan#")
-PLANTS = ["Padi", "Jagung", "Kedelai", "UbiJalar", "UbiKayu", "KacangTanah", "KacangHijau"]
-PLANT_LABELS = {
-    "Padi": "Padi",
-    "Jagung": "Jagung",
-    "Kedelai": "Kedelai",
-    "UbiJalar": "Ubi Jalar",
-    "UbiKayu": "Ubi Kayu",
-    "KacangTanah": "Kacang Tanah",
-    "KacangHijau": "Kacang Hijau",
-}
-
-
 def label(graph: Graph, node) -> str:
     return str(graph.value(node, RDFS.label) or str(node).rsplit("#", 1)[-1])
 
@@ -51,8 +39,12 @@ def main() -> int:
         "plants": [],
     }
 
-    for plant in PLANTS:
-        plant_iri = KBR[plant]
+    plants = sorted(
+        graph.subjects(RDF.type, KBR.TanamanPangan),
+        key=lambda item: label(graph, item),
+    )
+    for plant_iri in plants:
+        plant = str(plant_iri).rsplit("#", 1)[-1]
         varieties = list(graph.objects(plant_iri, KBR.memilikiVarietas))
         risk_diseases = [
             disease
@@ -91,11 +83,12 @@ def main() -> int:
         report["plants"].append(
             {
                 "id": plant,
-                "label": PLANT_LABELS[plant],
+                "label": label(graph, plant_iri),
                 "varieties": len(varieties),
                 "risk_diseases": len(diseases),
                 "diseases_with_data": len(covered),
                 "missing_diseases": [item["label"] for item in missing],
+                "gap_status": "sumber belum ditemukan" if missing else "lengkap",
                 "diseases": diseases,
             }
         )
@@ -141,6 +134,10 @@ def main() -> int:
                 [
                     "",
                     "Gap: " + ", ".join(plant["missing_diseases"]) + ".",
+                    "",
+                    "Status gap: sumber belum ditemukan untuk "
+                    + str(len(plant["missing_diseases"]))
+                    + " penyakit risiko.",
                 ]
             )
 

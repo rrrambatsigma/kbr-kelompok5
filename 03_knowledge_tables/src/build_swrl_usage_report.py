@@ -140,6 +140,7 @@ def main() -> int:
     zero_count = total - fired_count
 
     report = {
+        "decision": "Opsi B: SWRL tetap lapisan ontology; modul memakai query mentah kecuali output yang sudah dibaca langsung.",
         "total_rules": total,
         "rules_with_inferred_facts": fired_count,
         "rules_without_inferred_facts": zero_count,
@@ -158,6 +159,9 @@ def main() -> int:
         "# Penggunaan Aturan SWRL",
         "",
         "> Dibuat otomatis oleh `03_knowledge_tables/src/build_swrl_usage_report.py`.",
+        "",
+        "**Keputusan arsitektur:** Opsi B ? SWRL tetap lapisan ontology. "
+        "Modul memakai query mentah kecuali output yang sudah dibaca langsung.",
         "",
         f"- Total aturan: **{total}**.",
         f"- Menghasilkan inferred fact: **{fired_count}**.",

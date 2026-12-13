@@ -581,6 +581,65 @@ def external_variety_rows() -> tuple[list[dict[str, str]], list[dict[str, str]]]
     return entities, facts
 
 
+def add_external_variety_evidence(graph: Graph) -> int:
+    """Lampirkan node bukti dari baris varietas terkurasi."""
+    added = 0
+    for row in read_csv_optional(EXT_VARIETY_CSV):
+        plant = (row.get("plant") or "").strip()
+        variety = (row.get("variety_local") or "").strip()
+        disease = (row.get("disease_local") or "").strip()
+        relation = (row.get("relation") or "").strip().lower()
+        source_id = (row.get("source_id") or "").strip()
+        quote = (row.get("quote") or "").strip()
+        if not (plant and variety and disease and source_id and quote):
+            continue
+        if relation not in {"tahan", "rentan"}:
+            continue
+        evidence = KBR[
+            "BuktiKurasi"
+            + (row.get("variety_id") or variety).replace("_", "")
+            + disease
+        ]
+        triple = (KBR[variety], KBR.didukungOleh, evidence)
+        if triple in graph:
+            continue
+        graph.add((evidence, RDF.type, OWL.NamedIndividual))
+        graph.add((evidence, RDF.type, KBR.BuktiSumber))
+        label = f"Bukti kurasi {row.get('variety_label') or variety} ({disease})"
+        graph.add((evidence, RDFS.label, Literal(label, lang="id")))
+        graph.add((evidence, SKOS.prefLabel, Literal(label, lang="id")))
+        graph.add(
+            (
+                evidence,
+                RDFS.comment,
+                Literal("Node bukti relasi varietas terkurasi.", lang="id"),
+            )
+        )
+        graph.add((evidence, KBR.kutipanSumber, Literal(quote, lang="id")))
+        graph.add(
+            (
+                evidence,
+                KBR.kutipanNormalisasi,
+                Literal(re.sub(r"\s+", " ", quote).strip(), lang="id"),
+            )
+        )
+        graph.add((evidence, KBR.dokumenSumber, Literal(source_id)))
+        graph.add(
+            (
+                evidence,
+                KBR.identifierSumber,
+                Literal((row.get("variety_id") or variety).strip()),
+            )
+        )
+        graph.add((evidence, DCTERMS.source, Literal(source_id, lang="id")))
+        locator = (row.get("locator") or "").strip()
+        if locator:
+            graph.add((evidence, KBR.locatorSumber, Literal(locator)))
+        graph.add(triple)
+        added += 1
+    return added
+
+
 def practice_rows() -> tuple[list[dict[str, str]], list[dict[str, str]], list[tuple[str, str, str]]]:
     entities: list[dict[str, str]] = []
     facts: list[dict[str, str]] = []
@@ -972,6 +1031,7 @@ def build() -> tuple[Graph, dict, list[str]]:
     descriptions = read_csv(DESCRIPTIONS_CSV) + ext_descriptions
     add_entities(graph, entities)
     add_facts(graph, facts)
+    external_variety_evidence = add_external_variety_evidence(graph)
     add_observation_averages(graph)
     for local, prop, value in practice_props + practice_frequency_props():
         graph.add((KBR[local], KBR[prop], Literal(value, lang="id")))
@@ -1019,6 +1079,7 @@ def build() -> tuple[Graph, dict, list[str]]:
         "plant_phase_facts": len(phase_facts),
         "external_variety_entities": len(variety_entities),
         "external_variety_facts": len(variety_facts),
+        "external_variety_evidence": external_variety_evidence,
         "external_control_entities": len(ext_control_entities),
         "external_control_facts": len(ext_control_facts),
         "practice_entities": len(practice_entities),
