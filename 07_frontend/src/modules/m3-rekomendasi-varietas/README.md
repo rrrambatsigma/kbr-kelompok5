@@ -128,6 +128,11 @@ Task 3 berstatus **Siap**. Status M1–M5 di registry juga `ready`.
   Rice).
 - Ambang klasifikasi SWRL: `04_ontology/swrl_rules.ttl` dan
   `04_ontology/kb/catalog.ttl`.
+- Enam kategori M3 yang belum punya observasi numerik dipetakan ke kelas SWRL
+  melalui `SWRL_M3_CONDITION_CLASSES` di `knowledge.service.ts`: suhu rendah,
+  curah hujan rendah/sedang, dan pH tanah masam/netral/basa.
+- Laporan penggunaan seluruh aturan SWRL ada di
+  `03_knowledge_tables/reports/SWRL_USAGE.md`.
 - Frekuensi praktik: `03_knowledge_tables/curated/M3/practice_frequency.csv`
   dengan sumber `KURASI_PAKAR`; label UI menyebutnya estimasi kurasi pakar.
 

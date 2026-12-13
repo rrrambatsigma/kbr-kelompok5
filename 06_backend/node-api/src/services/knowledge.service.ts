@@ -241,7 +241,7 @@ const ENVIRONMENT_OPTION_GROUPS: Array<{
  * `04_ontology/kb/catalog.ttl`. Dipakai hanya untuk memberi konteks angka pada
  * pilihan kuesioner; rentang kebutuhan tanaman tetap dibaca dari ontology.
  */
-const CONDITION_THRESHOLD_RANGES: Record<
+export const CONDITION_THRESHOLD_RANGES: Record<
   string,
   { min: number | null; max: number | null; unit: string | null }
 > = {
@@ -257,6 +257,23 @@ const CONDITION_THRESHOLD_RANGES: Record<
   KondisiCahayaRendah: { min: null, max: 8, unit: "jam" },
   KondisiCahayaSedang: { min: 8, max: 12, unit: "jam" },
   KondisiCahayaTinggi: { min: 12, max: null, unit: "jam" },
+  KondisiTanahAsam: { min: null, max: 6.5, unit: "pH" },
+  KondisiTanahNetral: { min: 6.5, max: 7.5, unit: "pH" },
+  KondisiTanahBasa: { min: 7.5, max: null, unit: "pH" },
+};
+
+/**
+ * Jembatan kategori M3 ke kelas klasifikasi SWRL. Enam kelas ini adalah
+ * kategori lingkungan yang sudah ada di kuesioner M3 tetapi belum punya
+ * observasi numerik sehingga aturan SWRL-nya belum pernah firing.
+ */
+export const SWRL_M3_CONDITION_CLASSES: Record<string, string> = {
+  KondisiSuhuDingin: "SuhuRendah",
+  KondisiCurahHujanRendah: "CurahHujanRendah",
+  KondisiCurahHujanSedang: "CurahHujanSedang",
+  KondisiTanahAsam: "pHMasam",
+  KondisiTanahNetral: "pHNetral",
+  KondisiTanahBasa: "pHBasa",
 };
 
 function thresholdRangeForCondition(
